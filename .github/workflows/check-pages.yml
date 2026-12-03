@@ -7,6 +7,8 @@ on:
     paths:
       - '.github/workflows/check-pages.yml'
       - 'index.html'
+      - 'raschet.html'
+      - 'landing.*'
       - 'home.html'
       - 'industry.html'
       - 'roof.js'
@@ -45,7 +47,7 @@ jobs:
 
           const site = new URL(process.env.SITE_URL);
           const commit = process.env.GITHUB_SHA;
-          const files = ['index.html', 'home.html', 'industry.html', 'methodology.html', 'app.js',
+          const files = ['index.html', 'raschet.html', 'landing.css', 'landing.js', 'home.html', 'industry.html', 'methodology.html', 'app.js',
             'calculator-template.js', 'providers.js', 'solar.js', 'style.css', 'roof.js', 'roof.css', 'geometry.js',
             'config.js', 'map-view.js', 'map-yandex.js', 'map-leaflet.js'];
           const expected = await Promise.all(files.map(async sourcePath => {

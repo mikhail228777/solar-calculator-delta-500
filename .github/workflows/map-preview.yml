@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/map-preview.yml'
-      - 'index.html'
+      - 'raschet.html'
       - 'roof.js'
       - 'roof.css'
       - 'config.js'
@@ -38,7 +38,7 @@ jobs:
 
           const site = new URL(process.env.SITE_URL);
           const commit = process.env.GITHUB_SHA;
-          const files = ['roof.js', 'map-view.js', 'map-yandex.js', 'config.js'];
+          const files = ['raschet.html', 'roof.js', 'map-view.js', 'map-yandex.js', 'config.js'];
           const sources = await Promise.all(files.map(file =>
             fetch(`https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/${commit}/${file}`).then(reply => reply.text())));
           for (let attempt = 0; ; attempt += 1) {
@@ -75,7 +75,7 @@ jobs:
             if (reply.status() >= 400) notes.push(`HTTP ${reply.status()}: ${reply.url().slice(0, 140)}`);
           });
 
-          const target = new URL(site);
+          const target = new URL('raschet.html', site);
           target.searchParams.set('revision', commit);
           target.hash = 'r=47.2222600,39.7103500;47.2222600,39.7109500;47.2225600,39.7106500&roof=hip&shape=tri&tilt=30&mode=home&bill=5000';
           await page.goto(target.href, { waitUntil: 'networkidle2', timeout: 60000 });

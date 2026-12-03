@@ -978,6 +978,13 @@ async function start() {
     state.panels = restored.panels && Math.round(restored.panels);
     calculate({ scroll: false });
   }
+  // An address typed on the landing page arrives as ?q= and starts the search right away.
+  const query = new URLSearchParams(location.search).get('q');
+  if (query && !restored.ready) {
+    $('address').value = query.slice(0, 160);
+    $('step-place').scrollIntoView({ block: 'start' });
+    $('search-form').requestSubmit();
+  }
 }
 
 start();
