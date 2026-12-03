@@ -16,12 +16,12 @@ function loadScript(src, timeout) {
 }
 
 const LINE = {
-  lineA: { strokeColor: '#ff8a3d', strokeWidth: 4 },
-  lineB: { strokeColor: '#ffd166', strokeWidth: 4 },
+  lineA: { strokeColor: '#ffd23f', strokeWidth: 5 },
+  lineB: { strokeColor: '#8be0a9', strokeWidth: 3, strokeStyle: 'dash' },
   preview: { strokeColor: '#ffffff', strokeWidth: 2, strokeStyle: 'dash' }
 };
 const AREA = {
-  roof: { strokeColor: '#ffb27a', strokeWidth: 2, strokeStyle: 'dash', fillColor: '#d9621a', fillOpacity: 0.12 },
+  roof: { strokeColor: '#8be0a9', strokeWidth: 2, strokeStyle: 'dash', fillColor: '#2fb36d', fillOpacity: 0.16 },
   used: { strokeColor: '#a9bde0', strokeWidth: 1, fillColor: '#1b2a4a', fillOpacity: 0.92 },
   spare: { strokeColor: '#ffffff', strokeWidth: 1, strokeOpacity: 0.7, strokeStyle: 'dash', fillColor: '#1b2a4a', fillOpacity: 0.12 }
 };

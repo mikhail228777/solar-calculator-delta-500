@@ -77,7 +77,7 @@ jobs:
 
           const target = new URL(site);
           target.searchParams.set('revision', commit);
-          target.hash = 'r=47.2225600,39.7103500;47.2225600,39.7109500;47.2222600,39.7109500&roof=pitched&az=180&tilt=30&mode=home&bill=5000';
+          target.hash = 'r=47.2222600,39.7103500;47.2222600,39.7109500;47.2225600,39.7106500&roof=hip&shape=tri&tilt=30&mode=home&bill=5000';
           await page.goto(target.href, { waitUntil: 'networkidle2', timeout: 60000 });
           await page.waitForFunction(() => document.documentElement.dataset.map, { timeout: 30000 });
           await wait(8000);

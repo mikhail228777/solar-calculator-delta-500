@@ -80,20 +80,26 @@ jobs:
             bill: 5000, tariff: 6, cost: 450000 });
           const factory = calculateSolar(profile, { lat: 47.2357, tilt: 15, azimuth: 180, panels: 809,
             consumption: 90000, selfUse: 0.85, tariff: 9.5, cost: 18000000, maintenance: 250000 });
-          assert.equal(Math.round(home.saving), 25291);
-          assert.equal(Math.round(factory.saving), 3338576);
-          assert.equal(Math.round(factory.payback * 10), 54);
+          assert.equal(Math.round(home.saving), 27734);
+          assert.equal(Math.round(factory.saving), 3505247);
+          assert.equal(Math.round(factory.payback * 10), 51);
           assert.equal(calculateBackup({ battery: 10, load: 0.5, charge: 100, inverter: 3 }).hours, 18);
 
           const [, layoutSource] = expected.find(([url]) => url.pathname.endsWith('/geometry.js'));
-          const { layoutPanels, manualRect } = await import(`data:text/javascript;base64,${Buffer.from(layoutSource).toString('base64')}`);
-          const roof = manualRect({ lat: 47.2357, lng: 39.7015 }, 10, 10);
-          const pitched = layoutPanels(roof, { roof: 'pitched', azimuth: 180, tilt: 30, lat: 47.2357 });
-          const flat = layoutPanels(roof, { roof: 'flat', lat: 47.2357 });
-          assert.equal(pitched.count, 40);
+          const { layoutPanels, manualShape } = await import(`data:text/javascript;base64,${Buffer.from(layoutSource).toString('base64')}`);
+          const center = { lat: 47.2357, lng: 39.7015 };
+          const slope = layoutPanels(manualShape('rect', center, 10, 10), { roof: 'pitched', tilt: 30, lat: 47.2357 });
+          const triangle = layoutPanels(manualShape('tri', center, 10, 5), { roof: 'pitched', tilt: 30, lat: 47.2357 });
+          const trapezoid = layoutPanels(manualShape('trap', center, 14, 5), { roof: 'pitched', tilt: 30, lat: 47.2357 });
+          const flat = layoutPanels(manualShape('rect', center, 10, 10), { roof: 'flat', lat: 47.2357 });
+          assert.equal(slope.count, 36);
+          assert.equal(Math.round(slope.trueArea * 10), 1155);
+          assert.equal(triangle.count, 6);
+          assert.equal(Math.round(triangle.trueArea * 10), 289);
+          assert.equal(trapezoid.count, 14);
           assert.equal(flat.count, 14);
-          assert.equal(flat.tilt, 34);
-          assert.equal(Math.round(flat.rowGap * 10), 31);
+          assert.equal(flat.tilt, 45);
+          assert.equal(Math.round(flat.rowGap * 10), 40);
           console.log(`Pages serves ${commit.slice(0, 7)}. Both calculations match the examples based on the NASA archive.`);
           JS
       - name: Photon responds to an address search and permits browser requests

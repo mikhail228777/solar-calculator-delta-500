@@ -1,31 +1,35 @@
-import { calculateSolar } from './solar.js?v=2';
+import { calculateSolar } from './solar.js?v=3';
 import { loadClimate, localCity, searchAddresses } from './providers.js';
 import {
-  layoutPanels, manualRect, optimalTilt, rectCenter, rectCorners, rectFromPoints, resizeRect,
-  toLocal, winterNoonElevation, PANEL_KW, PANEL_LONG
-} from './geometry.js?v=2';
-import { createMapView } from './map-view.js?v=2';
+  layoutPanels, manualShape, planArea, resizeShape, shapeCenter, shapeCorners, shapeDepth, shapeFromPoints,
+  shapeHandles, toLocal, winterNoonElevation, FLAT_TILT, PANEL_KW, PANEL_LONG, SHAPE_POINTS, EDGE
+} from './geometry.js?v=3';
+import { createMapView } from './map-view.js?v=3';
 
-// Conditional inputs for the demo. Replace with the regional tariff table and the price list.
+// Figures from the company's answers (December 2026). Tariffs are an average until the regional table is ready.
 const MODES = {
-  home: { tariff: 7, price: 70000, selfUse: 60, chips: [1500, 3000, 5000, 10000] },
-  business: { tariff: 10, price: 60000, selfUse: 85, chips: [15000, 30000, 60000, 150000] }
+  home: { tariff: 7, price: 90000, selfUse: 60, chips: [1500, 3000, 5000, 10000] },
+  business: { tariff: 10, price: 50000, selfUse: 85, chips: [5000, 10000, 30000, 60000] }
 };
+const SYSTEM_LOSS = 0.14;
+const MAX_COVERAGE = 0.8; // the inverter and evening hours always take some energy from the grid
 const BASE_KWH = 150;
 const KWH_PER_M2 = 2;
 const BATTERY_KWH = 5;
 const BATTERY_USABLE = 0.9;
 const DISCHARGE_EFFICIENCY = 0.9;
-const BACKUP_LOAD_KW = 0.3;
+const BACKUP_LOAD_KW = 1;
 const NIGHT_SHARE = 0.5;
 const DEGRADATION = 0.005;
+const HOME_GRID_KW = 50; // microgeneration limit for households since 26.09.2026
+const BUSINESS_GRID_KW = 150; // and for businesses
 const DRAW_MIN_ZOOM = 16;
 const MAX_DRAWN_PANELS = 3000;
-const HOME_MAX_PANELS = 30; // 15 kW, the microgeneration limit for selling surplus to the grid
 const START = { lat: 47.2357, lng: 39.7015 };
 const MONTH_SHORT = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
 const MONTH_LETTER = ['Я', 'Ф', 'М', 'А', 'М', 'И', 'И', 'А', 'С', 'О', 'Н', 'Д'];
 const MONTH_FULL = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+const DIRECTIONS = ['север', 'северо-восток', 'восток', 'юго-восток', 'юг', 'юго-запад', 'запад', 'северо-запад'];
 
 const $ = id => document.getElementById(id);
 const fmt = (value, digits = 0) => value.toLocaleString('ru-RU', { maximumFractionDigits: digits });
@@ -33,6 +37,8 @@ const money = value => fmt(Math.round(value / (Math.abs(value) >= 10000 ? 100 : 
 const energy = value => fmt(value >= 1000 ? Math.round(value / 10) * 10 : Math.round(value));
 const icon = (name, cls = 'ic') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const escapeHtml = text => text.replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
+const direction = azimuth => DIRECTIONS[Math.round(((azimuth % 360) + 360) % 360 / 45) % 8];
+const facesNorth = azimuth => azimuth > 292.5 || azimuth < 67.5;
 
 function plural(value, [one, few, many]) {
   const n = Math.abs(Math.round(value));
@@ -57,13 +63,15 @@ function parseNumber(text) {
 
 const state = {
   points: [],
-  rect: null,
+  shape: null,
   layout: null,
-  roof: 'pitched',
-  azimuth: 180,
+  roof: 'gable',
+  hipShape: 'tri',
   tilt: 30,
   mode: 'home',
   bill: null,
+  kwh: null,
+  billBusiness: null,
   houseArea: null,
   tariff: null,
   price: null,
@@ -74,6 +82,10 @@ const state = {
   shown: false
 };
 
+const shapeKind = () => (state.roof === 'hip' ? state.hipShape : 'rect');
+const neededPoints = () => SHAPE_POINTS[shapeKind()];
+const blocked = () => Boolean(state.layout && state.layout.roof === 'pitched' && facesNorth(state.layout.azimuth));
+
 // ---------- Map ----------
 // The map view is created once the Yandex (or fallback) API has loaded; until then it is null.
 let view = null;
@@ -83,23 +95,38 @@ function setHint(text) {
 }
 
 function updateHint() {
-  if (state.rect) setHint('Готово! Белые точки можно перетащить, чтобы точнее совпасть с краями крыши.');
-  else if (state.points.length === 2) setHint('Теперь нажмите на противоположный край крыши — это линия Б.');
-  else if (state.points.length === 1) setHint('Нажмите на соседний угол — получится линия А.');
-  else if (!view || view.getZoom() < DRAW_MIN_ZOOM) setHint('Приблизьте карту к своему дому.');
-  else setHint('Нажмите на угол крыши — это начало линии А.');
+  const kind = shapeKind();
+  const n = state.points.length;
+  if (state.shape) setHint('Готово! Белые точки можно перетащить, чтобы точнее совпасть с краями ската.');
+  else if (n === 0) setHint(!view || view.getZoom() < DRAW_MIN_ZOOM ? 'Приблизьте карту к своему дому.' : 'Нажмите на нижний угол ската — у свеса крыши. Это начало линии А.');
+  else if (n === 1) setHint('Нажмите на второй нижний угол ската — получится линия А, низ ската.');
+  else if (kind === 'rect') setHint('Теперь нажмите на конёк — верхний край ската. Это линия Б.');
+  else if (kind === 'tri') setHint('Нажмите на верхнюю точку треугольного ската — там, где сходятся рёбра крыши.');
+  else if (n === 2) setHint('Нажмите на один конец конька — верхнего края трапеции.');
+  else setHint('Нажмите на второй конец конька.');
+}
+
+function updateLead() {
+  const kind = shapeKind();
+  $('roof-lead').textContent = state.roof === 'flat'
+    ? 'Отметьте участок крыши: два угла по одной стороне, потом противоположную сторону.'
+    : kind === 'rect'
+      ? 'Сначала два нижних угла ската у свеса крыши, потом конёк.'
+      : kind === 'tri'
+        ? 'Сначала два нижних угла ската у свеса, потом верхнюю точку треугольника.'
+        : 'Сначала два нижних угла ската у свеса, потом два конца конька.';
+  $('l-len-a').textContent = state.roof === 'flat' ? 'Длина участка' : 'Линия А — низ ската';
+  $('l-len-b').textContent = state.roof === 'flat' ? 'Ширина участка' : 'Линия Б — до верха';
 }
 
 function updateTools() {
-  const empty = !state.rect && state.points.length === 0;
+  const empty = !state.shape && state.points.length === 0;
   $('undo').disabled = empty;
   $('restart').disabled = empty;
 }
 
 function handlePositions() {
-  if (!state.rect) return state.points;
-  const corners = rectCorners(state.rect);
-  return [corners[0], corners[1], corners[2]];
+  return state.shape ? shapeHandles(state.shape) : state.points;
 }
 
 function syncHandles() {
@@ -114,11 +141,11 @@ function syncHandles() {
 
 let dragFrame = 0;
 function onHandleDrag(index, position) {
-  if (state.rect) {
+  if (state.shape) {
     const positions = handlePositions().slice();
     positions[index] = position;
-    const rect = rectFromPoints(positions[0], positions[1], positions[2]);
-    if (rect) state.rect = rect;
+    const shape = shapeFromPoints(shapeKind(), positions);
+    if (shape) state.shape = shape;
   } else {
     state.points[index] = position;
   }
@@ -139,20 +166,23 @@ const distance = (p, q) => {
 
 function redraw() {
   if (!view) return;
-  if (state.rect) {
-    const corners = rectCorners(state.rect);
-    view.draw({
-      polygons: [{ points: corners, kind: 'roof' }],
-      lines: [{ points: [corners[0], corners[1]], kind: 'lineA' }, { points: [corners[1], corners[2]], kind: 'lineB' }],
-      labels: [
-        { point: midpoint(corners[0], corners[1]), text: `А · ${fmt(state.rect.a, 1)} м` },
-        { point: midpoint(corners[1], corners[2]), text: `Б · ${fmt(state.rect.b, 1)} м` }
-      ]
-    });
-  } else if (state.points.length === 2) {
+  if (state.shape) {
+    const corners = shapeCorners(state.shape);
+    const depth = shapeDepth(state.shape);
+    const lines = [{ points: [corners[0], corners[1]], kind: 'lineA' }];
+    const labels = [{ point: midpoint(corners[0], corners[1]), text: `А · ${fmt(state.shape.a, 1)} м` }];
+    if (state.shape.kind === 'rect') {
+      lines.push({ points: [corners[1], corners[2]], kind: 'lineB' });
+      labels.push({ point: midpoint(corners[1], corners[2]), text: `Б · ${fmt(depth, 1)} м` });
+    } else {
+      const top = corners.reduce((best, point, index) => (state.shape.pts[index].t > state.shape.pts[best].t ? index : best), 0);
+      labels.push({ point: midpoint(midpoint(corners[0], corners[1]), corners[top]), text: `Б · ${fmt(depth, 1)} м` });
+    }
+    view.draw({ polygons: [{ points: corners, kind: 'roof' }], lines, labels });
+  } else if (state.points.length >= 2) {
     const [first, second] = state.points;
     view.draw({
-      lines: [{ points: [first, second], kind: 'lineA' }],
+      lines: [{ points: [first, second], kind: 'lineA' }, ...(state.points.length > 2 ? [{ points: state.points.slice(1), kind: 'lineB' }] : [])],
       labels: [{ point: midpoint(first, second), text: `А · ${fmt(distance(first, second), 1)} м` }]
     });
   } else {
@@ -165,38 +195,38 @@ function clearPreview() {
 }
 
 function onMapMove(position) {
-  if (state.rect || !state.points.length) return clearPreview();
+  if (state.shape || !state.points.length) return clearPreview();
   view.preview([state.points[state.points.length - 1], position]);
 }
 
 function onMapClick(position) {
-  if (state.rect) return;
+  if (state.shape) return;
   if (view.getZoom() < DRAW_MIN_ZOOM) {
     setHint('Сначала приблизьте карту к дому — так углы встанут точнее.');
     return;
   }
   state.points.push(position);
-  if (state.points.length === 3) {
-    const rect = rectFromPoints(...state.points);
-    if (!rect) {
+  if (state.points.length === neededPoints()) {
+    const shape = shapeFromPoints(shapeKind(), state.points);
+    if (!shape) {
       state.points.pop();
-      setHint('Точка слишком близко к линии А. Нажмите на противоположный край крыши.');
+      setHint('Точка слишком близко к линии А. Нажмите выше по скату.');
       return;
     }
-    state.rect = rect;
+    state.shape = shape;
     clearPreview();
   }
   syncHandles();
   redraw();
   updateHint();
   updateTools();
-  if (state.rect) roofChanged();
+  if (state.shape) roofChanged();
 }
 
 $('undo').addEventListener('click', () => {
-  if (state.rect) {
-    state.points = handlePositions().slice(0, 2);
-    state.rect = null;
+  if (state.shape) {
+    state.points = handlePositions().slice(0, neededPoints() - 1);
+    state.shape = null;
   } else {
     state.points.pop();
   }
@@ -210,7 +240,7 @@ $('undo').addEventListener('click', () => {
 
 $('restart').addEventListener('click', () => {
   state.points = [];
-  state.rect = null;
+  state.shape = null;
   clearPreview();
   syncHandles();
   redraw();
@@ -223,24 +253,26 @@ $('restart').addEventListener('click', () => {
 function updateDims() {
   const a = $('len-a');
   const b = $('len-b');
-  if (state.rect) {
-    if (document.activeElement !== a) a.value = fmt(state.rect.a, 1);
-    if (document.activeElement !== b) b.value = fmt(state.rect.b, 1);
-    $('area-out').textContent = `${fmt(state.rect.a * state.rect.b)} м²`;
+  if (state.shape) {
+    if (document.activeElement !== a) a.value = fmt(state.shape.a, 1);
+    if (document.activeElement !== b) b.value = fmt(shapeDepth(state.shape), 1);
+    $('area-out').textContent = `${fmt(planArea(state.shape))} м²`;
   } else {
     $('area-out').textContent = '—';
+    $('true-area-out').textContent = '—';
   }
+  $('true-area-box').hidden = state.roof === 'flat';
 }
 
 function typedDims() {
   const a = parseNumber($('len-a').value);
   const b = parseNumber($('len-b').value);
   if (!a || !b || a > 500 || b > 500) return;
-  if (state.rect) {
-    state.rect = resizeRect(state.rect, a, b);
+  if (state.shape) {
+    state.shape = resizeShape(state.shape, a, b);
   } else {
-    state.rect = manualRect(view ? view.getCenter() : START, a, b);
-    view?.fitPoints(rectCorners(state.rect));
+    state.shape = manualShape(shapeKind(), view ? view.getCenter() : START, a, b);
+    view?.fitPoints(shapeCorners(state.shape));
   }
   state.points = handlePositions();
   syncHandles();
@@ -255,35 +287,45 @@ $('len-b').addEventListener('change', typedDims);
 
 // ---------- Panel layout ----------
 function flatNote(lat) {
-  const tilt = optimalTilt(lat);
   const sun = winterNoonElevation(lat);
-  const gap = PANEL_LONG * Math.sin(tilt * Math.PI / 180) / Math.tan(sun * Math.PI / 180);
-  return `На плоской крыше панели ставят рядами на юг под углом ${tilt}° — лучший угол для широты ${fmt(lat, 1)}°. `
-    + `Между рядами оставляем около ${fmt(gap, 1)} м, чтобы зимой ряды не затеняли друг друга. `
-    + 'Чем южнее дом, тем выше зимнее солнце и тем плотнее можно ставить ряды.';
+  const gap = PANEL_LONG * Math.sin(FLAT_TILT * Math.PI / 180) / Math.tan(sun * Math.PI / 180);
+  return `Для вашего адреса (широта ${fmt(lat, 1)}°): ряды панелей смотрят на юг под углом ${FLAT_TILT}° — так зимой снег скатывается сам. `
+    + `Зимой в полдень солнце здесь поднимается всего на ${fmt(sun, 0)}°, поэтому между рядами оставляем около ${fmt(gap, 1)} м, `
+    + 'чтобы они не затеняли друг друга.';
 }
 
 function updateLayout() {
-  const lat = state.rect ? rectCenter(state.rect).lat : (view ? view.getCenter().lat : START.lat);
+  const lat = state.shape ? shapeCenter(state.shape).lat : (view ? view.getCenter().lat : START.lat);
   $('flat-note').textContent = flatNote(lat);
-  if (!state.rect) {
+  const fit = $('fit-out');
+  const facing = $('facing-out');
+  if (!state.shape) {
     state.layout = null;
-    $('fit-out').hidden = true;
+    fit.hidden = true;
+    facing.hidden = true;
+    drawPanels();
     return;
   }
-  state.layout = layoutPanels(state.rect, { roof: state.roof, azimuth: state.azimuth, tilt: state.tilt, lat });
-  drawPanels();
-  const { count } = state.layout;
-  const fit = $('fit-out');
+  state.layout = layoutPanels(state.shape, { roof: state.roof === 'flat' ? 'flat' : 'pitched', tilt: state.tilt, lat });
+  const { count, azimuth, trueArea } = state.layout;
+  $('true-area-out').textContent = `${fmt(trueArea)} м²`;
+  facing.hidden = state.roof === 'flat';
+  facing.innerHTML = `${icon('compass')}Скат смотрит на <b>${direction(azimuth)}</b> (${azimuth}°)`;
   fit.hidden = false;
-  fit.innerHTML = count
-    ? `Поместится до <b>${fmt(count)} ${plural(count, ['панели', 'панелей', 'панелей'])}</b> — до ${fmt(count * PANEL_KW, 1)} кВт.`
-    : 'Панель размером 2 × 1,1 м не помещается с отступами от края. Отметьте участок побольше.';
+  fit.classList.toggle('bad', blocked() || !count);
+  if (blocked()) {
+    fit.textContent = 'Это северный скат — на него панели не ставят. Отметьте южный, восточный или западный скат: первые две точки — его нижний край.';
+  } else if (!count) {
+    fit.textContent = `Панель размером 2 × 1,1 м не помещается с отступом ${fmt(EDGE, 1)} м от краёв. Отметьте скат побольше.`;
+  } else {
+    fit.innerHTML = `Поместится до <b>${fmt(count)} ${plural(count, ['панели', 'панелей', 'панелей'])}</b> — до ${fmt(count * PANEL_KW, 1)} кВт.`;
+  }
+  drawPanels();
 }
 
-// Panels of the chosen station are solid; the rest of the roof's capacity is outlined.
+// Panels of the chosen station are solid; the rest of the slope's capacity is outlined.
 function drawPanels() {
-  if (!state.layout) {
+  if (!state.layout || blocked()) {
     view?.panels([], []);
     return;
   }
@@ -293,16 +335,19 @@ function drawPanels() {
 }
 
 let recalcTimer = 0;
+function scheduleCalc(delay = 250) {
+  if (!state.shown) return;
+  clearTimeout(recalcTimer);
+  recalcTimer = setTimeout(() => calculate({ scroll: false }), delay);
+}
+
 function roofChanged() {
   state.panels = null;
   state.chosen = null;
   updateDims();
   updateLayout();
   updateProgress();
-  if (state.shown) {
-    clearTimeout(recalcTimer);
-    recalcTimer = setTimeout(() => calculate({ scroll: false }), 250);
-  }
+  scheduleCalc();
 }
 
 // ---------- Address search and location ----------
@@ -325,7 +370,7 @@ function goTo(point, zoom) {
   view?.here(point);
   updateHint();
   updateLayout();
-  $('step-roof').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('step-type').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function selectPlace(place) {
@@ -397,18 +442,36 @@ $('locate').addEventListener('click', () => {
 
 // ---------- Roof type ----------
 function syncRoofControls() {
-  $('pitched-opts').hidden = state.roof !== 'pitched';
+  $('pitched-opts').hidden = state.roof === 'flat';
+  $('hip-opts').hidden = state.roof !== 'hip';
   $('flat-note').hidden = state.roof !== 'flat';
+  updateLead();
+}
+
+// A new shape keeps the marked eave and asks for the upper point(s) again.
+function shapeKindChanged(previousKind) {
+  if (shapeKind() === previousKind) return roofChanged();
+  const eave = handlePositions().slice(0, 2);
+  state.shape = null;
+  state.points = eave;
+  clearPreview();
+  syncHandles();
+  redraw();
+  updateHint();
+  updateTools();
+  roofChanged();
 }
 
 document.querySelectorAll('input[name="roof"]').forEach(input => input.addEventListener('change', () => {
+  const previous = shapeKind();
   state.roof = input.value;
   syncRoofControls();
-  roofChanged();
+  shapeKindChanged(previous);
 }));
-document.querySelectorAll('input[name="azimuth"]').forEach(input => input.addEventListener('change', () => {
-  state.azimuth = Number(input.value);
-  roofChanged();
+document.querySelectorAll('input[name="hip-shape"]').forEach(input => input.addEventListener('change', () => {
+  const previous = shapeKind();
+  state.hipShape = input.value;
+  shapeKindChanged(previous);
 }));
 document.querySelectorAll('input[name="tilt"]').forEach(input => input.addEventListener('change', () => {
   state.tilt = Number(input.value);
@@ -425,14 +488,15 @@ const settings = () => {
   };
 };
 
-function renderBillChips() {
-  $('bill-chips').replaceChildren(...MODES[state.mode].chips.map(value => {
+function renderChips() {
+  const home = state.mode === 'home';
+  $(home ? 'bill-chips' : 'kwh-chips').replaceChildren(...MODES[state.mode].chips.map(value => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = `${fmt(value)} ₽`;
+    button.textContent = `${fmt(value)} ${home ? '₽' : 'кВт·ч'}`;
     button.addEventListener('click', () => {
-      $('bill').value = fmt(value);
-      state.bill = value;
+      $(home ? 'bill' : 'kwh').value = fmt(value);
+      state[home ? 'bill' : 'kwh'] = value;
       consumptionChanged();
     });
     return button;
@@ -453,23 +517,23 @@ function updateAreaEstimate() {
 
 function syncModeControls() {
   const home = state.mode === 'home';
-  $('by-area').hidden = !home;
-  $('bill').placeholder = home ? 'Например, 3 000' : 'Например, 30 000';
-  renderBillChips();
+  $('home-usage').hidden = !home;
+  $('business-usage').hidden = home;
+  $('a-self-label').textContent = home ? 'Сколько выработки дом тратит сам, %' : 'Сколько выработки предприятие тратит само, %';
+  renderChips();
   $('a-tariff').value = fmt(settings().tariff, 2);
   $('a-price').value = fmt(settings().price);
   $('a-self').value = fmt(settings().selfUse * 100);
 }
+
+const hasUsage = () => (state.mode === 'home' ? Boolean(state.bill || state.houseArea) : Boolean(state.kwh || state.billBusiness));
 
 function consumptionChanged() {
   $('calc-error').hidden = true;
   state.panels = null;
   updateAreaEstimate();
   updateProgress();
-  if (state.shown) {
-    clearTimeout(recalcTimer);
-    recalcTimer = setTimeout(() => calculate({ scroll: false }), 250);
-  }
+  scheduleCalc();
 }
 
 document.querySelectorAll('input[name="mode"]').forEach(input => input.addEventListener('change', () => {
@@ -481,19 +545,16 @@ document.querySelectorAll('input[name="mode"]').forEach(input => input.addEventL
   consumptionChanged();
 }));
 
-$('bill').addEventListener('input', () => {
-  state.bill = parseNumber($('bill').value);
-  consumptionChanged();
-});
-$('house-area').addEventListener('input', () => {
-  state.houseArea = parseNumber($('house-area').value);
-  consumptionChanged();
-});
+for (const [id, key] of [['bill', 'bill'], ['kwh', 'kwh'], ['bill-b', 'billBusiness'], ['house-area', 'houseArea']]) {
+  $(id).addEventListener('input', () => {
+    state[key] = parseNumber($(id).value);
+    consumptionChanged();
+  });
+}
 
-function assumptionChanged(key, id, scale = 1) {
+function assumptionChanged(key, id) {
   $(id).addEventListener('change', () => {
-    const value = parseNumber($(id).value);
-    state[key] = value === null ? null : value * scale;
+    state[key] = parseNumber($(id).value);
     syncModeControls();
     consumptionChanged();
   });
@@ -510,30 +571,39 @@ function fail(message, stepId) {
   if (stepId) $(stepId).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function consumptionFrom(tariff) {
+  if (state.mode === 'home') {
+    if (state.bill) return { value: state.bill / tariff, text: `по платежу ${money(state.bill)} ₽ и тарифу ${fmt(tariff, 2)} ₽ — ${energy(state.bill / tariff)} кВт·ч в месяц` };
+    if (state.houseArea) {
+      const value = BASE_KWH + KWH_PER_M2 * state.houseArea;
+      return { value, text: `по площади дома: ${BASE_KWH} + ${KWH_PER_M2} × ${fmt(state.houseArea)} м² = ${energy(value)} кВт·ч в месяц` };
+    }
+    return null;
+  }
+  if (state.kwh) return { value: state.kwh, text: `из счёта — ${energy(state.kwh)} кВт·ч в месяц` };
+  if (state.billBusiness) return { value: state.billBusiness / tariff, text: `по сумме счёта ${money(state.billBusiness)} ₽ и тарифу ${fmt(tariff, 2)} ₽ — ${energy(state.billBusiness / tariff)} кВт·ч в месяц` };
+  return null;
+}
+
 let calcToken = 0;
 async function calculate({ scroll = true } = {}) {
   $('calc-error').hidden = true;
-  if (!state.rect) return fail('Отметьте крышу на карте или введите длину и ширину (шаг 2).', 'step-roof');
-  if (!state.layout?.count) return fail('На отмеченном участке не помещается ни одной панели. Отметьте участок побольше.', 'step-roof');
+  if (!state.shape) return fail('Отметьте скат на карте или введите его размеры (шаг 3).', 'step-roof');
+  if (blocked()) return fail('Отмечен северный скат — на него панели не ставят. Отметьте южный, восточный или западный скат.', 'step-roof');
+  if (!state.layout?.count) return fail('На отмеченном скате не помещается ни одной панели. Отметьте скат побольше.', 'step-roof');
 
   const { tariff, price, selfUse } = settings();
-  let consumption;
-  let consumptionText;
-  if (state.bill) {
-    consumption = state.bill / tariff;
-    consumptionText = `по платежу ${money(state.bill)} ₽ и тарифу ${fmt(tariff, 2)} ₽ — ${energy(consumption)} кВт·ч в месяц`;
-  } else if (state.mode === 'home' && state.houseArea) {
-    consumption = BASE_KWH + KWH_PER_M2 * state.houseArea;
-    consumptionText = `по площади дома: ${BASE_KWH} + ${KWH_PER_M2} × ${fmt(state.houseArea)} м² = ${energy(consumption)} кВт·ч в месяц`;
-  } else {
-    return fail(state.mode === 'home' ? 'Укажите платёж за свет или площадь дома.' : 'Укажите платёж за свет.', 'step-use');
+  const usage = consumptionFrom(tariff);
+  if (!usage) {
+    return fail(state.mode === 'home' ? 'Укажите платёж за свет или площадь дома.' : 'Укажите потребление в кВт·ч или сумму счёта.', 'step-use');
   }
+  const consumption = usage.value;
 
   const token = ++calcToken;
   const button = $('calculate');
   button.disabled = true;
-  button.textContent = 'Считаем…';
-  const center = rectCenter(state.rect);
+  button.firstChild.textContent = 'Считаем…';
+  const center = shapeCenter(state.shape);
   let climate;
   try {
     climate = await loadClimate({ lat: center.lat, lon: center.lng });
@@ -543,18 +613,23 @@ async function calculate({ scroll = true } = {}) {
   } finally {
     if (token === calcToken) {
       button.disabled = false;
-      button.textContent = 'Пересчитать';
+      button.firstChild.textContent = 'Пересчитать';
     }
   }
   if (token !== calcToken) return;
 
   const layout = state.layout;
-  const options = { lat: center.lat, tilt: layout.tilt, azimuth: layout.azimuth, tariff, selfUse, consumption };
-  // Size the station so that a year's output roughly equals a year's consumption, within the roof.
+  const options = {
+    lat: center.lat, tilt: layout.tilt, azimuth: layout.azimuth, tariff, selfUse, consumption,
+    loss: SYSTEM_LOSS, maxShare: MAX_COVERAGE
+  };
+  // Size the station so that a year's output roughly equals a year's consumption, within the slope.
   const perPanel = calculateSolar(climate.irradiation, { ...options, panels: 1 }).annual;
+  const southPanel = calculateSolar(climate.irradiation, { ...options, azimuth: 180, panels: 1 }).annual;
   const capacity = layout.count;
   const needed = Math.max(1, Math.ceil(consumption * 12 / perPanel));
-  const limit = state.mode === 'home' ? Math.min(capacity, HOME_MAX_PANELS) : capacity;
+  const homeLimit = Math.floor(HOME_GRID_KW / PANEL_KW);
+  const limit = state.mode === 'home' ? Math.min(capacity, homeLimit) : capacity;
   const recommended = Math.min(needed, limit);
   const count = state.panels ? Math.min(state.panels, capacity) : recommended;
   const cost = count * PANEL_KW * price;
@@ -564,10 +639,12 @@ async function calculate({ scroll = true } = {}) {
   const firstShow = $('result').hidden;
   $('result').hidden = false; // the chart measures its container, so it must be visible first
   if (firstShow) $('result').classList.add('reveal');
-  renderResult({ result, layout, count, capacity, needed, recommended, consumption, consumptionText, tariff, price, cost, lat: center.lat });
+  renderResult({
+    result, layout, count, capacity, needed, recommended, homeLimit, consumption,
+    consumptionText: usage.text, tariff, price, cost, lat: center.lat, sideLoss: 1 - perPanel / southPanel
+  });
   state.shown = true;
   writeHash();
-  $('result').hidden = false;
   if (scroll) $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -576,7 +653,7 @@ $('lead-button').addEventListener('click', () => {
   $('lead-note').textContent = 'Это демо-версия: форму заявки подключим, когда будут контакты для отправки (Telegram или почта).';
 });
 
-function renderResult({ result, layout, count, capacity, needed, recommended, consumption, consumptionText, tariff, price, cost, lat }) {
+function renderResult({ result, layout, count, capacity, needed, recommended, homeLimit, consumption, consumptionText, tariff, price, cost, lat, sideLoss }) {
   const home = state.mode === 'home';
   const power = result.power;
   const panelsWord = plural(count, ['панель', 'панели', 'панелей']);
@@ -586,15 +663,19 @@ function renderResult({ result, layout, count, capacity, needed, recommended, co
   $('count-out').textContent = fmt(count);
   let note;
   if (count === recommended) {
-    note = recommended < needed
-      ? (recommended < capacity
-        ? `Для частного дома предлагаем до ${HOME_MAX_PANELS} панелей (15 кВт) — до этой мощности излишки можно продавать в сеть.`
-        : `Больше на отмеченный участок не помещается. Чтобы покрыть всё потребление, нужно ${fmt(needed)}.`)
-      : 'Столько панелей за год выработают примерно столько же, сколько вы тратите.';
+    if (recommended < needed && home && recommended === homeLimit) {
+      note = `Для частного дома — до ${homeLimit} панелей (${HOME_GRID_KW} кВт): с такой станции излишки можно продавать в сеть.`;
+    } else if (recommended < needed) {
+      note = 'Больше на этот скат не помещается. Можно отметить ещё один скат — например, восточный или западный.';
+    } else {
+      note = 'Столько панелей за год выработают примерно столько же энергии, сколько вы тратите.';
+    }
   } else {
-    note = `Под ваше потребление рекомендуем ${fmt(recommended)}. На участке помещается до ${fmt(capacity)}.`;
+    note = `Под ваше потребление рекомендуем ${fmt(recommended)}. На скате помещается до ${fmt(capacity)}.`;
   }
+  if (!home && power > BUSINESS_GRID_KW) note += ` Продавать излишки в сеть бизнес может со станции до ${BUSINESS_GRID_KW} кВт.`;
   $('count-note').textContent = note;
+
   const yearUse = consumption * 12;
   const coverage = Math.min(100, Math.round(result.used / yearUse * 100));
   const surplus = Math.max(0, result.annual - result.used);
@@ -603,21 +684,26 @@ function renderResult({ result, layout, count, capacity, needed, recommended, co
   const decade = Array.from({ length: 10 }, (_, year) => result.saving * (1 - DEGRADATION) ** year).reduce((a, b) => a + b, 0);
   const dailyUse = consumption * 12 / 365;
   const batteries = Math.min(6, Math.max(1, Math.ceil(dailyUse * NIGHT_SHARE / (BATTERY_KWH * BATTERY_USABLE))));
-  const backupHours = BATTERY_KWH * BATTERY_USABLE * DISCHARGE_EFFICIENCY / BACKUP_LOAD_KW;
-
-  const placement = layout.roof === 'flat'
-    ? `ряды на юг под углом ${layout.tilt}°, между рядами ${fmt(layout.rowGap, 1)} м, отступ от края 0,5 м`
-    : `панели лежат по скату с уклоном ${layout.tilt}°, отступ от края 0,3 м`;
-
+  const backupHours = Math.floor(BATTERY_KWH * BATTERY_USABLE * DISCHARGE_EFFICIENCY / BACKUP_LOAD_KW);
   const monthSaving = result.saving / 12;
   const selfShare = result.annual ? Math.round(result.used / result.annual * 100) : 0;
+  const sidePercent = Math.round(sideLoss * 100);
+  const placement = layout.roof === 'flat'
+    ? `ряды на юг под углом ${layout.tilt}°, между рядами ${fmt(layout.rowGap, 1)} м`
+    : `панели лежат по скату: уклон ${layout.tilt}°, скат смотрит на ${direction(layout.azimuth)} (${layout.azimuth}°); площадь ската ${fmt(layout.trueArea)} м² вместо ${fmt(layout.planArea)} м² на снимке`;
+
   $('result-hero').innerHTML = `
     <p class="saving-label">Вы сэкономите</p>
     <p class="saving">≈ ${money(monthSaving)} ₽<small> в месяц</small></p>
     <p class="saving-sub">≈ ${money(result.saving)} ₽ в год</p>
-    <div class="coverage" role="img" aria-label="Панели закроют ${coverage}% счёта за свет"><i style="width:${coverage}%"></i></div>
-    <div class="coverage-label"><span>Панели закроют ${coverage}% счёта</span><span>100%</span></div>
+    <div class="coverage" role="img" aria-label="Панели закроют ${coverage}% счёта за свет"><i style="width:${coverage}%"></i><b style="left:${MAX_COVERAGE * 100}%"></b></div>
+    <div class="coverage-label"><span>Панели закроют ${coverage}% счёта</span><span>предел ≈ ${MAX_COVERAGE * 100}%</span></div>
     <span class="station">${icon('panel')}${fmt(count)} ${panelsWord} · ${fmt(power, 1)} кВт</span>`;
+
+  const sideNote = layout.roof === 'pitched' && sidePercent >= 3
+    ? `<div class="card side"><h3>${icon('compass')}Скат на ${direction(layout.azimuth)}</h3>
+        <p>Выработка на ${sidePercent}% ниже, чем у южного ската. Это нормально: ${layout.azimuth < 180 ? 'утром' : 'вечером'} дом как раз тратит больше, и энергия идёт в дело.</p></div>`
+    : '';
 
   $('result-body').innerHTML = `
     <div class="kpis">
@@ -625,11 +711,12 @@ function renderResult({ result, layout, count, capacity, needed, recommended, co
         <small>летом ≈ ${fmt(summer, summer < 10 ? 1 : 0)} кВт·ч в день, зимой ≈ ${fmt(winter, 1)}</small></div>
       <div class="kpi"><i class="kpi-icon">${icon('clock')}</i><span>Окупаемость</span><b>${result.payback ? `≈ ${years(result.payback)}` : '—'}</b>
         <small>без учёта продажи излишков</small></div>
-      <div class="kpi"><i class="kpi-icon">${icon('wallet')}</i><span>Стоимость станции</span><b>≈ ${money(cost)} ₽</b>
-        <small>при ${money(price)} ₽ за 1 кВт под ключ</small></div>
+      <div class="kpi"><i class="kpi-icon">${icon('wallet')}</i><span>Стоимость станции</span><b>${money(cost)} ₽</b>
+        <small>${money(price)} ₽ за 1 кВт под ключ</small></div>
       <div class="kpi"><i class="kpi-icon">${icon('home')}</i><span>Ваш расход</span><b>${energy(consumption)} кВт·ч</b>
         <small>в месяц · ≈ ${fmt(consumption / 730, 2)} кВт·ч каждый час</small></div>
     </div>
+    ${sideNote}
     <div class="card">
       <h3>${icon('sun')}Выработка по месяцам</h3>
       <div class="legend"><span><i class="sw-bar"></i>Выработка панелей</span><span><i class="sw-ref"></i>Ваше потребление</span></div>
@@ -641,38 +728,41 @@ function renderResult({ result, layout, count, capacity, needed, recommended, co
     </div>
     <div class="card">
       <h3>${icon('zap')}Куда уходит энергия</h3>
-      <div class="split" role="img" aria-label="Сразу тратится ${selfShare}%, излишки ${100 - selfShare}%"><i class="self" style="width:${selfShare}%"></i><i class="extra" style="flex:1"></i></div>
-      <div class="legend"><span><i class="sw-self"></i>Сразу тратится — ${energy(result.used)} кВт·ч</span><span><i class="sw-extra"></i>Излишки — ${energy(surplus)} кВт·ч</span></div>
-      <p>${surplus > 1 ? `Излишки можно продать в сеть${home ? ' или запасти в аккумуляторе' : ''}. В экономию они не включены.` : 'Излишков почти нет — вся энергия уходит на свои нужды.'}</p>
+      <div class="split" role="img" aria-label="Тратите сами ${selfShare}%, излишки ${100 - selfShare}%"><i class="self" style="width:${selfShare}%"></i><i class="extra" style="flex:1"></i></div>
+      <div class="legend"><span><i class="sw-self"></i>Тратите сами — ${energy(result.used)} кВт·ч</span><span><i class="sw-extra"></i>Излишки — ${energy(surplus)} кВт·ч</span></div>
+      <p>${surplus > 1 ? `Излишки можно продать в сеть${home ? ' или запасти в аккумуляторе' : ''}. В экономию они не включены.` : 'Излишков почти нет — вся энергия уходит на свои нужды.'}
+      Совсем без сети не обойтись: инвертор и вечерние часы всё равно берут часть энергии из неё, поэтому больше ${MAX_COVERAGE * 100}% счёта станция не закрывает.</p>
     </div>
     ${home ? `<div class="card">
       <h3>${icon('battery')}Аккумуляторы</h3>
       <div class="batteries" aria-hidden="true">${icon('battery').repeat(batteries)}</div>
       <p>Чтобы вечером и ночью тоже жить от солнца, нужно примерно <b>${batteries} ${plural(batteries, ['аккумулятор', 'аккумулятора', 'аккумуляторов'])} по ${BATTERY_KWH} кВт·ч</b>.
-      Если отключат свет, один аккумулятор продержит холодильник, свет и роутер (≈ 300 Вт) около <b>${fmt(Math.floor(backupHours))} часов</b>.</p>
+      Если отключат свет, один аккумулятор продержит основные приборы — холодильник, свет, котёл, насос (≈ ${fmt(BACKUP_LOAD_KW, 1)} кВт) — около <b>${backupHours} ${plural(backupHours, ['часа', 'часов', 'часов'])}</b>.</p>
     </div>` : `<div class="card">
       <h3>${icon('wallet')}За 10 лет</h3>
       <p>Экономия за 10 лет — около <b>${money(decade)} ₽</b> по сегодняшнему тарифу, с учётом износа панелей 0,5% в год. Если тариф будет расти, экономия будет больше.</p>
     </div>`}
     <div class="actions">
       <button type="button" class="btn ghost" id="show-map">${icon('map')}Панели на карте</button>
+      <button type="button" class="btn ghost" id="pdf">${icon('file')}Скачать PDF</button>
       <button type="button" class="btn ghost" id="share">${icon('share')}Поделиться</button>
     </div>`;
 
   $('assume-list').innerHTML = `
-    <li>Солнце: многолетние данные NASA POWER для точки ${fmt(lat, 2)}° с. ш.</li>
-    <li>Панель Delta PV TOP 500 Вт, 1961 × 1134 мм: ${placement}.</li>
-    <li>Потери в инверторе, проводах, от нагрева и пыли — 20%.</li>
+    <li>Солнце: многолетние данные NASA POWER (2001–2020) для точки ${fmt(lat, 2)}° с. ш.</li>
+    <li>Панель Delta PV TOP 500 Вт, 1961 × 1134 мм: ${placement}; отступ от краёв ${fmt(EDGE, 1)} м.</li>
+    <li>Потери в инверторе, проводах, от нагрева и пыли — ${SYSTEM_LOSS * 100}%.</li>
     <li>Потребление ${consumptionText}.</li>
-    <li>${home ? 'Дом' : 'Предприятие'} сразу тратит ${fmt(settings().selfUse * 100)}% выработки, остальное — излишки.</li>
-    <li>Тариф ${fmt(tariff, 2)} ₽ и цена ${money(price)} ₽ за кВт — условные, для примера. Перед запуском подставим тарифы региона и прайс.</li>`;
+    <li>${home ? 'Дом' : 'Предприятие'} сам${home ? '' : 'о'} тратит ${fmt(settings().selfUse * 100)}% выработки, но не больше ${MAX_COVERAGE * 100}% своего потребления; остальное — излишки.</li>
+    <li>Тариф ${fmt(tariff, 2)} ₽ за кВт·ч — средний, перед запуском подставим тарифы региона. Цена ${money(price)} ₽ за кВт под ключ.</li>`;
 
   lastChart = { monthly: result.monthly, consumption };
   drawChart();
   $('show-map').addEventListener('click', () => {
     $('step-roof').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    view?.fitPoints(rectCorners(state.rect));
+    view?.fitPoints(shapeCorners(state.shape));
   });
+  $('pdf').addEventListener('click', () => window.print());
   $('share').addEventListener('click', share);
 }
 
@@ -755,21 +845,16 @@ window.addEventListener('resize', () => {
 // ---------- Share link ----------
 function writeHash() {
   const params = new URLSearchParams();
-  if (state.rect) {
+  if (state.shape) {
     params.set('r', handlePositions().map(point => `${point.lat.toFixed(7)},${point.lng.toFixed(7)}`).join(';'));
   }
   params.set('roof', state.roof);
-  if (state.roof === 'pitched') {
-    params.set('az', state.azimuth);
-    params.set('tilt', state.tilt);
-  }
+  if (state.roof === 'hip') params.set('shape', state.hipShape);
+  if (state.roof !== 'flat') params.set('tilt', state.tilt);
   params.set('mode', state.mode);
-  if (state.bill) params.set('bill', state.bill);
-  if (state.houseArea) params.set('area', state.houseArea);
-  if (state.tariff) params.set('tariff', state.tariff);
-  if (state.price) params.set('price', state.price);
-  if (state.selfUse) params.set('self', state.selfUse);
-  if (state.panels) params.set('n', state.panels);
+  for (const [key, name] of [['bill', 'bill'], ['kwh', 'kwh'], ['billBusiness', 'billb'], ['houseArea', 'area'], ['tariff', 'tariff'], ['price', 'price'], ['selfUse', 'self'], ['panels', 'n']]) {
+    if (state[key]) params.set(name, state[key]);
+  }
   history.replaceState(null, '', `#${params}`);
 }
 
@@ -779,13 +864,13 @@ async function share() {
   const url = location.href;
   try {
     if (navigator.share) {
-      await navigator.share({ title: 'Мой расчёт солнечных панелей', url });
+      await navigator.share({ title: 'Мой расчёт выгоды солнечной станции', url });
       return;
     }
     await navigator.clipboard.writeText(url);
-    button.textContent = 'Ссылка скопирована';
+    button.lastChild.textContent = 'Ссылка скопирована';
   } catch (error) {
-    if (error?.name !== 'AbortError') button.textContent = 'Скопируйте адрес страницы';
+    if (error?.name !== 'AbortError') button.lastChild.textContent = 'Скопируйте адрес страницы';
   }
 }
 
@@ -797,36 +882,35 @@ function setRadio(name, value) {
 
 function restore() {
   const params = new URLSearchParams(location.hash.slice(1));
-  if (setRadio('roof', params.get('roof'))) state.roof = params.get('roof');
-  if (setRadio('azimuth', params.get('az'))) state.azimuth = Number(params.get('az'));
+  const roof = params.get('roof') === 'pitched' ? 'gable' : params.get('roof');
+  if (setRadio('roof', roof)) state.roof = roof;
+  if (setRadio('hip-shape', params.get('shape'))) state.hipShape = params.get('shape');
   if (setRadio('tilt', params.get('tilt'))) state.tilt = Number(params.get('tilt'));
   if (setRadio('mode', params.get('mode'))) state.mode = params.get('mode');
-  state.bill = parseNumber(params.get('bill') ?? '');
-  state.houseArea = parseNumber(params.get('area') ?? '');
+  for (const [key, name, input] of [['bill', 'bill', 'bill'], ['kwh', 'kwh', 'kwh'], ['billBusiness', 'billb', 'bill-b'], ['houseArea', 'area', 'house-area']]) {
+    state[key] = parseNumber(params.get(name) ?? '');
+    if (state[key]) $(input).value = fmt(state[key]);
+  }
+  if (state.houseArea && !state.bill) $('by-area').open = true;
+  if (state.billBusiness && !state.kwh) $('by-bill').open = true;
   state.tariff = parseNumber(params.get('tariff') ?? '');
   state.price = parseNumber(params.get('price') ?? '');
   state.selfUse = parseNumber(params.get('self') ?? '');
   const panels = parseNumber(params.get('n') ?? '');
-  if (state.bill) $('bill').value = fmt(state.bill);
-  if (state.houseArea) {
-    $('house-area').value = fmt(state.houseArea);
-    if (!state.bill) $('by-area').open = true;
-  }
   const points = (params.get('r') ?? '').split(';').map(pair => pair.split(',').map(Number))
     .filter(([lat, lng]) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180)
     .map(([lat, lng]) => ({ lat, lng }));
-  if (points.length === 3) {
-    state.rect = rectFromPoints(...points);
-    if (state.rect) state.points = handlePositions();
+  if (points.length >= neededPoints()) {
+    state.shape = shapeFromPoints(shapeKind(), points.slice(0, neededPoints()));
+    if (state.shape) state.points = handlePositions();
   }
-  return { ready: Boolean(state.rect && (state.bill || state.houseArea)), panels };
+  return { ready: Boolean(state.shape && hasUsage()), panels };
 }
 
 $('count-range').addEventListener('input', () => {
   state.panels = Number($('count-range').value);
   $('count-out').textContent = fmt(state.panels);
-  clearTimeout(recalcTimer);
-  recalcTimer = setTimeout(() => calculate({ scroll: false }), 120);
+  scheduleCalc(120);
 });
 
 // ---------- Map events ----------
@@ -848,16 +932,16 @@ function attachView() {
 const progressLinks = [...document.querySelectorAll('.progress a')];
 function updateProgress() {
   const done = {
-    place: Boolean(state.here || state.rect),
-    roof: Boolean(state.layout?.count),
-    type: Boolean(state.layout?.count),
-    use: Boolean(state.bill || (state.mode === 'home' && state.houseArea))
+    place: Boolean(state.here || state.shape),
+    type: Boolean(state.here || state.shape),
+    roof: Boolean(state.layout?.count && !blocked()),
+    use: hasUsage()
   };
-  for (const link of progressLinks) {
+  progressLinks.forEach((link, index) => {
     const finished = done[link.dataset.step];
     link.classList.toggle('done', finished);
-    link.querySelector('.dot').innerHTML = finished ? icon('check') : String(progressLinks.indexOf(link) + 1);
-  }
+    link.querySelector('.dot').innerHTML = finished ? icon('check') : String(index + 1);
+  });
 }
 
 if ('IntersectionObserver' in window) {
@@ -880,14 +964,15 @@ async function start() {
   updateDims();
   updateLayout();
   updateTools();
+  updateHint();
   try {
     view = await createMapView($('map'), { center: START, zoom: 12 });
   } catch (error) {
     console.error(error);
-    $('map').textContent = 'Карта не загрузилась. Введите длину и ширину крыши вручную.';
+    $('map').textContent = 'Карта не загрузилась. Введите размеры ската вручную.';
   }
   attachView();
-  if (view && state.rect) view.fitPoints(rectCorners(state.rect));
+  if (view && state.shape) view.fitPoints(shapeCorners(state.shape));
   roofChanged();
   if (restored.ready) {
     state.panels = restored.panels && Math.round(restored.panels);

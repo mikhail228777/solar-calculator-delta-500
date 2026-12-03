@@ -1,8 +1,8 @@
 // Fallback map view on Leaflet with Esri World Imagery, used when Yandex Maps does not load.
 const STYLE = {
-  roof: { color: '#ffb27a', weight: 2, dashArray: '6 5', fillColor: '#d9621a', fillOpacity: 0.12 },
-  lineA: { color: '#ff8a3d', weight: 4 },
-  lineB: { color: '#ffd166', weight: 4 },
+  roof: { color: '#8be0a9', weight: 2, dashArray: '6 5', fillColor: '#2fb36d', fillOpacity: 0.16 },
+  lineA: { color: '#ffd23f', weight: 5 },
+  lineB: { color: '#8be0a9', weight: 3, dashArray: '6 5' },
   preview: { color: '#ffffff', weight: 2, dashArray: '4 6' },
   used: { color: '#a9bde0', weight: 0.7, fillColor: '#1b2a4a', fillOpacity: 0.92 },
   spare: { color: '#ffffff', weight: 1, opacity: 0.6, dashArray: '3 3', fillColor: '#1b2a4a', fillOpacity: 0.12 }

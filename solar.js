@@ -10,11 +10,13 @@ const ALBEDO = 0.20;
 const radians = degrees => degrees * Math.PI / 180;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
-function diffuseFraction(clearness) {
-  if (clearness <= 0.22) return 1 - 0.09 * clearness;
-  if (clearness > 0.8) return 0.165;
-  return clamp(0.9511 - 0.1604 * clearness + 4.388 * clearness ** 2
-    - 16.638 * clearness ** 3 + 12.336 * clearness ** 4, 0, 1);
+// Erbs et al. (1982) correlation for monthly-average daily values (Duffie & Beckman, eq. 2.12.2):
+// the share of diffuse light in a month's average day, from its clearness index.
+function diffuseFraction(clearness, sunset) {
+  const k = clamp(clearness, 0.3, 0.8);
+  return sunset <= 81.4 * Math.PI / 180
+    ? 1.391 - 3.560 * k + 4.189 * k ** 2 - 2.137 * k ** 3
+    : 1.311 - 3.022 * k + 3.427 * k ** 2 - 1.821 * k ** 3;
 }
 
 function tiltedIrradiation(horizontal, month, latitude, tilt, azimuth) {
@@ -55,7 +57,7 @@ function tiltedIrradiation(horizontal, month, latitude, tilt, azimuth) {
   }
 
   const beamRatio = totalHorizontal ? Math.min(6, totalInclined / totalHorizontal) : 0;
-  const diffuse = diffuseFraction(clamp(horizontal / aboveAtmosphere, 0, 1));
+  const diffuse = diffuseFraction(clamp(horizontal / aboveAtmosphere, 0, 1), sunset);
   const skyView = (1 + cosTilt) / 2;
   const groundView = (1 - cosTilt) / 2;
 
@@ -64,19 +66,21 @@ function tiltedIrradiation(horizontal, month, latitude, tilt, azimuth) {
 
 export function calculateSolar(irradiation, {
   lat, tilt, azimuth, panels, tariff = null, selfUse = SELF_USE, cost = null, maintenance = 0,
+  loss = SYSTEM_LOSS, maxShare = 1,
   bill = null, consumption = bill !== null && tariff !== null ? bill / tariff : null
 }) {
   const power = panels * PANEL.kilowatts;
   const daily = irradiation.map((dailyIrradiation, index) => (
     tiltedIrradiation(dailyIrradiation, index, lat, tilt, azimuth)
-      * power * (1 - SYSTEM_LOSS)
+      * power * (1 - loss)
   ));
   const monthly = daily.map((energy, index) => energy * DAYS[index]);
   const annual = monthly.reduce((total, energy) => total + energy, 0);
 
-  // Cap self-consumption in each month at the site's average monthly consumption.
+  // Cap self-consumption in each month at a share of the site's average monthly consumption:
+  // the inverter and the evening hours always take some energy from the grid.
   const used = consumption !== null && tariff !== null && selfUse !== null
-    ? monthly.reduce((total, energy) => total + Math.min(energy * selfUse, consumption), 0)
+    ? monthly.reduce((total, energy) => total + Math.min(energy * selfUse, consumption * maxShare), 0)
     : null;
   const grossSaving = used === null ? null : used * tariff;
   const saving = grossSaving === null ? null : grossSaving - maintenance;
