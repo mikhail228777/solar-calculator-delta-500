@@ -1,0 +1,80 @@
+[
+  {
+    "id": "ours-now",
+    "url": "https://mikhail228777.github.io/solar-calculator-delta-500/",
+    "group": "ours",
+    "note": "Наш текущий лендинг, для сравнения"
+  },
+  {
+    "id": "solarsystems-msk",
+    "url": "https://solarsystems.msk.ru/",
+    "group": "ru-installer",
+    "note": "Solar Systems, Москва"
+  },
+  {
+    "id": "hevel",
+    "url": "https://hevelsolar.com/",
+    "group": "ru-installer",
+    "note": "Хевел, станции под ключ, крупный игрок"
+  },
+  {
+    "id": "sunenergy-ru",
+    "url": "https://sunenergy.com.ru/",
+    "group": "ru-installer",
+    "note": "Энергия Солнца, интернет-магазин и монтаж"
+  },
+  {
+    "id": "unigreen-energy",
+    "url": "https://unigreen-energy.com/",
+    "group": "ru-installer",
+    "note": "Unigreen Energy, многоязычный сайт"
+  },
+  {
+    "id": "liriksolar",
+    "url": "https://liriksolar.com/ru/",
+    "group": "ru-installer",
+    "note": "Автономные станции, русская версия"
+  },
+  {
+    "id": "220volt-ua",
+    "url": "https://220volt.com.ua/",
+    "group": "ru-installer",
+    "note": "Автономные и гибридные станции под ключ, Украина"
+  },
+  {
+    "id": "tesla-energy",
+    "url": "https://www.tesla.com/energy",
+    "group": "global",
+    "note": "Эталон: домашние батареи и солнце"
+  },
+  {
+    "id": "sunrun",
+    "url": "https://www.sunrun.com/",
+    "group": "global",
+    "note": "Крупнейший установщик США, подписка"
+  },
+  {
+    "id": "enphase",
+    "url": "https://enphase.com/",
+    "group": "global",
+    "note": "Микроинверторы, домашние системы"
+  },
+  {
+    "id": "sunnova",
+    "url": "https://www.sunnova.com/",
+    "group": "global",
+    "note": "Домашние системы с батареями"
+  },
+  {
+    "id": "qcells",
+    "url": "https://www.qcells.com/",
+    "group": "global",
+    "note": "Производитель панелей, сайт бренда"
+  },
+  {
+    "id": "green-street-solar",
+    "url": "https://www.greenstreetsolar.com/",
+    "group": "global",
+    "note": "Небольшой установщик, сайт под расчёт"
+  }
+]

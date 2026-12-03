@@ -1,0 +1,26 @@
+name: Competitor screens
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install capture dependencies
+        run: npm install --prefix research --no-save puppeteer-core@23.11.1
+      - name: Capture homepages
+        run: node research/capture.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: competitor-screens
+          path: research/out
+          retention-days: 14
