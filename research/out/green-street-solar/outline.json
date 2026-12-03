@@ -1,0 +1,55 @@
+{
+  "id": "green-street-solar",
+  "url": "https://www.greenstreetsolar.com/",
+  "group": "global",
+  "note": "Небольшой установщик, сайт под расчёт",
+  "outline": {
+    "title": "Stop rate hikes. Go solar. Lock in your energy costs. | Green Street Solar",
+    "description": "We install residential and commercial PV solar systems in Delaware and Maryland. Contact us for a free quote.",
+    "h1": [
+      "Stop rate hikes. Go solar. Lock in your energy costs."
+    ],
+    "h2": [
+      "Our Solar Installations",
+      "Why Solar Panels?",
+      "Reviews from Google",
+      "Stop rate increases and start saving"
+    ],
+    "buttons": [
+      "Residential",
+      "Commercial",
+      "Incentives",
+      "Solar Installations",
+      "Free Quote",
+      "(302) 297-8174",
+      "Pay invoice/deposit",
+      "Call (302) 297-8174",
+      "GET A FREE QUOTE",
+      "View all installations",
+      "EXPLORE THE MAP",
+      "See all our reviews",
+      "Read full review",
+      "FAQ",
+      "Contact us",
+      "Services",
+      "Savings",
+      "Installations",
+      "Payment Options",
+      "Free quote",
+      "Delaware",
+      "Maryland",
+      "Houzz",
+      "Facebook",
+      "Privacy Policy"
+    ],
+    "words": 788,
+    "images": 9,
+    "videos": 0,
+    "bodyFont": "Lato, \"Lato Fallback\", -apple-system, system-ui, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "h1Font": "Lato, \"Lato Fallback\", -apple-system, system-ui, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "bodyBackground": "rgb(255, 255, 255)",
+    "ctaBackground": "rgb(254, 153, 42)"
+  },
+  "finalUrl": "https://greenstreetsolar.com/",
+  "status": "ok"
+}
