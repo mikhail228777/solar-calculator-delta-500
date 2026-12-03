@@ -2,6 +2,11 @@ name: Competitor screens
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ccr-db917492-zv4er7]
+    paths:
+      - 'research/**'
+      - '.github/workflows/competitor-screens.yml'
 
 permissions:
   contents: read
