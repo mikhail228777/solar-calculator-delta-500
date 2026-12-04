@@ -1,13 +1,12 @@
 {
-  "action": "estimate",
+  "action": "generate",
+  "maxUsd": 3,
   "jobs": [
-    { "id": "hero-16x9", "endpoint": "higgsfield-ai/soul/cinema",
-      "body": { "prompt": "Cinematic wide shot of a modern two-story private house in a suburb of southern Russia, light beige brick walls, dark graphite metal hip roof, two solar installers in dark green uniforms and white helmets mounting black solar panels on the roof, golden hour.", "aspect_ratio": "16:9", "resolution": "1080p", "batch_size": 1 } },
-    { "id": "video-turbo-720", "endpoint": "kling-video/v3.0-turbo/image-to-video",
-      "body": { "prompt": "Slow cinematic push-in toward the house, installers keep working.", "image_url": "https://mikhail228777.github.io/solar-calculator-delta-500/images/delta-module.png", "duration": 6, "resolution": "720p" } },
-    { "id": "video-turbo-1080", "endpoint": "kling-video/v3.0-turbo/image-to-video",
-      "body": { "prompt": "Slow cinematic push-in toward the house, installers keep working.", "image_url": "https://mikhail228777.github.io/solar-calculator-delta-500/images/delta-module.png", "duration": 6, "resolution": "1080p" } },
-    { "id": "video-o3-flf", "endpoint": "kling-video/o3/first-last-frame",
-      "body": { "prompt": "FPV drone flies from the street up to the roof.", "first_frame_url": "https://mikhail228777.github.io/solar-calculator-delta-500/images/delta-module.png", "last_frame_url": "https://mikhail228777.github.io/solar-calculator-delta-500/images/delta-module.png", "duration": 6, "multi_shots": false, "sound": "off" } }
+    { "id": "hero-video-16x9", "endpoint": "kling-video/v3.0-turbo/image-to-video",
+      "body": { "image_url": "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-in/hero-16x9.jpg", "duration": 6, "resolution": "1080p",
+        "prompt": "Starting from this exact frame. Very slow cinematic camera push-in toward the house, smooth and steady, like a dolly. The two installers keep working calmly: the standing one lowers the solar panel onto the mounting rails, the kneeling one tightens a clamp and checks the alignment. Natural, unhurried human motion. Warm golden hour light, leaves on the fruit trees move slightly in a light breeze, soft sun glints slide across the glass of the installed panels. No cuts, no camera shake, no new people, the house and roof shape stay exactly the same. Realistic documentary style." } },
+    { "id": "hero-video-9x16", "endpoint": "kling-video/v3.0-turbo/image-to-video",
+      "body": { "image_url": "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-in/hero-9x16.jpg", "duration": 6, "resolution": "1080p",
+        "prompt": "Starting from this exact frame. Slow cinematic push-in with a gentle upward tilt from the lawn toward the roof. The two installers keep working calmly: the standing one lowers the solar panel onto the rails, the kneeling one fastens it and gives a small nod. Warm golden hour light, light breeze in the fruit trees and grass, sun glints slide across the installed panels. The sky at the top stays calm and clear. No cuts, no camera shake, no new people, the house and roof stay exactly the same. Realistic documentary style." } }
   ]
 }

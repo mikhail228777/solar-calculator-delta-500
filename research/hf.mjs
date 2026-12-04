@@ -49,6 +49,12 @@ for (const job of plan.jobs) {
       entry.httpStatus = status;
       entry.result = json;
     } else {
+      // Price check first: a job above plan.maxUsd is skipped, not generated.
+      const estimate = await call('POST', `${API}/estimate/${job.endpoint}`, body);
+      entry.estimate = estimate.json;
+      const usd = Number(estimate.json?.usd);
+      if (estimate.status >= 300) throw new Error(`estimate ${estimate.status}: ${JSON.stringify(estimate.json).slice(0, 300)}`);
+      if (plan.maxUsd && !(usd <= plan.maxUsd)) throw new Error(`skipped: estimate ${estimate.json?.usd} USD is above the ${plan.maxUsd} USD limit`);
       const { status, json } = await call('POST', `${API}/${job.endpoint}`, body, { 'Idempotency-Key': randomUUID() });
       entry.httpStatus = status;
       if (status >= 300) throw new Error(`submit ${status}: ${JSON.stringify(json).slice(0, 300)}`);
