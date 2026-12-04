@@ -112,5 +112,6 @@
         "enhance_prompt": false
       }
     }
-  ]
+  ],
+  "allowTokenPriced": true
 }

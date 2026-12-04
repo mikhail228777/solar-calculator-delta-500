@@ -58,6 +58,9 @@ for (const job of plan.jobs) {
       if (Number.isNaN(usd) && rate && body.duration) usd = Number(rate[1]) * body.duration;
       entry.estimatedUsd = usd;
       if (estimate.status >= 300) throw new Error(`estimate ${estimate.status}: ${JSON.stringify(estimate.json).slice(0, 300)}`);
+      // Token-priced models give no total in advance; they run only when the job list allows it explicitly.
+      const tokenPriced = /per 1M tokens/i.test(String(estimate.json?.pricing_description ?? ''));
+      if (tokenPriced && plan.allowTokenPriced) usd = 0;
       if (plan.maxUsd && !(usd <= plan.maxUsd)) throw new Error(`skipped: estimate ${estimate.json?.usd} USD is above the ${plan.maxUsd} USD limit`);
       const { status, json } = await call('POST', `${API}/${job.endpoint}`, body, { 'Idempotency-Key': randomUUID() });
       entry.httpStatus = status;
