@@ -1,6 +1,6 @@
 [
   {
-    "id": "img-family",
+    "id": "img-object-1",
     "endpoint": "higgsfield-ai/soul/cinema",
     "action": "generate",
     "estimate": {
@@ -11,12 +11,12 @@
     },
     "estimatedUsd": 0.006,
     "httpStatus": 200,
-    "requestId": "01a24109-ffb8-7c57-bef1-609e0ee54b1b",
+    "requestId": "01a2410b-a2ef-7689-bd7a-644676547878",
     "finalStatus": "completed",
-    "file": "research/hf-out/img-family.png"
+    "file": "research/hf-out/img-object-1.png"
   },
   {
-    "id": "img-panels",
+    "id": "img-object-2",
     "endpoint": "higgsfield-ai/soul/cinema",
     "action": "generate",
     "estimate": {
@@ -27,12 +27,12 @@
     },
     "estimatedUsd": 0.006,
     "httpStatus": 200,
-    "requestId": "01a2410a-57fa-7fde-b06f-ddfdeff3eab0",
+    "requestId": "01a2410b-e6c8-7b10-9d4c-73bf37f7bc44",
     "finalStatus": "completed",
-    "file": "research/hf-out/img-panels.png"
+    "file": "research/hf-out/img-object-2.png"
   },
   {
-    "id": "img-inverter",
+    "id": "img-object-3",
     "endpoint": "higgsfield-ai/soul/cinema",
     "action": "generate",
     "estimate": {
@@ -43,8 +43,72 @@
     },
     "estimatedUsd": 0.006,
     "httpStatus": 200,
-    "requestId": "01a2410a-aeb9-7d0c-88a1-3e91bf02e3b1",
+    "requestId": "01a2410c-2a0c-78c8-ab8d-2ef4ed3227fc",
     "finalStatus": "completed",
-    "file": "research/hf-out/img-inverter.png"
+    "file": "research/hf-out/img-object-3.png"
+  },
+  {
+    "id": "img-review-1",
+    "endpoint": "higgsfield-ai/soul/cinema",
+    "action": "generate",
+    "estimate": {
+      "type": "estimate",
+      "credits": "0.088",
+      "usd": "0.006",
+      "discount": null
+    },
+    "estimatedUsd": 0.006,
+    "httpStatus": 200,
+    "requestId": "01a2410c-6dc2-78cc-aa03-f7c4023be1dd",
+    "finalStatus": "completed",
+    "file": "research/hf-out/img-review-1.png"
+  },
+  {
+    "id": "img-review-2",
+    "endpoint": "higgsfield-ai/soul/cinema",
+    "action": "generate",
+    "estimate": {
+      "type": "estimate",
+      "credits": "0.088",
+      "usd": "0.006",
+      "discount": null
+    },
+    "estimatedUsd": 0.006,
+    "httpStatus": 200,
+    "requestId": "01a2410c-b14e-7c66-acf1-f9166ca56fe6",
+    "finalStatus": "completed",
+    "file": "research/hf-out/img-review-2.png"
+  },
+  {
+    "id": "img-review-3",
+    "endpoint": "higgsfield-ai/soul/cinema",
+    "action": "generate",
+    "estimate": {
+      "type": "estimate",
+      "credits": "0.088",
+      "usd": "0.006",
+      "discount": null
+    },
+    "estimatedUsd": 0.006,
+    "httpStatus": 200,
+    "requestId": "01a2410c-f442-7011-a1a1-0234d2e848f7",
+    "finalStatus": "completed",
+    "file": "research/hf-out/img-review-3.png"
+  },
+  {
+    "id": "img-engineer",
+    "endpoint": "higgsfield-ai/soul/cinema",
+    "action": "generate",
+    "estimate": {
+      "type": "estimate",
+      "credits": "0.088",
+      "usd": "0.006",
+      "discount": null
+    },
+    "estimatedUsd": 0.006,
+    "httpStatus": 200,
+    "requestId": "01a2410d-2344-7c12-a099-033cd4a83d5d",
+    "finalStatus": "completed",
+    "file": "research/hf-out/img-engineer.png"
   }
 ]
