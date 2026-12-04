@@ -1,0 +1,279 @@
+{
+  "id": "green-street-solar",
+  "url": "https://www.greenstreetsolar.com/",
+  "group": "global",
+  "note": "Небольшой установщик США, сильный первый экран",
+  "finalUrl": "https://greenstreetsolar.com/",
+  "blocks": [
+    {
+      "index": 0,
+      "tag": "section",
+      "top": 88,
+      "height": 978,
+      "background": "rgb(245, 245, 245)",
+      "headings": [
+        "Stop rate hikes. Go solar. Lock in your energy costs."
+      ],
+      "text": "Stop rate hikes. Go solar. Lock in your energy costs. Solar panel installation in Maryland & Delaware - invest in your own solar electric system and start saving! GET A FREE QUOTE",
+      "words": 32,
+      "links": 1,
+      "buttons": 1,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 1,
+      "tag": "section",
+      "top": 1066,
+      "height": 642,
+      "background": "rgb(230, 230, 230)",
+      "headings": [
+        "Our Solar Installations"
+      ],
+      "text": "MARYLAND & DELAWARE Our Solar Installations We have already installed hundreds of solar systems in Maryland and Delaware. Take a look to get an idea of how solar applications can be applied to residential homes and busin",
+      "words": 52,
+      "links": 1,
+      "buttons": 1,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 2,
+      "tag": "section",
+      "top": 2057,
+      "height": 936,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [
+        "Saving",
+        "Incentives",
+        "No Rate Increases",
+        "Warranty",
+        "Sell Electricity Back to the Power Company"
+      ],
+      "text": "Saving Solar panels provide savings on your electric bill. Owning a solar electric system provides a significant increase in resale value for your home or business. Invest a little today and save for years to come. Incen",
+      "words": 165,
+      "links": 0,
+      "buttons": 0,
+      "images": 5,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 3,
+      "tag": "section",
+      "top": 3066,
+      "height": 747,
+      "background": "rgb(255, 255, 255)",
+      "headings": [
+        "Reviews from Google"
+      ],
+      "text": "Reviews from Google See all our reviews ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ The staff at 'Green Street Solar' are good to deal with and responsive to questions/requests, especially Beth. Beth helped guide me through the loan process and",
+      "words": 408,
+      "links": 6,
+      "buttons": 2,
+      "images": 0,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 4,
+      "tag": "section",
+      "top": 3813,
+      "height": 774,
+      "background": "rgb(230, 230, 230)",
+      "headings": [
+        "Stop rate increases and start saving"
+      ],
+      "text": "Stop rate increases and start saving Get control over energy costs and save on your monthly bill. Please fill out the form and our expert will contact you. First / Last Name (required) Power company Your power company De",
+      "words": 61,
+      "links": 0,
+      "buttons": 1,
+      "images": 0,
+      "videos": 0,
+      "forms": 7
+    },
+    {
+      "index": 5,
+      "tag": "footer",
+      "top": 4587,
+      "height": 475,
+      "background": "rgb(64, 64, 64)",
+      "headings": [],
+      "text": "117 Dixon Street Selbyville, DE 19975 (302) 297-8174 Phone (800) 834-5196 Toll Free HOME Solar Installations FAQ Contact us RESIDENTIAL Services Savings Installations Payment Options Free quote COMMERCIAL Services Saving",
+      "words": 56,
+      "links": 23,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    }
+  ],
+  "typography": {
+    "h1": {
+      "family": "Lato",
+      "size": "71.4px",
+      "weight": "700",
+      "lineHeight": "85.68px",
+      "letterSpacing": "normal",
+      "color": "rgb(255, 255, 255)"
+    },
+    "h2": {
+      "family": "Lato",
+      "size": "63px",
+      "weight": "700",
+      "lineHeight": "75.6px",
+      "letterSpacing": "normal",
+      "color": "rgb(64, 64, 64)"
+    },
+    "h3": {
+      "family": "Lato",
+      "size": "46.2px",
+      "weight": "700",
+      "lineHeight": "55.44px",
+      "letterSpacing": "normal",
+      "color": "rgb(64, 64, 64)"
+    },
+    "body": {
+      "family": "Lato",
+      "size": "30px",
+      "weight": "400",
+      "lineHeight": "49.2px",
+      "letterSpacing": "normal",
+      "color": "rgb(255, 255, 255)"
+    },
+    "families": [
+      [
+        "Lato",
+        229
+      ]
+    ],
+    "backgrounds": [
+      [
+        "rgb(255, 255, 255)",
+        4654
+      ],
+      [
+        "rgb(230, 230, 230)",
+        2039
+      ],
+      [
+        "rgb(245, 245, 245)",
+        1409
+      ],
+      [
+        "rgba(0, 0, 0, 0.4)",
+        1409
+      ],
+      [
+        "rgb(64, 64, 64)",
+        688
+      ],
+      [
+        "rgb(246, 246, 246)",
+        154
+      ],
+      [
+        "rgb(254, 153, 42)",
+        61
+      ]
+    ],
+    "textColours": [
+      [
+        "rgb(64, 64, 64)",
+        76
+      ],
+      [
+        "rgb(254, 153, 42)",
+        51
+      ],
+      [
+        "rgb(215, 215, 215)",
+        50
+      ],
+      [
+        "rgb(171, 171, 171)",
+        30
+      ],
+      [
+        "rgb(255, 255, 255)",
+        12
+      ],
+      [
+        "rgb(93, 93, 93)",
+        10
+      ]
+    ]
+  },
+  "ctas": [
+    {
+      "text": "Free Quote",
+      "top": 18,
+      "width": 145,
+      "height": 53,
+      "background": "rgb(254, 153, 42)",
+      "colour": "rgb(255, 255, 255)",
+      "radius": "100px",
+      "padding": "0px 31.5px",
+      "fontSize": "15.96px",
+      "fontWeight": "900",
+      "shadow": false
+    },
+    {
+      "text": "GET A FREE QUOTE",
+      "top": 698,
+      "width": 303,
+      "height": 68,
+      "background": "rgb(254, 153, 42)",
+      "colour": "rgb(255, 255, 255)",
+      "radius": "100px",
+      "padding": "0px 63px",
+      "fontSize": "15.96px",
+      "fontWeight": "900",
+      "shadow": false
+    },
+    {
+      "text": "EXPLORE THE MAP",
+      "top": 1140,
+      "width": 718,
+      "height": 480,
+      "background": "rgba(0, 0, 0, 0)",
+      "colour": "rgb(64, 64, 64)",
+      "radius": "0px",
+      "padding": "0px",
+      "fontSize": "21px",
+      "fontWeight": "400",
+      "shadow": false
+    }
+  ],
+  "signals": {
+    "phoneText": null,
+    "phoneLinks": 2,
+    "phoneTop": 23,
+    "keywords": [
+      "review",
+      "warranty",
+      "loan",
+      "lease",
+      "map",
+      "faq",
+      "installer",
+      "installation"
+    ],
+    "firstScreenInputs": 2,
+    "firstScreenButtons": 1,
+    "forms": 1,
+    "chatWidget": false,
+    "videoOnPage": 0
+  },
+  "mobile": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "pageHeight": 6954,
+    "burger": true,
+    "sectionsOver250": 6,
+    "h1Mobile": "Stop rate hikes. Go solar. Lock in your energy costs."
+  },
+  "status": "ok"
+}

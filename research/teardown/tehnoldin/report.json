@@ -1,0 +1,418 @@
+{
+  "id": "tehnoldin",
+  "url": "https://e-solarpower.ru/",
+  "group": "ru",
+  "note": "Технолдин, Владивосток, калькулятор и звонок",
+  "finalUrl": "https://e-solarpower.ru/",
+  "blocks": [
+    {
+      "index": 0,
+      "tag": "div",
+      "top": 252,
+      "height": 254,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 6,
+      "buttons": 0,
+      "images": 6,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 1,
+      "tag": "div",
+      "top": 665,
+      "height": 254,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "СКИДКА 10% НА ЭЛЕКТРОСТАНЦИИ Подробнее об акции До конца акции осталось: дней 1 1 2 2 5 5 6 6 часов 1 1 1 1 7 7 8 8 минут 1 1 2 2 9 9 8 8 секунд 0 0 5 5 0 0 9 9 Действующие промо-акции",
+      "words": 49,
+      "links": 18,
+      "buttons": 0,
+      "images": 0,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 2,
+      "tag": "div",
+      "top": 665,
+      "height": 350,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "Солнечная электростанция «Освещение» 9 173 руб 10 192 руб Вы экономите: 1 019 руб Купить Сравнить Солнечная электростанция \"Холодильник\" 29 377 руб 32 641 руб Вы экономите: 3 264 руб Купить Сравнить Солнечная электростан",
+      "words": 425,
+      "links": 120,
+      "buttons": 48,
+      "images": 36,
+      "videos": 0,
+      "forms": 264
+    },
+    {
+      "index": 3,
+      "tag": "div",
+      "top": 1070,
+      "height": 327,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 1,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 4,
+      "tag": "div",
+      "top": 1070,
+      "height": 327,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 1,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 5,
+      "tag": "a",
+      "top": 1116,
+      "height": 250,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 0,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 6,
+      "tag": "div",
+      "top": 1402,
+      "height": 326,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 1,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 7,
+      "tag": "div",
+      "top": 1402,
+      "height": 326,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 1,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 8,
+      "tag": "div",
+      "top": 1402,
+      "height": 326,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 1,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 9,
+      "tag": "div",
+      "top": 1727,
+      "height": 326,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 1,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 10,
+      "tag": "div",
+      "top": 1727,
+      "height": 326,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 1,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 11,
+      "tag": "div",
+      "top": 1727,
+      "height": 326,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 1,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 12,
+      "tag": "div",
+      "top": 2053,
+      "height": 326,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 1,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 13,
+      "tag": "div",
+      "top": 2053,
+      "height": 326,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 1,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 14,
+      "tag": "div",
+      "top": 2053,
+      "height": 327,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 1,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 15,
+      "tag": "div",
+      "top": 2380,
+      "height": 327,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "",
+      "words": 0,
+      "links": 1,
+      "buttons": 0,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    }
+  ],
+  "typography": {
+    "h1": {
+      "family": "Cuprum",
+      "size": "30px",
+      "weight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "color": "rgb(51, 51, 51)"
+    },
+    "h2": {
+      "family": "Cuprum",
+      "size": "24px",
+      "weight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "color": "rgb(51, 51, 51)"
+    },
+    "h3": {
+      "family": "Cuprum",
+      "size": "19px",
+      "weight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "color": "rgb(75, 133, 230)"
+    },
+    "body": {
+      "family": "Cuprum",
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "color": "rgb(51, 51, 51)"
+    },
+    "families": [
+      [
+        "Cuprum",
+        869
+      ],
+      [
+        "Helvetica",
+        9
+      ],
+      [
+        "Helvetica Neue",
+        4
+      ]
+    ],
+    "backgrounds": [
+      [
+        "rgb(255, 255, 255)",
+        7966
+      ],
+      [
+        "rgba(0, 0, 0, 0.55)",
+        1296
+      ],
+      [
+        "rgb(74, 134, 232)",
+        638
+      ],
+      [
+        "rgb(242, 244, 248)",
+        602
+      ],
+      [
+        "rgb(246, 246, 246)",
+        354
+      ],
+      [
+        "rgb(242, 242, 242)",
+        48
+      ],
+      [
+        "rgb(223, 223, 223)",
+        48
+      ],
+      [
+        "rgb(24, 193, 57)",
+        32
+      ]
+    ],
+    "textColours": [
+      [
+        "rgb(51, 51, 51)",
+        308
+      ],
+      [
+        "rgb(255, 255, 255)",
+        116
+      ],
+      [
+        "rgb(70, 131, 235)",
+        92
+      ],
+      [
+        "rgb(153, 153, 153)",
+        80
+      ],
+      [
+        "rgb(206, 224, 255)",
+        57
+      ],
+      [
+        "rgb(0, 0, 0)",
+        56
+      ],
+      [
+        "rgb(255, 0, 0)",
+        50
+      ],
+      [
+        "rgb(74, 134, 232)",
+        37
+      ]
+    ]
+  },
+  "ctas": [
+    {
+      "text": "Подбор солнечной электростанции",
+      "top": 140,
+      "width": 249,
+      "height": 32,
+      "background": "rgb(173, 205, 16)",
+      "colour": "rgb(0, 0, 0)",
+      "radius": "6px",
+      "padding": "7px 16px",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "shadow": false
+    },
+    {
+      "text": "On-line калькулятор",
+      "top": 187,
+      "width": 212,
+      "height": 49,
+      "background": "rgb(173, 205, 16)",
+      "colour": "rgb(255, 255, 255)",
+      "radius": "0px",
+      "padding": "13px 27px",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "shadow": false
+    }
+  ],
+  "signals": {
+    "phoneText": null,
+    "phoneLinks": 0,
+    "phoneTop": null,
+    "keywords": [
+      "отзыв",
+      "калькулятор",
+      "монтаж",
+      "аккумулятор"
+    ],
+    "firstScreenInputs": 333,
+    "firstScreenButtons": 36,
+    "forms": 30,
+    "chatWidget": false,
+    "videoOnPage": 0
+  },
+  "mobile": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "pageHeight": 6103,
+    "burger": true,
+    "sectionsOver250": 0,
+    "h1Mobile": "Солнечные батареи, инверторы, аккумуляторы, тепловые насосы, коллекторы"
+  },
+  "status": "ok"
+}

@@ -1,0 +1,279 @@
+{
+  "id": "enphase",
+  "url": "https://enphase.com/",
+  "group": "global",
+  "note": "Домашние системы, выбор дом/бизнес",
+  "finalUrl": "https://enphase.com/",
+  "blocks": [
+    {
+      "index": 0,
+      "tag": "section",
+      "top": 8525,
+      "height": 652,
+      "background": "rgb(19, 19, 19)",
+      "headings": [
+        "Enphase in the real world"
+      ],
+      "text": "Enphase in the real world Our customers’ stories. See the stories",
+      "words": 11,
+      "links": 1,
+      "buttons": 1,
+      "images": 2,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 1,
+      "tag": "section",
+      "top": 8525,
+      "height": 652,
+      "background": "rgb(19, 19, 19)",
+      "headings": [
+        "Solar A to Z"
+      ],
+      "text": "Solar A to Z Your ultimate solar guide. Learn more",
+      "words": 10,
+      "links": 1,
+      "buttons": 1,
+      "images": 2,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 2,
+      "tag": "footer",
+      "top": 9189,
+      "height": 583,
+      "background": "rgba(0, 0, 0, 0)",
+      "headings": [],
+      "text": "Homeowners Enphase for home Enphase App Batteries Microinverters Thermostats EV chargers Portable energy IQ Plugin Solar System Enphase Care Business owners Enphase for business EV chargers Data centers Enphase for data ",
+      "words": 98,
+      "links": 54,
+      "buttons": 4,
+      "images": 0,
+      "videos": 0,
+      "forms": 0
+    }
+  ],
+  "typography": {
+    "h1": {
+      "family": "enphase-visuelt-regular",
+      "size": "64px",
+      "weight": "400",
+      "lineHeight": "76.8px",
+      "letterSpacing": "-1.28px",
+      "color": "rgb(255, 255, 255)"
+    },
+    "h2": {
+      "family": "enphase-visuelt-regular",
+      "size": "64px",
+      "weight": "400",
+      "lineHeight": "76.8px",
+      "letterSpacing": "-1.28px",
+      "color": "rgb(255, 255, 255)"
+    },
+    "h3": {
+      "family": "enphase-visuelt-regular",
+      "size": "42px",
+      "weight": "400",
+      "lineHeight": "54.6px",
+      "letterSpacing": "normal",
+      "color": "rgb(255, 255, 255)"
+    },
+    "body": {
+      "family": "enphase-visuelt-regular",
+      "size": "20px",
+      "weight": "400",
+      "lineHeight": "32px",
+      "letterSpacing": "normal",
+      "color": "rgb(0, 0, 0)"
+    },
+    "families": [
+      [
+        "enphase-visuelt-regular",
+        332
+      ],
+      [
+        "enphase-visuelt-medium",
+        48
+      ],
+      [
+        "Arial",
+        15
+      ],
+      [
+        "T-Star Pro",
+        5
+      ],
+      [
+        "WistiaPlayerInter",
+        3
+      ],
+      [
+        "WistiaPlayerInterNumbersSemiBold",
+        2
+      ]
+    ],
+    "backgrounds": [
+      [
+        "rgb(0, 0, 0)",
+        29778
+      ],
+      [
+        "rgb(19, 19, 19)",
+        11878
+      ],
+      [
+        "rgb(255, 255, 255)",
+        299
+      ],
+      [
+        "rgba(0, 0, 0, 0.6)",
+        66
+      ],
+      [
+        "rgb(60, 60, 60)",
+        49
+      ],
+      [
+        "rgba(0, 0, 0, 0.7)",
+        17
+      ],
+      [
+        "rgb(233, 111, 26)",
+        13
+      ],
+      [
+        "rgb(244, 243, 240)",
+        7
+      ]
+    ],
+    "textColours": [
+      [
+        "rgb(20, 20, 20)",
+        126
+      ],
+      [
+        "rgb(0, 0, 0)",
+        104
+      ],
+      [
+        "rgb(60, 60, 60)",
+        71
+      ],
+      [
+        "rgb(255, 255, 255)",
+        43
+      ],
+      [
+        "rgb(105, 105, 105)",
+        26
+      ],
+      [
+        "rgb(250, 246, 239)",
+        8
+      ],
+      [
+        "rgb(110, 110, 115)",
+        7
+      ],
+      [
+        "rgb(220, 220, 214)",
+        6
+      ]
+    ]
+  },
+  "ctas": [
+    {
+      "text": "Get started",
+      "top": 399,
+      "width": 117,
+      "height": 34,
+      "background": "rgb(234, 97, 0)",
+      "colour": "rgb(0, 0, 0)",
+      "radius": "24px",
+      "padding": "0px",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "shadow": false
+    },
+    {
+      "text": "Learn more",
+      "top": 759,
+      "width": 180,
+      "height": 54,
+      "background": "rgb(255, 255, 255)",
+      "colour": "rgb(0, 0, 0)",
+      "radius": "56px",
+      "padding": "0px 20px",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "shadow": false
+    },
+    {
+      "text": "Get support",
+      "top": 1613,
+      "width": 180,
+      "height": 54,
+      "background": "rgb(255, 255, 255)",
+      "colour": "rgb(0, 0, 0)",
+      "radius": "56px",
+      "padding": "0px 20px",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "shadow": false
+    },
+    {
+      "text": "Learn more : Now in Advanced Development",
+      "top": 2473,
+      "width": 180,
+      "height": 54,
+      "background": "rgb(255, 255, 255)",
+      "colour": "rgb(0, 0, 0)",
+      "radius": "56px",
+      "padding": "0px 20px",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "shadow": false
+    },
+    {
+      "text": "Buy now",
+      "top": 7549,
+      "width": 180,
+      "height": 54,
+      "background": "rgba(0, 0, 0, 0)",
+      "colour": "rgb(255, 255, 255)",
+      "radius": "56px",
+      "padding": "0px 20px",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "shadow": false
+    }
+  ],
+  "signals": {
+    "phoneText": null,
+    "phoneLinks": 0,
+    "phoneTop": null,
+    "keywords": [
+      "warranty",
+      "lease",
+      "video",
+      "installer",
+      "battery"
+    ],
+    "firstScreenInputs": 12,
+    "firstScreenButtons": 53,
+    "forms": 3,
+    "chatWidget": false,
+    "videoOnPage": 3
+  },
+  "mobile": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "pageHeight": 8936,
+    "burger": true,
+    "sectionsOver250": 3,
+    "h1Mobile": "Take control of your energy"
+  },
+  "status": "ok"
+}

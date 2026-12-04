@@ -1,0 +1,109 @@
+{
+  "id": "solarsystems-msk",
+  "url": "https://solarsystems.msk.ru/",
+  "group": "ru",
+  "note": "Solar Systems, Москва",
+  "finalUrl": "https://solarsystems.msk.ru/",
+  "blocks": [],
+  "typography": {
+    "h1": null,
+    "h2": {
+      "family": "DINCondensed",
+      "size": "24px",
+      "weight": "400",
+      "lineHeight": "36px",
+      "letterSpacing": "normal",
+      "color": "rgb(255, 255, 255)"
+    },
+    "h3": null,
+    "body": {
+      "family": "tahoma",
+      "size": "12px",
+      "weight": "300",
+      "lineHeight": "18px",
+      "letterSpacing": "normal",
+      "color": "rgb(255, 255, 255)"
+    },
+    "families": [
+      [
+        "tahoma",
+        32
+      ],
+      [
+        "DINCondensed",
+        15
+      ],
+      [
+        "hn",
+        3
+      ]
+    ],
+    "backgrounds": [
+      [
+        "rgb(255, 255, 255)",
+        486
+      ],
+      [
+        "rgb(240, 110, 10)",
+        369
+      ],
+      [
+        "rgba(255, 255, 255, 0.5)",
+        38
+      ],
+      [
+        "rgba(218, 218, 218, 0.5)",
+        38
+      ],
+      [
+        "rgba(34, 147, 214, 0.5)",
+        34
+      ]
+    ],
+    "textColours": [
+      [
+        "rgb(38, 38, 38)",
+        23
+      ],
+      [
+        "rgb(240, 110, 10)",
+        14
+      ],
+      [
+        "rgb(255, 255, 255)",
+        7
+      ],
+      [
+        "rgb(0, 0, 0)",
+        5
+      ],
+      [
+        "rgb(250, 233, 166)",
+        1
+      ]
+    ]
+  },
+  "ctas": [],
+  "signals": {
+    "phoneText": "+7 (495) 120-24-10",
+    "phoneLinks": 0,
+    "phoneTop": null,
+    "keywords": [
+      "сертификат"
+    ],
+    "firstScreenInputs": 3,
+    "firstScreenButtons": 1,
+    "forms": 1,
+    "chatWidget": false,
+    "videoOnPage": 0
+  },
+  "mobile": {
+    "scrollWidth": 1200,
+    "innerWidth": 390,
+    "pageHeight": 1157,
+    "burger": false,
+    "sectionsOver250": 0,
+    "h1Mobile": ""
+  },
+  "status": "ok"
+}
