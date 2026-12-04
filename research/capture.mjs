@@ -4,8 +4,8 @@ import puppeteer from 'puppeteer-core';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
 
-const targets = JSON.parse(await readFile('research/targets.json', 'utf8'));
-const out = 'research/out';
+const targets = JSON.parse(await readFile(process.env.TARGETS || 'research/targets.json', 'utf8'));
+const out = process.env.OUT || 'research/out';
 await mkdir(out, { recursive: true });
 const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const log = [];
@@ -20,6 +20,21 @@ async function allowed(url) {
   } catch {
     return true;
   }
+}
+
+// Slow sites get a second chance with a lighter wait condition; a cookie banner is dismissed when it offers a plain accept button.
+async function openPage(page, url) {
+  try {
+    await page.goto(url, { waitUntil: 'networkidle2', timeout: 45000 });
+  } catch {
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  }
+  await page.evaluate(() => {
+    const accept = [...document.querySelectorAll('button, a, div[role="button"]')]
+      .find(el => /^(принять( все)?|принимаю|согласен|соглашаюсь|хорошо|понятно|ok|accept( all)?|allow all|i agree|got it)$/i.test((el.innerText || '').trim()));
+    accept?.click();
+  }).catch(() => {});
+  await wait(1500);
 }
 
 async function scrollThrough(page) {
@@ -64,8 +79,7 @@ for (const target of targets) {
 
     const desktop = await browser.newPage();
     await desktop.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
-    await desktop.goto(target.url, { waitUntil: 'networkidle2', timeout: 60000 });
-    await wait(1500);
+    await openPage(desktop, target.url);
     await desktop.screenshot({ path: `${dir}/desktop-hero.jpg`, type: 'jpeg', quality: 80 });
     await scrollThrough(desktop);
     await desktop.screenshot({ path: `${dir}/desktop-full.jpg`, type: 'jpeg', quality: 70, fullPage: true });
@@ -75,8 +89,7 @@ for (const target of targets) {
 
     const phone = await browser.newPage();
     await phone.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
-    await phone.goto(target.url, { waitUntil: 'networkidle2', timeout: 60000 });
-    await wait(1500);
+    await openPage(phone, target.url);
     await phone.screenshot({ path: `${dir}/mobile-hero.jpg`, type: 'jpeg', quality: 80 });
     await scrollThrough(phone);
     await phone.screenshot({ path: `${dir}/mobile-full.jpg`, type: 'jpeg', quality: 60, fullPage: true });

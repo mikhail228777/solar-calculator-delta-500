@@ -14,7 +14,7 @@ permissions:
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,18 +22,23 @@ jobs:
           node-version: 22
       - name: Install capture dependencies
         run: npm install --prefix research --no-save puppeteer-core@23.11.1
-      - name: Capture homepages
+      - name: Find Russian installers in the ENF Solar directory
+        run: node research/discover.mjs
+      - name: Capture homepages of the found installers
+        env:
+          TARGETS: research/targets-ru2.json
+          OUT: research/out-ru2
         run: node research/capture.mjs
       - name: Commit the captures to this branch
         if: github.ref_type == 'branch'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f research/out
-          git commit -m "Store competitor captures [skip ci]" || exit 0
+          git add -f research/out-ru2 research/discovered.json research/targets-ru2.json
+          git commit -m "Store Russian installer captures [skip ci]" || exit 0
           git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:
-          name: competitor-screens
-          path: research/out
+          name: russian-installer-screens
+          path: research/out-ru2
           retention-days: 14
