@@ -1,0 +1,38 @@
+name: Landing page teardown
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ccr-db917492-zv4er7]
+    paths:
+      - 'research/teardown.mjs'
+      - 'research/teardown-targets.json'
+      - '.github/workflows/teardown.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  teardown:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --prefix research --no-save puppeteer-core@23.11.1
+      - name: Break down the landing pages
+        env:
+          TARGETS: research/teardown-targets.json
+          OUT: research/teardown
+        run: node research/teardown.mjs
+      - name: Commit the teardown to this branch
+        if: github.ref_type == 'branch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f research/teardown
+          git commit -m "Store landing page teardown [skip ci]" || exit 0
+          git push origin "HEAD:${GITHUB_REF_NAME}"

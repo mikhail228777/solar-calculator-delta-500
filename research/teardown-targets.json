@@ -1,0 +1,10 @@
+[
+  { "id": "ours-now", "url": "https://mikhail228777.github.io/solar-calculator-delta-500/", "group": "baseline", "note": "Наш лендинг, точка сравнения" },
+  { "id": "sunrun", "url": "https://www.sunrun.com/", "group": "global", "note": "Крупнейший установщик США, подписка" },
+  { "id": "green-street-solar", "url": "https://www.greenstreetsolar.com/", "group": "global", "note": "Небольшой установщик США, сильный первый экран" },
+  { "id": "enphase", "url": "https://enphase.com/", "group": "global", "note": "Домашние системы, выбор дом/бизнес" },
+  { "id": "unigreen-energy", "url": "https://unigreen-energy.com/", "group": "ru", "note": "Unigreen Energy, российский производитель" },
+  { "id": "sunenergy-ru", "url": "https://sunenergy.com.ru/", "group": "ru", "note": "Энергия Солнца, Крым, рассрочка" },
+  { "id": "solarsystems-msk", "url": "https://solarsystems.msk.ru/", "group": "ru", "note": "Solar Systems, Москва" },
+  { "id": "tehnoldin", "url": "https://e-solarpower.ru/", "group": "ru", "note": "Технолдин, Владивосток, калькулятор и звонок" }
+]
