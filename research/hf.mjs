@@ -54,7 +54,7 @@ for (const job of plan.jobs) {
       entry.estimate = estimate.json;
       let usd = Number(estimate.json?.usd);
       // Some models answer with a per-second rate instead of a total: "1080p: $0.1049" × duration.
-      const rate = String(estimate.json?.pricing_description ?? '').match(new RegExp(`${body.resolution ?? '720p'}: \\$([0-9.]+)`));
+      const rate = String(estimate.json?.pricing_description ?? '').match(new RegExp(`${body.resolution ?? '720p'}: \\$([0-9]+(?:\\.[0-9]+)?)`));
       if (Number.isNaN(usd) && rate && body.duration) usd = Number(rate[1]) * body.duration;
       entry.estimatedUsd = usd;
       if (estimate.status >= 300) throw new Error(`estimate ${estimate.status}: ${JSON.stringify(estimate.json).slice(0, 300)}`);
