@@ -1,0 +1,22 @@
+[
+  {
+    "id": "hero-video-16x9",
+    "endpoint": "kling-video/v3.0-turbo/image-to-video",
+    "action": "generate",
+    "estimate": {
+      "type": "description",
+      "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
+    },
+    "error": "skipped: estimate undefined USD is above the 3 USD limit"
+  },
+  {
+    "id": "hero-video-9x16",
+    "endpoint": "kling-video/v3.0-turbo/image-to-video",
+    "action": "generate",
+    "estimate": {
+      "type": "description",
+      "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
+    },
+    "error": "skipped: estimate undefined USD is above the 3 USD limit"
+  }
+]
