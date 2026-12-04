@@ -2,11 +2,14 @@
   "action": "generate",
   "maxUsd": 3,
   "jobs": [
-    { "id": "hero-video-16x9", "endpoint": "kling-video/v3.0-turbo/image-to-video",
-      "body": { "image_url": "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-in/hero-16x9.jpg", "duration": 6, "resolution": "1080p",
-        "prompt": "Starting from this exact frame. Very slow cinematic camera push-in toward the house, smooth and steady, like a dolly. The two installers keep working calmly: the standing one lowers the solar panel onto the mounting rails, the kneeling one tightens a clamp and checks the alignment. Natural, unhurried human motion. Warm golden hour light, leaves on the fruit trees move slightly in a light breeze, soft sun glints slide across the glass of the installed panels. No cuts, no camera shake, no new people, the house and roof shape stay exactly the same. Realistic documentary style." } },
-    { "id": "hero-video-9x16", "endpoint": "kling-video/v3.0-turbo/image-to-video",
-      "body": { "image_url": "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-in/hero-9x16.jpg", "duration": 6, "resolution": "1080p",
-        "prompt": "Starting from this exact frame. Slow cinematic push-in with a gentle upward tilt from the lawn toward the roof. The two installers keep working calmly: the standing one lowers the solar panel onto the rails, the kneeling one fastens it and gives a small nod. Warm golden hour light, light breeze in the fruit trees and grass, sun glints slide across the installed panels. The sky at the top stays calm and clear. No cuts, no camera shake, no new people, the house and roof stay exactly the same. Realistic documentary style." } }
+    { "id": "img-family", "endpoint": "higgsfield-ai/soul/cinema",
+      "body": { "aspect_ratio": "3:4", "resolution": "1080p", "batch_size": 1,
+        "prompt": "Warm golden hour photograph of a family of three (father, mother, young daughter) relaxing on the lawn in front of their modern two-story private house in a suburb of southern Russia, light beige brick walls, dark graphite metal hip roof fully covered with neat rows of black solar panels, fruit trees, hydrangeas, a wooden terrace. Natural candid moment, the girl runs on the grass, parents smile. Realistic documentary photography, 35mm lens, soft natural colors, no text, no logos." } },
+    { "id": "img-panels", "endpoint": "higgsfield-ai/soul/cinema",
+      "body": { "aspect_ratio": "4:3", "resolution": "1080p", "batch_size": 1,
+        "prompt": "Close-up photograph of black monocrystalline solar panels with thin silver frames mounted on a dark graphite metal roof, low golden hour sun reflecting softly on the glass, a fruit tree and blue evening sky in the soft background. Realistic architectural photography, shallow depth of field, crisp detail, no text, no logos." } },
+    { "id": "img-inverter", "endpoint": "higgsfield-ai/soul/cinema",
+      "body": { "aspect_ratio": "4:3", "resolution": "1080p", "batch_size": 1,
+        "prompt": "Photograph of a neat home energy setup in a clean private garage: a white hybrid solar inverter mounted on a light wall with tidy cable trays, below it two white wall-mounted lithium battery modules, warm daylight from a window, bicycle and shelves softly out of focus. Realistic interior photography, calm natural colors, no visible brand names, no text, no logos." } }
   ]
 }
