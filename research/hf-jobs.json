@@ -1,0 +1,13 @@
+{
+  "action": "estimate",
+  "jobs": [
+    { "id": "hero-16x9", "endpoint": "higgsfield-ai/soul/cinema",
+      "body": { "prompt": "Cinematic wide shot of a modern two-story private house in a suburb of southern Russia, light beige brick walls, dark graphite metal hip roof, two solar installers in dark green uniforms and white helmets mounting black solar panels on the roof, golden hour.", "aspect_ratio": "16:9", "resolution": "1080p", "batch_size": 1 } },
+    { "id": "video-turbo-720", "endpoint": "kling-video/v3.0-turbo/image-to-video",
+      "body": { "prompt": "Slow cinematic push-in toward the house, installers keep working.", "image_url": "https://mikhail228777.github.io/solar-calculator-delta-500/images/delta-module.png", "duration": 6, "resolution": "720p" } },
+    { "id": "video-turbo-1080", "endpoint": "kling-video/v3.0-turbo/image-to-video",
+      "body": { "prompt": "Slow cinematic push-in toward the house, installers keep working.", "image_url": "https://mikhail228777.github.io/solar-calculator-delta-500/images/delta-module.png", "duration": 6, "resolution": "1080p" } },
+    { "id": "video-o3-flf", "endpoint": "kling-video/o3/first-last-frame",
+      "body": { "prompt": "FPV drone flies from the street up to the roof.", "first_frame_url": "https://mikhail228777.github.io/solar-calculator-delta-500/images/delta-module.png", "last_frame_url": "https://mikhail228777.github.io/solar-calculator-delta-500/images/delta-module.png", "duration": 6, "multi_shots": false, "sound": "off" } }
+  ]
+}
