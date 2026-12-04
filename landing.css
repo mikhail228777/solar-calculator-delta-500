@@ -582,3 +582,14 @@ h2 { margin-bottom: 24px; }
   .chat-list li, .chat-toggle svg { transition: none; }
 }
 .chat-item { flex-direction: row-reverse; }
+
+/* v6: WhatsApp, MAX and Telegram as matching app-icon tiles */
+.round.wa, .round.tg, .round.mx { border-radius: 28%; box-shadow: 0 6px 16px rgba(0, 0, 0, .18), inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.round.wa { background: linear-gradient(180deg, #5FFC7B 0%, #28D146 100%); }
+.round.tg { background: linear-gradient(180deg, #37AEE2 0%, #1E96C8 100%); }
+.round.mx { background: none; }
+.round.mx img { border-radius: 28%; }
+.round.wa svg { width: 60%; height: 60%; }
+.round.tg svg { width: 66%; height: 66%; margin-left: -2px; }
+.chat-item .round { width: 52px; height: 52px; }
+.header .round { width: 40px; height: 40px; }
