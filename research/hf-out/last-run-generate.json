@@ -7,8 +7,11 @@
       "type": "description",
       "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
     },
-    "estimatedUsd": null,
-    "error": "skipped: estimate undefined USD is above the 3 USD limit"
+    "estimatedUsd": 0.6294,
+    "httpStatus": 200,
+    "requestId": "01a240f9-79ae-7c3c-8e0a-1e5a2511902e",
+    "finalStatus": "completed",
+    "file": "research/hf-out/hero-video-16x9.mp4"
   },
   {
     "id": "hero-video-9x16",
@@ -18,7 +21,10 @@
       "type": "description",
       "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
     },
-    "estimatedUsd": null,
-    "error": "skipped: estimate undefined USD is above the 3 USD limit"
+    "estimatedUsd": 0.6294,
+    "httpStatus": 200,
+    "requestId": "01a240fc-a411-76ae-a985-fc124ebe5e8d",
+    "finalStatus": "completed",
+    "file": "research/hf-out/hero-video-9x16.mp4"
   }
 ]
