@@ -514,3 +514,71 @@ html.motion .steps li:not(.in) .step-n { transform: scale(.4); }
   .sun, .moon, .sky, .bat-level { transition: none; }
 }
 .final-grid { z-index: 1; }
+
+/* ===== v5: brand messengers, floating chat, ripples, tighter rhythm ===== */
+
+/* Tighter vertical rhythm: less empty space between blocks */
+:root { --section: 56px; }
+@media (min-width: 768px) { :root { --section: 88px; } }
+h2 { margin-bottom: 24px; }
+.section-head { margin-bottom: 24px; }
+.numbers { padding: 36px 0; }
+.gain-list li { padding: 16px 0; }
+.energy-head { margin-bottom: 20px; }
+.included { margin-top: 20px; }
+.trust { padding: 36px 0; }
+.ticks { margin: 20px 0 24px; }
+
+/* Brand buttons */
+.round { color: #fff; position: relative; }
+.round svg { width: 22px; height: 22px; }
+.round.mx { background: transparent; overflow: hidden; }
+.round.mx img { width: 100%; height: 100%; border-radius: 50%; }
+.tg svg { width: 24px; height: 24px; }
+.brand-ico { width: 20px; height: 20px; fill: currentColor; }
+.header .round { transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s ease; }
+.header .round:hover { transform: translateY(-2px) scale(1.08); box-shadow: 0 8px 18px rgba(0, 0, 0, .25); }
+
+/* Floating chat: a pulsing button that fans out WhatsApp, MAX and Telegram */
+.chat-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 95; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.chat-toggle { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border: 0; border-radius: 50%; background: #25D366; color: #fff; cursor: pointer; box-shadow: 0 12px 28px rgba(15, 60, 30, .35); transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background-color .3s ease; }
+.chat-toggle:hover { transform: scale(1.06); }
+.chat-toggle svg { position: absolute; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), opacity .25s ease; }
+.chat-close { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.chat-fab.open .chat-toggle { background: var(--green-900); }
+.chat-fab.open .chat-open { opacity: 0; transform: rotate(90deg) scale(.6); }
+.chat-fab.open .chat-close { opacity: 1; transform: none; }
+.chat-toggle::before, .chat-toggle::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366; animation: ring 2.6s ease-out infinite; }
+.chat-toggle::after { animation-delay: 1.3s; }
+.chat-fab.open .chat-toggle::before, .chat-fab.open .chat-toggle::after { animation: none; opacity: 0; }
+@keyframes ring { from { transform: scale(1); opacity: .7; } to { transform: scale(1.7); opacity: 0; } }
+.chat-list { display: grid; gap: 10px; justify-items: end; }
+.chat-list li { opacity: 0; transform: translateY(14px) scale(.8); pointer-events: none; transition: opacity .25s ease, transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.chat-fab.open .chat-list li { opacity: 1; transform: none; pointer-events: auto; }
+.chat-fab.open .chat-list li:nth-child(3) { transition-delay: 0ms; }
+.chat-fab.open .chat-list li:nth-child(2) { transition-delay: 60ms; }
+.chat-fab.open .chat-list li:nth-child(1) { transition-delay: 120ms; }
+.chat-item { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.chat-item .round { width: 50px; height: 50px; box-shadow: 0 8px 20px rgba(0, 0, 0, .22); }
+.chat-label { padding: 8px 14px; border-radius: 999px; background: var(--card); color: var(--ink); font-weight: 700; font-size: 15px; box-shadow: var(--shadow); }
+.chat-item:hover .round { transform: scale(1.08); transition: transform .2s ease; }
+@media (max-width: 1023px) {
+  .chat-fab { bottom: calc(14px + env(safe-area-inset-bottom)); right: 12px; }
+  .chat-toggle { width: 52px; height: 52px; }
+  .bottom-bar { right: 76px; }
+}
+
+/* Ripple on buttons and quiz options */
+.btn, .option, .chat-toggle, .energy-modes button, .segment button { position: relative; overflow: hidden; }
+.ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .25; transform: scale(0); pointer-events: none; animation: ripple .6s ease-out forwards; }
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+/* Buttons: arrow nudges on hover */
+.btn-sun .arrow { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+.btn-sun:hover .arrow { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-toggle::before, .chat-toggle::after, .ripple { animation: none !important; display: none; }
+  .chat-list li, .chat-toggle svg { transition: none; }
+}
+.chat-item { flex-direction: row-reverse; }

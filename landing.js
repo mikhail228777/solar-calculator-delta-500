@@ -5,7 +5,8 @@ const CONTACTS = {
   phone: '',      // e.g. '+79001234567'
   phoneText: '',  // e.g. '+7 (900) 123-45-67'
   whatsapp: '',   // e.g. '79001234567'
-  telegram: ''    // e.g. 'zeleniy_tarif'
+  telegram: '',   // e.g. 'zeleniy_tarif'
+  max: ''         // full link to the company chat in MAX
 };
 
 // Yandex Metrika goals, once a counter is installed: window.ym(COUNTER_ID, 'reachGoal', name).
@@ -23,7 +24,8 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const contactHref = {
   phone: CONTACTS.phone && `tel:${CONTACTS.phone}`,
   whatsapp: CONTACTS.whatsapp && `https://wa.me/${CONTACTS.whatsapp}`,
-  telegram: CONTACTS.telegram && `https://t.me/${CONTACTS.telegram}`
+  telegram: CONTACTS.telegram && `https://t.me/${CONTACTS.telegram}`,
+  max: CONTACTS.max
 };
 document.querySelectorAll('[data-contact]').forEach(link => {
   const href = contactHref[link.dataset.contact];
@@ -288,4 +290,27 @@ if (stage && motion && 'IntersectionObserver' in window) {
       ? setInterval(() => setMode(modes[(modes.indexOf(stage.dataset.mode) + 1) % modes.length]), 4200)
       : null;
   }, { threshold: 0.4 }).observe(stage);
+}
+
+// Floating chat: opens the three messengers, closes on a second tap, Escape or a click outside.
+const fab = document.getElementById('chat-fab');
+const fabToggle = fab.querySelector('.chat-toggle');
+const setFab = open => { fab.classList.toggle('open', open); fabToggle.setAttribute('aria-expanded', String(open)); };
+fabToggle.addEventListener('click', () => { setFab(!fab.classList.contains('open')); reachGoal('chat_open'); });
+document.addEventListener('click', event => { if (!fab.contains(event.target)) setFab(false); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') setFab(false); });
+
+// Ripple from the point of the tap.
+if (motion) {
+  document.addEventListener('pointerdown', event => {
+    const target = event.target.closest('.btn, .option, .chat-toggle, .energy-modes button, .segment button');
+    if (!target) return;
+    const box = target.getBoundingClientRect();
+    const size = Math.max(box.width, box.height) * 2.2;
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.cssText = `width:${size}px;height:${size}px;left:${event.clientX - box.left - size / 2}px;top:${event.clientY - box.top - size / 2}px`;
+    target.append(ripple);
+    ripple.addEventListener('animationend', () => ripple.remove());
+  });
 }
