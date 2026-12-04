@@ -52,7 +52,11 @@ for (const job of plan.jobs) {
       // Price check first: a job above plan.maxUsd is skipped, not generated.
       const estimate = await call('POST', `${API}/estimate/${job.endpoint}`, body);
       entry.estimate = estimate.json;
-      const usd = Number(estimate.json?.usd);
+      let usd = Number(estimate.json?.usd);
+      // Some models answer with a per-second rate instead of a total: "1080p: $0.1049" × duration.
+      const rate = String(estimate.json?.pricing_description ?? '').match(new RegExp(`${body.resolution ?? '720p'}: \\$([0-9.]+)`));
+      if (Number.isNaN(usd) && rate && body.duration) usd = Number(rate[1]) * body.duration;
+      entry.estimatedUsd = usd;
       if (estimate.status >= 300) throw new Error(`estimate ${estimate.status}: ${JSON.stringify(estimate.json).slice(0, 300)}`);
       if (plan.maxUsd && !(usd <= plan.maxUsd)) throw new Error(`skipped: estimate ${estimate.json?.usd} USD is above the ${plan.maxUsd} USD limit`);
       const { status, json } = await call('POST', `${API}/${job.endpoint}`, body, { 'Idempotency-Key': randomUUID() });
