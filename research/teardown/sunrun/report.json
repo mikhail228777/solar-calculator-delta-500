@@ -1,0 +1,419 @@
+{
+  "id": "sunrun",
+  "url": "https://www.sunrun.com/",
+  "group": "global",
+  "note": "Крупнейший установщик США, подписка",
+  "finalUrl": "https://www.sunrun.com/",
+  "blocks": [
+    {
+      "index": 0,
+      "tag": "section",
+      "top": 0,
+      "height": 617,
+      "background": "rgb(255, 251, 240)",
+      "headings": [
+        "Price. Quality. Confidence."
+      ],
+      "text": "AMERICA'S #1 HOME STORAGE & SOLAR Price. Quality. Confidence. Get competitive pricing on premium, expertly installed battery and solar systems Get a quote",
+      "words": 23,
+      "links": 1,
+      "buttons": 1,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 1,
+      "tag": "section",
+      "top": 617,
+      "height": 692,
+      "background": "rgb(255, 251, 240)",
+      "headings": [
+        "Trusted by the best",
+        "Sunrun Named to the Fortune 1000 2026 List Following Strong Revenue Growth",
+        "2026 Consumer Affairs Buyer's Choice Award \"Best Customer Service\"",
+        "Sunrun Ranks No. 5 on TIME’s World’s Most Impactful Companies 2026",
+        "2025 Winner of Good Housekeeping Home Reno Awards"
+      ],
+      "text": "AWARDS & RECOGNITION Trusted by the best Sunrun Named to the Fortune 1000 2026 List Following Strong Revenue Growth 2026 Consumer Affairs Buyer's Choice Award \"Best Customer Service\" Sunrun Ranks No. 5 on TIME’s World’s ",
+      "words": 47,
+      "links": 0,
+      "buttons": 0,
+      "images": 4,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 2,
+      "tag": "section",
+      "top": 1309,
+      "height": 897,
+      "background": "rgb(255, 251, 240)",
+      "headings": [
+        "Easy Process. Better Technology. Happy Customers.",
+        "\"Everything about this company was first class from design to installation including the Tesla reserve battery pack.\"",
+        "\"From start to finish our process has been super smooth. Love the sleek new system and battery backup for when PG&E elects to turn our power off. \"",
+        "\"They did a nice job and it was clean. They put it together quickly and it was better than expected. It's all working well and it worked during an outage.\""
+      ],
+      "text": "Easy Process. Better Technology. Happy Customers. Ron, San Diego, CA \"Everything about this company was first class from design to installation including the Tesla reserve battery pack.\" Eugenia, Sacramento, CA \"From sta",
+      "words": 92,
+      "links": 0,
+      "buttons": 2,
+      "images": 0,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 3,
+      "tag": "section",
+      "top": 2206,
+      "height": 617,
+      "background": "rgb(255, 251, 240)",
+      "headings": [
+        "Sunrun Subscription Plan"
+      ],
+      "text": "PLANS & PRICING Sunrun Subscription Plan Enjoy an effortless and affordable solar experience with the Sunrun Subscription Plan Best-in-class solar panels and battery storage Industry-leading equipment guarantee Predictab",
+      "words": 35,
+      "links": 1,
+      "buttons": 1,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 4,
+      "tag": "section",
+      "top": 2823,
+      "height": 655,
+      "background": "rgb(255, 251, 240)",
+      "headings": [],
+      "text": "This form collects lead information for TCPA compliance. Take control of your energy today Upgrade your home with solar and battery storage, and get expert installation from America’s #1 provider. Enter your zip to start",
+      "words": 46,
+      "links": 3,
+      "buttons": 5,
+      "images": 4,
+      "videos": 0,
+      "forms": 14
+    },
+    {
+      "index": 5,
+      "tag": "section",
+      "top": 3478,
+      "height": 617,
+      "background": "rgb(255, 251, 240)",
+      "headings": [
+        "Electricity costs are rising"
+      ],
+      "text": "Electricity costs are rising See how your utility’s electricity prices have risen over the last five years. See my utility’s rate increases",
+      "words": 22,
+      "links": 1,
+      "buttons": 1,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 6,
+      "tag": "section",
+      "top": 4095,
+      "height": 812,
+      "background": "rgb(255, 251, 240)",
+      "headings": [
+        "The #1 home solar & storage company in America",
+        "Unrivaled home solar and battery experience",
+        "Smart technology",
+        "Payment solutions for every home",
+        "The Sunrun Guarantee"
+      ],
+      "text": "The #1 home solar & storage company in America Unrivaled home solar and battery experience With 1 million homes and counting, no one has more installation expertise. Smart technology An ecosystem of innovative products t",
+      "words": 73,
+      "links": 0,
+      "buttons": 0,
+      "images": 0,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 7,
+      "tag": "section",
+      "top": 4907,
+      "height": 620,
+      "background": "rgb(255, 251, 240)",
+      "headings": [
+        "Have a Sunrun system?"
+      ],
+      "text": "Have a Sunrun system? Take advantage of our new add-on battery storage option Use more of the energy you produce As little as $0 down Add-on battery currently available in CA, FL, MD, NV, NY (PSEGLI); TX (Oncor, Centerpo",
+      "words": 46,
+      "links": 1,
+      "buttons": 1,
+      "images": 1,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 8,
+      "tag": "section",
+      "top": 5694,
+      "height": 626,
+      "background": "rgb(255, 251, 240)",
+      "headings": [
+        "Monitor your system, anytime, anywhere"
+      ],
+      "text": "SUNRUN APP Monitor your system, anytime, anywhere Track your system's performance* Pay your bills with ease Live chat for support",
+      "words": 20,
+      "links": 2,
+      "buttons": 0,
+      "images": 2,
+      "videos": 1,
+      "forms": 0
+    },
+    {
+      "index": 9,
+      "tag": "section",
+      "top": 6407,
+      "height": 543,
+      "background": "rgb(255, 251, 240)",
+      "headings": [
+        "FAQs",
+        "How long do solar panels really last?",
+        "How long do solar panels really last?",
+        "What happens if I decide to move?",
+        "What happens if I decide to move?",
+        "How much can I expect to save when I go solar?"
+      ],
+      "text": "FAQs How long do solar panels really last? What happens if I decide to move? How much can I expect to save when I go solar? Does my state offer incentives to go solar? Have a different question? Browse all FAQs",
+      "words": 41,
+      "links": 3,
+      "buttons": 5,
+      "images": 0,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 10,
+      "tag": "section",
+      "top": 6950,
+      "height": 818,
+      "background": "rgb(255, 251, 240)",
+      "headings": [
+        "Power modern living with Sunrun"
+      ],
+      "text": "Power modern living with Sunrun PRODUCTS State-of-the-art solar and battery solutions PLANS & PRICING Go solar with confidence COMPANY Our story: Lighting the way with solar energy LEARN How much does it cost to install ",
+      "words": 40,
+      "links": 4,
+      "buttons": 2,
+      "images": 0,
+      "videos": 0,
+      "forms": 0
+    },
+    {
+      "index": 11,
+      "tag": "footer",
+      "top": 7767,
+      "height": 722,
+      "background": "rgb(7, 9, 17)",
+      "headings": [
+        "Solar by State"
+      ],
+      "text": "Products Plans & Pricing Learn Company Investors MEET SUNRUN Why Sunrun Our Guarantee Sunrun Impact Customer Stories Leadership Team Careers Partnerships Solar by State CUSTOMERS Account Login Refer a Friend Home Builder",
+      "words": 76,
+      "links": 50,
+      "buttons": 2,
+      "images": 0,
+      "videos": 0,
+      "forms": 0
+    }
+  ],
+  "typography": {
+    "h1": {
+      "family": "Roobert",
+      "size": "64px",
+      "weight": "500",
+      "lineHeight": "70.4px",
+      "letterSpacing": "-1.28px",
+      "color": "rgb(255, 255, 255)"
+    },
+    "h2": {
+      "family": "Roobert",
+      "size": "56px",
+      "weight": "500",
+      "lineHeight": "61.6px",
+      "letterSpacing": "-1.12px",
+      "color": "rgb(0, 0, 0)"
+    },
+    "h3": {
+      "family": "Roobert",
+      "size": "24px",
+      "weight": "500",
+      "lineHeight": "26.4px",
+      "letterSpacing": "-0.48px",
+      "color": "rgb(0, 0, 0)"
+    },
+    "body": {
+      "family": "Roobert",
+      "size": "16px",
+      "weight": "500",
+      "lineHeight": "24px",
+      "letterSpacing": "-0.32px",
+      "color": "rgb(31, 38, 71)"
+    },
+    "families": [
+      [
+        "Roobert",
+        234
+      ],
+      [
+        "-apple-system",
+        3
+      ]
+    ],
+    "backgrounds": [
+      [
+        "rgba(0, 0, 0, 0.5)",
+        12225
+      ],
+      [
+        "rgb(0, 0, 0)",
+        12074
+      ],
+      [
+        "rgb(255, 251, 240)",
+        11184
+      ],
+      [
+        "rgb(255, 252, 245)",
+        9250
+      ],
+      [
+        "rgb(7, 9, 17)",
+        5174
+      ],
+      [
+        "rgb(34, 38, 58)",
+        1485
+      ],
+      [
+        "rgb(12, 14, 27)",
+        943
+      ],
+      [
+        "rgba(0, 0, 0, 0.8)",
+        810
+      ]
+    ],
+    "textColours": [
+      [
+        "rgb(255, 255, 255)",
+        51
+      ],
+      [
+        "rgb(195, 219, 255)",
+        42
+      ],
+      [
+        "rgb(73, 81, 125)",
+        40
+      ],
+      [
+        "rgb(208, 204, 195)",
+        29
+      ],
+      [
+        "rgb(0, 0, 0)",
+        26
+      ],
+      [
+        "rgb(111, 109, 104)",
+        20
+      ],
+      [
+        "rgb(31, 38, 71)",
+        13
+      ],
+      [
+        "rgba(0, 0, 0, 0.87)",
+        13
+      ]
+    ]
+  },
+  "ctas": [
+    {
+      "text": "Call (833) 324-5886 for an instant quote",
+      "top": 4,
+      "width": 292,
+      "height": 48,
+      "background": "rgba(0, 0, 0, 0)",
+      "colour": "rgb(73, 81, 125)",
+      "radius": "0px",
+      "padding": "12px 8px",
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "shadow": false
+    },
+    {
+      "text": "Get a quote",
+      "top": 76,
+      "width": 115,
+      "height": 40,
+      "background": "rgb(31, 38, 71)",
+      "colour": "rgb(255, 255, 255)",
+      "radius": "800px",
+      "padding": "8px 16px",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "shadow": false
+    },
+    {
+      "text": "Learn more",
+      "top": 5400,
+      "width": 130,
+      "height": 62,
+      "background": "rgba(0, 0, 0, 0)",
+      "colour": "rgb(255, 255, 255)",
+      "radius": "800px",
+      "padding": "18px 24px",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "shadow": false
+    },
+    {
+      "text": "Learn",
+      "top": 8008,
+      "width": 260,
+      "height": 60,
+      "background": "rgba(0, 0, 0, 0)",
+      "colour": "rgb(195, 219, 255)",
+      "radius": "0px",
+      "padding": "16px 40px 16px 0px",
+      "fontSize": "24px",
+      "fontWeight": "500",
+      "shadow": false
+    }
+  ],
+  "signals": {
+    "phoneText": null,
+    "phoneLinks": 4,
+    "phoneTop": 0,
+    "keywords": [
+      "subscription",
+      "case",
+      "faq",
+      "installation",
+      "battery"
+    ],
+    "firstScreenInputs": 12,
+    "firstScreenButtons": 10,
+    "forms": 1,
+    "chatWidget": true,
+    "videoOnPage": 1
+  },
+  "mobile": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "pageHeight": 9128,
+    "burger": true,
+    "sectionsOver250": 12,
+    "h1Mobile": "Price. Quality. Confidence."
+  },
+  "status": "ok"
+}
