@@ -1,30 +1,50 @@
 [
   {
-    "id": "hero-video-16x9",
-    "endpoint": "kling-video/v3.0-turbo/image-to-video",
+    "id": "img-family",
+    "endpoint": "higgsfield-ai/soul/cinema",
     "action": "generate",
     "estimate": {
-      "type": "description",
-      "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
+      "type": "estimate",
+      "credits": "0.088",
+      "usd": "0.006",
+      "discount": null
     },
-    "estimatedUsd": 0.6294,
+    "estimatedUsd": 0.006,
     "httpStatus": 200,
-    "requestId": "01a240f9-79ae-7c3c-8e0a-1e5a2511902e",
+    "requestId": "01a24109-ffb8-7c57-bef1-609e0ee54b1b",
     "finalStatus": "completed",
-    "file": "research/hf-out/hero-video-16x9.mp4"
+    "file": "research/hf-out/img-family.png"
   },
   {
-    "id": "hero-video-9x16",
-    "endpoint": "kling-video/v3.0-turbo/image-to-video",
+    "id": "img-panels",
+    "endpoint": "higgsfield-ai/soul/cinema",
     "action": "generate",
     "estimate": {
-      "type": "description",
-      "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
+      "type": "estimate",
+      "credits": "0.088",
+      "usd": "0.006",
+      "discount": null
     },
-    "estimatedUsd": 0.6294,
+    "estimatedUsd": 0.006,
     "httpStatus": 200,
-    "requestId": "01a240fc-a411-76ae-a985-fc124ebe5e8d",
+    "requestId": "01a2410a-57fa-7fde-b06f-ddfdeff3eab0",
     "finalStatus": "completed",
-    "file": "research/hf-out/hero-video-9x16.mp4"
+    "file": "research/hf-out/img-panels.png"
+  },
+  {
+    "id": "img-inverter",
+    "endpoint": "higgsfield-ai/soul/cinema",
+    "action": "generate",
+    "estimate": {
+      "type": "estimate",
+      "credits": "0.088",
+      "usd": "0.006",
+      "discount": null
+    },
+    "estimatedUsd": 0.006,
+    "httpStatus": 200,
+    "requestId": "01a2410a-aeb9-7d0c-88a1-3e91bf02e3b1",
+    "finalStatus": "completed",
+    "file": "research/hf-out/img-inverter.png"
   }
 ]
