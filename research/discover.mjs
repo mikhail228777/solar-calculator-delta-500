@@ -26,22 +26,39 @@ async function open(url) {
 }
 
 // 1. Profile links from the directory, page by page, until a page adds nothing new.
+// Logs what each address returns, so a blocked or empty page is visible in the run log.
+const LIST_URLS = [DIRECTORY, 'https://enfsolar.com/directory/installer/Russia', 'https://www.enfsolar.com/directory/installer/russia'];
 const profiles = new Set();
-for (let pageNo = 1; pageNo <= 8 && profiles.size < MAX_PROFILES; pageNo += 1) {
-  const before = profiles.size;
-  await open(pageNo === 1 ? DIRECTORY : `${DIRECTORY}?page=${pageNo}`);
-  const hrefs = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => a.href));
-  for (const href of hrefs) {
-    const match = href.match(/^https:\/\/www\.enfsolar\.com\/([a-z0-9-]+)\/?$/i);
-    if (match && !STATIC_PATHS.test(match[1])) profiles.add(`https://www.enfsolar.com/${match[1]}`);
+for (const listUrl of LIST_URLS) {
+  const response = await page.goto(listUrl, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(error => {
+    console.log(`${listUrl}: ${error.message.slice(0, 160)}`);
+    return null;
+  });
+  await wait(5000);
+  const info = await page.evaluate(() => ({
+    title: document.title,
+    anchors: document.querySelectorAll('a[href]').length,
+    text: (document.body?.innerText || '').replace(/\s+/g, ' ').slice(0, 160)
+  })).catch(() => ({ title: '', anchors: 0, text: '' }));
+  console.log(`${listUrl}: status ${response?.status() ?? 'none'}, title "${info.title}", links ${info.anchors}, text "${info.text}"`);
+  if (info.anchors > 20) {
+    for (let pageNo = 1; pageNo <= 8 && profiles.size < MAX_PROFILES; pageNo += 1) {
+      const before = profiles.size;
+      if (pageNo > 1) {
+        await open(`${listUrl}?page=${pageNo}`);
+      }
+      const hrefs = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => a.href));
+      for (const href of hrefs) {
+        const match = href.match(/^https:\/\/www\.enfsolar\.com\/([a-z0-9-]+)\/?$/i);
+        if (match && !STATIC_PATHS.test(match[1])) profiles.add(`https://www.enfsolar.com/${match[1]}`);
+      }
+      console.log(`directory page ${pageNo}: ${profiles.size - before} new, ${profiles.size} total`);
+      if (profiles.size === before) break;
+    }
+    break;
   }
-  console.log(`directory page ${pageNo}: ${profiles.size - before} new, ${profiles.size} total`);
-  if (profiles.size === before) break;
 }
-if (profiles.size === 0) {
-  const sample = await page.evaluate(() => [...document.querySelectorAll('a[href]')].slice(0, 40).map(a => a.href));
-  console.log('no profile links found; sample hrefs:\n' + sample.join('\n'));
-}
+if (profiles.size === 0) console.log('no profile links found on any address');
 
 // 2. Each profile: the company name and its own website.
 const results = [];
