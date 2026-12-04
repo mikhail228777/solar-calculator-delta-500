@@ -1,0 +1,24 @@
+{
+  "id": "tesla-energy",
+  "url": "https://www.tesla.com/energy",
+  "group": "global",
+  "note": "Эталон: домашние батареи и солнце",
+  "outline": {
+    "title": "Access Denied",
+    "description": null,
+    "h1": [
+      "Access Denied"
+    ],
+    "h2": [],
+    "buttons": [],
+    "words": 15,
+    "images": 0,
+    "videos": 0,
+    "bodyFont": "\"Times New Roman\"",
+    "h1Font": "\"Times New Roman\"",
+    "bodyBackground": "rgba(0, 0, 0, 0)",
+    "ctaBackground": null
+  },
+  "finalUrl": "https://www.tesla.com/energy",
+  "status": "ok"
+}

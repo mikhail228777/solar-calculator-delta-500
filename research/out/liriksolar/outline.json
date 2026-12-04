@@ -1,0 +1,27 @@
+{
+  "id": "liriksolar",
+  "url": "https://liriksolar.com/ru/",
+  "group": "ru-installer",
+  "note": "Автономные станции, русская версия",
+  "outline": {
+    "title": "Перевірка безпеки",
+    "description": null,
+    "h1": [
+      "Перевірка безпеки"
+    ],
+    "h2": [],
+    "buttons": [
+      "adm.tools",
+      "Продовжити"
+    ],
+    "words": 25,
+    "images": 0,
+    "videos": 0,
+    "bodyFont": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif",
+    "h1Font": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif",
+    "bodyBackground": "rgba(0, 0, 0, 0)",
+    "ctaBackground": null
+  },
+  "finalUrl": "https://liriksolar.com/ru/",
+  "status": "ok"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "sunnova",
+  "url": "https://www.sunnova.com/",
+  "group": "global",
+  "note": "Домашние системы с батареями",
+  "outline": {
+    "title": "Sunnova Closure and Support Resources",
+    "description": null,
+    "h1": [
+      "Sunnova Closure and Support Resources"
+    ],
+    "h2": [
+      "A Stronger Future Under New Ownership",
+      "Who Is SunStrong Management?",
+      "What This Means for Sunnova Customers",
+      "Questions About the Transition?",
+      "Additional Resources"
+    ],
+    "buttons": [
+      "Read the official announcement from Business Wire",
+      "(888) 975-5436",
+      "sunnovasupport@goodleap.com",
+      "restructuring.ra.kroll.com/Sunnova"
+    ],
+    "words": 411,
+    "images": 0,
+    "videos": 0,
+    "bodyFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
+    "h1Font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
+    "bodyBackground": "rgba(0, 0, 0, 0)",
+    "ctaBackground": null
+  },
+  "finalUrl": "https://www.sunnova.com/",
+  "status": "ok"
+}
