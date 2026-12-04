@@ -1,113 +1,141 @@
 [
   {
-    "id": "img-object-1",
-    "endpoint": "higgsfield-ai/soul/cinema",
+    "id": "img-family",
+    "endpoint": "marketing-studio/image/flare",
     "action": "generate",
     "estimate": {
-      "type": "estimate",
-      "credits": "0.088",
-      "usd": "0.006",
-      "discount": null
+      "type": "description",
+      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
     },
-    "estimatedUsd": 0.006,
+    "estimatedUsd": null,
     "httpStatus": 200,
-    "requestId": "01a2410b-a2ef-7689-bd7a-644676547878",
+    "requestId": "01a24111-efb4-75b0-b75d-69cb421a5a5c",
+    "finalStatus": "completed",
+    "file": "research/hf-out/img-family.png"
+  },
+  {
+    "id": "img-panels",
+    "endpoint": "marketing-studio/image/flare",
+    "action": "generate",
+    "estimate": {
+      "type": "description",
+      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
+    },
+    "estimatedUsd": null,
+    "httpStatus": 200,
+    "requestId": "01a24113-04ec-70eb-a1e7-e22b11096a4e",
+    "finalStatus": "completed",
+    "file": "research/hf-out/img-panels.png"
+  },
+  {
+    "id": "img-inverter",
+    "endpoint": "marketing-studio/image/flare",
+    "action": "generate",
+    "estimate": {
+      "type": "description",
+      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
+    },
+    "estimatedUsd": null,
+    "httpStatus": 200,
+    "requestId": "01a24113-ef15-761d-82e9-f0317534c2ee",
+    "finalStatus": "completed",
+    "file": "research/hf-out/img-inverter.png"
+  },
+  {
+    "id": "img-object-1",
+    "endpoint": "marketing-studio/image/flare",
+    "action": "generate",
+    "estimate": {
+      "type": "description",
+      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
+    },
+    "estimatedUsd": null,
+    "httpStatus": 200,
+    "requestId": "01a24114-c4a1-7ff8-bf4d-78879083fc06",
     "finalStatus": "completed",
     "file": "research/hf-out/img-object-1.png"
   },
   {
     "id": "img-object-2",
-    "endpoint": "higgsfield-ai/soul/cinema",
+    "endpoint": "marketing-studio/image/flare",
     "action": "generate",
     "estimate": {
-      "type": "estimate",
-      "credits": "0.088",
-      "usd": "0.006",
-      "discount": null
+      "type": "description",
+      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
     },
-    "estimatedUsd": 0.006,
+    "estimatedUsd": null,
     "httpStatus": 200,
-    "requestId": "01a2410b-e6c8-7b10-9d4c-73bf37f7bc44",
+    "requestId": "01a24115-c6b1-7a24-b623-92da2026fe86",
     "finalStatus": "completed",
     "file": "research/hf-out/img-object-2.png"
   },
   {
     "id": "img-object-3",
-    "endpoint": "higgsfield-ai/soul/cinema",
+    "endpoint": "marketing-studio/image/flare",
     "action": "generate",
     "estimate": {
-      "type": "estimate",
-      "credits": "0.088",
-      "usd": "0.006",
-      "discount": null
+      "type": "description",
+      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
     },
-    "estimatedUsd": 0.006,
+    "estimatedUsd": null,
     "httpStatus": 200,
-    "requestId": "01a2410c-2a0c-78c8-ab8d-2ef4ed3227fc",
+    "requestId": "01a24116-b105-702b-8674-73d28de3edf1",
     "finalStatus": "completed",
     "file": "research/hf-out/img-object-3.png"
   },
   {
     "id": "img-review-1",
-    "endpoint": "higgsfield-ai/soul/cinema",
+    "endpoint": "marketing-studio/image/flare",
     "action": "generate",
     "estimate": {
-      "type": "estimate",
-      "credits": "0.088",
-      "usd": "0.006",
-      "discount": null
+      "type": "description",
+      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
     },
-    "estimatedUsd": 0.006,
+    "estimatedUsd": null,
     "httpStatus": 200,
-    "requestId": "01a2410c-6dc2-78cc-aa03-f7c4023be1dd",
+    "requestId": "01a24117-c730-7808-bdf8-194156bc9f92",
     "finalStatus": "completed",
     "file": "research/hf-out/img-review-1.png"
   },
   {
     "id": "img-review-2",
-    "endpoint": "higgsfield-ai/soul/cinema",
+    "endpoint": "marketing-studio/image/flare",
     "action": "generate",
     "estimate": {
-      "type": "estimate",
-      "credits": "0.088",
-      "usd": "0.006",
-      "discount": null
+      "type": "description",
+      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
     },
-    "estimatedUsd": 0.006,
+    "estimatedUsd": null,
     "httpStatus": 200,
-    "requestId": "01a2410c-b14e-7c66-acf1-f9166ca56fe6",
+    "requestId": "01a24118-884f-770e-853d-ce24e359123a",
     "finalStatus": "completed",
     "file": "research/hf-out/img-review-2.png"
   },
   {
     "id": "img-review-3",
-    "endpoint": "higgsfield-ai/soul/cinema",
+    "endpoint": "marketing-studio/image/flare",
     "action": "generate",
     "estimate": {
-      "type": "estimate",
-      "credits": "0.088",
-      "usd": "0.006",
-      "discount": null
+      "type": "description",
+      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
     },
-    "estimatedUsd": 0.006,
+    "estimatedUsd": null,
     "httpStatus": 200,
-    "requestId": "01a2410c-f442-7011-a1a1-0234d2e848f7",
+    "requestId": "01a24119-4814-7051-a658-300bfe0b522f",
     "finalStatus": "completed",
     "file": "research/hf-out/img-review-3.png"
   },
   {
     "id": "img-engineer",
-    "endpoint": "higgsfield-ai/soul/cinema",
+    "endpoint": "marketing-studio/image/flare",
     "action": "generate",
     "estimate": {
-      "type": "estimate",
-      "credits": "0.088",
-      "usd": "0.006",
-      "discount": null
+      "type": "description",
+      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
     },
-    "estimatedUsd": 0.006,
+    "estimatedUsd": null,
     "httpStatus": 200,
-    "requestId": "01a2410d-2344-7c12-a099-033cd4a83d5d",
+    "requestId": "01a2411a-1c4e-71f3-8a25-b76c3a28d5cf",
     "finalStatus": "completed",
     "file": "research/hf-out/img-engineer.png"
   }

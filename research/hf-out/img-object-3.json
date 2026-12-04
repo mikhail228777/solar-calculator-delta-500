@@ -1,12 +1,12 @@
 {
   "status": "completed",
-  "request_id": "01a2410c-2a0c-78c8-ab8d-2ef4ed3227fc",
-  "status_url": "https://api.higgsfield.ai/requests/01a2410c-2a0c-78c8-ab8d-2ef4ed3227fc/status",
-  "cancel_url": "https://api.higgsfield.ai/requests/01a2410c-2a0c-78c8-ab8d-2ef4ed3227fc/cancel",
-  "expires_at": "2026-12-11T12:34:16.557664+00:00",
+  "request_id": "01a24116-b105-702b-8674-73d28de3edf1",
+  "status_url": "https://api.higgsfield.ai/requests/01a24116-b105-702b-8674-73d28de3edf1/status",
+  "cancel_url": "https://api.higgsfield.ai/requests/01a24116-b105-702b-8674-73d28de3edf1/cancel",
+  "expires_at": "2026-12-11T12:46:39.375144+00:00",
   "images": [
     {
-      "url": "https://d3u0tzju9qaucj.cloudfront.net/e9718f0c-2e04-4beb-895c-505c685a1bcb/01a2410c-2a0c-78c8-ab8d-2ef4ed3227fc/e8366243-5981-4c32-8bea-850d8edc903f.png"
+      "url": "https://d3u0tzju9qaucj.cloudfront.net/e9718f0c-2e04-4beb-895c-505c685a1bcb/01a24116-b105-702b-8674-73d28de3edf1/33ce52f2-c442-4a27-bd8c-d5d69d341b8f.png"
     }
   ]
 }
