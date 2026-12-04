@@ -2,14 +2,75 @@
   "action": "generate",
   "maxUsd": 3,
   "jobs": [
-    { "id": "img-family", "endpoint": "higgsfield-ai/soul/cinema",
-      "body": { "aspect_ratio": "3:4", "resolution": "1080p", "batch_size": 1,
-        "prompt": "Warm golden hour photograph of a family of three (father, mother, young daughter) relaxing on the lawn in front of their modern two-story private house in a suburb of southern Russia, light beige brick walls, dark graphite metal hip roof fully covered with neat rows of black solar panels, fruit trees, hydrangeas, a wooden terrace. Natural candid moment, the girl runs on the grass, parents smile. Realistic documentary photography, 35mm lens, soft natural colors, no text, no logos." } },
-    { "id": "img-panels", "endpoint": "higgsfield-ai/soul/cinema",
-      "body": { "aspect_ratio": "4:3", "resolution": "1080p", "batch_size": 1,
-        "prompt": "Close-up photograph of black monocrystalline solar panels with thin silver frames mounted on a dark graphite metal roof, low golden hour sun reflecting softly on the glass, a fruit tree and blue evening sky in the soft background. Realistic architectural photography, shallow depth of field, crisp detail, no text, no logos." } },
-    { "id": "img-inverter", "endpoint": "higgsfield-ai/soul/cinema",
-      "body": { "aspect_ratio": "4:3", "resolution": "1080p", "batch_size": 1,
-        "prompt": "Photograph of a neat home energy setup in a clean private garage: a white hybrid solar inverter mounted on a light wall with tidy cable trays, below it two white wall-mounted lithium battery modules, warm daylight from a window, bicycle and shelves softly out of focus. Realistic interior photography, calm natural colors, no visible brand names, no text, no logos." } }
+    {
+      "id": "img-object-1",
+      "endpoint": "higgsfield-ai/soul/cinema",
+      "body": {
+        "aspect_ratio": "4:3",
+        "resolution": "1080p",
+        "batch_size": 1,
+        "prompt": "Photograph from the street of a one-story light brick house with a dark brown metal gable roof, black solar panels on the south slope, small garden with a grape arbor. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "img-object-2",
+      "endpoint": "higgsfield-ai/soul/cinema",
+      "body": {
+        "aspect_ratio": "4:3",
+        "resolution": "1080p",
+        "batch_size": 1,
+        "prompt": "Photograph from the street of a two-story house with white plaster walls and a dark grey metal hip roof with triangular and trapezoid slopes covered with black solar panels, neat lawn and a fence. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "img-object-3",
+      "endpoint": "higgsfield-ai/soul/cinema",
+      "body": {
+        "aspect_ratio": "4:3",
+        "resolution": "1080p",
+        "batch_size": 1,
+        "prompt": "Photograph from the street of a small rural farm building and a family house nearby, black solar panels on the long metal roof of the barn, fields in the background. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "img-review-1",
+      "endpoint": "higgsfield-ai/soul/cinema",
+      "body": {
+        "aspect_ratio": "9:16",
+        "resolution": "1080p",
+        "batch_size": 1,
+        "prompt": "Vertical video-interview style frame: a middle-aged man in a casual shirt standing in his yard, his house with solar panels on the roof behind him, he talks to the camera and smiles. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "img-review-2",
+      "endpoint": "higgsfield-ai/soul/cinema",
+      "body": {
+        "aspect_ratio": "9:16",
+        "resolution": "1080p",
+        "batch_size": 1,
+        "prompt": "Vertical video-interview style frame: a woman about 40 years old on the porch of her brick house with solar panels on the roof, warm friendly expression, talking to the camera. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "img-review-3",
+      "endpoint": "higgsfield-ai/soul/cinema",
+      "body": {
+        "aspect_ratio": "9:16",
+        "resolution": "1080p",
+        "batch_size": 1,
+        "prompt": "Vertical video-interview style frame: an older couple sitting on a bench in their garden, their house with solar panels on the roof in the background, both smiling at the camera. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "img-engineer",
+      "endpoint": "higgsfield-ai/soul/cinema",
+      "body": {
+        "aspect_ratio": "3:4",
+        "resolution": "1080p",
+        "batch_size": 1,
+        "prompt": "Portrait of a friendly solar installation engineer, man about 35, dark green work jacket, holding a tablet, standing in front of a house with solar panels on the roof, looking at the camera with a calm confident smile. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+      }
+    }
   ]
 }
