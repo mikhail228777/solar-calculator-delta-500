@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;600&display=swap">
   <link rel="preload" as="image" href="./media/hero-16x9.webp" media="(min-width: 768px)">
   <link rel="preload" as="image" href="./media/hero-9x16.webp" media="(max-width: 767px)">
-  <link rel="stylesheet" href="./landing.css?v=3">
-  <script src="./landing.js?v=3" type="module"></script>
+  <link rel="stylesheet" href="./landing.css?v=4">
+  <script src="./landing.js?v=4" type="module"></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -46,6 +46,7 @@
 
   <!-- 1. Шапка -->
   <header class="header" id="header">
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="wrap header-inner">
       <a class="logo" href="./"><span class="logo-mark"><svg aria-hidden="true"><use href="#i-sun"/></svg></span>Зелёный тариф</a>
       <nav class="nav" aria-label="Разделы">
@@ -217,6 +218,84 @@
             <li><svg class="icon" aria-hidden="true"><use href="#i-battery"/></svg><div><h3>Свет при отключениях</h3><p>С аккумуляторами холодильник, котёл и свет работают, когда у соседей темно.</p></div></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><div><h3>Излишки продаются в сеть</h3><p>Частный дом может выдавать в сеть до 50 кВт, бизнес — до 150 кВт.</p></div></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg><div><h3>Тариф растёт, солнце бесплатное</h3><p>Чем дороже электричество, тем быстрее окупается станция.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5b. Как станция работает днём и ночью -->
+    <section class="energy" id="energy" aria-labelledby="h-energy">
+      <div class="wrap">
+        <div class="energy-head">
+          <h2 id="h-energy">Как станция работает днём и&nbsp;ночью</h2>
+          <div class="energy-modes" role="tablist" aria-label="Время суток">
+            <button type="button" role="tab" aria-selected="true" data-mode="day">День</button>
+            <button type="button" role="tab" aria-selected="false" data-mode="evening">Вечер</button>
+            <button type="button" role="tab" aria-selected="false" data-mode="night">Ночь</button>
+          </div>
+        </div>
+        <div class="energy-stage" data-mode="day">
+          <svg class="scene" viewBox="0 0 800 440" role="img" aria-label="Схема: солнце, панели на крыше, инвертор, аккумулятор, дом и электросеть">
+            <defs>
+              <linearGradient id="sky-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FB3E6"/><stop offset="1" stop-color="#D7ECF7"/></linearGradient>
+              <linearGradient id="sky-evening" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E3A6D"/><stop offset=".6" stop-color="#C7697A"/><stop offset="1" stop-color="#F4A85E"/></linearGradient>
+              <linearGradient id="sky-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06131F"/><stop offset="1" stop-color="#163049"/></linearGradient>
+              <clipPath id="panel-clip"><polygon points="262,224 312,165 408,165 458,224"/></clipPath>
+              <radialGradient id="sun-glow"><stop offset="0" stop-color="#FFE38A" stop-opacity=".9"/><stop offset="1" stop-color="#FFE38A" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect class="sky sky-day" width="800" height="440" fill="url(#sky-day)"/>
+            <rect class="sky sky-evening" width="800" height="440" fill="url(#sky-evening)"/>
+            <rect class="sky sky-night" width="800" height="440" fill="url(#sky-night)"/>
+            <g class="stars" fill="#fff">
+              <circle cx="60" cy="40" r="1.6"/><circle cx="210" cy="70" r="1.2"/><circle cx="300" cy="35" r="1.8"/><circle cx="470" cy="60" r="1.3"/>
+              <circle cx="560" cy="30" r="1.6"/><circle cx="660" cy="80" r="1.2"/><circle cx="760" cy="45" r="1.7"/><circle cx="400" cy="100" r="1"/>
+            </g>
+            <g class="sun">
+              <circle cx="110" cy="95" r="70" fill="url(#sun-glow)"/>
+              <g class="rays" stroke="#FFD23F" stroke-width="5" stroke-linecap="round">
+                <path d="M110 40v-14M110 164v-14M55 95H41M179 95h-14M71 56l-10-10M159 144l-10-10M71 134l-10 10M159 46l-10 10"/>
+              </g>
+              <circle cx="110" cy="95" r="30" fill="#FFD23F"/>
+            </g>
+            <g class="moon">
+              <circle cx="110" cy="95" r="26" fill="#F3EFD8"/>
+              <circle cx="122" cy="86" r="23" fill="#0B1D2E"/>
+            </g>
+            <rect class="ground" y="358" width="800" height="82" fill="#3E7A3A"/>
+            <rect y="358" width="800" height="6" fill="#4F9148"/>
+            <!-- grid pole -->
+            <g class="pole" stroke="#5A4A3A" stroke-width="6" stroke-linecap="round">
+              <path d="M730 360V170M702 186h56M712 204h36"/>
+            </g>
+            <!-- house -->
+            <rect x="250" y="226" width="220" height="134" fill="#EFE2C6"/>
+            <polygon points="230,236 300,150 420,150 490,236" fill="#3B403C"/>
+            <polygon class="panels" points="262,224 312,165 408,165 458,224" fill="#1B2B46"/>
+            <g stroke="#5D7AA6" stroke-width="1.5" clip-path="url(#panel-clip)">
+              <path d="M262 194.5h196M287 224l37-59M311 224l31-59M336 224l24-59M360 224l18-59M384 224l12-59M409 224l6-59M433 224l0-59"/>
+            </g>
+            <rect class="glint" x="200" y="150" width="40" height="90" fill="#fff" opacity=".35" clip-path="url(#panel-clip)" transform="skewX(-20)"/>
+            <rect class="window" x="275" y="262" width="52" height="42" rx="3"/>
+            <rect class="window" x="393" y="262" width="52" height="42" rx="3"/>
+            <rect x="344" y="292" width="32" height="68" rx="2" fill="#6B4F36"/>
+            <!-- utility shed with inverter and battery -->
+            <rect x="515" y="282" width="130" height="78" fill="#D8CDB4"/>
+            <rect x="508" y="274" width="144" height="10" fill="#3B403C"/>
+            <rect x="532" y="296" width="36" height="46" rx="4" fill="#F7F7F2" stroke="#9AA79E" stroke-width="2"/>
+            <circle class="led" cx="550" cy="306" r="3.5"/>
+            <rect x="584" y="300" width="44" height="54" rx="4" fill="#F7F7F2" stroke="#9AA79E" stroke-width="2"/>
+            <rect class="bat-level" x="590" y="306" width="32" height="42" rx="2"/>
+            <!-- energy flows -->
+            <path class="flow f-sun" d="M150 120 L 300 188"/>
+            <path class="flow f-pv" d="M452 222 C 495 232, 528 252, 548 294"/>
+            <path class="flow f-house" d="M532 322 L 472 322"/>
+            <path class="flow f-bat" d="M568 318 L 584 324"/>
+            <path class="flow f-grid" d="M562 296 C 610 240, 670 200, 728 186"/>
+          </svg>
+          <ul class="energy-legend" aria-live="polite">
+            <li data-for="day"><b>День.</b> Панели питают дом. Излишки заряжают аккумулятор и уходят в сеть по договору.</li>
+            <li data-for="evening"><b>Вечер.</b> Солнце садится. Дом берёт энергию из аккумулятора, недостающее — из сети.</li>
+            <li data-for="night"><b>Ночь.</b> Дом питается от сети, а аккумулятор держит резерв на случай отключения.</li>
           </ul>
         </div>
       </div>

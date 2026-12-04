@@ -118,7 +118,12 @@ function renderBills() {
 
 function showStep(number) {
   current = number;
-  steps.forEach(step => { step.hidden = Number(step.dataset.step) !== number; });
+  steps.forEach(step => {
+    const active = Number(step.dataset.step) === number;
+    step.hidden = !active;
+    step.classList.remove('enter');
+    if (active && !reducedMotion) { void step.offsetWidth; step.classList.add('enter'); }
+  });
   progress.forEach((bar, index) => bar.classList.toggle('done', index < number));
   label.textContent = `Шаг ${number} из ${steps.length}`;
   back.hidden = number === 1;
@@ -176,4 +181,111 @@ if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; update(); }).observe(hero);
   new IntersectionObserver(([entry]) => { finalVisible = entry.isIntersecting; update(); }).observe(final);
 
+}
+
+// ===== Motion layer =====
+const motion = !reducedMotion;
+if (motion) document.documentElement.classList.add('motion');
+
+// Hero headline: each word rises from its own line mask.
+const title = document.querySelector('.hero h1');
+if (title && motion) {
+  const words = title.textContent.split(' ');
+  title.setAttribute('aria-label', title.textContent);
+  title.innerHTML = words.map((word, i) => `<span class="w" aria-hidden="true"><span class="w-in" style="--i:${i}">${word}</span></span>`).join(' ');
+}
+
+// Numbers that count up: the hero example and the price per kW.
+const format = value => Math.round(value).toLocaleString('ru-RU').replace(/\u202f|\s/g, '\u00a0');
+function countUp(node, target, prefix = '', suffix = '', duration = 1200) {
+  if (!motion) return;
+  const start = performance.now();
+  const tick = now => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    node.nodeValue = `${prefix}${format(target * eased)}${suffix}`;
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const exampleBig = document.querySelector('.example-big');
+if (exampleBig && motion) {
+  const node = exampleBig.firstChild;
+  node.nodeValue = '≈ 0 ₽';
+  setTimeout(() => countUp(node, 2880, '≈ ', ' ₽', 1400), 1300);
+}
+
+// Scroll: progress bar and a slow parallax on the hero media.
+const progressBar = document.querySelector('.scroll-progress');
+const heroMedia = document.querySelector('.hero-media');
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progressBar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+  if (motion && scrollY < innerHeight * 1.2) heroMedia.style.setProperty('--shift', `${(scrollY * 0.28).toFixed(1)}px`);
+  revealCheck();
+}
+window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+window.addEventListener('resize', () => requestAnimationFrame(onScroll));
+
+// Reveal: elements appear once as they enter the screen; anything already above the fold or scrolled past shows at once.
+const revealGroups = ['.section-head', 'main h2', '.numbers-list li', '.ticks li', '.quiz', '.gain-list li', '.energy-stage',
+  '.object', '.review', '.offer', '.included', '.credit', '.steps li', '.specs > div', '.kit', '.trust-list li', '.faq-list details', '.lead-form'];
+const pending = new Set();
+if (motion) {
+  revealGroups.forEach(selector => {
+    document.querySelectorAll(selector).forEach(element => {
+      if (element.closest('.hero') || element.classList.contains('rv')) return;
+      const siblings = [...element.parentElement.children].filter(child => child.matches(selector));
+      element.style.setProperty('--d', `${Math.min(siblings.indexOf(element), 6) * 90}ms`);
+      element.classList.add('rv');
+      pending.add(element);
+    });
+  });
+}
+const priceNodes = [...document.querySelectorAll('.offer-price')].map(price => ({ price, node: price.firstChild, value: Number(price.firstChild.nodeValue.replace(/\D/g, '')) }));
+if (motion) priceNodes.forEach(item => { item.node.nodeValue = '0 ₽'; });
+function revealCheck() {
+  if (!pending.size) return;
+  const limit = innerHeight * 0.92;
+  for (const element of pending) {
+    if (element.getBoundingClientRect().top < limit) {
+      element.classList.add('in');
+      pending.delete(element);
+      const price = priceNodes.find(item => element.contains(item.price));
+      if (price) countUp(price.node, price.value, '', ' ₽', 1100);
+    }
+  }
+}
+onScroll();
+window.addEventListener('load', onScroll);
+
+// Dark sections: a soft light follows the pointer.
+document.querySelectorAll('.reviews, .final').forEach(section => {
+  section.addEventListener('pointermove', event => {
+    const box = section.getBoundingClientRect();
+    section.style.setProperty('--mx', `${event.clientX - box.left}px`);
+    section.style.setProperty('--my', `${event.clientY - box.top}px`);
+  });
+});
+
+// Energy scene: day, evening and night; it cycles by itself while on screen until someone picks a mode.
+const stage = document.querySelector('.energy-stage');
+const modeButtons = [...document.querySelectorAll('[data-mode]')].filter(button => button.tagName === 'BUTTON');
+const modes = ['day', 'evening', 'night'];
+let modeTimer = null;
+const setMode = mode => {
+  stage.dataset.mode = mode;
+  modeButtons.forEach(button => button.setAttribute('aria-selected', String(button.dataset.mode === mode)));
+};
+modeButtons.forEach(button => button.addEventListener('click', () => { clearInterval(modeTimer); modeTimer = 'stopped'; setMode(button.dataset.mode); }));
+if (stage && motion && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    if (modeTimer === 'stopped') return;
+    clearInterval(modeTimer);
+    modeTimer = entry.isIntersecting
+      ? setInterval(() => setMode(modes[(modes.indexOf(stage.dataset.mode) + 1) % modes.length]), 4200)
+      : null;
+  }, { threshold: 0.4 }).observe(stage);
 }
