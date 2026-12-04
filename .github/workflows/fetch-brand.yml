@@ -1,0 +1,39 @@
+name: Fetch brand assets
+
+# Downloads the official MAX messenger icons from max.ru so the site can link to MAX with its real logo.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ccr-db917492-zv4er7]
+    paths:
+      - '.github/workflows/fetch-brand.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download MAX icons
+        run: |
+          mkdir -p research/brand/max && cd research/brand/max
+          curl -sSL --max-time 30 -A "Mozilla/5.0" -o page.html https://max.ru/ -w "page %{http_code}\n"
+          grep -oiE '<link[^>]+(icon|apple-touch|mask)[^>]*>' page.html | tee links.txt || true
+          grep -oiE '(href|src)="[^"]+\.(svg|png|ico|webp)[^"]*"' page.html | sed -E 's/^(href|src)="//; s/"$//' | sort -u | head -40 > assets.txt || true
+          for url in /favicon.svg /favicon.ico /apple-touch-icon.png; do echo "$url"; done >> assets.txt
+          i=0; while read -r url; do
+            case "$url" in http*) full="$url";; //*) full="https:$url";; /*) full="https://max.ru$url";; *) full="https://max.ru/$url";; esac
+            i=$((i+1)); name=$(printf "%02d-%s" "$i" "$(basename "${full%%\?*}")")
+            curl -sSL --max-time 20 -A "Mozilla/5.0" -o "$name" "$full" -w "$name %{http_code} %{size_download} $full\n" || true
+          done < assets.txt
+          find . -size 0 -delete
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f research/brand
+          git commit -m "Store MAX brand assets [skip ci]" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"
