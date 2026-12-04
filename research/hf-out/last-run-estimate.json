@@ -1,0 +1,38 @@
+[
+  {
+    "id": "hero-16x9",
+    "endpoint": "higgsfield-ai/soul/cinema",
+    "action": "estimate",
+    "httpStatus": 401,
+    "result": {
+      "detail": "Invalid credentials"
+    }
+  },
+  {
+    "id": "video-turbo-720",
+    "endpoint": "kling-video/v3.0-turbo/image-to-video",
+    "action": "estimate",
+    "httpStatus": 401,
+    "result": {
+      "detail": "Invalid credentials"
+    }
+  },
+  {
+    "id": "video-turbo-1080",
+    "endpoint": "kling-video/v3.0-turbo/image-to-video",
+    "action": "estimate",
+    "httpStatus": 401,
+    "result": {
+      "detail": "Invalid credentials"
+    }
+  },
+  {
+    "id": "video-o3-flf",
+    "endpoint": "kling-video/o3/first-last-frame",
+    "action": "estimate",
+    "httpStatus": 401,
+    "result": {
+      "detail": "Invalid credentials"
+    }
+  }
+]
