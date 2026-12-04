@@ -3,73 +3,113 @@
   "maxUsd": 3,
   "jobs": [
     {
-      "id": "img-object-1",
-      "endpoint": "higgsfield-ai/soul/cinema",
+      "id": "img-family",
+      "endpoint": "marketing-studio/image/flare",
       "body": {
+        "prompt": "A family of three (father, mother, a girl about six) relaxing on the lawn in front of their modern two-story private house with light beige brick walls and a dark graphite metal hip roof fully covered with neat rows of black solar panels; fruit trees, hydrangeas, a wooden terrace. Candid moment: the girl runs on the grass, the parents smile. Photorealistic documentary photograph, shot on a full-frame camera, natural golden hour light, true-to-life colors, fine detail, southern Russia (Rostov region) suburb. No text, no logos, no watermarks, no brand names.",
+        "aspect_ratio": "3:4",
+        "resolution": "2k",
+        "quality": "max",
+        "enhance_prompt": false
+      }
+    },
+    {
+      "id": "img-panels",
+      "endpoint": "marketing-studio/image/flare",
+      "body": {
+        "prompt": "Close-up of black monocrystalline solar panels with thin silver frames mounted in neat rows on a dark graphite standing-seam metal roof, low sun reflecting softly on the glass, a fruit tree and evening sky softly blurred behind. Photorealistic documentary photograph, shot on a full-frame camera, natural golden hour light, true-to-life colors, fine detail, southern Russia (Rostov region) suburb. No text, no logos, no watermarks, no brand names.",
         "aspect_ratio": "4:3",
-        "resolution": "1080p",
-        "batch_size": 1,
-        "prompt": "Photograph from the street of a one-story light brick house with a dark brown metal gable roof, black solar panels on the south slope, small garden with a grape arbor. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+        "resolution": "2k",
+        "quality": "max",
+        "enhance_prompt": false
+      }
+    },
+    {
+      "id": "img-inverter",
+      "endpoint": "marketing-studio/image/flare",
+      "body": {
+        "prompt": "A neat home energy setup in a clean private garage: a white hybrid solar inverter on a light wall with tidy cable trays, two white wall-mounted lithium battery modules below it, warm daylight from a window, a bicycle and shelves softly out of focus. Photorealistic documentary photograph, shot on a full-frame camera, natural golden hour light, true-to-life colors, fine detail, southern Russia (Rostov region) suburb. No text, no logos, no watermarks, no brand names.",
+        "aspect_ratio": "4:3",
+        "resolution": "2k",
+        "quality": "max",
+        "enhance_prompt": false
+      }
+    },
+    {
+      "id": "img-object-1",
+      "endpoint": "marketing-studio/image/flare",
+      "body": {
+        "prompt": "View from the street of a one-story light brick house with a dark brown metal gable roof, black solar panels covering the south slope, a small garden with a grape arbor and a low fence. Photorealistic documentary photograph, shot on a full-frame camera, natural golden hour light, true-to-life colors, fine detail, southern Russia (Rostov region) suburb. No text, no logos, no watermarks, no brand names.",
+        "aspect_ratio": "4:3",
+        "resolution": "2k",
+        "quality": "max",
+        "enhance_prompt": false
       }
     },
     {
       "id": "img-object-2",
-      "endpoint": "higgsfield-ai/soul/cinema",
+      "endpoint": "marketing-studio/image/flare",
       "body": {
+        "prompt": "View from the yard of a two-story house with white plaster walls and a dark grey metal hip roof; its triangular and trapezoid slopes are covered with black solar panels; neat lawn and a modern fence. Photorealistic documentary photograph, shot on a full-frame camera, natural golden hour light, true-to-life colors, fine detail, southern Russia (Rostov region) suburb. No text, no logos, no watermarks, no brand names.",
         "aspect_ratio": "4:3",
-        "resolution": "1080p",
-        "batch_size": 1,
-        "prompt": "Photograph from the street of a two-story house with white plaster walls and a dark grey metal hip roof with triangular and trapezoid slopes covered with black solar panels, neat lawn and a fence. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+        "resolution": "2k",
+        "quality": "max",
+        "enhance_prompt": false
       }
     },
     {
       "id": "img-object-3",
-      "endpoint": "higgsfield-ai/soul/cinema",
+      "endpoint": "marketing-studio/image/flare",
       "body": {
+        "prompt": "A rural farm: a long metal-roofed barn with rows of black solar panels on the roof, a family house nearby, green fields and poplars in the background. Photorealistic documentary photograph, shot on a full-frame camera, natural golden hour light, true-to-life colors, fine detail, southern Russia (Rostov region) suburb. No text, no logos, no watermarks, no brand names.",
         "aspect_ratio": "4:3",
-        "resolution": "1080p",
-        "batch_size": 1,
-        "prompt": "Photograph from the street of a small rural farm building and a family house nearby, black solar panels on the long metal roof of the barn, fields in the background. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+        "resolution": "2k",
+        "quality": "max",
+        "enhance_prompt": false
       }
     },
     {
       "id": "img-review-1",
-      "endpoint": "higgsfield-ai/soul/cinema",
+      "endpoint": "marketing-studio/image/flare",
       "body": {
+        "prompt": "Vertical interview frame: a man about 50 in a casual shirt stands in his yard and talks to the camera with a warm smile; his house with solar panels on the roof is behind him, softly out of focus. Photorealistic documentary photograph, shot on a full-frame camera, natural golden hour light, true-to-life colors, fine detail, southern Russia (Rostov region) suburb. No text, no logos, no watermarks, no brand names.",
         "aspect_ratio": "9:16",
-        "resolution": "1080p",
-        "batch_size": 1,
-        "prompt": "Vertical video-interview style frame: a middle-aged man in a casual shirt standing in his yard, his house with solar panels on the roof behind him, he talks to the camera and smiles. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+        "resolution": "2k",
+        "quality": "max",
+        "enhance_prompt": false
       }
     },
     {
       "id": "img-review-2",
-      "endpoint": "higgsfield-ai/soul/cinema",
+      "endpoint": "marketing-studio/image/flare",
       "body": {
+        "prompt": "Vertical interview frame: a woman about 40 stands on the porch of her brick house and talks to the camera with a friendly expression; solar panels on the roof visible above, softly out of focus. Photorealistic documentary photograph, shot on a full-frame camera, natural golden hour light, true-to-life colors, fine detail, southern Russia (Rostov region) suburb. No text, no logos, no watermarks, no brand names.",
         "aspect_ratio": "9:16",
-        "resolution": "1080p",
-        "batch_size": 1,
-        "prompt": "Vertical video-interview style frame: a woman about 40 years old on the porch of her brick house with solar panels on the roof, warm friendly expression, talking to the camera. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+        "resolution": "2k",
+        "quality": "max",
+        "enhance_prompt": false
       }
     },
     {
       "id": "img-review-3",
-      "endpoint": "higgsfield-ai/soul/cinema",
+      "endpoint": "marketing-studio/image/flare",
       "body": {
+        "prompt": "Vertical interview frame: an older married couple sits on a garden bench and smiles at the camera; their house with solar panels on the roof in the soft background. Photorealistic documentary photograph, shot on a full-frame camera, natural golden hour light, true-to-life colors, fine detail, southern Russia (Rostov region) suburb. No text, no logos, no watermarks, no brand names.",
         "aspect_ratio": "9:16",
-        "resolution": "1080p",
-        "batch_size": 1,
-        "prompt": "Vertical video-interview style frame: an older couple sitting on a bench in their garden, their house with solar panels on the roof in the background, both smiling at the camera. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+        "resolution": "2k",
+        "quality": "max",
+        "enhance_prompt": false
       }
     },
     {
       "id": "img-engineer",
-      "endpoint": "higgsfield-ai/soul/cinema",
+      "endpoint": "marketing-studio/image/flare",
       "body": {
+        "prompt": "Portrait of a friendly solar installation engineer, man about 35, dark green work jacket, holding a tablet, standing in front of a house with solar panels on the roof, looking at the camera with a calm confident smile. Photorealistic documentary photograph, shot on a full-frame camera, natural golden hour light, true-to-life colors, fine detail, southern Russia (Rostov region) suburb. No text, no logos, no watermarks, no brand names.",
         "aspect_ratio": "3:4",
-        "resolution": "1080p",
-        "batch_size": 1,
-        "prompt": "Portrait of a friendly solar installation engineer, man about 35, dark green work jacket, holding a tablet, standing in front of a house with solar panels on the roof, looking at the camera with a calm confident smile. Realistic documentary photography, golden hour, natural colors, southern Russia suburb, no text, no logos, no watermarks."
+        "resolution": "2k",
+        "quality": "max",
+        "enhance_prompt": false
       }
     }
   ]
