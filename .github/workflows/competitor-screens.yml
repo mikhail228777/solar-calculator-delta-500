@@ -22,8 +22,8 @@ jobs:
           node-version: 22
       - name: Install capture dependencies
         run: npm install --prefix research --no-save puppeteer-core@23.11.1
-      - name: Find Russian installers in the ENF Solar directory
-        run: node research/discover.mjs
+      - name: Find Russian solar companies on agency, media and portfolio pages
+        run: node research/discover-sources.mjs
       - name: Capture homepages of the found installers
         env:
           TARGETS: research/targets-ru2.json
@@ -35,7 +35,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f research/out-ru2 research/discovered.json research/targets-ru2.json
-          git commit -m "Store Russian installer captures [skip ci]" || exit 0
+          git commit -m "Store Russian company captures [skip ci]" || exit 0
           git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:
