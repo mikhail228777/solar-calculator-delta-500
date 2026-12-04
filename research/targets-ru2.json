@@ -1,8 +1,86 @@
 [
   {
-    "id": "hevel",
-    "url": "https://hevelsolar.com/",
-    "group": "ru-installer",
-    "note": "Хевел, станции под ключ"
+    "id": "max-ru",
+    "url": "https://max.ru/",
+    "group": "ru-company",
+    "note": "max.ru/workspace (найдено на: Сайт для услуг по установке солнечных электростанций — кейс Qberry)"
+  },
+  {
+    "id": "voltaen-com",
+    "url": "https://voltaen.com/",
+    "group": "ru-company",
+    "note": "https://voltaen.com/ (найдено на: Магазин солнечного оборудования: +145% визитов — кейс Uplab)"
+  },
+  {
+    "id": "adcisolutions-com",
+    "url": "https://www.adcisolutions.com/",
+    "group": "ru-company",
+    "note": "ADCI SOLUTIONS (найдено на: Редизайн сайта установщика солнечных панелей Green Street Solar)"
+  },
+  {
+    "id": "liveinternet-ru",
+    "url": "http://www.liveinternet.ru/",
+    "group": "ru-company",
+    "note": "liveinternet.ru (найдено на: Редизайн сайта установщика солнечных панелей Green Street Solar)"
+  },
+  {
+    "id": "redcollar-ru",
+    "url": "http://redcollar.ru/",
+    "group": "ru-company",
+    "note": "Дизайн – Red Collar (найдено на: Редизайн сайта установщика солнечных панелей Green Street Solar)"
+  },
+  {
+    "id": "integrate-ru",
+    "url": "http://www.integrate.ru/",
+    "group": "ru-company",
+    "note": "Создание сайта – Integrate (найдено на: Редизайн сайта установщика солнечных панелей Green Street Solar)"
+  },
+  {
+    "id": "myesl-ru",
+    "url": "https://myesl.ru/",
+    "group": "ru-company",
+    "note": "myesl.ru (найдено на: Дизайн сайта Solo-Energy: портфолио фрилансера Максим Башмаков, ID работы: 65066)"
+  },
+  {
+    "id": "sk-ru",
+    "url": "https://sk.ru/",
+    "group": "ru-company",
+    "note": "sk.ru (найдено на: Дизайн сайта Solo-Energy: портфолио фрилансера Максим Башмаков, ID работы: 65066)"
+  },
+  {
+    "id": "dizkon-ru",
+    "url": "http://www.dizkon.ru/",
+    "group": "ru-company",
+    "note": "dizkon.ru (найдено на: Дизайн сайта Solo-Energy: портфолио фрилансера Максим Башмаков, ID работы: 65066)"
+  },
+  {
+    "id": "lat22-ru",
+    "url": "https://lat22.ru/",
+    "group": "ru-company",
+    "note": "lat22.ru (найдено на: Домашняя СЭС под ключ: сколько вырабатывают панели и когда окупятся в 2025)"
+  },
+  {
+    "id": "e-solarpower-ru",
+    "url": "https://e-solarpower.ru/",
+    "group": "ru-company",
+    "note": "Солнечные электростанции для дома (найдено на: Домашняя СЭС под ключ: сколько вырабатывают панели и когда окупятся в 2025)"
+  },
+  {
+    "id": "print-alt-ru",
+    "url": "https://print-alt.ru/",
+    "group": "ru-company",
+    "note": "Типография \"Алт-принт\" (найдено на: Домашняя СЭС под ключ: сколько вырабатывают панели и когда окупятся в 2025)"
+  },
+  {
+    "id": "gazeta-kp22-ru",
+    "url": "https://gazeta.kp22.ru/",
+    "group": "ru-company",
+    "note": "Подать объявление в газеты (найдено на: Домашняя СЭС под ключ: сколько вырабатывают панели и когда окупятся в 2025)"
+  },
+  {
+    "id": "jgod-ru",
+    "url": "https://jgod.ru/",
+    "group": "ru-company",
+    "note": "Акция от \"Японский бох\": ролл \"Бонито маки\" в подарок при заказе от 2000 руб. на (найдено на: Домашняя СЭС под ключ: сколько вырабатывают панели и когда окупятся в 2025)"
   }
 ]

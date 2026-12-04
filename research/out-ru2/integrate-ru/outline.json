@@ -1,0 +1,7 @@
+{
+  "id": "integrate-ru",
+  "url": "http://www.integrate.ru/",
+  "group": "ru-company",
+  "note": "Создание сайта – Integrate (найдено на: Редизайн сайта установщика солнечных панелей Green Street Solar)",
+  "status": "failed: net::ERR_NAME_NOT_RESOLVED at http://www.integrate.ru/"
+}

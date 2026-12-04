@@ -1,1 +1,203 @@
-[]
+[
+  {
+    "seed": "https://workspace.ru/cases/pervosolar-ustanovka-solnechnyh-elektrostanciy/",
+    "title": "Сайт для услуг по установке солнечных электростанций — кейс Qberry",
+    "status": "ok, 13 links, 1 company-like",
+    "links": [
+      {
+        "origin": "https://max.ru",
+        "host": "max.ru",
+        "text": "max.ru/workspace"
+      }
+    ]
+  },
+  {
+    "seed": "https://workspace.ru/cases/set-propala-a-v-dome-svet-brendbuk-i-sayt-dlya-solnechnyh-stanciy-v-krymu-za-12-dney/",
+    "title": "Сайт солнечных станций в Крыму за 12 дней — кейс Digital Impuls",
+    "status": "ok, 13 links, 1 company-like",
+    "links": [
+      {
+        "origin": "https://max.ru",
+        "host": "max.ru",
+        "text": "max.ru/workspace"
+      }
+    ]
+  },
+  {
+    "seed": "https://workspace.ru/cases/kak-redizayn-i-interaktiv-podnyali-konversiyu-na-sayte-ustanovschika-solnechnyh-paneley/",
+    "title": "Сайт солнечных панелей: заказы ×2,5 — кейс ADCI Solutions",
+    "status": "ok, 13 links, 1 company-like",
+    "links": [
+      {
+        "origin": "https://max.ru",
+        "host": "max.ru",
+        "text": "max.ru/workspace"
+      }
+    ]
+  },
+  {
+    "seed": "https://workspace.ru/cases/internet-magazin-oborudovaniya-dlya-solnechnoy-energetiki-volta-energy/",
+    "title": "Магазин солнечного оборудования: +145% визитов — кейс Uplab",
+    "status": "ok, 14 links, 2 company-like",
+    "links": [
+      {
+        "origin": "https://voltaen.com",
+        "host": "voltaen.com",
+        "text": "https://voltaen.com/"
+      },
+      {
+        "origin": "https://max.ru",
+        "host": "max.ru",
+        "text": "max.ru/workspace"
+      }
+    ]
+  },
+  {
+    "seed": "https://ruward.ru/cases/4494/",
+    "title": "Редизайн сайта установщика солнечных панелей Green Street Solar",
+    "status": "ok, 10 links, 4 company-like",
+    "links": [
+      {
+        "origin": "https://www.adcisolutions.com",
+        "host": "adcisolutions.com",
+        "text": "ADCI SOLUTIONS"
+      },
+      {
+        "origin": "http://www.liveinternet.ru",
+        "host": "liveinternet.ru",
+        "text": ""
+      },
+      {
+        "origin": "http://redcollar.ru",
+        "host": "redcollar.ru",
+        "text": "Дизайн – Red Collar"
+      },
+      {
+        "origin": "http://www.integrate.ru",
+        "host": "integrate.ru",
+        "text": "Создание сайта – Integrate"
+      }
+    ]
+  },
+  {
+    "seed": "https://ruward.ru/cases/7912/",
+    "title": "Корпоративный сайт Unigreen Energy",
+    "status": "ok, 10 links, 3 company-like",
+    "links": [
+      {
+        "origin": "http://www.liveinternet.ru",
+        "host": "liveinternet.ru",
+        "text": ""
+      },
+      {
+        "origin": "http://redcollar.ru",
+        "host": "redcollar.ru",
+        "text": "Дизайн – Red Collar"
+      },
+      {
+        "origin": "http://www.integrate.ru",
+        "host": "integrate.ru",
+        "text": "Создание сайта – Integrate"
+      }
+    ]
+  },
+  {
+    "seed": "https://www.fl.ru/user/maxi_m/portfolio/6506647/",
+    "title": "Дизайн сайта Solo-Energy: портфолио фрилансера Максим Башмаков, ID работы: 6506647 на FL.ru",
+    "status": "ok, 16 links, 3 company-like",
+    "links": [
+      {
+        "origin": "https://myesl.ru",
+        "host": "myesl.ru",
+        "text": ""
+      },
+      {
+        "origin": "https://sk.ru",
+        "host": "sk.ru",
+        "text": ""
+      },
+      {
+        "origin": "http://www.dizkon.ru",
+        "host": "dizkon.ru",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "seed": "https://www.fl.ru/user/eszettwebsite/portfolio/7411858/",
+    "title": "Дизайн Landing Page для солнечных панелей от Tesla: портфолио фрилансера Денис Новиков, ID работы: 7411858 на FL.ru",
+    "status": "ok, 16 links, 3 company-like",
+    "links": [
+      {
+        "origin": "https://myesl.ru",
+        "host": "myesl.ru",
+        "text": ""
+      },
+      {
+        "origin": "https://sk.ru",
+        "host": "sk.ru",
+        "text": ""
+      },
+      {
+        "origin": "http://www.dizkon.ru",
+        "host": "dizkon.ru",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "seed": "https://www.kp.ru/expert/dom/luchshie-solnechnye-elektrostantsii-dlya-doma-i-dachi/",
+    "title": "10 лучших солнечных электростанций для дома и дачи 2026: рейтинг топ лучших недорогих солнечных электростанций для частного дома, дачи и кемпинга, мобильных и в",
+    "status": "ok, 74 links, 0 company-like",
+    "links": []
+  },
+  {
+    "seed": "https://altapress.ru/story/domashnyaya-ses-pod-klyuch-skolko-virabativayut-paneli-i-kogda-okupyatsya-v-375748",
+    "title": "Домашняя СЭС под ключ: сколько вырабатывают панели и когда окупятся в 2025",
+    "status": "ok, 29 links, 6 company-like",
+    "links": [
+      {
+        "origin": "https://max.ru",
+        "host": "max.ru",
+        "text": ""
+      },
+      {
+        "origin": "https://lat22.ru",
+        "host": "lat22.ru",
+        "text": ""
+      },
+      {
+        "origin": "https://e-solarpower.ru",
+        "host": "e-solarpower.ru",
+        "text": "Солнечные электростанции для дома"
+      },
+      {
+        "origin": "https://print-alt.ru",
+        "host": "print-alt.ru",
+        "text": "Типография \"Алт-принт\""
+      },
+      {
+        "origin": "https://gazeta.kp22.ru",
+        "host": "gazeta.kp22.ru",
+        "text": "Подать объявление в газеты"
+      },
+      {
+        "origin": "https://jgod.ru",
+        "host": "jgod.ru",
+        "text": "Акция от \"Японский бох\": ролл \"Бонито маки\" в подарок при заказе от 2000 руб. на"
+      }
+    ]
+  },
+  {
+    "seed": "https://www.e1.ru/text/house/2021/01/28/69729226/",
+    "title": "",
+    "status": "failed: Navigation timeout of 60000 ms exceeded",
+    "links": []
+  },
+  {
+    "seed": "https://productcenter.ru/producers/21612/ooo-sigma",
+    "title": "ООО «СИГМА», г.Евпатория",
+    "status": "ok, 0 links, 0 company-like",
+    "links": []
+  }
+]
