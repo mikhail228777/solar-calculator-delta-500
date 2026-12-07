@@ -10,7 +10,7 @@
         "prompt": "Remove all the solar panels from the roof. Show the same dark graphite standing-seam metal roof without any panels, rails or cables. Keep everything else exactly the same: the house, camera angle, framing, windows, lights, garden, sky, colors and lighting. Photorealistic, no text.",
         "negative_prompt": "solar panels, panels, rails, text, watermark, people, changed framing",
         "image_urls": [
-          "$out:img-home-wide"
+          "https://mikhail228777.github.io/solar-calculator-delta-500/research/hf-in/home-wide.jpg"
         ],
         "resolution": "2k",
         "aspect_ratio": "16:9",
@@ -25,7 +25,7 @@
         "prompt": "Remove all the solar panels from the roof. Show the same dark graphite standing-seam metal roof without any panels, rails or cables. Keep everything else exactly the same: the house, camera angle, framing, windows, lights, garden, sky, colors and lighting. Photorealistic, no text.",
         "negative_prompt": "solar panels, panels, rails, text, watermark, people, changed framing",
         "image_urls": [
-          "$out:img-home-tall"
+          "https://mikhail228777.github.io/solar-calculator-delta-500/research/hf-in/home-tall.jpg"
         ],
         "resolution": "2k",
         "aspect_ratio": "9:16",
@@ -39,10 +39,23 @@
       "body": {
         "prompt": "Remove all the solar panels from the roof. Show the same dark graphite standing-seam metal roof without any panels, rails or cables. Keep everything else exactly the same: the house, camera angle, framing, windows, lights, garden, sky, colors and lighting. Photorealistic, no text.",
         "image_urls": [
-          "$out:img-home-wide"
+          "https://mikhail228777.github.io/solar-calculator-delta-500/research/hf-in/home-wide.jpg"
         ],
         "resolution": "2k",
         "aspect_ratio": "16:9",
+        "quality": "medium"
+      }
+    },
+    {
+      "id": "img-home-tall-bare-grok",
+      "endpoint": "xai/grok-imagine-image-2.0",
+      "body": {
+        "prompt": "Remove all the solar panels from the roof. Show the same dark graphite standing-seam metal roof without any panels, rails or cables. Keep everything else exactly the same: the house, camera angle, framing, windows, lights, garden, sky, colors and lighting. Photorealistic, no text.",
+        "image_urls": [
+          "https://mikhail228777.github.io/solar-calculator-delta-500/research/hf-in/home-tall.jpg"
+        ],
+        "resolution": "2k",
+        "aspect_ratio": "9:16",
         "quality": "medium"
       }
     }
