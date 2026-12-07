@@ -54,18 +54,3 @@ if (result && hero && motion) {
   }).observe(hero, { childList: true, subtree: true });
   new MutationObserver(() => { if (result.hidden) { wasHidden = true; lastSaving = 0; } }).observe(result, { attributes: true, attributeFilter: ['hidden'] });
 }
-
-// Ripple from the point of the tap.
-if (motion) {
-  document.addEventListener('pointerdown', event => {
-    const target = event.target.closest('.btn');
-    if (!target) return;
-    const box = target.getBoundingClientRect();
-    const size = Math.max(box.width, box.height) * 2.2;
-    const ripple = document.createElement('span');
-    ripple.className = 'ripple';
-    ripple.style.cssText = `width:${size}px;height:${size}px;left:${event.clientX - box.left - size / 2}px;top:${event.clientY - box.top - size / 2}px`;
-    target.append(ripple);
-    ripple.addEventListener('animationend', () => ripple.remove());
-  });
-}

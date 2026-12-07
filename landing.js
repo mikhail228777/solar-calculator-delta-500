@@ -227,26 +227,60 @@ document.getElementById('quiz-form').addEventListener('submit', event => {
   openCalculator(event.currentTarget.elements.q.value);
 });
 
-// Lead form: validated here; sending is connected once the client names where leads go.
+// Lead form: each field is checked when the visitor leaves it, the error sits under the field and clears as soon as it is fixed.
+// Sending is connected once the client names where leads go (LEAD_ENDPOINT); until then the page says plainly that this is a demo.
+const LEAD_ENDPOINT = '';
 const lead = document.getElementById('lead');
-const status = document.getElementById('lead-status');
-lead.addEventListener('submit', event => {
+const leadDone = document.getElementById('lead-done');
+const phoneError = document.getElementById('phone-error');
+const consentError = document.getElementById('consent-error');
+const phoneOk = () => lead.elements.phone.value.replace(/\D/g, '').length >= 10;
+function showError(node, input, text) {
+  node.textContent = text;
+  node.hidden = !text;
+  input.setAttribute('aria-invalid', String(Boolean(text)));
+}
+lead.elements.phone.addEventListener('blur', () => {
+  if (lead.elements.phone.value.trim()) showError(phoneError, lead.elements.phone, phoneOk() ? '' : 'Нужно 10 цифр после +7, например +7 928 000-00-00.');
+});
+lead.elements.phone.addEventListener('input', () => { if (!phoneError.hidden && phoneOk()) showError(phoneError, lead.elements.phone, ''); });
+lead.elements.consent.addEventListener('change', () => { if (lead.elements.consent.checked) showError(consentError, lead.elements.consent, ''); });
+lead.addEventListener('submit', async event => {
   event.preventDefault();
-  const phone = lead.elements.phone.value.replace(/\D/g, '');
-  status.classList.remove('bad');
-  if (phone.length < 10) {
-    status.textContent = 'Проверьте номер: нужно 10 цифр после +7.';
-    status.classList.add('bad');
-    lead.elements.phone.focus();
-    return;
-  }
-  if (!lead.elements.consent.checked) {
-    status.textContent = 'Отметьте согласие на обработку персональных данных.';
-    status.classList.add('bad');
-    return;
+  const phoneBad = !phoneOk();
+  const consentBad = !lead.elements.consent.checked;
+  showError(phoneError, lead.elements.phone, phoneBad ? 'Нужно 10 цифр после +7, например +7 928 000-00-00.' : '');
+  showError(consentError, lead.elements.consent, consentBad ? 'Отметьте согласие, без него мы не можем перезвонить.' : '');
+  if (phoneBad) { lead.elements.phone.focus(); return; }
+  if (consentBad) { lead.elements.consent.focus(); return; }
+  const button = lead.querySelector('button[type="submit"]');
+  button.disabled = true;
+  let sent = false;
+  if (LEAD_ENDPOINT) {
+    try {
+      const reply = await fetch(LEAD_ENDPOINT, { method: 'POST', body: new FormData(lead) });
+      sent = reply.ok;
+    } catch { sent = false; }
+    if (!sent) {
+      document.getElementById('lead-status').textContent = 'Заявка не ушла: нет связи с сервером. Попробуйте ещё раз или напишите нам в мессенджер.';
+      button.disabled = false;
+      return;
+    }
   }
   reachGoal('lead_sent');
-  status.textContent = 'Демо-версия: заявка пока не отправляется. Подключим, когда заказчик скажет, куда её присылать.';
+  if (!LEAD_ENDPOINT) {
+    leadDone.querySelector('h3').textContent = 'Форма работает в демо-режиме';
+    document.getElementById('lead-done-text').textContent = 'Заявка пока никуда не отправляется. Подключим, когда заказчик скажет, куда её присылать.';
+  }
+  lead.hidden = true;
+  leadDone.hidden = false;
+  leadDone.focus();
+  button.disabled = false;
+});
+document.getElementById('lead-again').addEventListener('click', () => {
+  leadDone.hidden = true;
+  lead.hidden = false;
+  lead.elements.phone.focus();
 });
 
 // Bottom bar on phones: after the hero, hidden again at the final form.
@@ -274,6 +308,61 @@ function countUp(node, target, suffix = '', duration = 1400) {
   };
   requestAnimationFrame(tick);
 }
+
+// Business chart: the visitor sets how fast the grid tariff grows; bars and the summary follow.
+// Own energy stays at about 2 ₽ (station price over 20 years of output), the grid starts at 12.5 ₽.
+const GRID_NOW = 12.5;
+const OWN = 2;
+const rateInput = document.getElementById('rate');
+const chart = document.querySelector('.chart-card');
+const price = value => (value >= 20 ? String(Math.round(value)) : value.toFixed(1).replace('.0', '').replace('.', ','));
+function timesText(value) {
+  const whole = value >= 10 || Number.isInteger(Math.round(value * 10) / 10);
+  if (!whole) return `${value.toFixed(1).replace('.', ',')}\u00a0раза`;
+  const n = Math.round(value);
+  const few = n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);
+  return `${n}\u00a0${few ? 'раза' : 'раз'}`;
+}
+function drawTariff() {
+  if (!rateInput || !chart) return;
+  const rate = Number(rateInput.value) / 100;
+  const at = year => GRID_NOW * Math.pow(1 + rate, year);
+  const scale = Math.max(40, at(10));
+  chart.querySelectorAll('.bar.grid').forEach(bar => {
+    const value = at(Number(bar.dataset.year));
+    bar.style.setProperty('--k', (value / scale).toFixed(4));
+    bar.querySelector('i').textContent = price(value);
+  });
+  chart.querySelectorAll('.bar.own').forEach(bar => bar.style.setProperty('--k', Math.max(OWN / scale, 0.03).toFixed(4)));
+  const percent = `${rateInput.value}%`;
+  document.getElementById('rate-out').textContent = percent;
+  chart.querySelector('[data-rate-text]').textContent = percent;
+  const later = at(10);
+  const times = later / OWN;
+  document.getElementById('rate-note').textContent = `Через 10 лет киловатт-час из сети — ${price(later)} ₽, своя энергия — ${OWN} ₽: `
+    + `в ${timesText(times)} дешевле.`;
+}
+if (rateInput) {
+  rateInput.addEventListener('input', () => { chart.classList.add('settled'); drawTariff(); });
+  drawTariff();
+}
+
+// Before/after: the range input drives one CSS variable. On first view the divider eases once from the middle
+// to show it can be moved, then stays where the visitor puts it.
+document.querySelectorAll('.before-after').forEach(figure => {
+  const range = figure.querySelector('.ba-range');
+  const set = value => figure.style.setProperty('--pos', `${value}%`);
+  range.addEventListener('input', () => { figure.classList.remove('hint'); set(range.value); });
+  if (!motion || !('IntersectionObserver' in window)) return;
+  const seen = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    seen.disconnect();
+    figure.classList.add('hint');
+    set(70);
+    setTimeout(() => { set(50); setTimeout(() => figure.classList.remove('hint'), 700); }, 700);
+  }, { threshold: 0.6 });
+  seen.observe(figure);
+});
 
 // Data reveal: charts and numbers start once they reach the screen; anything already scrolled past shows at once.
 // A position check on scroll (not only an observer), so nothing can stay blank.
@@ -304,12 +393,14 @@ function revealCheck() {
 
 // Scroll: header, bottom bar, reveals and a slow parallax on the hero media.
 const heroMedia = document.querySelector('.hero-media');
+// Parallax only on wide screens: on phones it costs frames and adds nothing.
+const parallax = motion && window.matchMedia('(min-width: 900px)').matches;
 let ticking = false;
 function onScroll() {
   ticking = false;
   setHeader();
   updateBar();
-  if (motion && scrollY < innerHeight * 1.2) heroMedia.style.setProperty('--shift', `${(scrollY * 0.22).toFixed(1)}px`);
+  if (parallax && scrollY < innerHeight * 1.2) heroMedia.style.setProperty('--shift', `${(scrollY * 0.22).toFixed(1)}px`);
   revealCheck();
 }
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });

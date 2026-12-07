@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
   <link rel="preload" as="image" href="./media/home-wide.webp" media="(min-width: 768px)">
   <link rel="preload" as="image" href="./media/home-tall.webp" media="(max-width: 767px)">
-  <link rel="stylesheet" href="./landing.css?v=11">
-  <script src="./landing.js?v=11" type="module"></script>
+  <link rel="stylesheet" href="./landing.css?v=12">
+  <script src="./landing.js?v=12" type="module"></script>
   <script type="application/ld+json">
 [
  {
@@ -259,16 +259,22 @@
           <p class="lead">Окупаемость 3–4 года — это примерно 30% вложений в год. Для сравнения: ставки по вкладам заметно ниже. А цена своей энергии не меняется, пока тариф сети растёт.</p>
           
         </div>
-        <figure class="chart-card" aria-label="Цена киловатт-часа из сети при росте тарифа на 10% в год и цена своей энергии">
-          <figcaption>Цена кВт·ч, ₽ — при росте тарифа 10% в год</figcaption>
-          <div class="bars">
-            <div class="bar-col"><span class="bar grid" style="--h:39%"><i>12,5</i></span><span class="bar own" style="--h:6%"><i>2</i></span><em>сейчас</em></div>
-            <div class="bar-col"><span class="bar grid" style="--h:62%"><i>20</i></span><span class="bar own" style="--h:6%"><i>2</i></span><em>через 5 лет</em></div>
-            <div class="bar-col"><span class="bar grid" style="--h:100%"><i>32</i></span><span class="bar own" style="--h:6%"><i>2</i></span><em>через 10 лет</em></div>
+        <figure class="chart-card" aria-labelledby="chart-caption">
+          <figcaption id="chart-caption">Цена кВт·ч, ₽, при росте тарифа <span data-rate-text>10%</span> в год</figcaption>
+          <div class="bars" aria-hidden="true">
+            <div class="bar-col"><span class="bar grid" data-year="0"><b></b><i>12,5</i></span><span class="bar own"><b></b><i>2</i></span><em>сейчас</em></div>
+            <div class="bar-col"><span class="bar grid" data-year="5"><b></b><i>20</i></span><span class="bar own"><b></b><i>2</i></span><em>через 5 лет</em></div>
+            <div class="bar-col"><span class="bar grid" data-year="10"><b></b><i>32</i></span><span class="bar own"><b></b><i>2</i></span><em>через 10 лет</em></div>
           </div>
           <p class="legend"><span class="sw grid"></span>из сети<span class="sw own"></span>своя энергия</p>
+          <label class="rate">
+            <span>Насколько растёт тариф в год <output id="rate-out" for="rate">10%</output></span>
+            <input type="range" id="rate" min="0" max="15" step="1" value="10">
+          </label>
+          <p class="rate-note" id="rate-note" aria-live="polite">Через 10 лет киловатт-час из сети — 32 ₽, своя энергия — 2 ₽: в 16 раз дешевле.</p>
+          <a class="btn btn-gold rate-cta" href="#quiz" data-goal="cta_invest">Посчитать для своей крыши</a>
         </figure>
-        <p class="footnote">Оценка для предприятия, которое работает днём, по тарифу 12,5 ₽ за кВт·ч и цене 50 000 ₽ за 1 кВт. «≈&nbsp;2&nbsp;₽» — цена станции, делённая на её выработку за 20 лет. Рост тарифа на 10% в год — допущение, а не прогноз. Точные цифры для вашего объекта — в расчёте.</p>
+        <p class="footnote">Оценка для предприятия, которое работает днём, по тарифу 12,5 ₽ за кВт·ч и цене 50 000 ₽ за 1 кВт. «≈&nbsp;2&nbsp;₽» — цена станции, делённая на её выработку за 20 лет. Рост тарифа — допущение, а не прогноз: подвигайте ползунок. Точные цифры для вашего объекта — в расчёте.</p>
       </div>
     </section>
 
@@ -323,8 +329,19 @@
 
     <!-- 6. Красиво и надёжно -->
     <section class="beauty" aria-labelledby="h-beauty">
-      <figure class="beauty-photo media-frame">
-        <img src="./media/panels-detail.webp" alt="Ровные ряды панелей на тёмной фальцевой кровле" width="1600" height="1200" loading="lazy">
+      <figure class="before-after" style="--pos: 50%">
+        <picture>
+          <source media="(max-width: 767px)" srcset="./media/home-tall.webp">
+          <img class="ba-after" src="./media/home-wide.webp" alt="Тот же дом со станцией: ровный прямоугольник панелей на скате" width="1920" height="1086" loading="lazy">
+        </picture>
+        <picture>
+          <source media="(max-width: 767px)" srcset="./media/home-bare-tall.webp">
+          <img class="ba-before" src="./media/home-bare-wide.webp" alt="Дом без станции" width="1920" height="1086" loading="lazy">
+        </picture>
+        <span class="ba-line" aria-hidden="true"><span class="ba-handle"></span></span>
+        <span class="ba-label ba-label-before" aria-hidden="true">Без станции</span>
+        <span class="ba-label ba-label-after" aria-hidden="true">Со станцией</span>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Сравнить дом без станции и со станцией: двигайте ползунок">
         <span class="demo-tag">Демо</span>
       </figure>
       <div class="wrap beauty-grid">
@@ -505,7 +522,8 @@
         </div>
         <form class="lead-form" id="lead" novalidate data-goal="lead_final">
           <label>Имя<input name="name" type="text" autocomplete="name" maxlength="60"></label>
-          <label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" maxlength="20" required></label>
+          <label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" maxlength="20" required aria-describedby="phone-error"></label>
+          <p class="field-error" id="phone-error" hidden></p>
           <fieldset class="channel">
             <legend>Как связаться</legend>
             <label><input type="radio" name="channel" value="call" checked><span>Звонок</span></label>
@@ -513,10 +531,16 @@
             <label><input type="radio" name="channel" value="max"><span>MAX</span></label>
             <label><input type="radio" name="channel" value="telegram"><span>Telegram</span></label>
           </fieldset>
-          <label class="consent"><input type="checkbox" name="consent"><span>Согласен на обработку персональных данных</span></label>
+          <label class="consent"><input type="checkbox" name="consent" aria-describedby="consent-error"><span>Согласен на обработку персональных данных</span></label>
+          <p class="field-error" id="consent-error" hidden></p>
           <button class="btn btn-gold" type="submit">Жду звонка</button>
           <p class="lead-status" id="lead-status" role="status"></p>
         </form>
+        <div class="lead-done" id="lead-done" hidden tabindex="-1">
+          <h3>Заявка принята</h3>
+          <p id="lead-done-text">Перезвоним в рабочее время и договоримся о выезде инженера.</p>
+          <button type="button" class="link-btn" id="lead-again">Изменить данные</button>
+        </div>
       </div>
     </section>
   </main>
