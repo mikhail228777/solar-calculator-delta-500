@@ -631,3 +631,58 @@ html.motion .hero h1 .line > span { animation-duration: 600ms; }
 
 /* Before/after: no automatic sweep. */
 html.motion .before-after.hint .ba-before, html.motion .before-after.hint .ba-line { transition: none; }
+
+/* ===== Images from the design set ===== */
+figure.compare-art, figure.closeup, figure.battery-photo, figure.panel-shot, figure.quiz-preview { position: relative; margin: 0; overflow: hidden; }
+.compare-art, .closeup, .battery-photo, .panel-shot, .quiz-preview { border-radius: var(--radius-big); }
+.compare-art img, .closeup img, .battery-photo img, .panel-shot img, .quiz-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Compare: the three machines, then the table. */
+.compare-art { margin-bottom: 24px; background: #FAFBF8; aspect-ratio: 16 / 9; }
+.compare-art img { object-fit: contain; }
+@media (min-width: 768px) { .compare-art { aspect-ratio: 21 / 8; } }
+
+/* Beauty: two close-ups of how panels sit on the roof. */
+.closeups { display: grid; gap: 16px; margin-top: 40px; }
+@media (min-width: 768px) { .closeups { grid-template-columns: 7fr 5fr; gap: 24px; } }
+.closeup { background: var(--night); }
+.closeup img { aspect-ratio: 4 / 3; }
+.closeup figcaption { padding: 12px 16px; color: var(--on-dark-2); font-size: 14px; line-height: 20px; }
+
+/* Batteries: the equipment room next to the honest explanation. */
+.battery-head { display: grid; gap: 24px; margin-bottom: 32px; align-items: center; }
+.battery-head .section-head { margin-bottom: 0; }
+@media (min-width: 900px) { .battery-head { grid-template-columns: 5fr 7fr; gap: 56px; } }
+.battery-photo { background: var(--night-2); }
+.battery-photo img { aspect-ratio: 4 / 3; }
+.battery-photo figcaption { padding: 12px 16px; color: var(--on-dark-2); font-size: 14px; line-height: 20px; }
+
+/* Prices: the panel itself before the documents. */
+.panel-show { display: grid; gap: 16px; margin-top: 32px; align-items: center; grid-template-columns: 1fr 1fr; }
+.panel-shot { background: #FAFBF8; box-shadow: inset 0 0 0 1px var(--line); }
+.panel-shot:first-child img { aspect-ratio: 3 / 4; object-fit: contain; padding: 12px; }
+.panel-shot:nth-child(2) img { aspect-ratio: 3 / 4; }
+.panel-text { grid-column: 1 / -1; display: grid; gap: 10px; }
+.panel-text h3 { font: 500 22px/28px var(--num); }
+.panel-text p { color: var(--ink-2); max-width: 52ch; }
+.panel-text .doc-link { margin-top: 8px; justify-self: start; }
+@media (min-width: 900px) { .panel-show { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 6fr); gap: 24px; } .panel-text { grid-column: auto; } }
+.panel-show > * { min-width: 0; }
+
+/* Five steps: a picture on top of each step. */
+.steps-pics .step-pic { display: block; width: 100%; aspect-ratio: 382 / 435; object-fit: cover; border-radius: 14px; margin-bottom: 14px; background: #FAFBF8; }
+@media (max-width: 899px) {
+  .steps-pics li { grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; }
+  .steps-pics .step-pic { grid-column: 1; grid-row: 1 / span 3; align-self: start; margin: 0; width: 96px; height: 96px; aspect-ratio: auto; object-position: center 35%; }
+  .steps-pics li { grid-template-rows: auto auto 1fr; align-items: start; }
+  .steps-pics .step-n { grid-column: 2; grid-row: auto; margin: 0 0 6px; }
+  .steps-pics li > h3, .steps-pics li > p { grid-column: 2; }
+}
+
+/* Quiz: what the roof step will look like. */
+.quiz-preview { margin: 16px 0 0; aspect-ratio: 4 / 3; max-width: 420px; }
+
+/* Final form: the panel edge at dusk, quieter than the house. */
+.final-bg { opacity: .9; object-position: left center; transform: scaleX(-1); }
+.final::before { background: linear-gradient(to right, rgba(11, 26, 18, .96) 40%, rgba(11, 26, 18, .45)); }
+@media (max-width: 959px) { .final::before { background: rgba(11, 26, 18, .82); } }

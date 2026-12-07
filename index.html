@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
   <link rel="preload" as="image" href="./media/home-wide.webp" media="(min-width: 768px)">
   <link rel="preload" as="image" href="./media/home-tall.webp" media="(max-width: 767px)">
-  <link rel="stylesheet" href="./landing.css?v=15">
+  <link rel="stylesheet" href="./landing.css?v=17">
   <script src="./landing.js?v=15" type="module"></script>
   <script type="application/ld+json">
 [
@@ -231,6 +231,10 @@
           <h2 id="h-compare">Генератор, бесперебойник или солнечная станция</h2>
           <p class="lead">Станция — это бесперебойник, который ещё и экономит. Она дороже ИБП примерно на 30–35%, и эта разница возвращается за 10–12 лет за счёт экономии на свете.</p>
         </div>
+        <figure class="compare-art">
+          <img src="./media/compare-equipment.webp" alt="Генератор, бесперебойник и солнечная панель рядом" width="1400" height="788" loading="lazy">
+          <span class="demo-tag">Иллюстрация</span>
+        </figure>
         <div class="compare-scroll">
           <table class="compare-table">
             <caption class="visually-hidden">Сравнение генератора, бесперебойника и солнечной станции</caption>
@@ -320,6 +324,7 @@
               </label>
               <button class="btn btn-gold" type="submit" data-goal="quiz_done">Показать расчёт</button>
             </form>
+            <figure class="quiz-preview"><img src="./media/quiz-roof.webp" alt="Пример: скат на спутниковом снимке обведён, на нём разложены панели" width="900" height="675" loading="lazy"><span class="demo-tag">Пример</span></figure>
             <p class="hint">Откроется спутниковый снимок: отметите скат, и мы разложим панели.</p>
           </fieldset>
           <button type="button" class="link-btn" id="quiz-back" hidden>Назад</button>
@@ -355,6 +360,10 @@
           <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Пожарная безопасность</h3><p>Монтаж по технологии производителя и проверка всей системы перед запуском.</p></div></li>
         </ul>
       </div>
+      <div class="wrap closeups">
+        <figure class="closeup"><img src="./media/detail-edge.webp" alt="Край ряда панелей над черепицей: рамка, стекло и крепление" width="1100" height="619" loading="lazy"><figcaption>Панели лежат в плоскости кровли, крепления спрятаны под рамой</figcaption><span class="demo-tag">Демо</span></figure>
+        <figure class="closeup"><img src="./media/detail-modules.webp" alt="Четыре одинаковые панели с ровными швами" width="1100" height="825" loading="lazy"><figcaption>Одинаковые модули, ровные швы, без «лесенок»</figcaption><span class="demo-tag">Демо</span></figure>
+      </div>
     </section>
 
     <!-- 7. Дом: свет при отключениях и честные аккумуляторы / Бизнес: преимущества -->
@@ -371,9 +380,12 @@
 
     <section class="battery" data-show="home" aria-labelledby="h-battery">
       <div class="wrap">
+        <div class="battery-head">
+        <figure class="battery-photo"><img src="./media/battery-room.webp" alt="Инвертор на стене и аккумуляторные модули в техническом помещении дома" width="1200" height="900" loading="lazy"><figcaption>Так выглядит оборудование в доме: инвертор на стене, аккумуляторы под ним</figcaption><span class="demo-tag">Демо</span></figure>
         <div class="section-head">
           <h2 id="h-battery">Честные аккумуляторы</h2>
           <p class="lead">Аккумуляторы — около 40% стоимости станции. Цену часто занижают, ставя минимум: при отключении такая станция держит дом полчаса. Мы считаем резерв, который реально спасает.</p>
+        </div>
         </div>
         <ol class="reserve">
           <li class="bat"><div class="reserve-name"><h3>Минимум</h3><p class="bat-time">≈ 30 минут</p></div><div class="bat-bar" aria-hidden="true"><i style="--w:2%"></i></div><p>Станция «работает», но при отключении быстро сядет. Так выглядят самые дешёвые предложения.</p></li>
@@ -387,7 +399,7 @@
 
     <section class="biz" data-show="business" aria-labelledby="h-biz">
       <figure class="blackout-photo">
-        <img src="./media/biz-roof.webp" alt="Ровные ряды панелей на плоской крыше предприятия" width="1600" height="1200" loading="lazy">
+        <img src="./media/biz-rows.webp" alt="Ряды панелей под углом на плоской крыше предприятия, проход между рядами" width="1536" height="1024" loading="lazy">
         <span class="demo-tag">Демо</span>
       </figure>
       <div class="wrap">
@@ -455,7 +467,15 @@
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Монтаж и запуск</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Документы для сети</li>
         </ul>
-        <a class="doc-link" href="./panel.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Паспорт панели Delta 500 Вт<small>PDF: характеристики и гарантия производителя</small></span></a>
+        <div class="panel-show">
+          <figure class="panel-shot"><img src="./media/panel.webp" alt="Солнечная панель целиком, вид спереди" width="700" height="933" loading="lazy"><span class="demo-tag">Иллюстрация</span></figure>
+          <figure class="panel-shot"><img src="./media/panel-corner.webp" alt="Угол панели: алюминиевая рамка, стекло и ячейки" width="900" height="600" loading="lazy"><span class="demo-tag">Иллюстрация</span></figure>
+          <div class="panel-text">
+            <h3>Что ставим на крышу</h3>
+            <p>Монокристаллические панели Delta 500 Вт, 1961 × 1134 мм, в алюминиевой рамке. Изображения — для наглядности, точные характеристики и гарантия — в паспорте.</p>
+<a class="doc-link" href="./panel.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Паспорт панели Delta 500 Вт<small>PDF: характеристики и гарантия производителя</small></span></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -463,12 +483,12 @@
     <section class="how" aria-labelledby="h-how">
       <div class="wrap">
         <h2 id="h-how">Пять шагов до своей энергии</h2>
-        <ol class="steps">
-          <li><span class="step-n">01</span><h3>Расчёт по снимку</h3><p>Отмечаете скат на карте — сразу видите панели и экономию.</p></li>
-          <li><span class="step-n">02</span><h3>Выезд инженера</h3><p>Проверяем кровлю, электрику и место под оборудование.</p></li>
-          <li><span class="step-n">03</span><h3>Договор и проект</h3><p>Фиксируем цену, раскладку, резерв и сроки.</p></li>
-          <li><span class="step-n">04</span><h3>Монтаж</h3><p>Заводской крепёж, аккуратная укладка кабелей, запуск.</p></li>
-          <li><span class="step-n">05</span><h3>Подключение к сети</h3><p>Готовим документы на продажу излишков.</p></li>
+        <ol class="steps steps-pics">
+          <li><img class="step-pic" src="./media/step-1.webp" alt="" width="380" height="435" loading="lazy"><span class="step-n">01</span><h3>Расчёт по снимку</h3><p>Отмечаете скат на карте — сразу видите панели и экономию.</p></li>
+          <li><img class="step-pic" src="./media/step-2.webp" alt="" width="380" height="435" loading="lazy"><span class="step-n">02</span><h3>Выезд инженера</h3><p>Проверяем кровлю, электрику и место под оборудование.</p></li>
+          <li><img class="step-pic" src="./media/step-3.webp" alt="" width="380" height="435" loading="lazy"><span class="step-n">03</span><h3>Договор и проект</h3><p>Фиксируем цену, раскладку, резерв и сроки.</p></li>
+          <li><img class="step-pic" src="./media/step-4.webp" alt="" width="380" height="435" loading="lazy"><span class="step-n">04</span><h3>Монтаж</h3><p>Заводской крепёж, аккуратная укладка кабелей, запуск.</p></li>
+          <li><img class="step-pic" src="./media/step-5.webp" alt="" width="380" height="435" loading="lazy"><span class="step-n">05</span><h3>Подключение к сети</h3><p>Готовим документы на продажу излишков.</p></li>
         </ol>
       </div>
     </section>
@@ -514,7 +534,7 @@
 
     <!-- 14. Финал -->
     <section class="final" id="contact" aria-labelledby="h-final">
-      <img class="final-bg" src="./media/home-wide.webp" alt="" width="1600" height="900" loading="lazy">
+      <img class="final-bg" src="./media/final-bg.webp" alt="" width="1914" height="822" loading="lazy">
       <div class="wrap final-grid">
         <div>
           <h2 id="h-final">Обсудим станцию для вашего&nbsp;объекта</h2>
