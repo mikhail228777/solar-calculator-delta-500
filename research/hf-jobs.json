@@ -1,105 +1,46 @@
 {
   "action": "generate",
   "maxUsd": 3,
-  "allowTokenPriced": true,
+  "allowTokenPriced": false,
   "jobs": [
     {
-      "id": "img-home-wide",
-      "endpoint": "marketing-studio/image/flare",
+      "id": "vid-home-wide",
+      "endpoint": "kling-video/v3.0-turbo/image-to-video",
       "body": {
-        "prompt": "Blue-hour evening exterior of an elegant modern two-story private house built of light natural stone and warm beige brick, dark graphite standing-seam metal hip roof, large warm-lit windows, landscaped garden with sculpted shrubs, soft path lights, a stone driveway. A neat solar array covers the south-facing roof slope and looks like a deliberate part of the architecture. Wide composition, house on the right two-thirds, calm darker sky on the left for a headline. Identical black monocrystalline solar panels arranged as one perfectly straight rectangular array: aligned rows and columns, uniform small gaps, each row on exactly two horizontal mounting rails hidden under the panels, panels flush and parallel to the roof, set back from the roof edges, no staggered or stepped layout, no mixed panel sizes, no bent or curled panels, nothing hanging over the edge. Premium photorealistic architectural photography, full-frame camera, true-to-life colors, fine detail, southern Russia (Rostov region). No text, no logos, no watermarks, no brand names.",
-        "aspect_ratio": "16:9",
-        "resolution": "2k",
-        "quality": "max",
-        "enhance_prompt": false
+        "image_url": "$out:img-home-wide",
+        "prompt": "Slow cinematic drone shot at blue hour: the camera glides smoothly forward and slightly down toward the house, gentle parallax of garden trees, warm window lights glow steadily, path lights on, calm sky. Steady, premium real-estate film look. The house, roof, the solar panel array and every panel stay exactly as in the image: same count, same straight rows, rigid and flat, no warping, no new panels. No text, no people appearing.",
+        "duration": 6,
+        "resolution": "1080p"
       }
     },
     {
-      "id": "img-home-tall",
-      "endpoint": "marketing-studio/image/flare",
+      "id": "vid-home-tall",
+      "endpoint": "kling-video/v3.0-turbo/image-to-video",
       "body": {
-        "prompt": "Blue-hour evening exterior of an elegant modern two-story private house built of light natural stone and warm beige brick, dark graphite standing-seam metal hip roof, large warm-lit windows, landscaped garden with sculpted shrubs, soft path lights, a stone driveway. A neat solar array covers the south-facing roof slope and looks like a deliberate part of the architecture. Vertical composition, roof and solar array in the middle, open sky at the top and lawn at the bottom for text. Identical black monocrystalline solar panels arranged as one perfectly straight rectangular array: aligned rows and columns, uniform small gaps, each row on exactly two horizontal mounting rails hidden under the panels, panels flush and parallel to the roof, set back from the roof edges, no staggered or stepped layout, no mixed panel sizes, no bent or curled panels, nothing hanging over the edge. Premium photorealistic architectural photography, full-frame camera, true-to-life colors, fine detail, southern Russia (Rostov region). No text, no logos, no watermarks, no brand names.",
-        "aspect_ratio": "9:16",
-        "resolution": "2k",
-        "quality": "max",
-        "enhance_prompt": false
+        "image_url": "$out:img-home-tall",
+        "prompt": "Slow cinematic drone shot at blue hour: the camera glides smoothly forward and slightly down toward the house, gentle parallax of garden trees, warm window lights glow steadily, path lights on, calm sky. Steady, premium real-estate film look. The house, roof, the solar panel array and every panel stay exactly as in the image: same count, same straight rows, rigid and flat, no warping, no new panels. No text, no people appearing.",
+        "duration": 6,
+        "resolution": "1080p"
       }
     },
     {
-      "id": "img-biz-wide",
-      "endpoint": "marketing-studio/image/flare",
+      "id": "vid-biz-wide",
+      "endpoint": "kling-video/v3.0-turbo/image-to-video",
       "body": {
-        "prompt": "Aerial drone photograph, late-afternoon golden light, of a modern logistics and production building in an industrial park in southern Russia: long light-grey flat roof covered with many long straight rows of tilted solar panels in a perfectly regular grid, clean service walkways between rows, trucks at loading docks, neat landscaping and parking. Wide composition from a high angle, building on the right two-thirds, calm area on the left for a headline. Identical black monocrystalline solar panels arranged as one perfectly straight rectangular array: aligned rows and columns, uniform small gaps, each row on exactly two horizontal mounting rails hidden under the panels, panels flush and parallel to the roof, set back from the roof edges, no staggered or stepped layout, no mixed panel sizes, no bent or curled panels, nothing hanging over the edge. Premium photorealistic architectural photography, full-frame camera, true-to-life colors, fine detail, southern Russia (Rostov region). No text, no logos, no watermarks, no brand names.",
-        "aspect_ratio": "16:9",
-        "resolution": "2k",
-        "quality": "max",
-        "enhance_prompt": false
+        "image_url": "$out:img-biz-wide",
+        "prompt": "Slow cinematic aerial drone shot at golden hour: the camera glides smoothly forward toward the warehouse roof with the solar array, gentle descending approach, trucks parked still, soft sunlight across the panels with a subtle moving glint. Steady, premium corporate film look. The building, roof, the solar panel array and every panel stay exactly as in the image: same count, same straight rows, rigid and flat, no warping, no new panels. No text, no people appearing.",
+        "duration": 6,
+        "resolution": "1080p"
       }
     },
     {
-      "id": "img-biz-tall",
-      "endpoint": "marketing-studio/image/flare",
+      "id": "vid-biz-tall",
+      "endpoint": "kling-video/v3.0-turbo/image-to-video",
       "body": {
-        "prompt": "Aerial drone photograph, late-afternoon golden light, of a modern logistics and production building in an industrial park in southern Russia: long light-grey flat roof covered with many long straight rows of tilted solar panels in a perfectly regular grid, clean service walkways between rows, trucks at loading docks, neat landscaping and parking. Vertical composition from a high angle, roof array in the middle, sky at the top. Identical black monocrystalline solar panels arranged as one perfectly straight rectangular array: aligned rows and columns, uniform small gaps, each row on exactly two horizontal mounting rails hidden under the panels, panels flush and parallel to the roof, set back from the roof edges, no staggered or stepped layout, no mixed panel sizes, no bent or curled panels, nothing hanging over the edge. Premium photorealistic architectural photography, full-frame camera, true-to-life colors, fine detail, southern Russia (Rostov region). No text, no logos, no watermarks, no brand names.",
-        "aspect_ratio": "9:16",
-        "resolution": "2k",
-        "quality": "max",
-        "enhance_prompt": false
-      }
-    },
-    {
-      "id": "img-panels-detail",
-      "endpoint": "marketing-studio/image/flare",
-      "body": {
-        "prompt": "Close-up of the corner of a solar array on a dark graphite standing-seam metal roof at sunset: tidy factory clamps, aligned panel frames, clean cable management, warm light on the glass. Identical black monocrystalline solar panels arranged as one perfectly straight rectangular array: aligned rows and columns, uniform small gaps, each row on exactly two horizontal mounting rails hidden under the panels, panels flush and parallel to the roof, set back from the roof edges, no staggered or stepped layout, no mixed panel sizes, no bent or curled panels, nothing hanging over the edge. Premium photorealistic architectural photography, full-frame camera, true-to-life colors, fine detail, southern Russia (Rostov region). No text, no logos, no watermarks, no brand names.",
-        "aspect_ratio": "4:3",
-        "resolution": "2k",
-        "quality": "max",
-        "enhance_prompt": false
-      }
-    },
-    {
-      "id": "img-mount",
-      "endpoint": "marketing-studio/image/flare",
-      "body": {
-        "prompt": "Macro detail of a factory-made aluminium solar mounting bracket clamped onto the seam of a dark standing-seam metal roof, no drilling through the roof, clean sealing, a panel frame resting on the rail, precise engineering. Identical black monocrystalline solar panels arranged as one perfectly straight rectangular array: aligned rows and columns, uniform small gaps, each row on exactly two horizontal mounting rails hidden under the panels, panels flush and parallel to the roof, set back from the roof edges, no staggered or stepped layout, no mixed panel sizes, no bent or curled panels, nothing hanging over the edge. Premium photorealistic architectural photography, full-frame camera, true-to-life colors, fine detail, southern Russia (Rostov region). No text, no logos, no watermarks, no brand names.",
-        "aspect_ratio": "4:3",
-        "resolution": "2k",
-        "quality": "max",
-        "enhance_prompt": false
-      }
-    },
-    {
-      "id": "img-techroom",
-      "endpoint": "marketing-studio/image/flare",
-      "body": {
-        "prompt": "A clean, modern technical room in a private house: a white hybrid solar inverter on a light wall with tidy cable trays, below it a tall white lithium battery cabinet with a small status display, warm daylight, minimal and premium. No visible brand names. Identical black monocrystalline solar panels arranged as one perfectly straight rectangular array: aligned rows and columns, uniform small gaps, each row on exactly two horizontal mounting rails hidden under the panels, panels flush and parallel to the roof, set back from the roof edges, no staggered or stepped layout, no mixed panel sizes, no bent or curled panels, nothing hanging over the edge. Premium photorealistic architectural photography, full-frame camera, true-to-life colors, fine detail, southern Russia (Rostov region). No text, no logos, no watermarks, no brand names.",
-        "aspect_ratio": "4:3",
-        "resolution": "2k",
-        "quality": "max",
-        "enhance_prompt": false
-      }
-    },
-    {
-      "id": "img-blackout",
-      "endpoint": "marketing-studio/image/flare",
-      "body": {
-        "prompt": "Evening in a quiet street of private houses during a power outage: the neighbouring houses are completely dark, while one elegant stone-and-brick house in the centre glows with warm light in every window; its roof carries a neat solar array; deep blue twilight sky. Identical black monocrystalline solar panels arranged as one perfectly straight rectangular array: aligned rows and columns, uniform small gaps, each row on exactly two horizontal mounting rails hidden under the panels, panels flush and parallel to the roof, set back from the roof edges, no staggered or stepped layout, no mixed panel sizes, no bent or curled panels, nothing hanging over the edge. Premium photorealistic architectural photography, full-frame camera, true-to-life colors, fine detail, southern Russia (Rostov region). No text, no logos, no watermarks, no brand names.",
-        "aspect_ratio": "16:9",
-        "resolution": "2k",
-        "quality": "max",
-        "enhance_prompt": false
-      }
-    },
-    {
-      "id": "img-biz-roof",
-      "endpoint": "marketing-studio/image/flare",
-      "body": {
-        "prompt": "Close view along a flat industrial roof with long, perfectly straight rows of tilted solar panels on low ballast frames, equal spacing, clean walkways, bright daylight, city skyline far away. Identical black monocrystalline solar panels arranged as one perfectly straight rectangular array: aligned rows and columns, uniform small gaps, each row on exactly two horizontal mounting rails hidden under the panels, panels flush and parallel to the roof, set back from the roof edges, no staggered or stepped layout, no mixed panel sizes, no bent or curled panels, nothing hanging over the edge. Premium photorealistic architectural photography, full-frame camera, true-to-life colors, fine detail, southern Russia (Rostov region). No text, no logos, no watermarks, no brand names.",
-        "aspect_ratio": "4:3",
-        "resolution": "2k",
-        "quality": "max",
-        "enhance_prompt": false
+        "image_url": "$out:img-biz-tall",
+        "prompt": "Slow cinematic aerial drone shot at golden hour: the camera glides smoothly forward toward the warehouse roof with the solar array, gentle descending approach, trucks parked still, soft sunlight across the panels with a subtle moving glint. Steady, premium corporate film look. The building, roof, the solar panel array and every panel stay exactly as in the image: same count, same straight rows, rigid and flat, no warping, no new panels. No text, no people appearing.",
+        "duration": 6,
+        "resolution": "1080p"
       }
     }
   ]
