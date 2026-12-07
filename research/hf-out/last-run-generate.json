@@ -1,128 +1,58 @@
 [
   {
-    "id": "img-home-wide",
-    "endpoint": "marketing-studio/image/flare",
+    "id": "vid-home-wide",
+    "endpoint": "kling-video/v3.0-turbo/image-to-video",
     "action": "generate",
     "estimate": {
       "type": "description",
-      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
+      "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
     },
-    "estimatedUsd": null,
+    "estimatedUsd": 0.6294,
     "httpStatus": 200,
-    "requestId": "01a24f51-58f6-72dd-8395-7f4862e5b245",
+    "requestId": "01a24f5a-3070-761f-a161-72b1d5b294ff",
     "finalStatus": "completed",
-    "file": "research/hf-out/img-home-wide.png"
+    "file": "research/hf-out/vid-home-wide.mp4"
   },
   {
-    "id": "img-home-tall",
-    "endpoint": "marketing-studio/image/flare",
+    "id": "vid-home-tall",
+    "endpoint": "kling-video/v3.0-turbo/image-to-video",
     "action": "generate",
     "estimate": {
       "type": "description",
-      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
+      "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
     },
-    "estimatedUsd": null,
+    "estimatedUsd": 0.6294,
     "httpStatus": 200,
-    "requestId": "01a24f52-152b-7585-abee-1cbaaea74eea",
+    "requestId": "01a24f62-8e1f-73bc-9a04-2d4728a65411",
     "finalStatus": "completed",
-    "file": "research/hf-out/img-home-tall.png"
+    "file": "research/hf-out/vid-home-tall.mp4"
   },
   {
-    "id": "img-biz-wide",
-    "endpoint": "marketing-studio/image/flare",
+    "id": "vid-biz-wide",
+    "endpoint": "kling-video/v3.0-turbo/image-to-video",
     "action": "generate",
     "estimate": {
       "type": "description",
-      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
+      "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
     },
-    "estimatedUsd": null,
+    "estimatedUsd": 0.6294,
     "httpStatus": 200,
-    "requestId": "01a24f52-d16e-7201-aada-06a4a2468538",
+    "requestId": "01a24f66-e94f-7b64-b21c-042f39007df3",
     "finalStatus": "completed",
-    "file": "research/hf-out/img-biz-wide.png"
+    "file": "research/hf-out/vid-biz-wide.mp4"
   },
   {
-    "id": "img-biz-tall",
-    "endpoint": "marketing-studio/image/flare",
+    "id": "vid-biz-tall",
+    "endpoint": "kling-video/v3.0-turbo/image-to-video",
     "action": "generate",
     "estimate": {
       "type": "description",
-      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
+      "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
     },
-    "estimatedUsd": null,
+    "estimatedUsd": 0.6294,
     "httpStatus": 200,
-    "requestId": "01a24f53-8e07-7712-b8a0-310cc102a63e",
+    "requestId": "01a24f69-6fbc-7807-a570-775dc16270ff",
     "finalStatus": "completed",
-    "file": "research/hf-out/img-biz-tall.png"
-  },
-  {
-    "id": "img-panels-detail",
-    "endpoint": "marketing-studio/image/flare",
-    "action": "generate",
-    "estimate": {
-      "type": "description",
-      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
-    },
-    "estimatedUsd": null,
-    "httpStatus": 200,
-    "requestId": "01a24f54-4acc-7599-92de-eb4d2105e912",
-    "finalStatus": "completed",
-    "file": "research/hf-out/img-panels-detail.png"
-  },
-  {
-    "id": "img-mount",
-    "endpoint": "marketing-studio/image/flare",
-    "action": "generate",
-    "estimate": {
-      "type": "description",
-      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
-    },
-    "estimatedUsd": null,
-    "httpStatus": 200,
-    "requestId": "01a24f55-2f2c-7e6b-9d82-a32be8aa4fa8",
-    "finalStatus": "completed",
-    "file": "research/hf-out/img-mount.png"
-  },
-  {
-    "id": "img-techroom",
-    "endpoint": "marketing-studio/image/flare",
-    "action": "generate",
-    "estimate": {
-      "type": "description",
-      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
-    },
-    "estimatedUsd": null,
-    "httpStatus": 200,
-    "requestId": "01a24f55-ffd4-748a-8341-74727f8b044f",
-    "finalStatus": "completed",
-    "file": "research/hf-out/img-techroom.png"
-  },
-  {
-    "id": "img-blackout",
-    "endpoint": "marketing-studio/image/flare",
-    "action": "generate",
-    "estimate": {
-      "type": "description",
-      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
-    },
-    "estimatedUsd": null,
-    "httpStatus": 200,
-    "requestId": "01a24f56-d0a4-7fb2-9759-9875aafabf6f",
-    "finalStatus": "completed",
-    "file": "research/hf-out/img-blackout.png"
-  },
-  {
-    "id": "img-biz-roof",
-    "endpoint": "marketing-studio/image/flare",
-    "action": "generate",
-    "estimate": {
-      "type": "description",
-      "pricing_description": "Per 1M tokens: text input $5, cached text input $1.25, text output $10; image input $8, cached image input $2, image output $30. Final cost uses actual token usage and standard credit rounding. The initial charge is an estimate reconciled on completion. Quality defaults to high.\n\nPublic prices per image are examples, not fixed charges. With low quality, no reference images and prompt enhancement off, 1K is approximately $0.0126 at 21:9 or $0.0162 at auto/1:1; 2K at auto/1:1 is approximately $0.0222. These examples include a 2,048-text-token allowance; prompt content and reference images add usage. Resolution, quality and aspect ratio affect the output-token estimate."
-    },
-    "estimatedUsd": null,
-    "httpStatus": 200,
-    "requestId": "01a24f57-78a4-774c-9eaf-c0bc9f0648b5",
-    "finalStatus": "completed",
-    "file": "research/hf-out/img-biz-roof.png"
+    "file": "research/hf-out/vid-biz-tall.mp4"
   }
 ]
