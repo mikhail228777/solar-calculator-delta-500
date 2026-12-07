@@ -260,6 +260,7 @@ function updateBar() {
   const quizBox = quizCard.getBoundingClientRect();
   const quizHere = quizBox.top < innerHeight && quizBox.bottom > 0;
   bar.hidden = !heroGone || finalHere || quizHere;
+  fab.classList.toggle('over-hero', !heroGone && !fab.classList.contains('open'));
 }
 
 // Numbers that count up once, when they come into view.
@@ -274,7 +275,7 @@ function countUp(node, target, suffix = '', duration = 1400) {
   requestAnimationFrame(tick);
 }
 
-// Reveal: elements appear once as they reach the screen; anything already scrolled past shows at once.
+// Data reveal: charts and numbers start once they reach the screen; anything already scrolled past shows at once.
 // A position check on scroll (not only an observer), so nothing can stay blank.
 const pending = new Set();
 const watch = (element, delay = 0) => {
@@ -282,13 +283,9 @@ const watch = (element, delay = 0) => {
   element.style.setProperty('--d', `${delay}ms`);
   pending.add(element);
 };
+// Only data moves on scroll: the tariff bars, the reserve scale and the numbers. Text and photos are simply there.
 if (motion) {
-  document.querySelectorAll('main > section:not(.hero) .section-head, .quiz-intro, .quiz, .beauty-grid > div:first-child, .blackout-copy, .biz h2, .object-feature, .included, .how h2, .about-grid > *, .faq-grid > div:first-child, .final-grid > *')
-    .forEach(element => { element.classList.add('rv'); watch(element); });
-  document.querySelectorAll('.rv-group').forEach(group => {
-    [...group.children].forEach((child, index) => { child.classList.add('rv'); watch(child, Math.min(index, 5) * 110); });
-  });
-  document.querySelectorAll('.reveal-media, .chart-card, .bat, [data-count]').forEach(element => watch(element));
+  document.querySelectorAll('.chart-card, .bat, [data-count]').forEach(element => watch(element));
   document.querySelectorAll('[data-count]').forEach(element => { element.textContent = `0${element.dataset.suffix || ''}`; });
 }
 function revealCheck() {

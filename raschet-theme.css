@@ -2,13 +2,13 @@
 
 :root,
 :root:not([data-theme="light"]) {
-  --bg: #F4F0E6;
-  --surface: #FFFCF5;
-  --surface-2: #EAE4D6;
+  --bg: #EEF0EA;
+  --surface: #FAFBF8;
+  --surface-2: #E3E7DF;
   --ink: #121A15;
   --ink-2: #4A544D;
   --ink-3: #5C665F;
-  --line: #DCD4C3;
+  --line: #D3D9CF;
   --brand: #14532D;
   --brand-hover: #0E3B20;
   --brand-ink: #14532D;
@@ -29,13 +29,13 @@
   --error: #A3261E;
   --error-soft: #FBEAE8;
   --shadow: 0 18px 44px rgba(18, 26, 21, .10), 0 2px 6px rgba(18, 26, 21, .05);
-  --display: "Unbounded", "Manrope", system-ui, sans-serif;
+  --display: "Unbounded", "Golos Text", system-ui, sans-serif;
   --ease: cubic-bezier(.22, 1, .36, 1);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #F4F0E6; --surface: #FFFCF5; --surface-2: #EAE4D6; --ink: #121A15; --ink-2: #4A544D; --ink-3: #5C665F; --line: #DCD4C3;
+    --bg: #EEF0EA; --surface: #FAFBF8; --surface-2: #E3E7DF; --ink: #121A15; --ink-2: #4A544D; --ink-3: #5C665F; --line: #D3D9CF;
     --brand-hover: #0E3B20; --brand-ink: #14532D; --brand-soft: #FFF8E6; --sun-soft: #FFF8E6; --navy: #0B1A12; --navy-2: #10241A;
     --good: #14532D; --good-soft: #EEF5EF; --bar: #14532D; --ref: #4A544D; --error: #A3261E; --error-soft: #FBEAE8;
     --shadow: 0 18px 44px rgba(18, 26, 21, .10), 0 2px 6px rgba(18, 26, 21, .05);
@@ -46,7 +46,7 @@ body { background: var(--bg); }
 ::selection { background: var(--gold); color: #161106; }
 
 /* Header and hero: deep night green with a quiet gold glow */
-.top { position: sticky; top: 0; z-index: 50; background: rgba(11, 26, 18, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(244, 240, 230, .1); }
+.top { position: sticky; top: 0; z-index: 50; background: var(--navy); box-shadow: 0 1px 0 rgba(244, 240, 230, .1); }
 .logo { font-family: var(--display); font-weight: 500; letter-spacing: -0.01em; }
 .logo-mark { background: #16301F; box-shadow: inset 0 0 0 1px rgba(244, 240, 230, .14); }
 .logo-mark svg { stroke: var(--gold); }
@@ -56,12 +56,12 @@ body { background: var(--bg); }
     radial-gradient(620px 340px at 88% -10%, rgba(216, 169, 59, .20), transparent 70%),
     linear-gradient(180deg, var(--navy), var(--navy-2));
 }
-.hero h1 { font-family: "Manrope", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
-.step-head h2 { font-weight: 800; letter-spacing: -0.03em; }
+.hero h1 { font-family: var(--display); font-weight: 500; letter-spacing: -0.025em; }
+.step-head h2 { font-family: var(--display); font-weight: 500; letter-spacing: -0.02em; }
 .result h2, .result-label, .saving, .kpi b, .count-head output { font-family: var(--display); font-weight: 500; letter-spacing: -0.01em; }
 
 /* Progress */
-.progress { background: rgba(244, 240, 230, .92); -webkit-backdrop-filter: saturate(1.2) blur(8px); backdrop-filter: saturate(1.2) blur(8px); }
+.progress { background: rgba(238, 240, 234, .96); }
 .progress .dot { transition: background-color .4s var(--ease), border-color .4s var(--ease), color .4s var(--ease), transform .5s var(--ease); }
 .progress a.active .dot { border-color: var(--gold); background: var(--gold); color: #161106; transform: scale(1.06); }
 .progress a.done .dot { border-color: var(--navy); background: var(--navy); color: var(--gold); }

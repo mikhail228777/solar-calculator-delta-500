@@ -15,11 +15,11 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B1A12'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23D8A93B'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
   <link rel="preload" as="image" href="./media/home-wide.webp" media="(min-width: 768px)">
   <link rel="preload" as="image" href="./media/home-tall.webp" media="(max-width: 767px)">
-  <link rel="stylesheet" href="./landing.css?v=9">
-  <script src="./landing.js?v=8" type="module"></script>
+  <link rel="stylesheet" href="./landing.css?v=11">
+  <script src="./landing.js?v=11" type="module"></script>
   <script type="application/ld+json">
 [
  {
@@ -214,7 +214,7 @@
             <span class="visually-hidden">Адрес объекта</span>
             <input name="q" type="text" placeholder="Адрес дома" autocomplete="street-address" maxlength="160">
           </label>
-          <button class="btn btn-gold" type="submit">Рассчитать выгоду<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn-gold" type="submit">Рассчитать выгоду</button>
         </form>
       </div>
       <ul class="hero-facts wrap" aria-label="Коротко">
@@ -233,35 +233,21 @@
           <h2 id="h-compare">Генератор, бесперебойник или солнечная станция</h2>
           <p class="lead">Станция — это бесперебойник, который ещё и экономит. Она дороже ИБП примерно на 30–35%, и эта разница возвращается за 10–12 лет за счёт экономии на свете.</p>
         </div>
-        <div class="compare-grid rv-group">
-          <article class="compare-card">
-            <h3>Генератор</h3>
-            <ul>
-              <li class="minus">Шум и выхлоп у дома</li>
-              <li class="minus">Нужен бензин — его не везде наливают в канистры</li>
-              <li class="minus">Включать вручную или ставить автоматику</li>
-              <li class="minus">Никогда не окупается</li>
-            </ul>
-          </article>
-          <article class="compare-card">
-            <h3>Бесперебойник (ИБП)</h3>
-            <ul>
-              <li class="plus">Тихо, включается сам</li>
-              <li class="plus">Держит дом от аккумуляторов</li>
-              <li class="minus">Только тратит: аккумуляторы заряжаются от сети</li>
-              <li class="minus">Никогда не окупается</li>
-            </ul>
-          </article>
-          <article class="compare-card best">
-            <span class="badge">Выбор для дома</span>
-            <h3>Солнечная станция</h3>
-            <ul>
-              <li class="plus">Всё, что умеет ИБП, — тихо и автоматически</li>
-              <li class="plus">Днём дом работает от солнца, аккумуляторы подзаряжаются</li>
-              <li class="plus">Излишки можно продавать в сеть</li>
-              <li class="plus">Разница с ИБП возвращается за 10–12 лет</li>
-            </ul>
-          </article>
+        <div class="compare-scroll">
+          <table class="compare-table">
+            <caption class="visually-hidden">Сравнение генератора, бесперебойника и солнечной станции</caption>
+            <thead>
+              <tr><td></td><th scope="col">Генератор</th><th scope="col">Бесперебойник</th><th scope="col" class="best"><span class="badge">Выбор для дома</span>Солнечная станция</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Шум</th><td class="minus">Шумит и пахнет выхлопом</td><td class="plus">Тихо</td><td class="plus best">Тихо</td></tr>
+              <tr><th scope="row">Когда отключили свет</th><td class="minus">Включать вручную или ставить автоматику</td><td class="plus">Включается сам</td><td class="plus best">Включается сам</td></tr>
+              <tr><th scope="row">Топливо</th><td class="minus">Бензин, его не везде наливают в канистры</td><td class="plus">Не нужно</td><td class="plus best">Не нужно</td></tr>
+              <tr><th scope="row">Каждый день</th><td class="minus">Только расходы</td><td class="minus">Только расходы: заряжается от сети</td><td class="plus best">Днём дом работает от солнца</td></tr>
+              <tr><th scope="row">Излишки</th><td class="minus">Нет</td><td class="minus">Нет</td><td class="plus best">Можно продавать в сеть</td></tr>
+              <tr><th scope="row">Окупаемость</th><td class="minus">Никогда</td><td class="minus">Никогда</td><td class="plus best">Разница с ИБП возвращается за 10–12 лет</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -269,13 +255,9 @@
     <section class="invest" data-show="business" aria-labelledby="h-invest">
       <div class="wrap invest-grid">
         <div>
-          <h2 id="h-invest">Станция на крыше — как вклад, только выгоднее</h2>
+          <h2 id="h-invest">Станция на крыше&nbsp;— как вклад, только выгоднее</h2>
           <p class="lead">Окупаемость 3–4 года — это примерно 30% вложений в год. Для сравнения: ставки по вкладам заметно ниже. А цена своей энергии не меняется, пока тариф сети растёт.</p>
-          <ul class="invest-stats">
-            <li><b data-count="30" data-suffix="%">30%</b><span>примерно в год возвращает станция</span></li>
-            <li><b data-count="70" data-suffix="%">70%</b><span>потребления можно перекрыть днём</span></li>
-            <li><b>≈ 2 ₽</b><span>за кВт·ч своей энергии</span></li>
-          </ul>
+          
         </div>
         <figure class="chart-card" aria-label="Цена киловатт-часа из сети при росте тарифа на 10% в год и цена своей энергии">
           <figcaption>Цена кВт·ч, ₽ — при росте тарифа 10% в год</figcaption>
@@ -286,7 +268,7 @@
           </div>
           <p class="legend"><span class="sw grid"></span>из сети<span class="sw own"></span>своя энергия</p>
         </figure>
-        <p class="footnote">Оценка для предприятия, которое работает днём, по тарифу 12,5 ₽ за кВт·ч и цене 50 000 ₽ за 1 кВт. «≈ 2 ₽» — цена станции, делённая на её выработку за 20 лет. Рост тарифа на 10% в год — допущение, а не прогноз. Точные цифры для вашего объекта — в расчёте.</p>
+        <p class="footnote">Оценка для предприятия, которое работает днём, по тарифу 12,5 ₽ за кВт·ч и цене 50 000 ₽ за 1 кВт. «≈&nbsp;2&nbsp;₽» — цена станции, делённая на её выработку за 20 лет. Рост тарифа на 10% в год — допущение, а не прогноз. Точные цифры для вашего объекта — в расчёте.</p>
       </div>
     </section>
 
@@ -341,7 +323,7 @@
 
     <!-- 6. Красиво и надёжно -->
     <section class="beauty" aria-labelledby="h-beauty">
-      <figure class="beauty-photo media-frame reveal-media">
+      <figure class="beauty-photo media-frame">
         <img src="./media/panels-detail.webp" alt="Ровные ряды панелей на тёмной фальцевой кровле" width="1600" height="1200" loading="lazy">
         <span class="demo-tag">Демо</span>
       </figure>
@@ -350,7 +332,7 @@
           <h2 id="h-beauty">Станция, которая не&nbsp;портит вид дома</h2>
           <p class="lead">Ровные ряды одинаковых панелей, скрытые рейки и кабели. Станция выглядит частью архитектуры, а не заплаткой на крыше.</p>
         </div>
-        <ul class="assure rv-group">
+        <ul class="assure">
           <li><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><div><h3>Вид дома</h3><p>Проектируем раскладку под форму крыши и фасад, без «лесенок» и разнокалиберных панелей.</p></div></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><div><h3>Крыша</h3><p>Только заводской крепёж, проверенный годами. Монтируем по технологии производителя кровли и панелей — протечки появляются там, где её нарушают.</p></div></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Пожарная безопасность</h3><p>Монтаж по технологии производителя и проверка всей системы перед запуском.</p></div></li>
@@ -360,12 +342,12 @@
 
     <!-- 7. Дом: свет при отключениях и честные аккумуляторы / Бизнес: преимущества -->
     <section class="blackout" data-show="home" aria-labelledby="h-blackout">
-      <figure class="blackout-photo reveal-media">
+      <figure class="blackout-photo">
         <img src="./media/blackout.webp" alt="Улица без света, в одном доме с панелями горят окна" width="1600" height="900" loading="lazy">
         <span class="demo-tag">Демо</span>
       </figure>
       <div class="wrap blackout-copy">
-        <h2 id="h-blackout">Отключили свет — у&nbsp;вас горит</h2>
+        <h2 id="h-blackout">Отключили свет&nbsp;— у&nbsp;вас горит</h2>
         <p>Котёл, холодильник, насос, свет и интернет работают, пока у соседей темно. Если отключение днём, аккумуляторы ещё и подзаряжаются от солнца.</p>
       </div>
     </section>
@@ -376,22 +358,24 @@
           <h2 id="h-battery">Честные аккумуляторы</h2>
           <p class="lead">Аккумуляторы — около 40% стоимости станции. Цену часто занижают, ставя минимум: при отключении такая станция держит дом полчаса. Мы считаем резерв, который реально спасает.</p>
         </div>
-        <div class="battery-grid rv-group">
-          <article class="bat"><h3>Минимум</h3><p class="bat-time">≈ 30 минут</p><div class="bat-bar"><i style="--w:8%"></i></div><p>Станция «работает», но при отключении быстро сядет. Так выглядят самые дешёвые предложения.</p></article>
-          <article class="bat best"><span class="badge">Рекомендуем</span><h3>Оптимум</h3><p class="bat-time">4–6 часов</p><div class="bat-bar"><i style="--w:45%"></i></div><p>Котёл, холодильник, свет и связь держатся весь вечер. Баланс цены и спокойствия.</p></article>
-          <article class="bat"><h3>Максимум</h3><p class="bat-time">сутки и больше</p><div class="bat-bar"><i style="--w:100%"></i></div><p>Для домов, где отключения долгие или нужна полная автономность.</p></article>
-        </div>
+        <ol class="reserve">
+          <li class="bat"><div class="reserve-name"><h3>Минимум</h3><p class="bat-time">≈ 30 минут</p></div><div class="bat-bar" aria-hidden="true"><i style="--w:2%"></i></div><p>Станция «работает», но при отключении быстро сядет. Так выглядят самые дешёвые предложения.</p></li>
+          <li class="bat best"><div class="reserve-name"><h3>Оптимум <span class="badge">Рекомендуем</span></h3><p class="bat-time">4–6 часов</p></div><div class="bat-bar" aria-hidden="true"><i style="--w:21%"></i></div><p>Котёл, холодильник, свет и связь держатся весь вечер. Баланс цены и спокойствия.</p></li>
+          <li class="bat"><div class="reserve-name"><h3>Максимум</h3><p class="bat-time">сутки и больше</p></div><div class="bat-bar" aria-hidden="true"><i style="--w:100%"></i></div><p>Для домов, где отключения долгие или нужна полная автономность.</p></li>
+        </ol>
+        <p class="reserve-scale" aria-hidden="true"><span>0</span><span>12 часов</span><span>24 часа</span></p>
+      </div>
       </div>
     </section>
 
     <section class="biz" data-show="business" aria-labelledby="h-biz">
-      <figure class="blackout-photo reveal-media">
+      <figure class="blackout-photo">
         <img src="./media/biz-roof.webp" alt="Ровные ряды панелей на плоской крыше предприятия" width="1600" height="1200" loading="lazy">
         <span class="demo-tag">Демо</span>
       </figure>
       <div class="wrap">
         <h2 id="h-biz">Почему бизнесу выгоднее всех</h2>
-        <ul class="biz-list rv-group">
+        <ul class="biz-list">
           <li><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><h3>Работаете днём — аккумуляторы не нужны</h3><p>Энергия сразу замещает сетевую, станция проще и дешевле.</p></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg><h3>Тариф юрлиц выше на 20–30%</h3><p>Поэтому каждый свой киловатт-час экономит больше, чем у частного дома.</p></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Добавит мощность</h3><p>Сеть выделила 100 кВт, а нужно 150? Днём станция добавит недостающее.</p></li>
@@ -424,10 +408,10 @@
     <section class="prices" id="prices" aria-labelledby="h-prices">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="h-prices">Цена солнечной станции под ключ — без доплат после монтажа</h2>
+          <h2 id="h-prices">Цена солнечной станции под ключ&nbsp;— без доплат после монтажа</h2>
           <p class="lead">Цены на декабрь 2026 года. В январе могут измениться.</p>
         </div>
-        <div class="offer-pair rv-group">
+        <div class="offer-pair">
           <article class="offer" data-mode-offer="home">
             <h3>Частный дом</h3>
             <p class="offer-price"><span data-count="90000">90 000</span> ₽<small>за 1 кВт под ключ</small></p>
@@ -462,7 +446,7 @@
     <section class="how" aria-labelledby="h-how">
       <div class="wrap">
         <h2 id="h-how">Пять шагов до своей энергии</h2>
-        <ol class="steps rv-group">
+        <ol class="steps">
           <li><span class="step-n">01</span><h3>Расчёт по снимку</h3><p>Отмечаете скат на карте — сразу видите панели и экономию.</p></li>
           <li><span class="step-n">02</span><h3>Выезд инженера</h3><p>Проверяем кровлю, электрику и место под оборудование.</p></li>
           <li><span class="step-n">03</span><h3>Договор и проект</h3><p>Фиксируем цену, раскладку, резерв и сроки.</p></li>
