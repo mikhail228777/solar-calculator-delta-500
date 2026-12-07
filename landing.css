@@ -518,9 +518,10 @@ html.motion .lead-done:not([hidden]) { animation: answerIn var(--motion-200) var
 .ba-handle::before, .ba-handle::after { content: ""; position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -4px; border: solid var(--night); border-width: 0 0 2px 2px; }
 .ba-handle::before { left: 12px; transform: rotate(45deg); }
 .ba-handle::after { right: 12px; transform: rotate(-135deg); }
-.ba-label { position: absolute; bottom: 20px; padding: 6px 12px; border-radius: 8px; background: rgba(11, 26, 18, .78); color: var(--on-dark); font-size: 14px; font-weight: 600; pointer-events: none; }
+.ba-label { position: absolute; top: 20px; padding: 6px 12px; border-radius: 8px; background: rgba(11, 26, 18, .78); color: var(--on-dark); font-size: 14px; font-weight: 600; pointer-events: none; }
 .ba-label-before { left: 20px; }
 .ba-label-after { right: 20px; }
 .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .before-after:has(.ba-range:focus-visible) .ba-handle { outline: 2px solid var(--gold); outline-offset: 3px; }
 html.motion .before-after.hint .ba-before, html.motion .before-after.hint .ba-line { transition: clip-path var(--motion-data) var(--ease), transform var(--motion-data) var(--ease); }
+.before-after .demo-tag { top: auto; bottom: 16px; left: 16px; }

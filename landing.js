@@ -358,8 +358,8 @@ document.querySelectorAll('.before-after').forEach(figure => {
     if (!entry.isIntersecting) return;
     seen.disconnect();
     figure.classList.add('hint');
-    set(70);
-    setTimeout(() => { set(50); setTimeout(() => figure.classList.remove('hint'), 700); }, 700);
+    set(82);
+    setTimeout(() => { set(65); setTimeout(() => figure.classList.remove('hint'), 700); }, 700);
   }, { threshold: 0.6 });
   seen.observe(figure);
 });
