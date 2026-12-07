@@ -116,9 +116,73 @@ function updateLead() {
         : 'Сначала два нижних угла ската у свеса, потом два конца конька.';
   $('l-len-a').textContent = state.roof === 'flat' ? 'Длина участка' : 'Линия А — низ ската';
   $('l-len-b').textContent = state.roof === 'flat' ? 'Ширина участка' : 'Линия Б — до верха';
+  drawMarkExample();
 }
 
+
+// ---------- Marking example ----------
+// A small drawing of the current roof shape with numbered points, shown above the map until the first tap.
+const MARK_SHAPES = {
+  rect: { roof: '30,120 210,120 210,30 30,30', points: [[30, 120], [210, 120], [210, 30]], top: [[210, 120], [210, 30]],
+    text: 'Точки 1 и 2 — нижние углы ската у свеса крыши. Точка 3 — любая точка на коньке, например угол над точкой 2.' },
+  tri: { roof: '30,120 210,120 120,30', points: [[30, 120], [210, 120], [120, 30]], top: [[120, 120], [120, 30]],
+    text: 'Точки 1 и 2 — нижние углы треугольного ската у свеса. Точка 3 — верх, где сходятся рёбра крыши.' },
+  trap: { roof: '30,120 210,120 165,30 75,30', points: [[30, 120], [210, 120], [165, 30], [75, 30]], top: [[165, 30], [75, 30]],
+    text: 'Точки 1 и 2 — нижние углы ската у свеса. Точки 3 и 4 — концы конька.' },
+  flat: { roof: '30,120 210,120 210,30 30,30', points: [[30, 120], [210, 120], [210, 30]], top: [[210, 120], [210, 30]],
+    text: 'Точки 1 и 2 — углы участка по одной стороне. Точка 3 — противоположная сторона.' }
+};
+let markShown = null;
+function drawMarkExample() {
+  const key = state.roof === 'flat' ? 'flat' : shapeKind();
+  const shape = MARK_SHAPES[key];
+  const dots = shape.points.map(([x, y], i) => `<g class="mk-dot"><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y + 4}" text-anchor="middle">${i + 1}</text></g>`).join('');
+  const top = shape.top.map(([x, y]) => `${x},${y}`).join(' ');
+  $('mark-svg').innerHTML = `<polygon class="mk-roof" points="${shape.roof}"/>`
+    + `<line class="mk-a" x1="30" y1="120" x2="210" y2="120"/><polyline class="mk-b" points="${top}"/>`
+    + `<text class="mk-label" x="120" y="142" text-anchor="middle">низ ската (свес)</text>${dots}`;
+  $('mark-text').textContent = shape.text;
+}
+function syncMarkExample() {
+  const fresh = !state.shape && state.points.length === 0;
+  if (fresh !== markShown) { $('mark-example').open = fresh; markShown = fresh; }
+}
+
+// ---------- Roof preview in the result ----------
+// The visitor's own slope, drawn from the same outline and layout as the map: eave at the bottom.
+// Panels of the chosen station are solid; moving the count slider lights them up or dims them at once.
+function drawRoofPreview(count, capacity) {
+  const svg = $('roof-svg');
+  if (!state.shape || !state.layout) { $('roof-preview').hidden = true; return; }
+  $('roof-preview').hidden = false;
+  const { origin, u, v } = state.shape;
+  const project = point => { const p = toLocal(origin, point); return { s: p.x * u.x + p.y * u.y, t: p.x * v.x + p.y * v.y }; };
+  const outline = shapeCorners(state.shape).map(project);
+  const panels = state.layout.panels.slice(0, MAX_DRAWN_PANELS).map(panel => panel.map(project));
+  const all = outline.concat(...panels);
+  const minS = Math.min(...all.map(p => p.s)), maxS = Math.max(...all.map(p => p.s));
+  const minT = Math.min(...all.map(p => p.t)), maxT = Math.max(...all.map(p => p.t));
+  const pad = Math.max(maxS - minS, maxT - minT) * 0.06;
+  const w = maxS - minS + pad * 2, h = maxT - minT + pad * 2;
+  const xy = p => `${(p.s - minS + pad).toFixed(2)},${(maxT - p.t + pad).toFixed(2)}`;
+  svg.setAttribute('viewBox', `0 0 ${w.toFixed(2)} ${h.toFixed(2)}`);
+  svg.innerHTML = `<polygon class="rp-roof" points="${outline.map(xy).join(' ')}"/>`
+    + `<line class="rp-eave" x1="${xy(outline[0]).split(',')[0]}" y1="${xy(outline[0]).split(',')[1]}" x2="${xy(outline[1]).split(',')[0]}" y2="${xy(outline[1]).split(',')[1]}"/>`
+    + panels.map((panel, i) => `<polygon class="rp-panel" data-i="${i}" points="${panel.map(xy).join(' ')}"/>`).join('');
+  svg.style.setProperty('--stroke', `${(Math.max(w, h) / 300).toFixed(3)}px`);
+  updateRoofPreview(count, capacity);
+}
+function updateRoofPreview(count, capacity) {
+  $('roof-svg').querySelectorAll('.rp-panel').forEach(panel => panel.classList.toggle('on', Number(panel.dataset.i) < count));
+  $('roof-caption').textContent = `${fmt(count)} ${plural(count, ['панель', 'панели', 'панелей'])} · ${fmt(count * PANEL_KW, 1)} кВт · на скат помещается до ${fmt(capacity)}`;
+}
+$('roof-edit').addEventListener('click', () => {
+  $('step-roof').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  view?.fitPoints(shapeCorners(state.shape));
+});
+
 function updateTools() {
+  syncMarkExample();
   const empty = !state.shape && state.points.length === 0;
   $('undo').disabled = empty;
   $('restart').disabled = empty;
@@ -697,6 +761,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   range.max = String(capacity);
   range.value = String(count);
   $('count-out').textContent = fmt(count);
+  drawRoofPreview(count, capacity);
   let note;
   if (count === recommended) {
     if (recommended < needed && home && recommended === homeLimit) {
@@ -1008,6 +1073,7 @@ function restore() {
 $('count-range').addEventListener('input', () => {
   state.panels = Number($('count-range').value);
   $('count-out').textContent = fmt(state.panels);
+  updateRoofPreview(state.panels, Number($('count-range').max));
   scheduleCalc(120);
 });
 

@@ -13,10 +13,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="./roof.css?v=8">
-  <link rel="stylesheet" href="./raschet-theme.css?v=8">
+  <link rel="stylesheet" href="./raschet-theme.css?v=10">
   <meta name="color-scheme" content="light">
   <script src="./raschet-motion.js?v=3" type="module"></script>
-  <script src="./roof.js?v=10" type="module"></script>
+  <script src="./roof.js?v=11" type="module"></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -151,6 +151,13 @@
         <span class="num" aria-hidden="true">3</span>
         <div><h2 id="h-roof">Отметьте скат с панелями</h2><p id="roof-lead">Сначала два нижних угла ската у свеса крыши, потом верх ската.</p></div>
       </header>
+      <details class="mark-example" id="mark-example" open>
+        <summary>Как отметить скат</summary>
+        <div class="mark-body">
+          <svg id="mark-svg" viewBox="0 0 240 150" role="img" aria-labelledby="mark-text"></svg>
+          <p id="mark-text">Точки 1 и 2 — нижние углы ската у свеса крыши. Точка 3 — верх ската, у конька.</p>
+        </div>
+      </details>
       <p class="hint" id="draw-hint" aria-live="polite">Приблизьте карту к своему дому.</p>
       <div class="map-box">
         <div id="map" class="map" role="application" aria-label="Спутниковая карта: нажимайте на углы ската"></div>
@@ -218,9 +225,15 @@
     </section>
 
     <section class="result" id="result" aria-labelledby="h-result" hidden>
-      <div class="result-hero">
-        <h2 class="result-label" id="h-result">Ваш расчёт выгоды</h2>
-        <div id="result-hero"></div>
+      <div class="result-top">
+        <figure class="roof-preview" id="roof-preview">
+          <svg id="roof-svg" role="img" aria-label="Ваш скат и панели на нём"></svg>
+          <figcaption><span id="roof-caption"></span><button type="button" class="link-btn" id="roof-edit">Изменить скат на карте</button></figcaption>
+        </figure>
+        <div class="result-hero">
+          <h2 class="result-label" id="h-result">Ваш расчёт выгоды</h2>
+          <div id="result-hero"></div>
+        </div>
       </div>
       <div class="card count-box">
         <label class="count-head" for="count-range"><span><svg class="ic" aria-hidden="true"><use href="#i-panel"/></svg>Количество панелей</span><output id="count-out" for="count-range"></output></label>

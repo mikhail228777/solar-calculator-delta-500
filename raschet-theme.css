@@ -157,3 +157,35 @@ html.motion .hero .lead-in { animation: fadeUp var(--motion-data) var(--ease) 80
 .map { min-height: 360px; }
 @media (min-width: 768px) { .map { min-height: 460px; } }
 @media (min-width: 1200px) { .map { min-height: 560px; } }
+
+/* Marking example above the map: one small drawing, folds away after the first tap. */
+.mark-example { margin: 0 0 12px; border-radius: 14px; background: #FAFBF8; box-shadow: inset 0 0 0 1px var(--line); }
+.mark-example summary { min-height: 44px; display: flex; align-items: center; padding: 0 16px; font-weight: 600; cursor: pointer; }
+.mark-body { display: grid; gap: 12px; padding: 0 16px 16px; align-items: center; }
+@media (min-width: 600px) { .mark-body { grid-template-columns: 220px minmax(0, 1fr); } }
+.mark-body svg { width: 100%; max-width: 260px; height: auto; }
+.mark-body p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 22px; }
+.mk-roof { fill: #E3E7DF; stroke: #121A15; stroke-width: 1.5; }
+.mk-a { stroke: #D8A93B; stroke-width: 4; stroke-linecap: round; }
+.mk-b { fill: none; stroke: #121A15; stroke-width: 2; stroke-dasharray: 5 5; }
+.mk-dot circle { fill: #0B1A12; stroke: #FAFBF8; stroke-width: 2; }
+.mk-dot text { fill: #D8A93B; font: 600 12px "Golos Text", sans-serif; }
+.mk-label { fill: #4A544D; font: 500 11px "Golos Text", sans-serif; }
+
+/* The visitor's roof in the result: the main visual of the calculator. */
+.result-top { display: grid; gap: 16px; }
+@media (min-width: 900px) { .result-top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: stretch; } }
+.roof-preview { margin: 0; display: grid; gap: 10px; align-content: start; padding: 16px; border-radius: 22px; background: #0B1A12; color: #F4F0E6; }
+.roof-preview svg { width: 100%; height: auto; max-height: 340px; }
+.roof-preview figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; font-size: 14px; color: rgba(244, 240, 230, .72); }
+.roof-preview .link-btn { margin: 0; padding: 10px 0; min-height: 44px; color: #F4F0E6; }
+.rp-roof { fill: #16301F; stroke: rgba(244, 240, 230, .5); stroke-width: var(--stroke); }
+.rp-eave { stroke: #D8A93B; stroke-width: calc(var(--stroke) * 3); stroke-linecap: round; }
+.rp-panel { fill: transparent; stroke: rgba(244, 240, 230, .22); stroke-width: var(--stroke); transition: fill 150ms cubic-bezier(.16, 1, .3, 1), stroke 150ms cubic-bezier(.16, 1, .3, 1); }
+.rp-panel.on { fill: #1E2A3A; stroke: #D8A93B; }
+@media (prefers-reduced-motion: reduce) { .rp-panel { transition: none; } }
+.pdf-sheet .roof-preview { break-inside: avoid; }
+.roof-preview .link-btn { appearance: none; border: 0; background: none; box-shadow: none; padding: 10px 0; font: 600 14px "Golos Text", sans-serif; color: #F4F0E6; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (min-width: 900px) { .roof-preview { align-content: center; } }
+.mk-roof { stroke-width: 1; }
+.mk-b { stroke: #7E5C10; stroke-width: 3; }
