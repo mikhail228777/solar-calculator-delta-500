@@ -11,8 +11,9 @@
     },
     "estimatedUsd": 0.075,
     "httpStatus": 200,
-    "requestId": "01a25059-e97f-7c8f-9a67-ff5112344c16",
-    "finalStatus": "failed"
+    "requestId": "01a25060-144e-7554-a5c6-3e9805fe3092",
+    "finalStatus": "completed",
+    "file": "research/hf-out/img-home-wide-bare-qwen.png"
   },
   {
     "id": "img-home-tall-bare-qwen",
@@ -26,8 +27,9 @@
     },
     "estimatedUsd": 0.075,
     "httpStatus": 200,
-    "requestId": "01a2505a-0057-7211-afc3-b411fa666dea",
-    "finalStatus": "failed"
+    "requestId": "01a25060-bbfc-7a71-9f44-6ba22ba56546",
+    "finalStatus": "completed",
+    "file": "research/hf-out/img-home-tall-bare-qwen.png"
   },
   {
     "id": "img-home-wide-bare-grok",
@@ -41,7 +43,24 @@
     },
     "estimatedUsd": 0.09,
     "httpStatus": 200,
-    "requestId": "01a2505a-1725-77f0-97e6-ca9d254c756a",
-    "finalStatus": "failed"
+    "requestId": "01a25061-4fc0-7f0c-b231-df2b7ccafc14",
+    "finalStatus": "completed",
+    "file": "research/hf-out/img-home-wide-bare-grok.png"
+  },
+  {
+    "id": "img-home-tall-bare-grok",
+    "endpoint": "xai/grok-imagine-image-2.0",
+    "action": "generate",
+    "estimate": {
+      "type": "estimate",
+      "credits": "1.440",
+      "usd": "0.090",
+      "discount": null
+    },
+    "estimatedUsd": 0.09,
+    "httpStatus": 200,
+    "requestId": "01a25061-e369-7f72-af5d-b1024ca05ee8",
+    "finalStatus": "completed",
+    "file": "research/hf-out/img-home-tall-bare-grok.png"
   }
 ]
