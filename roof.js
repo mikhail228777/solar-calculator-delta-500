@@ -5,7 +5,7 @@ import {
   shapeHandles, toLocal, winterNoonElevation, designSunElevation, FLAT_TILT, PANEL_KW, PANEL_LONG, SHAPE_POINTS, EDGE
 } from './geometry.js?v=4';
 import { createMapView } from './map-view.js?v=4';
-import { PRICES } from './prices.js?v=1';
+import { PRICES } from './prices.js?v=2';
 
 // Prices, tariffs and limits live in prices.js so the company can change them without touching the code.
 const MODES = { home: PRICES.home, business: PRICES.business };

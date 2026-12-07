@@ -525,3 +525,4 @@ html.motion .lead-done:not([hidden]) { animation: answerIn var(--motion-200) var
 .before-after:has(.ba-range:focus-visible) .ba-handle { outline: 2px solid var(--gold); outline-offset: 3px; }
 html.motion .before-after.hint .ba-before, html.motion .before-after.hint .ba-line { transition: clip-path var(--motion-data) var(--ease), transform var(--motion-data) var(--ease); }
 .before-after .demo-tag { top: auto; bottom: 16px; left: 16px; }
+.rate-source { margin-top: 6px; color: var(--on-dark-2); font-size: 13px; }

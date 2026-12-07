@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
   <link rel="preload" as="image" href="./media/home-wide.webp" media="(min-width: 768px)">
   <link rel="preload" as="image" href="./media/home-tall.webp" media="(max-width: 767px)">
-  <link rel="stylesheet" href="./landing.css?v=13">
-  <script src="./landing.js?v=13" type="module"></script>
+  <link rel="stylesheet" href="./landing.css?v=14">
+  <script src="./landing.js?v=14" type="module"></script>
   <script type="application/ld+json">
 [
  {
@@ -260,7 +260,7 @@
           
         </div>
         <figure class="chart-card" aria-labelledby="chart-caption">
-          <figcaption id="chart-caption">Цена кВт·ч, ₽, при росте тарифа <span data-rate-text>10%</span> в год</figcaption>
+          <figcaption id="chart-caption">Цена кВт·ч, ₽, при росте тарифа <span data-rate-text>8%</span> в год</figcaption>
           <div class="bars" aria-hidden="true">
             <div class="bar-col"><span class="bar grid" data-year="0"><b></b><i>12,5</i></span><span class="bar own"><b></b><i>2</i></span><em>сейчас</em></div>
             <div class="bar-col"><span class="bar grid" data-year="5"><b></b><i>20</i></span><span class="bar own"><b></b><i>2</i></span><em>через 5 лет</em></div>
@@ -268,13 +268,15 @@
           </div>
           <p class="legend"><span class="sw grid"></span>из сети<span class="sw own"></span>своя энергия</p>
           <label class="rate">
-            <span>Насколько растёт тариф в год <output id="rate-out" for="rate">10%</output></span>
-            <input type="range" id="rate" min="0" max="15" step="1" value="10">
+            <span>Насколько растёт тариф в год <output id="rate-out" for="rate">8%</output></span>
+            <input type="range" id="rate" min="0" max="15" step="1" value="8" list="rate-marks">
+            <datalist id="rate-marks"><option value="8" label="прогноз"></option></datalist>
           </label>
-          <p class="rate-note" id="rate-note" aria-live="polite">Через 10 лет киловатт-час из сети — 32 ₽, своя энергия — 2 ₽: в 16 раз дешевле.</p>
+          <p class="rate-note" id="rate-note" aria-live="polite">Через 10 лет киловатт-час из сети — 27 ₽, своя энергия — 2,1 ₽: в 13 раз дешевле.</p>
+          <p class="rate-source">8% — средний рост на 10 лет по прогнозу Минэкономразвития (10–14% в год в 2027–2029) и дальше около 7% в год. Это прогноз, а не обещание.</p>
           <a class="btn btn-gold rate-cta" href="#quiz" data-goal="cta_invest">Посчитать для своей крыши</a>
         </figure>
-        <p class="footnote">Оценка для предприятия, которое работает днём, по тарифу 12,5 ₽ за кВт·ч и цене 50 000 ₽ за 1 кВт. «≈&nbsp;2&nbsp;₽» — цена станции, делённая на её выработку за 20 лет. Рост тарифа — допущение, а не прогноз: подвигайте ползунок. Точные цифры для вашего объекта — в расчёте.</p>
+        <p class="footnote">Оценка для предприятия, которое работает днём, по тарифу 12,5 ₽ за кВт·ч и цене 50 000 ₽ за 1 кВт. «≈«≈&nbsp;2&nbsp;₽» — цена станции, делённая на её выработку за 20 лет.nbsp;2,1«≈&nbsp;2&nbsp;₽» — цена станции, делённая на её выработку за 20 лет.nbsp;₽» — цена станции, делённая на её выработку за 20 лет с учётом износа панелей. Рост тарифа по умолчанию — прогноз, его можно поменять ползунком. Точные цифры для вашего объекта — в расчёте.</p>
       </div>
     </section>
 

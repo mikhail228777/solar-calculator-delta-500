@@ -1,3 +1,4 @@
+import { PRICES } from './prices.js?v=2';
 // Landing page v2: contacts, home/business mode, hero media, quiz, lead form, slow reveals.
 
 // Company contacts. Fill these in when the client sends them; while empty, the page shows a placeholder number.
@@ -310,9 +311,10 @@ function countUp(node, target, suffix = '', duration = 1400) {
 }
 
 // Business chart: the visitor sets how fast the grid tariff grows; bars and the summary follow.
-// Own energy stays at about 2 ₽ (station price over 20 years of output), the grid starts at 12.5 ₽.
-const GRID_NOW = 12.5;
-const OWN = 2;
+// Numbers come from prices.js, so the chart follows the company's prices.
+const GRID_NOW = PRICES.business.tariff;
+// Own energy: station price over everything it makes in lifeYears, with panel wear.
+const OWN = Math.round(PRICES.business.price / (PRICES.specificYield * PRICES.lifeYears * (1 - PRICES.degradation / 100 * (PRICES.lifeYears - 1) / 2)) * 10) / 10;
 const rateInput = document.getElementById('rate');
 const chart = document.querySelector('.chart-card');
 const price = value => (value >= 20 ? String(Math.round(value)) : value.toFixed(1).replace('.0', '').replace('.', ','));
@@ -333,16 +335,17 @@ function drawTariff() {
     bar.style.setProperty('--k', (value / scale).toFixed(4));
     bar.querySelector('i').textContent = price(value);
   });
-  chart.querySelectorAll('.bar.own').forEach(bar => bar.style.setProperty('--k', Math.max(OWN / scale, 0.03).toFixed(4)));
+  chart.querySelectorAll('.bar.own').forEach(bar => { bar.style.setProperty('--k', Math.max(OWN / scale, 0.03).toFixed(4)); bar.querySelector('i').textContent = price(OWN); });
   const percent = `${rateInput.value}%`;
   document.getElementById('rate-out').textContent = percent;
   chart.querySelector('[data-rate-text]').textContent = percent;
   const later = at(10);
   const times = later / OWN;
-  document.getElementById('rate-note').textContent = `Через 10 лет киловатт-час из сети — ${price(later)} ₽, своя энергия — ${OWN} ₽: `
+  document.getElementById('rate-note').textContent = `Через 10 лет киловатт-час из сети — ${price(later)} ₽, своя энергия — ${price(OWN)} ₽: `
     + `в ${timesText(times)} дешевле.`;
 }
 if (rateInput) {
+  rateInput.value = PRICES.tariffGrowth;
   rateInput.addEventListener('input', () => { chart.classList.add('settled'); drawTariff(); });
   drawTariff();
 }
