@@ -2,17 +2,15 @@ import { calculateSolar } from './solar.js?v=3';
 import { loadClimate, localCity, searchAddresses } from './providers.js';
 import {
   layoutPanels, manualShape, planArea, resizeShape, shapeCenter, shapeCorners, shapeDepth, shapeFromPoints,
-  shapeHandles, toLocal, winterNoonElevation, FLAT_TILT, PANEL_KW, PANEL_LONG, SHAPE_POINTS, EDGE
-} from './geometry.js?v=3';
-import { createMapView } from './map-view.js?v=3';
+  shapeHandles, toLocal, winterNoonElevation, designSunElevation, FLAT_TILT, PANEL_KW, PANEL_LONG, SHAPE_POINTS, EDGE
+} from './geometry.js?v=4';
+import { createMapView } from './map-view.js?v=4';
+import { PRICES } from './prices.js?v=1';
 
-// Figures from the company's answers (December 2026). Tariffs are an average until the regional table is ready.
-const MODES = {
-  home: { tariff: 7, price: 90000, selfUse: 60, chips: [1500, 3000, 5000, 10000] },
-  business: { tariff: 10, price: 50000, selfUse: 85, chips: [5000, 10000, 30000, 60000] }
-};
+// Prices, tariffs and limits live in prices.js so the company can change them without touching the code.
+const MODES = { home: PRICES.home, business: PRICES.business };
 const SYSTEM_LOSS = 0.14;
-const MAX_COVERAGE = 0.8; // the inverter and evening hours always take some energy from the grid
+const MAX_COVERAGE = PRICES.maxCoverage / 100; // evening hours and the inverter always take some energy from the grid
 const BASE_KWH = 150;
 const KWH_PER_M2 = 2;
 const BATTERY_KWH = 5;
@@ -71,6 +69,7 @@ const state = {
   mode: 'home',
   bill: null,
   kwh: null,
+  kwhBusiness: null,
   billBusiness: null,
   houseArea: null,
   tariff: null,
@@ -164,26 +163,30 @@ const distance = (p, q) => {
   return Math.hypot(d.x, d.y);
 };
 
+// Edge labels sit outside the outline, pushed away from the slope, so they never cover the panels.
+const outside = (text, point, out) => ({ point, text, dx: Math.round(out.x * 64), dy: Math.round(-out.y * 26) });
+
 function redraw() {
   if (!view) return;
   if (state.shape) {
     const corners = shapeCorners(state.shape);
     const depth = shapeDepth(state.shape);
+    const { u, v } = state.shape;
     const lines = [{ points: [corners[0], corners[1]], kind: 'lineA' }];
-    const labels = [{ point: midpoint(corners[0], corners[1]), text: `А · ${fmt(state.shape.a, 1)} м` }];
+    const labels = [outside(`А · ${fmt(state.shape.a, 1)} м`, midpoint(corners[0], corners[1]), { x: -v.x, y: -v.y })];
     if (state.shape.kind === 'rect') {
       lines.push({ points: [corners[1], corners[2]], kind: 'lineB' });
-      labels.push({ point: midpoint(corners[1], corners[2]), text: `Б · ${fmt(depth, 1)} м` });
+      labels.push(outside(`Б · ${fmt(depth, 1)} м`, midpoint(corners[1], corners[2]), u));
     } else {
       const top = corners.reduce((best, point, index) => (state.shape.pts[index].t > state.shape.pts[best].t ? index : best), 0);
-      labels.push({ point: midpoint(midpoint(corners[0], corners[1]), corners[top]), text: `Б · ${fmt(depth, 1)} м` });
+      labels.push(outside(`Б · ${fmt(depth, 1)} м`, corners[top], v));
     }
     view.draw({ polygons: [{ points: corners, kind: 'roof' }], lines, labels });
   } else if (state.points.length >= 2) {
     const [first, second] = state.points;
     view.draw({
       lines: [{ points: [first, second], kind: 'lineA' }, ...(state.points.length > 2 ? [{ points: state.points.slice(1), kind: 'lineB' }] : [])],
-      labels: [{ point: midpoint(first, second), text: `А · ${fmt(distance(first, second), 1)} м` }]
+      labels: [outside(`А · ${fmt(distance(first, second), 1)} м`, midpoint(first, second), { x: 0, y: -1 })]
     });
   } else {
     view.draw({});
@@ -286,12 +289,28 @@ $('len-a').addEventListener('change', typedDims);
 $('len-b').addEventListener('change', typedDims);
 
 // ---------- Panel layout ----------
+// Dates between which the noon sun is at least `sun` degrees high (declination ≈ −23.44° · cos(2π(N + 10) / 365)).
+function sunSeason(lat, sun) {
+  const declination = sun - (90 - Math.abs(lat));
+  if (declination <= -23.44) return null;
+  const theta = Math.acos(Math.min(1, -declination / 23.44));
+  const day = n => new Date(2027, 0, 1 + Math.round(n)).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+  const spring = theta * 365 / (2 * Math.PI) - 10;
+  return [day(spring), day(365 - spring - 20)];
+}
+
 function flatNote(lat) {
-  const sun = winterNoonElevation(lat);
+  const winter = winterNoonElevation(lat);
+  const sun = designSunElevation(lat, PRICES.flatDesignSun);
   const gap = PANEL_LONG * Math.sin(FLAT_TILT * Math.PI / 180) / Math.tan(sun * Math.PI / 180);
-  return `Для вашего адреса (широта ${fmt(lat, 1)}°): ряды панелей смотрят на юг под углом ${FLAT_TILT}° — так зимой снег скатывается сам. `
-    + `Зимой в полдень солнце здесь поднимается всего на ${fmt(sun, 0)}°, поэтому между рядами оставляем около ${fmt(gap, 1)} м, `
-    + 'чтобы они не затеняли друг друга.';
+  const season = sunSeason(lat, sun);
+  let text = `Ряды панелей смотрят на юг под углом ${FLAT_TILT}° — так зимой снег скатывается сам. `
+    + `Расстояние между рядами — около ${fmt(gap, 1)} м: считаем его по солнцу на высоте ${fmt(sun, 0)}°.`;
+  if (season && sun > winter + 0.5) {
+    text += ` Так ряды не затеняют друг друга в полдень примерно с ${season[0]} по ${season[1]}. В самые короткие дни солнце поднимается `
+      + `всего на ${fmt(winter, 0)}° и низ ряда немного уходит в тень, но зимняя выработка и так небольшая — зато на крышу помещается больше панелей.`;
+  }
+  return text;
 }
 
 function updateLayout() {
@@ -306,7 +325,7 @@ function updateLayout() {
     drawPanels();
     return;
   }
-  state.layout = layoutPanels(state.shape, { roof: state.roof === 'flat' ? 'flat' : 'pitched', tilt: state.tilt, lat });
+  state.layout = layoutPanels(state.shape, { roof: state.roof === 'flat' ? 'flat' : 'pitched', tilt: state.tilt, lat, designSun: PRICES.flatDesignSun });
   const { count, azimuth, trueArea } = state.layout;
   $('true-area-out').textContent = `${fmt(trueArea)} м²`;
   facing.hidden = state.roof === 'flat';
@@ -490,17 +509,31 @@ const settings = () => {
 
 function renderChips() {
   const home = state.mode === 'home';
-  $(home ? 'bill-chips' : 'kwh-chips').replaceChildren(...MODES[state.mode].chips.map(value => {
+  $(home ? 'home-chips' : 'business-chips').replaceChildren(...MODES[state.mode].chips.map(value => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = `${fmt(value)} ${home ? '₽' : 'кВт·ч'}`;
+    button.textContent = `${fmt(value)} ${home ? 'кВт·ч' : '₽'}`;
     button.addEventListener('click', () => {
-      $(home ? 'bill' : 'kwh').value = fmt(value);
-      state[home ? 'bill' : 'kwh'] = value;
+      if (home) {
+        state.kwh = value;
+        $('kwh-home').value = fmt(value);
+      } else {
+        state.billBusiness = value;
+        $('bill-b').value = fmt(value);
+      }
       consumptionChanged();
     });
     return button;
   }));
+}
+
+// Under the kWh field for a home: the same amount in rubles, as a hint.
+function updateKwhHint() {
+  const hint = $('kwh-hint');
+  const tariff = settings().tariff;
+  hint.textContent = state.kwh
+    ? `≈ ${money(state.kwh * tariff)} ₽ в месяц по тарифу ${fmt(tariff, 2)} ₽ за кВт·ч`
+    : `Если знаете только рубли — разделите сумму на тариф (${fmt(tariff, 2)} ₽) или откройте пункт ниже.`;
 }
 
 function updateAreaEstimate() {
@@ -524,14 +557,16 @@ function syncModeControls() {
   $('a-tariff').value = fmt(settings().tariff, 2);
   $('a-price').value = fmt(settings().price);
   $('a-self').value = fmt(settings().selfUse * 100);
+  updateKwhHint();
 }
 
-const hasUsage = () => (state.mode === 'home' ? Boolean(state.bill || state.houseArea) : Boolean(state.kwh || state.billBusiness));
+const hasUsage = () => (state.mode === 'home' ? Boolean(state.kwh || state.bill || state.houseArea) : Boolean(state.kwhBusiness || state.billBusiness));
 
 function consumptionChanged() {
   $('calc-error').hidden = true;
   state.panels = null;
   updateAreaEstimate();
+  updateKwhHint();
   updateProgress();
   scheduleCalc();
 }
@@ -545,7 +580,7 @@ document.querySelectorAll('input[name="mode"]').forEach(input => input.addEventL
   consumptionChanged();
 }));
 
-for (const [id, key] of [['bill', 'bill'], ['kwh', 'kwh'], ['bill-b', 'billBusiness'], ['house-area', 'houseArea']]) {
+for (const [id, key] of [['bill', 'bill'], ['kwh-home', 'kwh'], ['kwh', 'kwhBusiness'], ['bill-b', 'billBusiness'], ['house-area', 'houseArea']]) {
   $(id).addEventListener('input', () => {
     state[key] = parseNumber($(id).value);
     consumptionChanged();
@@ -573,6 +608,7 @@ function fail(message, stepId) {
 
 function consumptionFrom(tariff) {
   if (state.mode === 'home') {
+    if (state.kwh) return { value: state.kwh, text: `по квитанции — ${energy(state.kwh)} кВт·ч в месяц` };
     if (state.bill) return { value: state.bill / tariff, text: `по платежу ${money(state.bill)} ₽ и тарифу ${fmt(tariff, 2)} ₽ — ${energy(state.bill / tariff)} кВт·ч в месяц` };
     if (state.houseArea) {
       const value = BASE_KWH + KWH_PER_M2 * state.houseArea;
@@ -580,7 +616,7 @@ function consumptionFrom(tariff) {
     }
     return null;
   }
-  if (state.kwh) return { value: state.kwh, text: `из счёта — ${energy(state.kwh)} кВт·ч в месяц` };
+  if (state.kwhBusiness) return { value: state.kwhBusiness, text: `из счёта — ${energy(state.kwhBusiness)} кВт·ч в месяц` };
   if (state.billBusiness) return { value: state.billBusiness / tariff, text: `по сумме счёта ${money(state.billBusiness)} ₽ и тарифу ${fmt(tariff, 2)} ₽ — ${energy(state.billBusiness / tariff)} кВт·ч в месяц` };
   return null;
 }
@@ -751,7 +787,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   $('assume-list').innerHTML = `
     <li>Солнце: многолетние данные NASA POWER (2001–2020) для точки ${fmt(lat, 2)}° с. ш.</li>
     <li>Панель Delta PV TOP 500 Вт, 1961 × 1134 мм: ${placement}; отступ от краёв ${fmt(EDGE, 1)} м.</li>
-    <li>Потери в инверторе, проводах, от нагрева и пыли — ${SYSTEM_LOSS * 100}%.</li>
+    <li>Потери в инверторе, проводах, от нагрева и пыли — ${Math.round(SYSTEM_LOSS * 100)}%.</li>
     <li>Потребление ${consumptionText}.</li>
     <li>${home ? 'Дом' : 'Предприятие'} сам${home ? '' : 'о'} тратит ${fmt(settings().selfUse * 100)}% выработки, но не больше ${MAX_COVERAGE * 100}% своего потребления; остальное — излишки.</li>
     <li>Тариф ${fmt(tariff, 2)} ₽ за кВт·ч — средний, перед запуском подставим тарифы региона. Цена ${money(price)} ₽ за кВт под ключ.</li>`;
@@ -762,7 +798,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
     $('step-roof').scrollIntoView({ behavior: 'smooth', block: 'start' });
     view?.fitPoints(shapeCorners(state.shape));
   });
-  $('pdf').addEventListener('click', () => window.print());
+  $('pdf').addEventListener('click', downloadPdf);
   $('share').addEventListener('click', share);
 }
 
@@ -842,6 +878,67 @@ window.addEventListener('resize', () => {
   resizeTimer = setTimeout(drawChart, 150);
 });
 
+// ---------- PDF ----------
+// A real file download, not the print dialog: the result is laid out on a white A4 sheet and saved
+// with html2pdf, kept in the site's vendor folder and loaded only when someone asks for the PDF. If the library cannot load, fall back to printing.
+const PDF_LIBRARY = './vendor/html2pdf.bundle.min.js';
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.append(script);
+  });
+}
+
+async function downloadPdf() {
+  const button = $('pdf');
+  const label = button.lastChild;
+  const text = label.textContent;
+  label.textContent = 'Готовим PDF…';
+  button.disabled = true;
+  const sheet = document.createElement('div');
+  const stage = document.createElement('div');
+  stage.className = 'pdf-stage';
+  try {
+    if (!window.html2pdf) await loadScript(PDF_LIBRARY);
+    const today = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    const address = $('address').value.trim();
+    sheet.className = 'pdf-sheet';
+    sheet.innerHTML = `<header class="pdf-head"><b>Зелёный тариф</b><span>Расчёт солнечной станции · ${today}</span></header>`
+      + (address ? `<p class="pdf-address">Адрес: ${escapeHtml(address)}</p>` : '');
+    const result = $('result').cloneNode(true);
+    result.removeAttribute('id');
+    result.hidden = false;
+    result.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+    result.querySelectorAll('.actions, .cta, .table-view, input[type="range"], .grid3').forEach(element => element.remove());
+    result.querySelectorAll('details').forEach(element => { element.open = true; });
+    sheet.append(result);
+    const foot = document.createElement('p');
+    foot.className = 'pdf-foot';
+    foot.textContent = `Предварительный расчёт по спутниковому снимку и многолетним данным о солнце. Цены — на ${PRICES.updated}. Точную стоимость инженер назовёт после осмотра.`;
+    sheet.append(foot);
+    stage.append(sheet);
+    document.body.append(stage);
+    await window.html2pdf().set({
+      margin: [10, 10, 12, 10],
+      filename: 'raschet-solnechnoy-stancii.pdf',
+      image: { type: 'jpeg', quality: 0.94 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, windowWidth: 716 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['css', 'legacy'], avoid: ['.card', '.result-hero', '.pdf-head'] }
+    }).from(sheet).save();
+  } catch (error) {
+    console.warn('PDF не собрался, открываем печать.', error);
+    window.print();
+  } finally {
+    stage.remove();
+    label.textContent = text;
+    button.disabled = false;
+  }
+}
+
 // ---------- Share link ----------
 function writeHash() {
   const params = new URLSearchParams();
@@ -852,7 +949,7 @@ function writeHash() {
   if (state.roof === 'hip') params.set('shape', state.hipShape);
   if (state.roof !== 'flat') params.set('tilt', state.tilt);
   params.set('mode', state.mode);
-  for (const [key, name] of [['bill', 'bill'], ['kwh', 'kwh'], ['billBusiness', 'billb'], ['houseArea', 'area'], ['tariff', 'tariff'], ['price', 'price'], ['selfUse', 'self'], ['panels', 'n']]) {
+  for (const [key, name] of [['bill', 'bill'], ['kwh', 'kwh'], ['kwhBusiness', 'kwhb'], ['billBusiness', 'billb'], ['houseArea', 'area'], ['tariff', 'tariff'], ['price', 'price'], ['selfUse', 'self'], ['panels', 'n']]) {
     if (state[key]) params.set(name, state[key]);
   }
   history.replaceState(null, '', `#${params}`);
@@ -887,12 +984,13 @@ function restore() {
   if (setRadio('hip-shape', params.get('shape'))) state.hipShape = params.get('shape');
   if (setRadio('tilt', params.get('tilt'))) state.tilt = Number(params.get('tilt'));
   if (setRadio('mode', params.get('mode'))) state.mode = params.get('mode');
-  for (const [key, name, input] of [['bill', 'bill', 'bill'], ['kwh', 'kwh', 'kwh'], ['billBusiness', 'billb', 'bill-b'], ['houseArea', 'area', 'house-area']]) {
+  for (const [key, name, input] of [['bill', 'bill', 'bill'], ['kwh', 'kwh', 'kwh-home'], ['kwhBusiness', 'kwhb', 'kwh'], ['billBusiness', 'billb', 'bill-b'], ['houseArea', 'area', 'house-area']]) {
     state[key] = parseNumber(params.get(name) ?? '');
     if (state[key]) $(input).value = fmt(state[key]);
   }
-  if (state.houseArea && !state.bill) $('by-area').open = true;
-  if (state.billBusiness && !state.kwh) $('by-bill').open = true;
+  if (state.bill && !state.kwh) $('by-rub').open = true;
+  if (state.houseArea && !state.bill && !state.kwh) $('by-area').open = true;
+  if (state.kwhBusiness) $('by-kwh').open = true;
   state.tariff = parseNumber(params.get('tariff') ?? '');
   state.price = parseNumber(params.get('price') ?? '');
   state.selfUse = parseNumber(params.get('self') ?? '');

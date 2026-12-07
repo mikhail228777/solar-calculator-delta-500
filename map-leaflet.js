@@ -48,9 +48,9 @@ export async function createLeafletView(container, { center, zoom }) {
   const shapes = L.layerGroup().addTo(map);
   const panelLayer = L.layerGroup().addTo(map);
   const renderer = L.canvas({ padding: 0.4 });
-  const cornerIcon = L.divIcon({ className: 'corner-wrap', html: '<div class="corner"></div>', iconSize: [44, 44], iconAnchor: [22, 22] });
+  const cornerIcon = L.divIcon({ className: 'corner-wrap', html: '<div class="corner"></div>', iconSize: [28, 28], iconAnchor: [14, 14] });
   const hereIcon = L.divIcon({ className: '', html: '<div class="here"></div>', iconSize: [0, 0] });
-  const labelIcon = text => L.divIcon({ className: 'edge-label', html: `<span>${text}</span>`, iconSize: [0, 0] });
+  const labelIcon = label => L.divIcon({ className: 'edge-label', html: `<span style="--dx: ${label.dx ?? 0}px; --dy: ${label.dy ?? 0}px">${label.text}</span>`, iconSize: [0, 0] });
   let markers = [];
   let dragging = -1;
   let previewLine = null;
@@ -71,7 +71,7 @@ export async function createLeafletView(container, { center, zoom }) {
       shapes.clearLayers();
       for (const shape of polygons) L.polygon(shape.points, { ...STYLE[shape.kind], interactive: false }).addTo(shapes);
       for (const line of lines) L.polyline(line.points, { ...STYLE[line.kind], interactive: false }).addTo(shapes);
-      for (const label of labels) L.marker(label.point, { icon: labelIcon(label.text), interactive: false, keyboard: false }).addTo(shapes);
+      for (const label of labels) L.marker(label.point, { icon: labelIcon(label), interactive: false, keyboard: false }).addTo(shapes);
     },
 
     preview(points) {

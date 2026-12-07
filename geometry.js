@@ -150,7 +150,7 @@ export const SHAPE_POINTS = { rect: 3, tri: 3, trap: 4 };
 function frame(first, second, towards) {
   const end = toLocal(first, second);
   const a = Math.hypot(end.x, end.y);
-  if (a < 0.5) return null;
+  if (a < 0.3) return null;
   const u = { x: end.x / a, y: end.y / a };
   let v = { x: -u.y, y: u.x };
   if (dot(toLocal(first, towards), v) < 0) v = { x: -v.x, y: -v.y };
@@ -164,7 +164,7 @@ export function shapeFromPoints(kind, points) {
   const base = frame(points[0], points[1], points[2]);
   if (!base) return null;
   const tops = points.slice(2, SHAPE_POINTS[kind]).map(p => planPoint(base, toLocal(base.origin, p)));
-  if (tops.some(p => p.t < 0.5)) return null;
+  if (tops.some(p => p.t < 0.3)) return null;
   let pts;
   if (kind === 'rect') {
     pts = [{ s: 0, t: 0 }, { s: base.a, t: 0 }, { s: base.a, t: tops[0].t }, { s: 0, t: tops[0].t }];
@@ -251,8 +251,14 @@ function slopeLayout(shape, tilt) {
   };
 }
 
-// Flat roof: rows face south at FLAT_TILT, spaced so that the winter noon sun clears the row in front.
-function flatLayout(shape, lat) {
+// Flat roof: rows face south at FLAT_TILT, spaced for a design sun height (the company uses 30°):
+// rows do not shade each other at noon from mid-February to late October; in the shortest days
+// the lower edge of a row gets some shade, when output is small anyway.
+export function designSunElevation(lat, designSun = 30) {
+  return Math.max(winterNoonElevation(lat), designSun);
+}
+
+function flatLayout(shape, lat, designSun) {
   const a = shape.a;
   const b = shapeDepth(shape);
   const rowIsU = Math.abs(shape.u.x) >= Math.abs(shape.v.x);
@@ -262,7 +268,7 @@ function flatLayout(shape, lat) {
   const towardSouth = depthAxis.y <= 0 ? 1 : -1;
   const azimuth = Math.round(bearing({ x: depthAxis.x * towardSouth, y: depthAxis.y * towardSouth }));
   const tilt = FLAT_TILT;
-  const sun = winterNoonElevation(lat);
+  const sun = designSunElevation(lat, designSun);
   const offSouth = Math.cos((azimuth - 180) * RAD);
   const rowUse = rowLength - 2 * EDGE;
   const depthUse = depthLength - 2 * EDGE;
@@ -304,7 +310,7 @@ function flatLayout(shape, lat) {
   };
 }
 
-export function layoutPanels(shape, { roof, tilt, lat }) {
+export function layoutPanels(shape, { roof, tilt, lat, designSun }) {
   if (!shape) return null;
-  return roof === 'flat' ? flatLayout(shape, lat) : slopeLayout(shape, tilt);
+  return roof === 'flat' ? flatLayout(shape, lat, designSun) : slopeLayout(shape, tilt);
 }

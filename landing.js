@@ -1,10 +1,10 @@
-// Landing page behaviour: contacts, header state, hero video, quiz, lead form.
+// Landing page v2: contacts, home/business mode, hero media, quiz, lead form, slow reveals.
 
 // Company contacts. Fill these in when the client sends them; while empty, the page shows a placeholder number.
 const CONTACTS = {
-  phone: '',      // e.g. '+79001234567'
-  phoneText: '',  // e.g. '+7 (900) 123-45-67'
-  whatsapp: '',   // e.g. '79001234567'
+  phone: '',      // e.g. '+79289881964'
+  phoneText: '',  // e.g. '+7 (928) 988-19-64'
+  whatsapp: '',   // e.g. '79289881964'
   telegram: '',   // e.g. 'zeleniy_tarif'
   max: ''         // full link to the company chat in MAX
 };
@@ -18,7 +18,8 @@ document.querySelectorAll('[data-goal]').forEach(element => {
   element.addEventListener(element.tagName === 'FORM' ? 'submit' : 'click', () => reachGoal(element.dataset.goal));
 });
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (motion) document.documentElement.classList.add('motion');
 
 // Contacts: real links when filled in, otherwise inert placeholders that scroll to the contact form.
 const contactHref = {
@@ -34,17 +35,14 @@ document.querySelectorAll('[data-contact]').forEach(link => {
     if (link.dataset.contact !== 'phone') { link.target = '_blank'; link.rel = 'noopener'; }
   } else {
     link.href = '#contact';
-    link.title = 'Контакт появится, когда его пришлёт заказчик';
   }
   const text = link.querySelector('[data-contact-text]');
   if (text && CONTACTS.phoneText) text.textContent = CONTACTS.phoneText;
 });
 
-// Header: transparent over the video, solid after the first 80 px.
+// Header: transparent over the hero, solid after the first 80 px.
 const header = document.getElementById('header');
 const setHeader = () => header.classList.toggle('solid', window.scrollY > 80);
-setHeader();
-window.addEventListener('scroll', setHeader, { passive: true });
 
 // Mobile menu.
 const menu = document.getElementById('menu');
@@ -53,49 +51,99 @@ const closeMenu = () => { menu.hidden = true; burger.setAttribute('aria-expanded
 burger.addEventListener('click', () => { menu.hidden = false; burger.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; menu.querySelector('a').focus(); });
 menu.querySelector('.menu-close').addEventListener('click', closeMenu);
 menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) closeMenu(); });
 
-// Hero video: the vertical file on narrow screens, the horizontal one elsewhere; only the poster with reduced motion.
+// Mode: "for home" or "for business". It changes the hero, the blocks below and the quiz.
+// The choice survives a reload (?mode=business works as a direct link for ads).
+const store = {
+  get: () => { try { return localStorage.getItem('zt-mode'); } catch { return null; } },
+  set: value => { try { localStorage.setItem('zt-mode', value); } catch { /* storage is optional */ } }
+};
+const poster = document.querySelector('.hero-poster');
 const video = document.querySelector('.hero-video');
-if (video && !reducedMotion) {
-  const tall = window.matchMedia('(max-width: 767px)').matches;
-  video.src = tall ? video.dataset.srcTall : video.dataset.srcWide;
-  video.addEventListener('playing', () => video.classList.add('playing'), { once: true });
+const tallQuery = window.matchMedia('(max-width: 767px)');
+let mode = 'home';
+
+function heroSource(element) {
+  return element.dataset[`${mode}${tallQuery.matches ? 'Tall' : 'Wide'}`];
+}
+function loadHeroMedia() {
+  const nextPoster = heroSource(poster);
+  if (nextPoster && !poster.src.endsWith(nextPoster.replace('./', '/'))) poster.src = nextPoster;
+  if (!video || !motion) return;
+  const nextVideo = heroSource(video);
+  if (!nextVideo || video.dataset.current === nextVideo) return;
+  video.dataset.current = nextVideo;
+  video.classList.remove('playing');
+  video.src = nextVideo;
   video.play().catch(() => {});
 }
+if (video) {
+  video.addEventListener('playing', () => video.classList.add('playing'));
+  video.addEventListener('error', () => video.classList.remove('playing'));
+}
 
-// Segment: "for home / for business" in the hero, shared with the quiz.
-let segment = 'home';
-const segmentButtons = document.querySelectorAll('[data-segment]');
-const setSegment = value => {
-  segment = value;
-  segmentButtons.forEach(button => button.setAttribute('aria-checked', String(button.dataset.segment === value)));
+function setMode(next, { user = false } = {}) {
+  if (next !== 'home' && next !== 'business') return;
+  const changed = next !== mode;
+  mode = next;
+  document.body.dataset.mode = next;
+  document.querySelectorAll('[data-mode-set]').forEach(button => button.setAttribute('aria-checked', String(button.dataset.modeSet === next)));
   const input = document.querySelector('#hero-form input');
-  input.placeholder = value === 'business' ? 'Адрес предприятия' : 'Адрес дома';
-};
-segmentButtons.forEach(button => button.addEventListener('click', () => setSegment(button.dataset.segment)));
+  input.placeholder = next === 'business' ? 'Адрес предприятия' : 'Адрес дома';
+  loadHeroMedia();
+  if (user) {
+    store.set(next);
+    reachGoal(`mode_${next}`);
+    if (changed && motion) {
+      document.querySelectorAll(`.hero [data-show="${next}"], main > section[data-show="${next}"]`).forEach(element => {
+        element.classList.remove('mode-fade');
+        void element.offsetWidth;
+        element.classList.add('mode-fade');
+      });
+    }
+    syncQuizSegment();
+    requestAnimationFrame(onScroll);
+  }
+}
+document.querySelectorAll('[data-mode-set]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.modeSet, { user: true })));
+tallQuery.addEventListener('change', loadHeroMedia);
 
-// Hand-off to the calculator: address in ?q=, segment and usage in the hash it already understands.
-const answers = { segment: 'home', usage: null, outage: null };
+// Hand-off to the calculator: the address in ?q=, the mode and usage in the hash it understands.
+const answers = { segment: 'home', kwh: null, billb: null, extra: null };
 function openCalculator(address) {
   const params = new URLSearchParams();
   params.set('mode', answers.segment);
-  if (answers.usage) params.set(answers.segment === 'business' ? 'kwh' : 'bill', String(answers.usage));
+  if (answers.segment === 'home' && answers.kwh) params.set('kwh', String(answers.kwh));
+  if (answers.segment === 'business' && answers.billb) params.set('billb', String(answers.billb));
   try { sessionStorage.setItem('zt-quiz', JSON.stringify(answers)); } catch { /* storage is optional */ }
   const query = address.trim() ? `?q=${encodeURIComponent(address.trim())}` : '';
   window.location.href = `./raschet.html${query}#${params}`;
 }
-
 document.getElementById('hero-form').addEventListener('submit', event => {
   event.preventDefault();
-  answers.segment = segment;
+  answers.segment = mode;
   openCalculator(event.currentTarget.elements.q.value);
 });
 
 // Quiz: one question per screen, four steps, then the calculator with the map.
-const BILLS = {
-  home: { legend: 'Сколько платите за свет в месяц?', options: [[1500, 'До 2 000 ₽'], [3000, '2 000–4 000 ₽'], [5000, '4 000–7 000 ₽'], [10000, 'Больше 7 000 ₽']] },
-  business: { legend: 'Сколько электричества тратите в месяц?', options: [[5000, 'До 5 000 кВт·ч'], [10000, '5 000–15 000 кВт·ч'], [30000, '15 000–40 000 кВт·ч'], [60000, 'Больше 40 000 кВт·ч']] }
+// Home: usage in kWh, as on the meter, with the rubles shown as a hint. Business: the monthly bill in rubles.
+const HOME_TARIFF = 7; // ₽ per kWh, only for the hint under the options
+const format = value => Math.round(value).toLocaleString('ru-RU').replace(/ |\s/g, ' ');
+const QUIZ = {
+  home: {
+    usage: 'Сколько электричества тратите в месяц?',
+    hint: `Смотрите в квитанции или на счётчике. Рубли — примерно, по тарифу ${HOME_TARIFF} ₽ за кВт·ч.`,
+    options: [[150, 'До 200 кВт·ч', 200], [300, '200–400 кВт·ч', 400], [550, '400–700 кВт·ч', 700], [900, 'Больше 700 кВт·ч', null]],
+    extra: 'Бывают отключения света?',
+    extras: [['often', 'Да, часто'], ['sometimes', 'Иногда'], ['rare', 'Почти нет'], ['unknown', 'Дом ещё строится']]
+  },
+  business: {
+    usage: 'Сколько платите за электричество в месяц?',
+    hint: 'Сумма из счёта. Точное потребление уточним по договору с поставщиком.',
+    options: [[15000, 'До 20 000 ₽'], [40000, '20–60 тыс. ₽'], [100000, '60–150 тыс. ₽'], [200000, 'Больше 150 тыс. ₽']],
+    extra: 'Когда работает предприятие?',
+    extras: [['day', 'Днём, в будни'], ['week', 'Днём, без выходных'], ['round', 'Круглосуточно'], ['season', 'Сезонно']]
+  }
 };
 const steps = [...document.querySelectorAll('.quiz-step')];
 const progress = [...document.querySelectorAll('.quiz-progress span')];
@@ -103,34 +151,56 @@ const label = document.getElementById('quiz-label');
 const back = document.getElementById('quiz-back');
 let current = 1;
 
-function renderBills() {
-  const set = BILLS[answers.segment];
-  document.getElementById('bill-legend').textContent = set.legend;
-  document.getElementById('bill-options').replaceChildren(...set.options.map(([value, text]) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'option';
-    button.dataset.name = 'usage';
-    button.dataset.value = String(value);
-    button.innerHTML = '<svg aria-hidden="true"><use href="#i-wallet"/></svg>';
-    button.append(text);
-    return button;
+function optionButton(name, value, text, small) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'option';
+  button.dataset.name = name;
+  button.dataset.value = String(value);
+  const body = document.createElement('span');
+  body.textContent = text;
+  if (small) {
+    const note = document.createElement('small');
+    note.textContent = small;
+    body.append(note);
+  }
+  button.append(body);
+  return button;
+}
+function renderQuiz() {
+  const set = QUIZ[answers.segment];
+  document.getElementById('usage-legend').textContent = set.usage;
+  document.getElementById('usage-hint').textContent = set.hint;
+  document.getElementById('usage-options').replaceChildren(...set.options.map(([value, text, upper]) => {
+    if (answers.segment !== 'home') return optionButton('usage', value, text);
+    const low = value === 150 ? 0 : Number(text.replace(/\D.*$/, '')) * HOME_TARIFF;
+    const rub = upper ? `≈ ${low ? `${format(low)}–` : 'до '}${format(upper * HOME_TARIFF)} ₽` : `≈ больше ${format(700 * HOME_TARIFF)} ₽`;
+    return optionButton('usage', value, text, rub);
   }));
+  document.getElementById('step3-legend').textContent = set.extra;
+  document.getElementById('step3-options').replaceChildren(...set.extras.map(([value, text]) => optionButton('extra', value, text)));
+}
+function syncQuizSegment() {
+  if (answers.segment === mode) return;
+  answers.segment = mode;
+  answers.kwh = answers.billb = answers.extra = null;
+  document.querySelectorAll('[data-name="segment"]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.value === mode)));
+  renderQuiz();
 }
 
-function showStep(number) {
+function showStep(number, focus = true) {
   current = number;
   steps.forEach(step => {
     const active = Number(step.dataset.step) === number;
     step.hidden = !active;
     step.classList.remove('enter');
-    if (active && !reducedMotion) { void step.offsetWidth; step.classList.add('enter'); }
+    if (active && motion) { void step.offsetWidth; step.classList.add('enter'); }
   });
   progress.forEach((bar, index) => bar.classList.toggle('done', index < number));
   label.textContent = `Шаг ${number} из ${steps.length}`;
   back.hidden = number === 1;
   const target = steps[number - 1].querySelector('input, .option');
-  if (target && number > 1) target.focus({ preventScroll: true });
+  if (target && focus && number > 1) target.focus({ preventScroll: true });
 }
 
 document.getElementById('quiz-card').addEventListener('click', event => {
@@ -138,17 +208,24 @@ document.getElementById('quiz-card').addEventListener('click', event => {
   if (!option) return;
   option.closest('.options').querySelectorAll('.option').forEach(item => item.setAttribute('aria-pressed', String(item === option)));
   const { name, value } = option.dataset;
-  if (name === 'segment') { answers.segment = value; setSegment(value); renderBills(); reachGoal('quiz_start'); }
-  if (name === 'usage') answers.usage = Number(value);
-  if (name === 'outage') answers.outage = value;
-  setTimeout(() => showStep(Math.min(current + 1, steps.length)), 180);
+  if (name === 'segment') {
+    answers.segment = value;
+    renderQuiz();
+    if (value !== mode) setMode(value, { user: true });
+    reachGoal('quiz_start');
+  }
+  if (name === 'usage') {
+    answers.kwh = answers.segment === 'home' ? Number(value) : null;
+    answers.billb = answers.segment === 'business' ? Number(value) : null;
+  }
+  if (name === 'extra') answers.extra = value;
+  setTimeout(() => showStep(Math.min(current + 1, steps.length)), 220);
 });
 back.addEventListener('click', () => showStep(Math.max(1, current - 1)));
 document.getElementById('quiz-form').addEventListener('submit', event => {
   event.preventDefault();
   openCalculator(event.currentTarget.elements.q.value);
 });
-renderBills();
 
 // Lead form: validated here; sending is connected once the client names where leads go.
 const lead = document.getElementById('lead');
@@ -176,121 +253,71 @@ lead.addEventListener('submit', event => {
 const bar = document.getElementById('bottom-bar');
 const hero = document.querySelector('.hero');
 const final = document.getElementById('contact');
-if ('IntersectionObserver' in window) {
-  let heroVisible = true;
-  let finalVisible = false;
-  const update = () => { bar.hidden = heroVisible || finalVisible; };
-  new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; update(); }).observe(hero);
-  new IntersectionObserver(([entry]) => { finalVisible = entry.isIntersecting; update(); }).observe(final);
-
+const quizCard = document.getElementById('quiz-card');
+function updateBar() {
+  const heroGone = hero.getBoundingClientRect().bottom < 80;
+  const finalHere = final.getBoundingClientRect().top < innerHeight;
+  const quizBox = quizCard.getBoundingClientRect();
+  const quizHere = quizBox.top < innerHeight && quizBox.bottom > 0;
+  bar.hidden = !heroGone || finalHere || quizHere;
 }
 
-// ===== Motion layer =====
-const motion = !reducedMotion;
-if (motion) document.documentElement.classList.add('motion');
-
-// Hero headline: each word rises from its own line mask.
-const title = document.querySelector('.hero h1');
-if (title && motion) {
-  const words = title.textContent.split(' ');
-  title.setAttribute('aria-label', title.textContent);
-  title.innerHTML = words.map((word, i) => `<span class="w" aria-hidden="true"><span class="w-in" style="--i:${i}">${word}</span></span>`).join(' ');
-}
-
-// Numbers that count up: the hero example and the price per kW.
-const format = value => Math.round(value).toLocaleString('ru-RU').replace(/\u202f|\s/g, '\u00a0');
-function countUp(node, target, prefix = '', suffix = '', duration = 1200) {
-  if (!motion) return;
+// Numbers that count up once, when they come into view.
+function countUp(node, target, suffix = '', duration = 1400) {
   const start = performance.now();
   const tick = now => {
     const t = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - t, 3);
-    node.nodeValue = `${prefix}${format(target * eased)}${suffix}`;
+    node.textContent = `${format(target * eased)}${suffix}`;
     if (t < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 }
-const exampleBig = document.querySelector('.example-big');
-if (exampleBig && motion) {
-  const node = exampleBig.firstChild;
-  node.nodeValue = '≈ 0 ₽';
-  setTimeout(() => countUp(node, 2880, '≈ ', ' ₽', 1400), 1300);
+
+// Reveal: elements appear once as they reach the screen; anything already scrolled past shows at once.
+// A position check on scroll (not only an observer), so nothing can stay blank.
+const pending = new Set();
+const watch = (element, delay = 0) => {
+  if (!motion) return;
+  element.style.setProperty('--d', `${delay}ms`);
+  pending.add(element);
+};
+if (motion) {
+  document.querySelectorAll('main > section:not(.hero) .section-head, .quiz-intro, .quiz, .beauty-grid > div:first-child, .blackout-copy, .biz h2, .object-feature, .included, .how h2, .about-grid > *, .faq-grid > div:first-child, .final-grid > *')
+    .forEach(element => { element.classList.add('rv'); watch(element); });
+  document.querySelectorAll('.rv-group').forEach(group => {
+    [...group.children].forEach((child, index) => { child.classList.add('rv'); watch(child, Math.min(index, 5) * 110); });
+  });
+  document.querySelectorAll('.reveal-media, .chart-card, .bat, [data-count]').forEach(element => watch(element));
+  document.querySelectorAll('[data-count]').forEach(element => { element.textContent = `0${element.dataset.suffix || ''}`; });
+}
+function revealCheck() {
+  if (!pending.size) return;
+  const limit = innerHeight * 0.9;
+  for (const element of pending) {
+    const box = element.getBoundingClientRect();
+    if (box.width === 0 && box.height === 0) continue; // hidden by the other mode
+    if (box.top < limit) {
+      element.classList.add('in');
+      pending.delete(element);
+      if (element.dataset.count) countUp(element, Number(element.dataset.count), element.dataset.suffix || '');
+    }
+  }
 }
 
-// Scroll: progress bar and a slow parallax on the hero media.
-const progressBar = document.querySelector('.scroll-progress');
+// Scroll: header, bottom bar, reveals and a slow parallax on the hero media.
 const heroMedia = document.querySelector('.hero-media');
 let ticking = false;
 function onScroll() {
   ticking = false;
-  const max = document.documentElement.scrollHeight - innerHeight;
-  progressBar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
-  if (motion && scrollY < innerHeight * 1.2) heroMedia.style.setProperty('--shift', `${(scrollY * 0.28).toFixed(1)}px`);
+  setHeader();
+  updateBar();
+  if (motion && scrollY < innerHeight * 1.2) heroMedia.style.setProperty('--shift', `${(scrollY * 0.22).toFixed(1)}px`);
   revealCheck();
 }
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 window.addEventListener('resize', () => requestAnimationFrame(onScroll));
-
-// Reveal: elements appear once as they enter the screen; anything already above the fold or scrolled past shows at once.
-const revealGroups = ['.section-head', 'main h2', '.numbers-list li', '.ticks li', '.quiz', '.gain-list li', '.energy-stage',
-  '.object', '.review', '.offer', '.included', '.credit', '.steps li', '.specs > div', '.kit', '.trust-list li', '.faq-list details', '.lead-form'];
-const pending = new Set();
-if (motion) {
-  revealGroups.forEach(selector => {
-    document.querySelectorAll(selector).forEach(element => {
-      if (element.closest('.hero') || element.classList.contains('rv')) return;
-      const siblings = [...element.parentElement.children].filter(child => child.matches(selector));
-      element.style.setProperty('--d', `${Math.min(siblings.indexOf(element), 6) * 90}ms`);
-      element.classList.add('rv');
-      pending.add(element);
-    });
-  });
-}
-const priceNodes = [...document.querySelectorAll('.offer-price')].map(price => ({ price, node: price.firstChild, value: Number(price.firstChild.nodeValue.replace(/\D/g, '')) }));
-if (motion) priceNodes.forEach(item => { item.node.nodeValue = '0 ₽'; });
-function revealCheck() {
-  if (!pending.size) return;
-  const limit = innerHeight * 0.92;
-  for (const element of pending) {
-    if (element.getBoundingClientRect().top < limit) {
-      element.classList.add('in');
-      pending.delete(element);
-      const price = priceNodes.find(item => element.contains(item.price));
-      if (price) countUp(price.node, price.value, '', ' ₽', 1100);
-    }
-  }
-}
-onScroll();
 window.addEventListener('load', onScroll);
-
-// Dark sections: a soft light follows the pointer.
-document.querySelectorAll('.reviews, .final').forEach(section => {
-  section.addEventListener('pointermove', event => {
-    const box = section.getBoundingClientRect();
-    section.style.setProperty('--mx', `${event.clientX - box.left}px`);
-    section.style.setProperty('--my', `${event.clientY - box.top}px`);
-  });
-});
-
-// Energy scene: day, evening and night; it cycles by itself while on screen until someone picks a mode.
-const stage = document.querySelector('.energy-stage');
-const modeButtons = [...document.querySelectorAll('[data-mode]')].filter(button => button.tagName === 'BUTTON');
-const modes = ['day', 'evening', 'night'];
-let modeTimer = null;
-const setMode = mode => {
-  stage.dataset.mode = mode;
-  modeButtons.forEach(button => button.setAttribute('aria-selected', String(button.dataset.mode === mode)));
-};
-modeButtons.forEach(button => button.addEventListener('click', () => { clearInterval(modeTimer); modeTimer = 'stopped'; setMode(button.dataset.mode); }));
-if (stage && motion && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    if (modeTimer === 'stopped') return;
-    clearInterval(modeTimer);
-    modeTimer = entry.isIntersecting
-      ? setInterval(() => setMode(modes[(modes.indexOf(stage.dataset.mode) + 1) % modes.length]), 4200)
-      : null;
-  }, { threshold: 0.4 }).observe(stage);
-}
 
 // Floating chat: opens the three messengers, closes on a second tap, Escape or a click outside.
 const fab = document.getElementById('chat-fab');
@@ -298,19 +325,16 @@ const fabToggle = fab.querySelector('.chat-toggle');
 const setFab = open => { fab.classList.toggle('open', open); fabToggle.setAttribute('aria-expanded', String(open)); };
 fabToggle.addEventListener('click', () => { setFab(!fab.classList.contains('open')); reachGoal('chat_open'); });
 document.addEventListener('click', event => { if (!fab.contains(event.target)) setFab(false); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') setFab(false); });
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  setFab(false);
+  if (!menu.hidden) closeMenu();
+});
 
-// Ripple from the point of the tap.
-if (motion) {
-  document.addEventListener('pointerdown', event => {
-    const target = event.target.closest('.btn, .option, .chat-toggle, .energy-modes button, .segment button');
-    if (!target) return;
-    const box = target.getBoundingClientRect();
-    const size = Math.max(box.width, box.height) * 2.2;
-    const ripple = document.createElement('span');
-    ripple.className = 'ripple';
-    ripple.style.cssText = `width:${size}px;height:${size}px;left:${event.clientX - box.left - size / 2}px;top:${event.clientY - box.top - size / 2}px`;
-    target.append(ripple);
-    ripple.addEventListener('animationend', () => ripple.remove());
-  });
-}
+// Start: mode from the link, then the visitor's last choice, then "home".
+const linkMode = new URLSearchParams(location.search).get('mode');
+setMode(linkMode || store.get() || 'home');
+answers.segment = mode;
+renderQuiz();
+showStep(1, false);
+onScroll();

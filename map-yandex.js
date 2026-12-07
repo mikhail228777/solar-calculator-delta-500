@@ -50,7 +50,7 @@ export async function createYandexView(container, { center, zoom }, key) {
   map.geoObjects.add(panelLayer);
   map.geoObjects.add(shapes);
 
-  const Label = ymaps.templateLayoutFactory.createClass('<div class="edge-label"><span>{{ properties.text }}</span></div>');
+  const Label = ymaps.templateLayoutFactory.createClass('<div class="edge-label"><span style="--dx: {{ properties.dx }}px; --dy: {{ properties.dy }}px">{{ properties.text }}</span></div>');
   const Corner = ymaps.templateLayoutFactory.createClass('<div class="corner-wrap ymap"><div class="corner"></div></div>');
   let markers = [];
   let dragging = -1;
@@ -75,7 +75,7 @@ export async function createYandexView(container, { center, zoom }, key) {
       for (const shape of polygons) shapes.add(new ymaps.Polygon([shape.points.map(pair)], {}, { ...AREA[shape.kind], ...PASS }));
       for (const line of lines) shapes.add(new ymaps.Polyline(line.points.map(pair), {}, { ...LINE[line.kind], ...PASS }));
       for (const label of labels) {
-        shapes.add(new ymaps.Placemark(pair(label.point), { text: label.text }, { iconLayout: Label, ...PASS, zIndex: 700 }));
+        shapes.add(new ymaps.Placemark(pair(label.point), { text: label.text, dx: label.dx ?? 0, dy: label.dy ?? 0 }, { iconLayout: Label, ...PASS, zIndex: 700 }));
       }
     },
 
@@ -97,7 +97,7 @@ export async function createYandexView(container, { center, zoom }, key) {
         if (!markers[index]) {
           const marker = new ymaps.Placemark(pair(position), {}, {
             draggable: true, iconLayout: Corner, zIndex: 800, zIndexDrag: 800,
-            iconShape: { type: 'Circle', coordinates: [0, 0], radius: 22 }
+            iconShape: { type: 'Circle', coordinates: [0, 0], radius: 14 }
           });
           marker.events.add('dragstart', () => { dragging = index; });
           marker.events.add('drag', () => drag(index, point(marker.geometry.getCoordinates())));

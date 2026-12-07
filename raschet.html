@@ -12,11 +12,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600&display=swap">
-  <link rel="stylesheet" href="./roof.css?v=6">
-  <link rel="stylesheet" href="./raschet-theme.css?v=1">
+  <link rel="stylesheet" href="./roof.css?v=7">
+  <link rel="stylesheet" href="./raschet-theme.css?v=5">
   <meta name="color-scheme" content="light">
   <script src="./raschet-motion.js?v=1" type="module"></script>
-  <script src="./roof.js?v=5" type="module"></script>
+  <script src="./roof.js?v=9" type="module"></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -185,9 +185,15 @@
       </div>
 
       <div id="home-usage">
-        <label class="field" for="bill">Платёж за свет в месяц</label>
-        <span class="unit big-input"><input id="bill" inputmode="numeric" placeholder="Например, 3 000" maxlength="9"><i>₽</i></span>
-        <div class="chips" id="bill-chips" aria-label="Быстрый выбор суммы"></div>
+        <label class="field" for="kwh-home">Сколько кВт·ч в месяц (из квитанции или по счётчику)</label>
+        <span class="unit big-input"><input id="kwh-home" inputmode="numeric" placeholder="Например, 300" maxlength="7"><i>кВт·ч</i></span>
+        <p class="small" id="kwh-hint" aria-live="polite"></p>
+        <div class="chips" id="home-chips" aria-label="Быстрый выбор потребления"></div>
+        <details class="by-area" id="by-rub">
+          <summary>Знаю только сумму в рублях</summary>
+          <label class="field" for="bill">Платёж за свет в месяц</label>
+          <span class="unit big-input"><input id="bill" inputmode="numeric" placeholder="Например, 3 000" maxlength="9"><i>₽</i></span>
+        </details>
         <details class="by-area" id="by-area">
           <summary>Не знаю — оценить по площади дома</summary>
           <label class="field" for="house-area">Площадь дома</label>
@@ -197,13 +203,13 @@
       </div>
 
       <div id="business-usage" hidden>
-        <label class="field" for="kwh">Потребление в месяц (из счёта)</label>
-        <span class="unit big-input"><input id="kwh" inputmode="numeric" placeholder="Например, 10 000" maxlength="9"><i>кВт·ч</i></span>
-        <div class="chips" id="kwh-chips" aria-label="Быстрый выбор потребления"></div>
-        <details class="by-area" id="by-bill">
-          <summary>Знаю только сумму счёта</summary>
-          <label class="field" for="bill-b">Сумма счёта в месяц</label>
-          <span class="unit big-input"><input id="bill-b" inputmode="numeric" placeholder="Например, 100 000" maxlength="10"><i>₽</i></span>
+        <label class="field" for="bill-b">Сумма счёта за электричество в месяц</label>
+        <span class="unit big-input"><input id="bill-b" inputmode="numeric" placeholder="Например, 100 000" maxlength="10"><i>₽</i></span>
+        <div class="chips" id="business-chips" aria-label="Быстрый выбор суммы"></div>
+        <details class="by-area" id="by-kwh">
+          <summary>Знаю потребление в кВт·ч — так точнее</summary>
+          <label class="field" for="kwh">Потребление в месяц (из счёта)</label>
+          <span class="unit big-input"><input id="kwh" inputmode="numeric" placeholder="Например, 10 000" maxlength="9"><i>кВт·ч</i></span>
         </details>
       </div>
 
