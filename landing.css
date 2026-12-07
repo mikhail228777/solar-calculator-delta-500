@@ -795,3 +795,6 @@ figure.compare-art, figure.closeup, figure.battery-photo, figure.panel-shot, fig
 
 /* Founder: photo and text side by side, text not squeezed. */
 @media (min-width: 900px) { .about-grid { grid-template-columns: 360px minmax(0, 1fr); gap: 56px; } .about-grid > div { max-width: 62ch; } }
+/* Business chart without the slider: the note sits right under the legend. */
+.chart-card .rate-note { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-dark); color: var(--on-dark); font-size: 16px; line-height: 24px; }
+.chart-card .rate-source { font-size: 13px; line-height: 19px; }

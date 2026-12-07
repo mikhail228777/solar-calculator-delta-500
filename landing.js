@@ -309,12 +309,11 @@ function countUp(node, target, suffix = '', duration = 1400) {
   requestAnimationFrame(tick);
 }
 
-// Business chart: the visitor sets how fast the grid tariff grows; bars and the summary follow.
+// Business chart: grid price grows at the company's fixed rate (prices.js, tariffGrowth); own energy stays flat.
 // Numbers come from prices.js, so the chart follows the company's prices.
 const GRID_NOW = PRICES.business.tariff;
 // Own energy: station price over everything it makes in lifeYears, with panel wear.
 const OWN = Math.round(PRICES.business.price / (PRICES.specificYield * PRICES.lifeYears * (1 - PRICES.degradation / 100 * (PRICES.lifeYears - 1) / 2)) * 10) / 10;
-const rateInput = document.getElementById('rate');
 const chart = document.querySelector('.chart-card');
 const price = value => (value >= 20 ? String(Math.round(value)) : value.toFixed(1).replace('.0', '').replace('.', ','));
 function timesText(value) {
@@ -325,8 +324,8 @@ function timesText(value) {
   return `${n}\u00a0${few ? 'раза' : 'раз'}`;
 }
 function drawTariff() {
-  if (!rateInput || !chart) return;
-  const rate = Number(rateInput.value) / 100;
+  if (!chart) return;
+  const rate = PRICES.tariffGrowth / 100;
   const at = year => GRID_NOW * Math.pow(1 + rate, year);
   const scale = Math.max(40, at(10));
   chart.querySelectorAll('.bar.grid').forEach(bar => {
@@ -335,19 +334,14 @@ function drawTariff() {
     bar.querySelector('i').textContent = price(value);
   });
   chart.querySelectorAll('.bar.own').forEach(bar => { bar.style.setProperty('--k', Math.max(OWN / scale, 0.03).toFixed(4)); bar.querySelector('i').textContent = price(OWN); });
-  const percent = `${rateInput.value}%`;
-  document.getElementById('rate-out').textContent = percent;
-  chart.querySelector('[data-rate-text]').textContent = percent;
+  const percent = `${PRICES.tariffGrowth}%`;
+  document.querySelectorAll('[data-rate-text]').forEach(node => { node.textContent = percent; });
   const later = at(10);
   const times = later / OWN;
   document.getElementById('rate-note').textContent = `Через 10 лет киловатт-час из сети — ${price(later)} ₽, своя энергия — ${price(OWN)} ₽: `
     + `в ${timesText(times)} дешевле.`;
 }
-if (rateInput) {
-  rateInput.value = PRICES.tariffGrowth;
-  rateInput.addEventListener('input', () => { chart.classList.add('settled'); drawTariff(); });
-  drawTariff();
-}
+drawTariff();
 
 // Before/after: the range input drives one CSS variable; the divider follows the finger with no easing.
 document.querySelectorAll('.before-after').forEach(figure => {
