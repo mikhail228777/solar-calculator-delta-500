@@ -1,58 +1,47 @@
 [
   {
-    "id": "vid-home-wide",
-    "endpoint": "kling-video/v3.0-turbo/image-to-video",
+    "id": "img-home-wide-bare-qwen",
+    "endpoint": "alibaba/qwen-image-3/edit",
     "action": "generate",
     "estimate": {
-      "type": "description",
-      "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
+      "type": "estimate",
+      "credits": "1.200",
+      "usd": "0.075",
+      "discount": null
     },
-    "estimatedUsd": 0.6294,
+    "estimatedUsd": 0.075,
     "httpStatus": 200,
-    "requestId": "01a24f5a-3070-761f-a161-72b1d5b294ff",
-    "finalStatus": "completed",
-    "file": "research/hf-out/vid-home-wide.mp4"
+    "requestId": "01a25059-e97f-7c8f-9a67-ff5112344c16",
+    "finalStatus": "failed"
   },
   {
-    "id": "vid-home-tall",
-    "endpoint": "kling-video/v3.0-turbo/image-to-video",
+    "id": "img-home-tall-bare-qwen",
+    "endpoint": "alibaba/qwen-image-3/edit",
     "action": "generate",
     "estimate": {
-      "type": "description",
-      "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
+      "type": "estimate",
+      "credits": "1.200",
+      "usd": "0.075",
+      "discount": null
     },
-    "estimatedUsd": 0.6294,
+    "estimatedUsd": 0.075,
     "httpStatus": 200,
-    "requestId": "01a24f62-8e1f-73bc-9a04-2d4728a65411",
-    "finalStatus": "completed",
-    "file": "research/hf-out/vid-home-tall.mp4"
+    "requestId": "01a2505a-0057-7211-afc3-b411fa666dea",
+    "finalStatus": "failed"
   },
   {
-    "id": "vid-biz-wide",
-    "endpoint": "kling-video/v3.0-turbo/image-to-video",
+    "id": "img-home-wide-bare-grok",
+    "endpoint": "xai/grok-imagine-image-2.0",
     "action": "generate",
     "estimate": {
-      "type": "description",
-      "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
+      "type": "estimate",
+      "credits": "1.440",
+      "usd": "0.090",
+      "discount": null
     },
-    "estimatedUsd": 0.6294,
+    "estimatedUsd": 0.09,
     "httpStatus": 200,
-    "requestId": "01a24f66-e94f-7b64-b21c-042f39007df3",
-    "finalStatus": "completed",
-    "file": "research/hf-out/vid-biz-wide.mp4"
-  },
-  {
-    "id": "vid-biz-tall",
-    "endpoint": "kling-video/v3.0-turbo/image-to-video",
-    "action": "generate",
-    "estimate": {
-      "type": "description",
-      "pricing_description": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds."
-    },
-    "estimatedUsd": 0.6294,
-    "httpStatus": 200,
-    "requestId": "01a24f69-6fbc-7807-a570-775dc16270ff",
-    "finalStatus": "completed",
-    "file": "research/hf-out/vid-biz-tall.mp4"
+    "requestId": "01a2505a-1725-77f0-97e6-ca9d254c756a",
+    "finalStatus": "failed"
   }
 ]

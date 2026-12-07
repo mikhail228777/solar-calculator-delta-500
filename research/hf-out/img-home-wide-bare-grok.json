@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "error": "Please provide a publicly accessible HTTP or HTTPS URL for the input file.",
+  "request_id": "01a2505a-1725-77f0-97e6-ca9d254c756a",
+  "status_url": "https://api.higgsfield.ai/requests/01a2505a-1725-77f0-97e6-ca9d254c756a/status",
+  "cancel_url": "https://api.higgsfield.ai/requests/01a2505a-1725-77f0-97e6-ca9d254c756a/cancel",
+  "expires_at": "2026-12-14T11:53:31.247275+00:00"
+}

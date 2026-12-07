@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "error": "Generation failed",
+  "request_id": "01a2505a-0057-7211-afc3-b411fa666dea",
+  "status_url": "https://api.higgsfield.ai/requests/01a2505a-0057-7211-afc3-b411fa666dea/status",
+  "cancel_url": "https://api.higgsfield.ai/requests/01a2505a-0057-7211-afc3-b411fa666dea/cancel",
+  "expires_at": "2026-12-14T11:53:28.152915+00:00"
+}
