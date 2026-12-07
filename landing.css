@@ -686,3 +686,16 @@ figure.compare-art, figure.closeup, figure.battery-photo, figure.panel-shot, fig
 .final-bg { opacity: .9; object-position: left center; transform: scaleX(-1); }
 .final::before { background: linear-gradient(to right, rgba(11, 26, 18, .96) 40%, rgba(11, 26, 18, .45)); }
 @media (max-width: 959px) { .final::before { background: rgba(11, 26, 18, .82); } }
+
+/* Batteries: the same room with one, three and six modules, so the difference is seen, not read. */
+.bat-pic { margin: 0; overflow: hidden; border-radius: 12px; background: var(--night-2); }
+.bat-pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (max-width: 899px) { .bat { grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; } .bat-pic { grid-row: 1 / span 3; align-self: start; } .bat > :not(.bat-pic) { grid-column: 2; } }
+@media (min-width: 900px) { .bat { grid-template-columns: 160px minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr); } .reserve-scale { grid-template-columns: 160px minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr); } .reserve-scale span:nth-child(n) { grid-column: 3; } }
+.bat.best .bat-pic { box-shadow: 0 0 0 2px var(--gold); }
+.reserve-note { margin-top: 12px; color: var(--on-dark-2); font-size: 13px; }
+
+/* Business advantages: a picture above each point. */
+.biz-pic { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 14px; }
+.biz-list li { padding-top: 0; border-top: 0; }
+.bat-pic img, .biz-pic { height: auto; }

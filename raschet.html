@@ -7,13 +7,14 @@
   <meta name="description" content="Найдите дом на спутниковом снимке, отметьте скат крыши и узнайте, сколько панелей поместится, сколько энергии они дадут и сколько вы сэкономите.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0E3B20">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E3B20'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F2B705'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="./media/icon-64.png">
+  <link rel="apple-touch-icon" href="./media/icon-180.png">
   <link rel="preconnect" href="https://api-maps.yandex.ru">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="./roof.css?v=8">
-  <link rel="stylesheet" href="./raschet-theme.css?v=10">
+  <link rel="stylesheet" href="./raschet-theme.css?v=11">
   <meta name="color-scheme" content="light">
   <script src="./raschet-motion.js?v=3" type="module"></script>
   <script src="./roof.js?v=11" type="module"></script>
@@ -60,6 +61,7 @@
     <div class="wrap">
       <h1>Сколько сэкономит ваша крыша</h1>
       <p class="lead-in">Четыре шага и около минуты: дом, тип крыши, скат на снимке и расход электричества.</p>
+      <img class="calc-steps" src="./media/calc-steps.webp" alt="" width="1200" height="400">
     </div>
   </section>
 
@@ -99,31 +101,21 @@
         <label class="roof-card">
           <input type="radio" name="roof" value="gable" checked>
           <span class="card-body">
-            <svg class="roof-art" viewBox="0 0 96 64" aria-hidden="true">
-              <path class="wall" d="M18 34h60v26H18z"/><path class="roof" d="M10 36 48 8l38 28"/>
-              <path class="pv" d="M52 13.5 79 33l-5 4-26-19z"/><path class="pvl" d="M57 17.2l-4.6 3.9M63 21.6l-4.6 3.9M69 26l-4.6 3.9"/>
-            </svg>
+            <img class="roof-art roof-img" src="./media/roof-gable.webp" alt="" width="360" height="360">
             <b>Дву&shy;скатная</b><small>Скат — прямоугольник</small>
           </span>
         </label>
         <label class="roof-card">
           <input type="radio" name="roof" value="hip">
           <span class="card-body">
-            <svg class="roof-art" viewBox="0 0 96 64" aria-hidden="true">
-              <path class="wall" d="M14 52h68v8H14z"/><path class="roof-fill" d="M8 52 30 26h36l22 26z"/>
-              <path class="roof" d="M8 52 30 26h36l22 26M30 26 18 52M66 26l12 26"/>
-              <path class="pv" d="M33 34h30l3 6H30zM29 43h38l3 6H26z"/>
-            </svg>
+            <img class="roof-art roof-img" src="./media/roof-hip.webp" alt="" width="360" height="360">
             <b>Четырёх&shy;скатная</b><small>Скаты — треугольники и трапеции</small>
           </span>
         </label>
         <label class="roof-card">
           <input type="radio" name="roof" value="flat">
           <span class="card-body">
-            <svg class="roof-art" viewBox="0 0 96 64" aria-hidden="true">
-              <path class="wall" d="M12 30h72v30H12z"/><path class="roof" d="M8 30h80"/>
-              <path class="pv" d="M18 28l12-10h4l-6 10zM44 28l12-10h4l-6 10zM70 28l12-10h4l-6 10z"/>
-            </svg>
+            <img class="roof-art roof-img" src="./media/roof-flat.webp" alt="" width="360" height="360">
             <b>Плоская</b><small>Ряды под углом</small>
           </span>
         </label>
@@ -169,6 +161,7 @@
         </div>
       </div>
       <p class="small" id="map-note" hidden>Яндекс Карты сейчас не загрузились, поэтому временно показаны снимки Esri.</p>
+      <img class="calc-dims" src="./media/calc-dims.webp" alt="" width="600" height="450" loading="lazy">
       <div class="dims">
         <label class="dim"><span id="l-len-a">Линия А — низ ската</span><span class="unit"><input id="len-a" inputmode="decimal" placeholder="10" maxlength="6" aria-labelledby="l-len-a"><i>м</i></span></label>
         <span class="times" aria-hidden="true">×</span>

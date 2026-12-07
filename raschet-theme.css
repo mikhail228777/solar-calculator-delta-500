@@ -189,3 +189,9 @@ html.motion .hero .lead-in { animation: fadeUp var(--motion-data) var(--ease) 80
 @media (min-width: 900px) { .roof-preview { align-content: center; } }
 .mk-roof { stroke-width: 1; }
 .mk-b { stroke: #7E5C10; stroke-width: 3; }
+
+/* Line illustrations in the calculator (from the design set). */
+.roof-img { width: 88px; height: 88px; object-fit: contain; margin: 0 auto 6px; display: block; mix-blend-mode: multiply; }
+.calc-steps { display: block; width: 100%; max-width: 520px; margin-top: 20px; border-radius: 14px; }
+.calc-dims { display: block; width: 160px; margin: 12px 0 4px; mix-blend-mode: multiply; }
+.calc-steps, .calc-dims { height: auto; }
