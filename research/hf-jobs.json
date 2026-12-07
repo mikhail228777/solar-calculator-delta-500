@@ -1,46 +1,49 @@
 {
   "action": "generate",
-  "maxUsd": 3,
-  "allowTokenPriced": false,
+  "maxUsd": 1,
+  "allowTokenPriced": true,
   "jobs": [
     {
-      "id": "vid-home-wide",
-      "endpoint": "kling-video/v3.0-turbo/image-to-video",
+      "id": "img-home-wide-bare-qwen",
+      "endpoint": "alibaba/qwen-image-3/edit",
       "body": {
-        "image_url": "$out:img-home-wide",
-        "prompt": "Slow cinematic drone shot at blue hour: the camera glides smoothly forward and slightly down toward the house, gentle parallax of garden trees, warm window lights glow steadily, path lights on, calm sky. Steady, premium real-estate film look. The house, roof, the solar panel array and every panel stay exactly as in the image: same count, same straight rows, rigid and flat, no warping, no new panels. No text, no people appearing.",
-        "duration": 6,
-        "resolution": "1080p"
+        "prompt": "Remove all the solar panels from the roof. Show the same dark graphite standing-seam metal roof without any panels, rails or cables. Keep everything else exactly the same: the house, camera angle, framing, windows, lights, garden, sky, colors and lighting. Photorealistic, no text.",
+        "negative_prompt": "solar panels, panels, rails, text, watermark, people, changed framing",
+        "image_urls": [
+          "$out:img-home-wide"
+        ],
+        "resolution": "2k",
+        "aspect_ratio": "16:9",
+        "prompt_extend": false,
+        "enable_thinking": false
       }
     },
     {
-      "id": "vid-home-tall",
-      "endpoint": "kling-video/v3.0-turbo/image-to-video",
+      "id": "img-home-tall-bare-qwen",
+      "endpoint": "alibaba/qwen-image-3/edit",
       "body": {
-        "image_url": "$out:img-home-tall",
-        "prompt": "Slow cinematic drone shot at blue hour: the camera glides smoothly forward and slightly down toward the house, gentle parallax of garden trees, warm window lights glow steadily, path lights on, calm sky. Steady, premium real-estate film look. The house, roof, the solar panel array and every panel stay exactly as in the image: same count, same straight rows, rigid and flat, no warping, no new panels. No text, no people appearing.",
-        "duration": 6,
-        "resolution": "1080p"
+        "prompt": "Remove all the solar panels from the roof. Show the same dark graphite standing-seam metal roof without any panels, rails or cables. Keep everything else exactly the same: the house, camera angle, framing, windows, lights, garden, sky, colors and lighting. Photorealistic, no text.",
+        "negative_prompt": "solar panels, panels, rails, text, watermark, people, changed framing",
+        "image_urls": [
+          "$out:img-home-tall"
+        ],
+        "resolution": "2k",
+        "aspect_ratio": "9:16",
+        "prompt_extend": false,
+        "enable_thinking": false
       }
     },
     {
-      "id": "vid-biz-wide",
-      "endpoint": "kling-video/v3.0-turbo/image-to-video",
+      "id": "img-home-wide-bare-grok",
+      "endpoint": "xai/grok-imagine-image-2.0",
       "body": {
-        "image_url": "$out:img-biz-wide",
-        "prompt": "Slow cinematic aerial drone shot at golden hour: the camera glides smoothly forward toward the warehouse roof with the solar array, gentle descending approach, trucks parked still, soft sunlight across the panels with a subtle moving glint. Steady, premium corporate film look. The building, roof, the solar panel array and every panel stay exactly as in the image: same count, same straight rows, rigid and flat, no warping, no new panels. No text, no people appearing.",
-        "duration": 6,
-        "resolution": "1080p"
-      }
-    },
-    {
-      "id": "vid-biz-tall",
-      "endpoint": "kling-video/v3.0-turbo/image-to-video",
-      "body": {
-        "image_url": "$out:img-biz-tall",
-        "prompt": "Slow cinematic aerial drone shot at golden hour: the camera glides smoothly forward toward the warehouse roof with the solar array, gentle descending approach, trucks parked still, soft sunlight across the panels with a subtle moving glint. Steady, premium corporate film look. The building, roof, the solar panel array and every panel stay exactly as in the image: same count, same straight rows, rigid and flat, no warping, no new panels. No text, no people appearing.",
-        "duration": 6,
-        "resolution": "1080p"
+        "prompt": "Remove all the solar panels from the roof. Show the same dark graphite standing-seam metal roof without any panels, rails or cables. Keep everything else exactly the same: the house, camera angle, framing, windows, lights, garden, sky, colors and lighting. Photorealistic, no text.",
+        "image_urls": [
+          "$out:img-home-wide"
+        ],
+        "resolution": "2k",
+        "aspect_ratio": "16:9",
+        "quality": "medium"
       }
     }
   ]
