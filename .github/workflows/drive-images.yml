@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
       - name: Download and shrink each image
         run: |
           mkdir -p research/drive-in
@@ -23,8 +25,7 @@ jobs:
             [ -z "$id" ] && continue
             curl -sSL --retry 3 -o "/tmp/$name.png" "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
             if file "/tmp/$name.png" | grep -q image; then
-              convert "/tmp/$name.png" -resize '2000x2000>' -quality 88 "research/drive-in/$name.jpg"
-              identify -format "%f %wx%h\n" "/tmp/$name.png"
+              python3 -c "import sys; from PIL import Image; im=Image.open(sys.argv[1]).convert('RGB'); print(sys.argv[2], im.size); im.thumbnail((2000,2000)); im.save(sys.argv[3], quality=88)" "/tmp/$name.png" "$name" "research/drive-in/$name.jpg"
             else
               echo "NOT AN IMAGE: $name"; head -c 300 "/tmp/$name.png"; echo
             fi
