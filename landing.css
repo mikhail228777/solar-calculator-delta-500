@@ -17,6 +17,7 @@
   --gold: #D8A93B;
   --gold-hover: #C4952A;
   --gold-soft: rgba(216, 169, 59, .14);
+  --gold-ink: #7E5C10; /* gold for text on light grounds: 5.4:1 on ivory */
   --on-gold: #161106;
   --green: #14532D;
   --minus: #9A4B3C;
@@ -287,7 +288,7 @@ input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px va
 /* 9. Objects */
 .object-feature { display: grid; overflow: hidden; border-radius: var(--radius-big); background: var(--night); color: var(--on-dark); }
 @media (min-width: 900px) { .object-feature { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
-.object-video { position: relative; display: grid; place-items: center; min-height: 320px; aspect-ratio: 16 / 10; background: radial-gradient(circle at 50% 40%, var(--night-3), var(--night)); }
+.object-video { position: relative; display: grid; place-items: center; min-height: 220px; aspect-ratio: 16 / 10; background: radial-gradient(circle at 50% 40%, var(--night-3), var(--night)); }
 .play { position: relative; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: rgba(244, 240, 230, .1); box-shadow: inset 0 0 0 1px var(--line-dark); }
 .play svg { width: 26px; height: 26px; margin-left: 4px; fill: var(--gold); }
 .object-wait { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; color: var(--on-dark-2); font-size: 14px; }
@@ -317,7 +318,7 @@ body[data-mode="home"] .offer[data-mode-offer="home"], body[data-mode="business"
 .steps { display: grid; gap: 0; }
 @media (min-width: 900px) { .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; } }
 .steps li { padding: 22px 0; border-top: 1px solid var(--line); }
-.step-n { display: block; margin-bottom: 14px; color: var(--gold); font: 500 15px var(--num); }
+.step-n { display: block; margin-bottom: 14px; color: var(--gold-ink); font: 500 15px var(--num); }
 .steps h3 { margin-bottom: 6px; }
 .steps p { color: var(--ink-2); font-size: 15px; }
 
@@ -325,7 +326,7 @@ body[data-mode="home"] .offer[data-mode-offer="home"], body[data-mode="business"
 .about { background: var(--card); }
 .about-grid { display: grid; gap: 36px; align-items: center; }
 @media (min-width: 900px) { .about-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 72px; } }
-.founder-photo { display: grid; place-items: center; aspect-ratio: 4 / 5; max-width: 380px; border-radius: var(--radius-big); background: linear-gradient(160deg, var(--night-3), var(--night)); color: var(--gold); font: 500 64px/1 var(--num); }
+.founder-photo { display: grid; place-items: center; aspect-ratio: 4 / 5; width: min(100%, 220px); border-radius: var(--radius-big); background: linear-gradient(160deg, var(--night-3), var(--night)); color: var(--gold); font: 500 64px/1 var(--num); }
 .founder-wait { margin-top: 10px; color: var(--ink-2); font-size: 13px; }
 .about h2 { margin-bottom: 18px; }
 .about-points { display: grid; gap: 10px; margin-top: 24px; }
@@ -374,7 +375,7 @@ body[data-mode="home"] .offer[data-mode-offer="home"], body[data-mode="business"
 .footer-grid { display: grid; gap: 28px; }
 @media (min-width: 768px) { .footer-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); } }
 .footer p + p { margin-top: 10px; }
-.footer-note { opacity: .7; font-size: 12px; }
+.footer-note { opacity: .85; font-size: 12px; }
 
 /* Bottom bar and floating chat */
 .bottom-bar { position: fixed; left: 12px; right: 76px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 90; display: flex; }
@@ -429,3 +430,18 @@ html.motion .bat.in .bat-bar i { transform: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .hero-video { display: none; }
 }
+
+/* Footnote under the investment block: the assumptions behind the numbers. */
+.footnote { grid-column: 1 / -1; max-width: 80ch; color: var(--on-dark-2); font-size: 13px; line-height: 1.5; }
+@media (min-width: 900px) { .founder-photo { width: min(100%, 380px); } }
+.object-feature > * { min-width: 0; }
+
+/* Trust: the panel's own document next to the price. */
+.doc-link { display: inline-flex; align-items: center; gap: 14px; margin-top: 24px; padding: 14px 18px; border-radius: var(--radius); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); text-decoration: none; font-weight: 700; transition: box-shadow .3s var(--ease); }
+.doc-link:hover { box-shadow: inset 0 0 0 1px var(--gold); }
+.doc-link .icon { color: var(--green); }
+.doc-link small { display: block; color: var(--ink-2); font-weight: 500; font-size: 13px; }
+
+/* Touch: no double-tap delay, comfortable tap height for footer links. */
+a, button, summary, label { touch-action: manipulation; }
+.footer a { display: inline-block; padding: 6px 0; }
