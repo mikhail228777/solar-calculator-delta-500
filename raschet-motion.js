@@ -18,7 +18,7 @@ window.addEventListener('scroll', () => { if (!ticking) { ticking = true; reques
 window.addEventListener('load', revealCheck);
 revealCheck();
 
-// Result: count the monthly saving up and grow the bars when the result appears or changes a lot.
+// Result: numbers show at once; only the coverage bar and the monthly chart grow when the result appears or changes a lot.
 const result = document.getElementById('result');
 const hero = document.getElementById('result-hero');
 let lastSaving = 0;
@@ -42,7 +42,6 @@ if (result && hero && motion) {
     const value = digits(saving.firstChild.nodeValue);
     const big = wasHidden || !lastSaving || Math.abs(value - lastSaving) / Math.max(lastSaving, 1) > 0.15;
     if (big && value) {
-      countUp(saving.firstChild, wasHidden ? 0 : lastSaving, value);
       hero.classList.remove('animate'); result.classList.remove('animate');
       void hero.offsetWidth;
       hero.classList.add('animate'); result.classList.add('animate');

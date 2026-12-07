@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
   <link rel="preload" as="image" href="./media/home-wide.webp" media="(min-width: 768px)">
   <link rel="preload" as="image" href="./media/home-tall.webp" media="(max-width: 767px)">
-  <link rel="stylesheet" href="./landing.css?v=14">
-  <script src="./landing.js?v=14" type="module"></script>
+  <link rel="stylesheet" href="./landing.css?v=15">
+  <script src="./landing.js?v=15" type="module"></script>
   <script type="application/ld+json">
 [
  {
@@ -161,9 +161,7 @@
       </nav>
       <div class="header-actions">
         <a class="phone" data-contact="phone" data-goal="phone_header"><span data-contact-text>+7 (XXX) XXX-XX-XX</span></a>
-        <a class="tile wa" data-contact="whatsapp" aria-label="Написать в WhatsApp" data-goal="wa_header"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
-        <a class="tile mx" data-contact="max" aria-label="Написать в MAX" data-goal="max_header"><img src="./media/max.png" alt="" width="40" height="40"></a>
-        <a class="tile tg" data-contact="telegram" aria-label="Написать в Telegram" data-goal="tg_header"><svg aria-hidden="true"><use href="#i-telegram"/></svg></a>
+        <button type="button" class="header-chat" aria-controls="chat-list" data-goal="chat_header"><svg aria-hidden="true"><use href="#i-chat"/></svg>Написать</button>
         <a class="btn btn-gold header-cta" href="#quiz" data-goal="cta_header">Рассчитать</a>
         <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
@@ -192,7 +190,7 @@
     <section class="hero" aria-labelledby="h-hero">
       <div class="hero-media" aria-hidden="true">
         <img class="hero-poster" data-home-wide="./media/home-wide.webp" data-home-tall="./media/home-tall.webp" data-business-wide="./media/biz-wide.webp" data-business-tall="./media/biz-tall.webp" src="./media/home-wide.webp" alt="" width="1920" height="1080">
-        <video class="hero-video" muted playsinline loop preload="none"
+        <video class="hero-video" muted playsinline preload="none"
           data-home-wide="./media/home-16x9.mp4" data-home-tall="./media/home-9x16.mp4" data-business-wide="./media/biz-16x9.mp4" data-business-tall="./media/biz-9x16.mp4"></video>
       </div>
       <div class="hero-shade" aria-hidden="true"></div>
@@ -240,12 +238,12 @@
               <tr><td></td><th scope="col">Генератор</th><th scope="col">Бесперебойник</th><th scope="col" class="best"><span class="badge">Выбор для дома</span>Солнечная станция</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Шум</th><td class="minus">Шумит и пахнет выхлопом</td><td class="plus">Тихо</td><td class="plus best">Тихо</td></tr>
-              <tr><th scope="row">Когда отключили свет</th><td class="minus">Включать вручную или ставить автоматику</td><td class="plus">Включается сам</td><td class="plus best">Включается сам</td></tr>
-              <tr><th scope="row">Топливо</th><td class="minus">Бензин, его не везде наливают в канистры</td><td class="plus">Не нужно</td><td class="plus best">Не нужно</td></tr>
-              <tr><th scope="row">Каждый день</th><td class="minus">Только расходы</td><td class="minus">Только расходы: заряжается от сети</td><td class="plus best">Днём дом работает от солнца</td></tr>
-              <tr><th scope="row">Излишки</th><td class="minus">Нет</td><td class="minus">Нет</td><td class="plus best">Можно продавать в сеть</td></tr>
-              <tr><th scope="row">Окупаемость</th><td class="minus">Никогда</td><td class="minus">Никогда</td><td class="plus best">Разница с ИБП возвращается за 10–12 лет</td></tr>
+              <tr><th scope="row">Шум</th><td class="minus" data-label="Генератор"><span>Шумит и пахнет выхлопом</span></td><td class="plus" data-label="ИБП"><span>Тихо</span></td><td class="plus best" data-label="Станция"><span>Тихо</span></td></tr>
+              <tr><th scope="row">Когда отключили свет</th><td class="minus" data-label="Генератор"><span>Включать вручную или ставить автоматику</span></td><td class="plus" data-label="ИБП"><span>Включается сам</span></td><td class="plus best" data-label="Станция"><span>Включается сам</span></td></tr>
+              <tr><th scope="row">Топливо</th><td class="minus" data-label="Генератор"><span>Бензин, его не везде наливают в канистры</span></td><td class="plus" data-label="ИБП"><span>Не нужно</span></td><td class="plus best" data-label="Станция"><span>Не нужно</span></td></tr>
+              <tr><th scope="row">Каждый день</th><td class="minus" data-label="Генератор"><span>Только расходы</span></td><td class="minus" data-label="ИБП"><span>Только расходы: заряжается от сети</span></td><td class="plus best" data-label="Станция"><span>Днём дом работает от солнца</span></td></tr>
+              <tr><th scope="row">Излишки</th><td class="minus" data-label="Генератор"><span>Нет</span></td><td class="minus" data-label="ИБП"><span>Нет</span></td><td class="plus best" data-label="Станция"><span>Можно продавать в сеть</span></td></tr>
+              <tr><th scope="row">Окупаемость</th><td class="minus" data-label="Генератор"><span>Никогда</span></td><td class="minus" data-label="ИБП"><span>Никогда</span></td><td class="plus best" data-label="Станция"><span>Разница с ИБП возвращается за 10–12 лет</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -433,7 +431,7 @@
         <div class="offer-pair">
           <article class="offer" data-mode-offer="home">
             <h3>Частный дом</h3>
-            <p class="offer-price"><span data-count="90000">90 000</span> ₽<small>за 1 кВт под ключ</small></p>
+            <p class="offer-price"><span>90&nbsp;000</span> ₽<small>за 1 кВт под ключ</small></p>
             <table>
               <thead><tr><th scope="col">Мощность</th><th scope="col">Панелей</th><th scope="col">Цена</th></tr></thead>
               <tbody><tr><td>3 кВт</td><td>6</td><td>270 000 ₽</td></tr><tr><td>5 кВт</td><td>10</td><td>450 000 ₽</td></tr><tr><td>10 кВт</td><td>20</td><td>900 000 ₽</td></tr></tbody>
@@ -442,7 +440,7 @@
           </article>
           <article class="offer" data-mode-offer="business">
             <h3>Бизнес</h3>
-            <p class="offer-price"><span data-count="50000">50 000</span> ₽<small>за 1 кВт под ключ</small></p>
+            <p class="offer-price"><span>50&nbsp;000</span> ₽<small>за 1 кВт под ключ</small></p>
             <table>
               <thead><tr><th scope="col">Мощность</th><th scope="col">Панелей</th><th scope="col">Цена</th></tr></thead>
               <tbody><tr><td>30 кВт</td><td>60</td><td>1 500 000 ₽</td></tr><tr><td>50 кВт</td><td>100</td><td>2 500 000 ₽</td></tr><tr><td>100 кВт</td><td>200</td><td>5 000 000 ₽</td></tr></tbody>

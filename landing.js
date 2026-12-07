@@ -296,6 +296,7 @@ function updateBar() {
   const quizHere = quizBox.top < innerHeight && quizBox.bottom > 0;
   bar.hidden = !heroGone || finalHere || quizHere;
   fab.classList.toggle('over-hero', !heroGone && !fab.classList.contains('open'));
+  fab.classList.toggle('near-form', finalHere && !fab.classList.contains('open') && innerWidth < 1100);
 }
 
 // Numbers that count up once, when they come into view.
@@ -350,21 +351,11 @@ if (rateInput) {
   drawTariff();
 }
 
-// Before/after: the range input drives one CSS variable. On first view the divider eases once from the middle
-// to show it can be moved, then stays where the visitor puts it.
+// Before/after: the range input drives one CSS variable; the divider follows the finger with no easing.
 document.querySelectorAll('.before-after').forEach(figure => {
   const range = figure.querySelector('.ba-range');
   const set = value => figure.style.setProperty('--pos', `${value}%`);
   range.addEventListener('input', () => { figure.classList.remove('hint'); set(range.value); });
-  if (!motion || !('IntersectionObserver' in window)) return;
-  const seen = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    seen.disconnect();
-    figure.classList.add('hint');
-    set(82);
-    setTimeout(() => { set(65); setTimeout(() => figure.classList.remove('hint'), 700); }, 700);
-  }, { threshold: 0.6 });
-  seen.observe(figure);
 });
 
 // Data reveal: charts and numbers start once they reach the screen; anything already scrolled past shows at once.
@@ -413,12 +404,26 @@ window.addEventListener('load', onScroll);
 // Floating chat: opens the three messengers, closes on a second tap, Escape or a click outside.
 const fab = document.getElementById('chat-fab');
 const fabToggle = fab.querySelector('.chat-toggle');
-const setFab = open => { fab.classList.toggle('open', open); fabToggle.setAttribute('aria-expanded', String(open)); };
+const headerChat = document.querySelector('.header-chat');
+const setFab = (open, { returnFocus = false } = {}) => {
+  const wasOpen = fab.classList.contains('open');
+  fab.classList.toggle('open', open);
+  fabToggle.setAttribute('aria-expanded', String(open));
+  headerChat?.setAttribute('aria-expanded', String(open));
+  if (open) fab.classList.remove('over-hero', 'near-form');
+  if (wasOpen && !open && returnFocus) fabToggle.focus();
+};
+headerChat?.addEventListener('click', event => {
+  event.stopPropagation();
+  setFab(!fab.classList.contains('open'));
+  if (fab.classList.contains('open')) fab.querySelector('.chat-item')?.focus();
+  reachGoal('chat_open');
+});
 fabToggle.addEventListener('click', () => { setFab(!fab.classList.contains('open')); reachGoal('chat_open'); });
 document.addEventListener('click', event => { if (!fab.contains(event.target)) setFab(false); });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
-  setFab(false);
+  setFab(false, { returnFocus: fab.contains(document.activeElement) });
   if (!menu.hidden) closeMenu();
 });
 
