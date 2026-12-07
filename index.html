@@ -115,6 +115,7 @@
  }
 ]
   </script>
+  <link rel="stylesheet" href="./editorial.css">
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -227,9 +228,12 @@
     <!-- 4. Дом: генератор, ИБП или станция / Бизнес: станция как вклад -->
     <section class="compare" data-show="home" aria-labelledby="h-compare">
       <div class="wrap">
-        <div class="section-head">
+        <div class="editorial-intro">
+          <div class="section-head">
           <h2 id="h-compare">Генератор, бесперебойник или солнечная станция</h2>
           <p class="lead">Станция — это бесперебойник, который ещё и экономит. Она дороже ИБП примерно на 30–35%, и эта разница возвращается за 10–12 лет за счёт экономии на свете.</p>
+        </div>
+          <figure class="editorial-shot shot-compare"><img src="./media/editorial/compare.webp" alt="Переносной генератор, напольный ИБП и солнечная панель" width="600" height="338" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure>
         </div>
         <div class="compare-scroll">
           <table class="compare-table">
@@ -255,6 +259,7 @@
         <div>
           <h2 id="h-invest">Станция на крыше&nbsp;— как вклад, только выгоднее</h2>
           <p class="lead">Окупаемость 3–4 года — это примерно 30% вложений в год. Для сравнения: ставки по вкладам заметно ниже. А цена своей энергии не меняется, пока тариф сети растёт.</p>
+          <figure class="editorial-shot shot-workshop"><img src="./media/editorial/workshop.webp" alt="Открытый производственный цех под крышей с солнечными панелями" width="840" height="473" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure>
           
         </div>
         <figure class="chart-card" aria-labelledby="chart-caption">
@@ -360,7 +365,7 @@
     <!-- 7. Дом: свет при отключениях и честные аккумуляторы / Бизнес: преимущества -->
     <section class="blackout" data-show="home" aria-labelledby="h-blackout">
       <figure class="blackout-photo">
-        <img src="./media/blackout.webp" alt="Улица без света, в одном доме с панелями горят окна" width="1600" height="900" loading="lazy">
+        <img src="./media/editorial/lit-home.webp" srcset="./media/editorial/lit-home-small.webp 680w, ./media/editorial/lit-home.webp 1500w" sizes="100vw" alt="Тёплый свет в окнах частного дома с солнечными панелями в сумерках" width="1500" height="1000" loading="lazy" decoding="async">
         <span class="demo-tag">Демо</span>
       </figure>
       <div class="wrap blackout-copy">
@@ -371,9 +376,12 @@
 
     <section class="battery" data-show="home" aria-labelledby="h-battery">
       <div class="wrap">
-        <div class="section-head">
+        <div class="editorial-intro">
+          <div class="section-head">
           <h2 id="h-battery">Честные аккумуляторы</h2>
           <p class="lead">Аккумуляторы — около 40% стоимости станции. Цену часто занижают, ставя минимум: при отключении такая станция держит дом полчаса. Мы считаем резерв, который реально спасает.</p>
+        </div>
+          <figure class="editorial-shot shot-battery"><img src="./media/editorial/battery.webp" alt="Инвертор на стене и аккумуляторы под ним в техническом помещении" width="880" height="660" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure>
         </div>
         <ol class="reserve">
           <li class="bat"><div class="reserve-name"><h3>Минимум</h3><p class="bat-time">≈ 30 минут</p></div><div class="bat-bar" aria-hidden="true"><i style="--w:2%"></i></div><p>Станция «работает», но при отключении быстро сядет. Так выглядят самые дешёвые предложения.</p></li>
@@ -387,7 +395,7 @@
 
     <section class="biz" data-show="business" aria-labelledby="h-biz">
       <figure class="blackout-photo">
-        <img src="./media/biz-roof.webp" alt="Ровные ряды панелей на плоской крыше предприятия" width="1600" height="1200" loading="lazy">
+        <img src="./media/editorial/panel-rows.webp" srcset="./media/editorial/panel-rows-small.webp 680w, ./media/editorial/panel-rows.webp 1500w" sizes="100vw" alt="Проход между ровными рядами панелей на крыше предприятия" width="1500" height="1000" loading="lazy" decoding="async">
         <span class="demo-tag">Демо</span>
       </figure>
       <div class="wrap">
@@ -464,11 +472,11 @@
       <div class="wrap">
         <h2 id="h-how">Пять шагов до своей энергии</h2>
         <ol class="steps">
-          <li><span class="step-n">01</span><h3>Расчёт по снимку</h3><p>Отмечаете скат на карте — сразу видите панели и экономию.</p></li>
-          <li><span class="step-n">02</span><h3>Выезд инженера</h3><p>Проверяем кровлю, электрику и место под оборудование.</p></li>
-          <li><span class="step-n">03</span><h3>Договор и проект</h3><p>Фиксируем цену, раскладку, резерв и сроки.</p></li>
-          <li><span class="step-n">04</span><h3>Монтаж</h3><p>Заводской крепёж, аккуратная укладка кабелей, запуск.</p></li>
-          <li><span class="step-n">05</span><h3>Подключение к сети</h3><p>Готовим документы на продажу излишков.</p></li>
+          <li><figure class="editorial-shot shot-roof-plan"><img src="./media/editorial/roof-plan.webp" alt="Вид сверху на раскладку панелей" width="380" height="285" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure><span class="step-n">01</span><h3>Расчёт по снимку</h3><p>Отмечаете скат на карте — сразу видите панели и экономию.</p></li>
+          <li><figure class="editorial-shot shot-survey"><img src="./media/editorial/survey.webp" alt="Осмотр дома со двора" width="380" height="253" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure><span class="step-n">02</span><h3>Выезд инженера</h3><p>Проверяем кровлю, электрику и место под оборудование.</p></li>
+          <li><figure class="editorial-shot shot-design"><img src="./media/editorial/design.webp" alt="План раскладки на рабочем столе" width="380" height="285" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure><span class="step-n">03</span><h3>Договор и проект</h3><p>Фиксируем цену, раскладку, резерв и сроки.</p></li>
+          <li><figure class="editorial-shot shot-mounting"><img src="./media/editorial/mounting.webp" alt="Подготовка модуля к монтажу" width="380" height="253" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure><span class="step-n">04</span><h3>Монтаж</h3><p>Заводской крепёж, аккуратная укладка кабелей, запуск.</p></li>
+          <li><figure class="editorial-shot shot-completed"><img src="./media/editorial/completed.webp" alt="Готовая станция на крыше дома" width="380" height="285" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure><span class="step-n">05</span><h3>Подключение к сети</h3><p>Готовим документы на продажу излишков.</p></li>
         </ol>
       </div>
     </section>
@@ -501,7 +509,7 @@
         </div>
         <div class="faq-list">
           <details><summary>Как станция работает ночью?</summary><p>Как бесперебойник. Сначала дом тратит энергию от солнца, недостающее добирается из сети. Если свет отключили — дом работает от аккумуляторов, а днём они снова заряжаются от панелей.</p></details>
-          <details><summary>Работают ли панели зимой и в облачную погоду?</summary><p>Работают, но меньше: в Ростове декабрьская выработка примерно в 5 раз ниже июльской. Поэтому считаем станцию по году, месяц за месяцем, по многолетним данным NASA о солнце в вашей точке.</p></details>
+          <details><summary>Работают ли панели зимой и в облачную погоду?</summary><p>Работают, но меньше: в Ростове декабрьская выработка примерно в 5 раз ниже июльской. Поэтому считаем станцию по году, месяц за месяцем, по многолетним данным NASA о солнце в вашей точке.</p><figure class="editorial-shot shot-winter"><img src="./media/editorial/winter.webp" alt="Солнечная станция на крыше дома зимой" width="820" height="547" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
           <details><summary>Не протечёт ли крыша?</summary><p>Используем только заводской крепёж, проверенный многолетним применением, и монтируем по технологии производителя кровли. Протечки появляются там, где технологию нарушают, — поэтому мы её не нарушаем.</p></details>
           <details><summary>Не загорится ли дом?</summary><p>Станцию монтируют профессионалы по технологии производителя, систему проверяют перед запуском.</p></details>
           <details><summary>Когда окупится станция?</summary><p>Для дома: разница с ценой бесперебойника (30–35%) возвращается за 10–12 лет. Для бизнеса, который работает днём, — 3–4 года. Если считать всю цену домашней станции, а не разницу с ИБП, срок дольше. Точный срок для вашей крыши покажет расчёт.</p></details>
@@ -514,7 +522,8 @@
 
     <!-- 14. Финал -->
     <section class="final" id="contact" aria-labelledby="h-final">
-      <img class="final-bg" src="./media/home-wide.webp" alt="" width="1600" height="900" loading="lazy">
+      <img class="final-bg" src="./media/editorial/panel-edge.webp" srcset="./media/editorial/panel-edge-small.webp 680w, ./media/editorial/panel-edge.webp 1400w" sizes="100vw" alt="" width="1400" height="601" loading="lazy" decoding="async">
+      <span class="demo-tag final-demo">Демо</span>
       <div class="wrap final-grid">
         <div>
           <h2 id="h-final">Обсудим станцию для вашего&nbsp;объекта</h2>
