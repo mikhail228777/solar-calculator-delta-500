@@ -1,0 +1,39 @@
+name: Fetch images shared from Google Drive
+
+on:
+  push:
+    branches: [ccr-db917492-zv4er7]
+    paths:
+      - 'research/drive-files.txt'
+      - '.github/workflows/drive-images.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and shrink each image
+        run: |
+          mkdir -p research/drive-in
+          while read -r id name; do
+            [ -z "$id" ] && continue
+            curl -sSL --retry 3 -o "/tmp/$name.png" "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
+            if file "/tmp/$name.png" | grep -q image; then
+              convert "/tmp/$name.png" -resize '2000x2000>' -quality 88 "research/drive-in/$name.jpg"
+              identify -format "%f %wx%h\n" "/tmp/$name.png"
+            else
+              echo "NOT AN IMAGE: $name"; head -c 300 "/tmp/$name.png"; echo
+            fi
+          done < research/drive-files.txt
+          ls -la research/drive-in
+      - name: Commit the images to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f research/drive-in
+          git commit -m "Store images shared from Google Drive [skip ci]" || exit 0
+          git push origin "HEAD:${GITHUB_REF_NAME}"
