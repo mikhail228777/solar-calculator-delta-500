@@ -1,0 +1,50 @@
+/* Images placed by the parallel editorial pass: workshop, winter FAQ, hip-triangle example. */
+.editorial-shot {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 14px;
+  background: #eef0ea;
+}
+.editorial-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.editorial-shot figcaption {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #0b1a12;
+  color: #fafbf8;
+  font: 500 11px/1.4 "Golos Text", sans-serif;
+}
+.editorial-intro {
+  display: grid;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+.editorial-intro .section-head { margin: 0; }
+.shot-compare { background: #fafbf8; }
+.shot-compare img { height: clamp(125px, 19vw, 215px); object-fit: contain; }
+.shot-battery { aspect-ratio: 1.85; }
+.shot-workshop { aspect-ratio: 2.4; margin-top: 24px; }
+.shot-winter { aspect-ratio: 2; margin: 12px 0 20px; }
+.final .final-demo { top: 12px; left: 12px; }
+.shot-triangle { display: none; aspect-ratio: 4/3; }
+body:has(input[name="roof"][value="hip"]:checked):has(input[name="hip-shape"][value="tri"]:checked) .shot-triangle { display: block; }
+.mark-body .shot-triangle { grid-column: 1; grid-row: 2; max-width: 260px; }
+@media (max-width: 599px) {
+  .mark-body .shot-triangle { grid-column: auto; grid-row: 3; width: min(100%, 230px); }
+}
+@media (min-width: 600px) {
+  .mark-body > p { grid-column: 2; grid-row: 1; }
+}
+@media (min-width: 768px) {
+  .editorial-intro { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); margin-bottom: 40px; }
+  .shot-battery { aspect-ratio: 1.55; }
+}
