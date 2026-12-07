@@ -22,8 +22,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
   <link rel="preload" as="image" href="./media/home-wide.webp" media="(min-width: 768px)">
   <link rel="preload" as="image" href="./media/home-tall.webp" media="(max-width: 767px)">
-  <link rel="stylesheet" href="./landing.css?v=18">
-  <script src="./landing.js?v=15" type="module"></script>
+  <link rel="stylesheet" href="./landing.css?v=20">
+  <script src="./landing.js?v=19" type="module"></script>
   <script type="application/ld+json">
 [
  {
@@ -166,7 +166,9 @@
       </nav>
       <div class="header-actions">
         <a class="phone" data-contact="phone" data-goal="phone_header"><span data-contact-text>+7 (XXX) XXX-XX-XX</span></a>
-        <button type="button" class="header-chat" aria-controls="chat-list" data-goal="chat_header"><svg aria-hidden="true"><use href="#i-chat"/></svg>Написать</button>
+        <a class="tile wa" data-contact="whatsapp" aria-label="Написать в WhatsApp" data-goal="wa_header"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+        <a class="tile mx" data-contact="max" aria-label="Написать в MAX" data-goal="max_header"><img src="./media/max.png" alt="" width="40" height="40"></a>
+        <a class="tile tg" data-contact="telegram" aria-label="Написать в Telegram" data-goal="tg_header"><svg aria-hidden="true"><use href="#i-telegram"/></svg></a>
         <a class="btn btn-gold header-cta" href="#quiz" data-goal="cta_header">Рассчитать</a>
         <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
@@ -211,7 +213,7 @@
         </h1>
         <p class="hero-lead" data-show="home">Солнечная станция под ключ работает как бесперебойник и со временем окупается. Красиво, тихо, без генератора.</p>
         <p class="hero-lead" data-show="business">Станция на крыше закрывает до 70% потребления предприятия и окупается примерно за 3–4 года.</p>
-        <form class="address" id="hero-form" data-goal="address_hero">
+        <form class="address hero-cta" id="hero-form" data-goal="address_hero">
           <label class="field">
             <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
             <span class="visually-hidden">Адрес объекта</span>
@@ -219,6 +221,7 @@
           </label>
           <button class="btn btn-gold" type="submit">Рассчитать выгоду</button>
         </form>
+        <p class="hero-why">Найдём ваш дом на спутниковом снимке, разложим панели на крыше и покажем экономию в рублях. Около минуты, без звонков и регистрации.</p>
       </div>
       <ul class="hero-facts wrap" aria-label="Коротко">
         <li><b>12 лет</b><span>гарантия на панели</span></li>
@@ -236,24 +239,17 @@
           <h2 id="h-compare">Генератор, бесперебойник или солнечная станция</h2>
           <p class="lead">Станция — это бесперебойник, который ещё и экономит. Она дороже ИБП примерно на 30–35%, и эта разница возвращается за 10–12 лет за счёт экономии на свете.</p>
         </div>
-        <figure class="compare-art">
-          <picture><source media="(max-width: 767px)" srcset="./media/compare-equipment-tall.webp"><img src="./media/compare-equipment.webp" alt="Генератор, бесперебойник и солнечная панель рядом" width="1400" height="788" loading="lazy"></picture>
-          <span class="demo-tag">Иллюстрация</span>
-        </figure>
-        <div class="compare-scroll">
-          <table class="compare-table">
+        
+        <div class="vs">
+          <table class="vs-table">
             <caption class="visually-hidden">Сравнение генератора, бесперебойника и солнечной станции</caption>
             <thead>
-              <tr><td></td><th scope="col">Генератор</th><th scope="col">Бесперебойник</th><th scope="col" class="best"><span class="badge">Выбор для дома</span>Солнечная станция</th></tr>
+              <tr><td></td>
+                <th scope="col"><span class="vs-name">Генератор</span><span class="vs-score">0 из 6</span></th>
+                <th scope="col"><span class="vs-name">Бесперебойник</span><span class="vs-score">3 из 6</span></th>
+                <th scope="col" class="best"><span class="badge">Выбор для дома</span><span class="vs-name">Солнечная станция</span><span class="vs-score">6 из 6</span></th></tr>
             </thead>
-            <tbody>
-              <tr><th scope="row">Шум</th><td class="minus" data-label="Генератор"><span>Шумит и пахнет выхлопом</span></td><td class="plus" data-label="ИБП"><span>Тихо</span></td><td class="plus best" data-label="Станция"><span>Тихо</span></td></tr>
-              <tr><th scope="row">Когда отключили свет</th><td class="minus" data-label="Генератор"><span>Включать вручную или ставить автоматику</span></td><td class="plus" data-label="ИБП"><span>Включается сам</span></td><td class="plus best" data-label="Станция"><span>Включается сам</span></td></tr>
-              <tr><th scope="row">Топливо</th><td class="minus" data-label="Генератор"><span>Бензин, его не везде наливают в канистры</span></td><td class="plus" data-label="ИБП"><span>Не нужно</span></td><td class="plus best" data-label="Станция"><span>Не нужно</span></td></tr>
-              <tr><th scope="row">Каждый день</th><td class="minus" data-label="Генератор"><span>Только расходы</span></td><td class="minus" data-label="ИБП"><span>Только расходы: заряжается от сети</span></td><td class="plus best" data-label="Станция"><span>Днём дом работает от солнца</span></td></tr>
-              <tr><th scope="row">Излишки</th><td class="minus" data-label="Генератор"><span>Нет</span></td><td class="minus" data-label="ИБП"><span>Нет</span></td><td class="plus best" data-label="Станция"><span>Можно продавать в сеть</span></td></tr>
-              <tr><th scope="row">Окупаемость</th><td class="minus" data-label="Генератор"><span>Никогда</span></td><td class="minus" data-label="ИБП"><span>Никогда</span></td><td class="plus best" data-label="Станция"><span>Разница с ИБП возвращается за 10–12 лет</span></td></tr>
-            </tbody>
+            <tbody><tr><th scope="row">Работает тихо</th><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span><small>шум и выхлоп</small></td><td class="yes"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td><td class="yes best"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td></tr><tr><th scope="row">Включается сам, когда отключили свет</th><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span><small>вручную</small></td><td class="yes"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td><td class="yes best"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td></tr><tr><th scope="row">Не нужно топливо</th><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span><small>бензин</small></td><td class="yes"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td><td class="yes best"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td></tr><tr><th scope="row">Экономит каждый день</th><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span></td><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span><small>только тратит</small></td><td class="yes best"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span><small>днём дом работает от солнца</small></td></tr><tr><th scope="row">Излишки можно продавать в сеть</th><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span></td><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span></td><td class="yes best"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td></tr><tr><th scope="row">Окупается</th><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span></td><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span></td><td class="yes best"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span><small>разница с ИБП — за 10–12 лет</small></td></tr></tbody>
           </table>
         </div>
       </div>
@@ -472,8 +468,6 @@
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Документы для сети</li>
         </ul>
         <div class="panel-show">
-          <figure class="panel-shot"><img src="./media/panel.webp" alt="Солнечная панель целиком, вид спереди" width="700" height="933" loading="lazy"><span class="demo-tag">Иллюстрация</span></figure>
-          <figure class="panel-shot"><img src="./media/panel-corner.webp" alt="Угол панели: алюминиевая рамка, стекло и ячейки" width="900" height="600" loading="lazy"><span class="demo-tag">Иллюстрация</span></figure>
           <div class="panel-text">
             <h3>Что ставим на крышу</h3>
             <p>Монокристаллические панели Delta 500 Вт, 1961 × 1134 мм, в алюминиевой рамке. Изображения — для наглядности, точные характеристики и гарантия — в паспорте.</p>
@@ -501,8 +495,7 @@
     <section class="about" id="about" aria-labelledby="h-about">
       <div class="wrap about-grid">
         <div class="founder">
-          <div class="founder-photo" aria-hidden="true"><span>СР</span></div>
-          <p class="founder-wait">Фото основателя — скоро</p>
+          <figure class="founder-pic"><img src="./media/founder.webp" alt="Сергей Рябцев, основатель «Зелёного тарифа»" width="800" height="1000" loading="lazy"><figcaption>Сергей Рябцев, основатель</figcaption></figure>
         </div>
         <div>
           <h2 id="h-about">Основатель сам живёт со&nbsp;станцией</h2>
@@ -538,8 +531,6 @@
 
     <!-- 14. Финал -->
     <section class="final" id="contact" aria-labelledby="h-final">
-      <img class="final-bg" src="./media/final-bg.webp" alt="" width="1914" height="822" loading="lazy">
-      <span class="demo-tag final-demo">Демо</span>
       <div class="wrap final-grid">
         <div>
           <h2 id="h-final">Обсудим станцию для вашего&nbsp;объекта</h2>
@@ -595,14 +586,10 @@
 
   <aside class="chat-fab" id="chat-fab" aria-label="Мессенджеры">
     <ul class="chat-list" id="chat-list" aria-label="Написать нам">
-      <li><a class="chat-item" data-contact="whatsapp" data-goal="wa_fab"><span class="tile wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="chat-label">WhatsApp</span></a></li>
-      <li><a class="chat-item" data-contact="max" data-goal="max_fab"><span class="tile mx"><img src="./media/max.png" alt="" width="44" height="44"></span><span class="chat-label">MAX</span></a></li>
-      <li><a class="chat-item" data-contact="telegram" data-goal="tg_fab"><span class="tile tg"><svg aria-hidden="true"><use href="#i-telegram"/></svg></span><span class="chat-label">Telegram</span></a></li>
+      <li><a class="chat-item" data-contact="whatsapp" data-goal="wa_fab" aria-label="Написать в WhatsApp"><span class="tile wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="chat-label">WhatsApp</span></a></li>
+      <li><a class="chat-item" data-contact="max" data-goal="max_fab" aria-label="Написать в MAX"><span class="tile mx"><img src="./media/max.png" alt="" width="44" height="44"></span><span class="chat-label">MAX</span></a></li>
+      <li><a class="chat-item" data-contact="telegram" data-goal="tg_fab" aria-label="Написать в Telegram"><span class="tile tg"><svg aria-hidden="true"><use href="#i-telegram"/></svg></span><span class="chat-label">Telegram</span></a></li>
     </ul>
-    <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-list" aria-label="Написать нам в мессенджер">
-      <svg class="chat-open" aria-hidden="true"><use href="#i-chat"/></svg>
-      <svg class="chat-close" aria-hidden="true"><use href="#i-x"/></svg>
-    </button>
   </aside>
 </body>
 </html>

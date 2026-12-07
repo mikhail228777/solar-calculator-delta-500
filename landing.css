@@ -699,3 +699,99 @@ figure.compare-art, figure.closeup, figure.battery-photo, figure.panel-shot, fig
 .biz-pic { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 14px; }
 .biz-list li { padding-top: 0; border-top: 0; }
 .bat-pic img, .biz-pic { height: auto; }
+
+/* ===== Client feedback pass ===== */
+
+/* Comparison: big marks you read at a glance, a score per option, the station column carries all the gold. */
+.vs { margin-top: 8px; }
+.vs-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.vs-table thead th { padding: 20px 16px; text-align: center; vertical-align: bottom; }
+.vs-name { display: block; font: 600 17px/22px var(--font); }
+.vs-score { display: block; margin-top: 6px; font: 500 15px var(--num); color: var(--ink-2); }
+.vs-table thead th.best { border-radius: 18px 18px 0 0; }
+.vs-table thead th.best .badge { display: inline-block; margin-bottom: 10px; }
+.vs-table thead th.best .vs-score { color: var(--gold); font-size: 20px; }
+.vs-table tbody th { padding: 16px 16px 16px 0; text-align: left; font-weight: 600; font-size: 16px; line-height: 22px; border-top: 1px solid var(--line); width: 34%; }
+.vs-table td { padding: 14px 12px; text-align: center; border-top: 1px solid var(--line); vertical-align: middle; }
+.vs-table .best { background: var(--night); color: var(--on-dark); border-top-color: var(--line-dark); }
+.vs-table tbody tr:last-child td.best { border-radius: 0 0 18px 18px; }
+.vs-table small { display: block; margin-top: 4px; font-size: 13px; line-height: 17px; color: var(--ink-2); }
+.vs-table td.best small { color: var(--on-dark-2); }
+.mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; }
+.mark::before { content: ""; display: block; }
+.no .mark { background: rgba(154, 75, 60, .12); }
+.no .mark::before { width: 12px; height: 2px; background: var(--minus); }
+.yes .mark { background: rgba(20, 83, 45, .12); }
+.yes .mark::before { width: 12px; height: 7px; margin-top: -3px; border-left: 2.5px solid var(--green); border-bottom: 2.5px solid var(--green); transform: rotate(-45deg); }
+.yes.best .mark { background: var(--gold); }
+.yes.best .mark::before { border-color: var(--on-gold); }
+@media (max-width: 767px) {
+  .vs-table thead th { padding: 12px 4px; }
+  .vs-name { font-size: 13px; line-height: 17px; }
+  .vs-score { font-size: 13px; }
+  .vs-table thead th.best .vs-score { font-size: 15px; }
+  .vs-table thead th.best .badge { font-size: 10px; padding: 2px 6px; }
+  .vs-table thead td { width: 0; padding: 0; }
+  .vs-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vs-table tbody th { grid-column: 1 / -1; width: auto; padding: 14px 0 8px; font-size: 15px; }
+  .vs-table thead tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vs-table thead td { display: none; }
+  .vs-table td { border-top: 0; padding: 4px 4px 14px; }
+  .vs-table tbody tr td.best { border-radius: 0; }
+  .vs-table tbody tr:last-child td.best { border-radius: 0 0 14px 14px; }
+  .vs-table thead th.best { border-radius: 14px 14px 0 0; }
+  .vs-table small { font-size: 12px; line-height: 15px; }
+}
+
+/* Founder photo. */
+.founder-pic { margin: 0; width: min(100%, 360px); }
+.founder-pic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-big); }
+.founder-pic figcaption { margin-top: 10px; color: var(--ink-2); font-size: 14px; }
+@media (max-width: 767px) { .founder-pic { width: 100%; } .about-grid { grid-template-columns: 1fr; } }
+
+/* Prices: text and passport only. */
+.panel-show { grid-template-columns: 1fr !important; }
+
+/* Final form: clean night green with a soft gold light, no photo. */
+.final { background: radial-gradient(900px 500px at 85% 20%, rgba(216, 169, 59, .12), transparent 70%), var(--night); }
+.final::before { content: none; }
+
+/* Hero: the address and the button are one bar, the strongest thing on the screen. */
+.hero-cta { gap: 0; padding: 6px; border-radius: 18px; background: var(--card); box-shadow: 0 18px 50px rgba(0, 0, 0, .35), 0 0 0 1px rgba(216, 169, 59, .45); max-width: 640px; }
+.hero-cta input { border: 0; background: transparent; min-height: 56px; }
+.hero-cta input:focus { box-shadow: none; }
+.hero-cta .btn { min-height: 56px; padding: 0 28px; font-size: 17px; }
+@media (max-width: 599px) { .hero-cta { gap: 6px; } .hero-cta .btn { width: 100%; } }
+.hero-why { max-width: 52ch; color: var(--on-dark-2); font-size: 15px; line-height: 22px; }
+.hero-why::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--gold); vertical-align: middle; }
+
+/* Messengers: always open. Desktop — a column with names; phone — three icons next to the calculate button. */
+.chat-fab .chat-list li { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+.chat-fab { gap: 8px; }
+.chat-list { gap: 8px; }
+@media (max-width: 1099px) {
+  .chat-fab { right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .chat-list { display: flex; gap: 8px; }
+  .chat-label { display: none; }
+  .chat-item .tile { width: 48px; height: 48px; }
+  .bottom-bar { right: calc(12px + 3 * 48px + 2 * 8px + 8px); left: 12px; width: auto; }
+  .hero { padding-bottom: 72px; }
+}
+@media (min-width: 1100px) { .chat-item .tile { width: 44px; height: 44px; } }
+
+/* Messengers, final placement: desktop — in the header (always on screen), phone — a solid bottom dock. */
+.header .header-actions .tile { display: none !important; }
+@media (min-width: 1100px) {
+  .header .header-actions .tile { display: inline-grid !important; width: 40px; height: 40px; }
+  .chat-fab { display: none; }
+}
+@media (max-width: 1099px) {
+  .chat-fab { left: 0; right: 0; bottom: 0; flex-direction: row; justify-content: flex-end; align-items: center; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--night); box-shadow: 0 -1px 0 var(--line-dark); }
+  .bottom-bar { z-index: 96; bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .bottom-bar .btn { min-height: 48px; box-shadow: none; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .hero { padding-bottom: 0; }
+}
+
+/* Founder: photo and text side by side, text not squeezed. */
+@media (min-width: 900px) { .about-grid { grid-template-columns: 360px minmax(0, 1fr); gap: 56px; } .about-grid > div { max-width: 62ch; } }

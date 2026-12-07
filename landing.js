@@ -295,8 +295,6 @@ function updateBar() {
   const quizBox = quizCard.getBoundingClientRect();
   const quizHere = quizBox.top < innerHeight && quizBox.bottom > 0;
   bar.hidden = !heroGone || finalHere || quizHere;
-  fab.classList.toggle('over-hero', !heroGone && !fab.classList.contains('open'));
-  fab.classList.toggle('near-form', finalHere && !fab.classList.contains('open') && innerWidth < 1100);
 }
 
 // Numbers that count up once, when they come into view.
@@ -403,7 +401,7 @@ window.addEventListener('load', onScroll);
 
 // Floating chat: opens the three messengers, closes on a second tap, Escape or a click outside.
 const fab = document.getElementById('chat-fab');
-const fabToggle = fab.querySelector('.chat-toggle');
+const fabToggle = fab.querySelector('.chat-toggle') || document.createElement('button');
 const headerChat = document.querySelector('.header-chat');
 const setFab = (open, { returnFocus = false } = {}) => {
   const wasOpen = fab.classList.contains('open');
