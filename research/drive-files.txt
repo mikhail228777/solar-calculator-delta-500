@@ -1,11 +1,5 @@
-1BTFz1bVbYdLJi_U-y5L3bX1LYPsV1XfH invest-money-a
-1ItQuDxuGF_SEDF8P32XgizF3lvyxOAR- invest-money-b
-1bOv2Mf7R_m6Zlux4To95FSF_34ejC4cQ final-home
-1pw7gHInBSCO5I4x_UYCFZvpCmHk4vuDq detail-edge
-1__hqP3IRSSyvIN6gLfEBrhUY-O8zHBDd detail-modules
-1bXH-l64PHFk8_P3Esi7AOX61FVu8BNup step-3
-1uS5QBCPnUOph1Vyv2dJXOplM6laLH3Kw step-4
-1jDyteUFOM8942VGR-s83_6Fn2T9-GlA1 step-5
-1qxw1KYUhaSWkwxfjyHBgPVxj0vF6Kwjw faq-surplus
-1ya4hoJ108jYAcSeinPwPgCAJEnFENzUo faq-fire
-1lKO1vPn5F24ZxBznN_E5rfFIx8AQ4vLP winter
+1_zrMSnimC6udrcPteSn25aMI3pCSkpUn full-black-panel.glb
+15jcoX_FFXhEYdqbyfkQu5Md37vJzRPoA full-black-panel-3d.zip
+1Mp765EmRM0x2RvXg2T6DSfZnJoH2W-BD solar-energy-3d-preview.mp4
+1AcQltHUVUQJSlfbhyJrmLfXLagpO_f9u realistic-solar-preview.mp4
+1xi9LvPz_9a3b166jp29jH1idCk9intJb solar-premium-preview.mp4

@@ -23,6 +23,12 @@ jobs:
           mkdir -p research/drive-in
           while read -r id name; do
             [ -z "$id" ] && continue
+            case "$name" in *.*)
+              # A name with an extension (a 3D model, an archive, a video) is stored as it is.
+              curl -sSL --retry 3 -o "research/drive-in/$name" "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
+              ls -la "research/drive-in/$name"; file "research/drive-in/$name"
+              continue;;
+            esac
             curl -sSL --retry 3 -o "/tmp/$name.png" "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
             if file "/tmp/$name.png" | grep -q image; then
               python3 -c "import sys; from PIL import Image; im=Image.open(sys.argv[1]).convert('RGB'); print(sys.argv[2], im.size); im.thumbnail((2000,2000)); im.save(sys.argv[3], quality=88)" "/tmp/$name.png" "$name" "research/drive-in/$name.jpg"
