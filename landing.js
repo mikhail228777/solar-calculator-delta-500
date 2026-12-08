@@ -199,6 +199,8 @@ function showStep(number, focus = true) {
   });
   progress.forEach((bar, index) => bar.classList.toggle('done', index < number));
   label.textContent = `Шаг ${number} из ${steps.length}`;
+  // The roof drawing under the card fills one row of modules per answered question.
+  document.getElementById('quiz-plan')?.setAttribute('data-rows', String(number - 1));
   back.hidden = number === 1;
   const target = steps[number - 1].querySelector('input, .option');
   if (target && focus && number > 1) target.focus({ preventScroll: true });
@@ -227,6 +229,7 @@ document.getElementById('quiz-card').addEventListener('click', event => {
 });
 back.addEventListener('click', () => showStep(Math.max(1, current - 1)));
 document.getElementById('quiz-form').addEventListener('submit', event => {
+  document.getElementById('quiz-plan')?.setAttribute('data-rows', '4');
   event.preventDefault();
   openCalculator(event.currentTarget.elements.q.value);
 });
