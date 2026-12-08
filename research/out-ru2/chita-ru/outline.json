@@ -1,0 +1,22 @@
+{
+  "id": "chita-ru",
+  "url": "https://www.chita.ru/",
+  "group": "ru-company",
+  "note": "Отец держал детей на цепи два дня, пока они не сбежали — дома у забайкальца нашл (найдено на: Купить солнечные батареи, Екатеринбург - 28 января 2021 | Е1.ру)",
+  "outline": {
+    "title": "Проверяем соединение с сайтом <span class=\"site-title\">www.chita.ru</span>",
+    "description": null,
+    "h1": [],
+    "h2": [],
+    "buttons": [],
+    "words": 26,
+    "images": 0,
+    "videos": 0,
+    "bodyFont": "Arial",
+    "h1Font": null,
+    "bodyBackground": "rgba(0, 0, 0, 0)",
+    "ctaBackground": null
+  },
+  "finalUrl": "https://www.chita.ru/",
+  "status": "ok"
+}

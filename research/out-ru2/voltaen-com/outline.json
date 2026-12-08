@@ -3,5 +3,5 @@
   "url": "https://voltaen.com/",
   "group": "ru-company",
   "note": "https://voltaen.com/ (найдено на: Магазин солнечного оборудования: +145% визитов — кейс Uplab)",
-  "status": "failed: Execution context was destroyed, most likely because of a navigation."
+  "status": "failed: Navigation timeout of 60000 ms exceeded"
 }
