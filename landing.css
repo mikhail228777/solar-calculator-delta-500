@@ -970,8 +970,8 @@ html.motion .rv.shown, html.motion .rv-media.shown {
 .panel-art { overflow: hidden; border-radius: 0; }
 .panel-art svg { position: absolute; left: 6%; top: 10%; width: 110%; height: 110%; transform: rotate(-6deg); transform-origin: 0 0;
   -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
-.pa-cell { fill: #141C26; }
-.pa-bus { stroke: #A9B3BD; stroke-opacity: .28; stroke-width: 1; }
+.pa-cell { fill: #151A21; stroke: #1E252E; stroke-width: 1; }
+.pa-bus { stroke: #5B6672; stroke-opacity: .18; stroke-width: 1; }
 @media (min-width: 900px) {
   .panel-show { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important; gap: 40px; align-items: stretch; }
   .panel-art { min-height: 300px; }
@@ -989,3 +989,19 @@ html.motion .panel-art.rv.shown { transition: opacity 500ms var(--ease) var(--rv
 html.motion .final:not(.deco-in) .night-glow::after { opacity: 0; }
 html.motion .final .night-glow::after { transition: opacity 600ms var(--ease); }
 @media (max-width: 899px) { .panel-show { grid-template-columns: 1fr; } }
+
+/* Final form: the evening house (or the plant) behind the form; the heading side stays plain night green. */
+.final-photo { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.final-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 55%; }
+.final-photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--night) 0%, var(--night) 32%, rgba(11, 26, 18, .82) 52%, rgba(11, 26, 18, .35) 78%, rgba(11, 26, 18, .5) 100%),
+              linear-gradient(0deg, rgba(11, 26, 18, .7), transparent 40%); }
+.final > .wrap { position: relative; z-index: 1; }
+.final .night-glow { display: none; }
+@media (max-width: 899px) {
+  .final-photo { bottom: auto; height: 340px; }
+  .final-photo img { object-position: 60% 50%; }
+  .final-photo::after { background: linear-gradient(180deg, rgba(11, 26, 18, .45) 0%, rgba(11, 26, 18, .75) 55%, var(--night) 100%); }
+}
+html.motion .final-photo img { transform: scale(1.06); transition: transform 1.6s var(--ease), opacity .8s var(--ease); opacity: 0; }
+html.motion .final.deco-in .final-photo img { transform: none; opacity: 1; }

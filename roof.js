@@ -1,4 +1,5 @@
 import { calculateSolar } from './solar.js?v=3';
+import { sunPath, CX, RX, BASE, ARCS } from './sunpath.js?v=1';
 import { loadClimate, localCity, searchAddresses } from './providers.js';
 import {
   layoutPanels, manualShape, planArea, resizeShape, shapeCenter, shapeCorners, shapeDepth, shapeFromPoints,
@@ -1161,3 +1162,16 @@ async function start() {
 }
 
 start();
+
+// The calculator's header carries the same drawing as the landing page: the sun's paths over Rostov,
+// with the sun standing at a spring afternoon. Decorative and static.
+{
+  const hero = document.querySelector('.hero.compact');
+  if (hero) {
+    const svg = sunPath();
+    const t = Math.PI * 0.62;
+    svg.querySelector('.sp-sun').setAttribute('transform', `translate(${(CX - RX * Math.cos(t)).toFixed(1)} ${(BASE - ARCS[0].h * Math.sin(t)).toFixed(1)})`);
+    svg.querySelector('.sp-trail').style.strokeDasharray = '.62 1';
+    hero.prepend(svg);
+  }
+}

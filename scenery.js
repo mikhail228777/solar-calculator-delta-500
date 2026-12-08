@@ -2,47 +2,7 @@
 // Decorative only: everything here is aria-hidden, and with reduced motion the drawing is static and nothing moves.
 
 const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NS = 'http://www.w3.org/2000/svg';
-
-// Sun paths over Rostov (≈47° N): the sun's arc on 22 June, 22 March and 22 December.
-// Heights are proportional to the noon sun: 66°, 43°, 19°.
-const ARCS = [
-  { h: 470, label: '22 июня' },
-  { h: 330, label: '22 марта' },
-  { h: 160, label: '22 декабря' }
-];
-const BASE = 500, LEFT = 40, RIGHT = 960, RX = (RIGHT - LEFT) / 2, CX = LEFT + RX;
-
-function sunPath() {
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 1000 540');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('focusable', 'false');
-  svg.classList.add('sun-path');
-  const el = (name, attrs, parent = svg) => {
-    const node = document.createElementNS(NS, name);
-    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
-    parent.appendChild(node);
-    return node;
-  };
-  el('line', { x1: 0, y1: BASE, x2: 1000, y2: BASE, class: 'sp-horizon' });
-  ARCS.forEach((arc, i) => {
-    el('path', { d: `M${LEFT} ${BASE} A${RX} ${arc.h} 0 0 1 ${RIGHT} ${BASE}`, pathLength: 1, class: `sp-arc sp-arc-${i}` });
-    const label = el('text', { x: CX, y: BASE - arc.h - 12, class: 'sp-label' });
-    label.textContent = arc.label;
-  });
-  // Hour marks along the summer arc.
-  for (let k = 1; k < 16; k++) {
-    const t = Math.PI * k / 16;
-    el('circle', { cx: (CX - RX * Math.cos(t)).toFixed(1), cy: (BASE - ARCS[0].h * Math.sin(t)).toFixed(1), r: 3, class: 'sp-tick' });
-  }
-  // The travelled part of today's arc, and the sun itself.
-  el('path', { d: `M${LEFT} ${BASE} A${RX} ${ARCS[0].h} 0 0 1 ${RIGHT} ${BASE}`, pathLength: 1, class: 'sp-trail' });
-  const sun = el('g', { class: 'sp-sun' });
-  el('circle', { r: 30, class: 'sp-halo' }, sun);
-  el('circle', { r: 11, class: 'sp-core' }, sun);
-  return svg;
-}
+import { sunPath, CX, RX, BASE, ARCS } from './sunpath.js?v=1';
 
 // Where the drawing sits in each section. Light grounds get the line drawing, dark grounds a warm glow too.
 const PLACES = {
@@ -100,7 +60,7 @@ function quizPlan(box) {
 const plan = document.getElementById('quiz-plan');
 if (plan) quizPlan(plan);
 
-// Prices: a corner of a Delta module — aluminium frame, glass, half-cut cells — tilted and running off the right edge.
+// Prices: a corner of a full-black Delta module — black frame, black backsheet, black cells, no white grid — tilted and running off the right edge.
 function panelArt(box) {
   const cw = 74, ch = 74, gap = 5, frame = 18, ox = 24, oy = 24;
   let cells = '';
@@ -111,12 +71,12 @@ function panelArt(box) {
   }
   box.innerHTML = `<svg viewBox="0 0 900 640" preserveAspectRatio="xMinYMin slice" focusable="false">
     <defs>
-      <linearGradient id="pa-al" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F3F4"/><stop offset=".45" stop-color="#B9C0C6"/><stop offset="1" stop-color="#868F97"/></linearGradient>
+      <linearGradient id="pa-al" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A525A"/><stop offset=".3" stop-color="#1A1E23"/><stop offset="1" stop-color="#0B0D10"/></linearGradient>
       <linearGradient id="pa-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2633"/><stop offset="1" stop-color="#0C121A"/></linearGradient>
       <linearGradient id="pa-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".38" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
     </defs>
     <rect x="${ox}" y="${oy}" width="1100" height="900" rx="10" fill="url(#pa-al)"/>
-    <rect x="${ox + frame}" y="${oy + frame}" width="1100" height="900" rx="3" fill="#D5DBE0"/>
+    <rect x="${ox + frame}" y="${oy + frame}" width="1100" height="900" rx="3" fill="#07090C"/>
     ${cells}
     <rect x="${ox + frame}" y="${oy + frame}" width="1100" height="900" fill="url(#pa-sheen)"/>
   </svg>`;
