@@ -22,9 +22,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
   <link rel="preload" as="image" href="./media/home-wide.webp" media="(min-width: 768px)">
   <link rel="preload" as="image" href="./media/home-tall.webp" media="(max-width: 767px)">
-  <link rel="stylesheet" href="./landing.css?v=27">
+  <link rel="stylesheet" href="./landing.css?v=28">
   <script src="./landing.js?v=23" type="module"></script>
   <script src="./scenery.js?v=2" type="module"></script>
+  <script src="./panel3d.js?v=2" type="module"></script>
   <script type="application/ld+json">
 [
  {
@@ -120,7 +121,7 @@
  }
 ]
   </script>
-  <link rel="stylesheet" href="./editorial.css?v=2">
+  <link rel="stylesheet" href="./editorial.css?v=3">
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -261,7 +262,7 @@
         <div>
           <h2 id="h-invest">Станция на крыше&nbsp;— как вклад, только выгоднее</h2>
           <p class="lead">Окупаемость 3–4 года — это примерно 30% вложений в год. Для сравнения: ставки по вкладам заметно ниже. А цена своей энергии не меняется, пока тариф сети растёт.</p>
-          <figure class="editorial-shot shot-workshop"><img src="./media/editorial/workshop.webp" alt="Открытый производственный цех под крышей с солнечными панелями" width="840" height="473" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure>
+          <figure class="editorial-shot shot-workshop"><img src="./media/invest-money.webp" alt="Монеты у банковской копилки и заметно более высокая стопка монет у чёрной солнечной панели" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure>
           
         </div>
         <figure class="chart-card" aria-labelledby="chart-caption">
@@ -516,11 +517,11 @@
         </div>
         <div class="faq-list">
           <details><summary>Как станция работает ночью?</summary><p>Как бесперебойник. Сначала дом тратит энергию от солнца, недостающее добирается из сети. Если свет отключили — дом работает от аккумуляторов, а днём они снова заряжаются от панелей.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-night.webp" alt="Дом с панелями поздним вечером, в окнах свет" width="820" height="547" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
-          <details><summary>Работают ли панели зимой и в облачную погоду?</summary><p>Работают, но меньше: в Ростове декабрьская выработка примерно в 5 раз ниже июльской. Поэтому считаем станцию по году, месяц за месяцем, по многолетним данным NASA о солнце в вашей точке.</p><figure class="editorial-shot shot-winter"><img src="./media/editorial/winter.webp" alt="Солнечная станция на крыше дома зимой" width="820" height="547" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
+          <details><summary>Работают ли панели зимой и в облачную погоду?</summary><p>Работают, но меньше: в Ростове декабрьская выработка примерно в 5 раз ниже июльской. Поэтому считаем станцию по году, месяц за месяцем, по многолетним данным NASA о солнце в вашей точке.</p><figure class="editorial-shot shot-winter"><img src="./media/editorial/winter.webp" alt="Солнечная станция на крыше дома зимой" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
           <details><summary>Не протечёт ли крыша?</summary><p>Используем только заводской крепёж, проверенный многолетним применением, и монтируем по технологии производителя кровли. Протечки появляются там, где технологию нарушают, — поэтому мы её не нарушаем.</p></details>
-          <details><summary>Не загорится ли дом?</summary><p>Станцию монтируют профессионалы по технологии производителя, систему проверяют перед запуском.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-fire.webp" alt="Инвертор на стене дома, кабели убраны в короб" width="820" height="547" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
+          <details><summary>Не загорится ли дом?</summary><p>Станцию монтируют профессионалы по технологии производителя, систему проверяют перед запуском.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-fire.webp" alt="Инвертор на стене дома, кабели убраны в короб" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
           <details><summary>Когда окупится станция?</summary><p>Для дома: разница с ценой бесперебойника (30–35%) возвращается за 10–12 лет. Для бизнеса, который работает днём, — 3–4 года. Если считать всю цену домашней станции, а не разницу с ИБП, срок дольше. Точный срок для вашей крыши покажет расчёт.</p></details>
-          <details><summary>Можно ли продавать излишки?</summary><p>Да. Частный дом может выдавать в сеть до 50 кВт, бизнес — до 150 кВт. Уехали на море — дом продолжает зарабатывать.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-surplus.webp" alt="Открытый щит учёта на стене дома, на крыше панели" width="820" height="547" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
+          <details><summary>Можно ли продавать излишки?</summary><p>Да. Частный дом может выдавать в сеть до 50 кВт, бизнес — до 150 кВт. Уехали на море — дом продолжает зарабатывать.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-surplus.webp" alt="Открытый щит учёта на стене дома, на крыше панели" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
           <details><summary>Сколько служат панели?</summary><p>Десятилетия. Панели теряют около 0,5% мощности в год. Гарантия производителя — 12 лет, через 30 лет панели сохраняют не меньше 85% мощности.</p></details>
           <details><summary>Можно ли взять станцию в лизинг?</summary><p>Для бизнеса — да, как технику или автомобиль. Условия зависят от банка и ставок; посчитаем вместе с вами.</p></details>
         </div>
@@ -530,7 +531,7 @@
     <!-- 14. Финал -->
     <section class="final" id="contact" aria-labelledby="h-final">
       <div class="final-photo" aria-hidden="true">
-        <img data-show="home" src="./media/home-wide.webp" alt="" width="1920" height="1086" loading="lazy">
+        <img data-show="home" src="./media/final-home.webp" alt="" width="1600" height="900" loading="lazy">
         <img data-show="business" src="./media/biz-wide.webp" alt="" width="1920" height="1086" loading="lazy">
       </div>
       <div class="wrap final-grid">

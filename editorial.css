@@ -32,7 +32,7 @@
 .shot-compare { background: #fafbf8; }
 .shot-compare img { height: clamp(125px, 19vw, 215px); object-fit: contain; }
 .shot-battery { aspect-ratio: 1.85; }
-.shot-workshop { aspect-ratio: 2.4; margin-top: 24px; }
+.shot-workshop { aspect-ratio: 16 / 9; margin-top: 24px; }
 .shot-winter { aspect-ratio: 2; margin: 12px 0 20px; }
 .final .final-demo { top: 12px; left: 12px; }
 .shot-triangle { display: none; aspect-ratio: 4/3; }
