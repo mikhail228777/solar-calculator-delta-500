@@ -82,13 +82,8 @@
   {
     "seed": "https://ruward.ru/cases/7912/",
     "title": "Корпоративный сайт Unigreen Energy",
-    "status": "ok, 10 links, 3 company-like",
+    "status": "ok, 9 links, 2 company-like",
     "links": [
-      {
-        "origin": "http://www.liveinternet.ru",
-        "host": "liveinternet.ru",
-        "text": ""
-      },
       {
         "origin": "http://redcollar.ru",
         "host": "redcollar.ru",
@@ -191,7 +186,7 @@
   {
     "seed": "https://www.e1.ru/text/house/2021/01/28/69729226/",
     "title": "Купить солнечные батареи, Екатеринбург - 28 января 2021 | Е1.ру",
-    "status": "ok, 244 links, 22 company-like",
+    "status": "ok, 233 links, 22 company-like",
     "links": [
       {
         "origin": "https://ekb.cian.ru",
@@ -234,9 +229,19 @@
         "text": ""
       },
       {
-        "origin": "https://v1.ru",
-        "host": "v1.ru",
-        "text": "Пропавший без вести студент ВолГУ из Волгограда подписал контракт спустя день по"
+        "origin": "https://ngs24.ru",
+        "host": "ngs24.ru",
+        "text": "«Уйду и никто меня больше не найдет»: история красноярки, которая сменила имя и "
+      },
+      {
+        "origin": "https://ngs55.ru",
+        "host": "ngs55.ru",
+        "text": "Студентку, которую порезали ножом в Большеречье, выписали домой"
+      },
+      {
+        "origin": "https://www.chita.ru",
+        "host": "chita.ru",
+        "text": "Отец держал детей на цепи два дня, пока они не сбежали — дома у забайкальца нашл"
       },
       {
         "origin": "https://14.ru",
@@ -244,19 +249,9 @@
         "text": "«Бег в -50 проще, чем в -40». Как якутянка готовится к покорению «Полюса холода»"
       },
       {
-        "origin": "https://ngs55.ru",
-        "host": "ngs55.ru",
-        "text": "«Поставят живодера»: как омский приют для собак пережил смену директора и что те"
-      },
-      {
-        "origin": "https://msk1.ru",
-        "host": "msk1.ru",
-        "text": "«Для меня девушки — просто чтобы спустить бак». 12-летняя школьница покончила с "
-      },
-      {
-        "origin": "https://56.ru",
-        "host": "56.ru",
-        "text": "Доброе дело: рыжий кот Матвей нашел нового хозяина на домашнем матче волейбольно"
+        "origin": "https://53.ru",
+        "host": "53.ru",
+        "text": "Словесный экзамен для взрослых: сколько слов вы сможете составить из этих семи б"
       },
       {
         "origin": "https://shkulevholding.ru",
