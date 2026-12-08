@@ -176,6 +176,15 @@ function updateRoofPreview(count, capacity) {
   $('roof-svg').querySelectorAll('.rp-panel').forEach(panel => panel.classList.toggle('on', Number(panel.dataset.i) < count));
   $('roof-caption').textContent = `${fmt(count)} ${plural(count, ['панель', 'панели', 'панелей'])} · ${fmt(count * PANEL_KW, 1)} кВт · на скат помещается до ${fmt(capacity)}`;
 }
+// Two ways to describe the slope: tap it on the satellite image, or type its two sizes.
+document.querySelectorAll('input[name="roof-input"]').forEach(input => input.addEventListener('change', () => {
+  const manual = input.value === 'dims' && input.checked;
+  if (!input.checked) return;
+  $('step-roof').classList.toggle('manual', manual);
+  $('manual-lead').hidden = !manual;
+  if (manual) $('len-a').focus({ preventScroll: true });
+}));
+
 $('roof-edit').addEventListener('click', () => {
   $('step-roof').scrollIntoView({ behavior: 'smooth', block: 'start' });
   view?.fitPoints(shapeCorners(state.shape));

@@ -204,9 +204,12 @@ function showStep(number, focus = true) {
   if (target && focus && number > 1) target.focus({ preventScroll: true });
 }
 
+let stepping = false; // a step change is on its way: further taps wait for the next question
 document.getElementById('quiz-card').addEventListener('click', event => {
   const option = event.target.closest('.option');
-  if (!option) return;
+  if (!option || stepping) return;
+  if (Number(option.closest('.quiz-step')?.dataset.step) !== current) return;
+  stepping = true;
   option.closest('.options').querySelectorAll('.option').forEach(item => item.setAttribute('aria-pressed', String(item === option)));
   const { name, value } = option.dataset;
   if (name === 'segment') {
@@ -220,7 +223,7 @@ document.getElementById('quiz-card').addEventListener('click', event => {
     answers.billb = answers.segment === 'business' ? Number(value) : null;
   }
   if (name === 'extra') answers.extra = value;
-  setTimeout(() => showStep(Math.min(current + 1, steps.length)), 220);
+  setTimeout(() => { showStep(Math.min(current + 1, steps.length)); stepping = false; }, 220);
 });
 back.addEventListener('click', () => showStep(Math.max(1, current - 1)));
 document.getElementById('quiz-form').addEventListener('submit', event => {

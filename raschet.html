@@ -14,10 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="./roof.css?v=8">
-  <link rel="stylesheet" href="./raschet-theme.css?v=11">
+  <link rel="stylesheet" href="./raschet-theme.css?v=13">
   <meta name="color-scheme" content="light">
   <script src="./raschet-motion.js?v=3" type="module"></script>
-  <script src="./roof.js?v=11" type="module"></script>
+  <script src="./roof.js?v=12" type="module"></script>
   <link rel="stylesheet" href="./editorial.css?v=2">
 </head>
 <body>
@@ -144,6 +144,11 @@
         <span class="num" aria-hidden="true">3</span>
         <div><h2 id="h-roof">Отметьте скат с панелями</h2><p id="roof-lead">Сначала два нижних угла ската у свеса крыши, потом верх ската.</p></div>
       </header>
+      <div class="seg roof-input" role="radiogroup" aria-label="Как отметить скат">
+        <label><input type="radio" name="roof-input" value="map" checked><span>На снимке</span></label>
+        <label><input type="radio" name="roof-input" value="dims"><span>По размерам</span></label>
+      </div>
+      <p class="small manual-lead" id="manual-lead" hidden>Введите длину нижнего края ската (линия А) и его глубину до конька (линия Б) — в метрах, как на виде сверху. Снимок не нужен.</p>
       <details class="mark-example" id="mark-example" open>
         <summary>Как отметить скат</summary>
         <div class="mark-body">

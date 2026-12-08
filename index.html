@@ -22,8 +22,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
   <link rel="preload" as="image" href="./media/home-wide.webp" media="(min-width: 768px)">
   <link rel="preload" as="image" href="./media/home-tall.webp" media="(max-width: 767px)">
-  <link rel="stylesheet" href="./landing.css?v=21">
-  <script src="./landing.js?v=20" type="module"></script>
+  <link rel="stylesheet" href="./landing.css?v=23">
+  <script src="./landing.js?v=22" type="module"></script>
   <script type="application/ld+json">
 [
  {
@@ -331,7 +331,7 @@
     </section>
 
     <!-- 6. Красиво и надёжно -->
-    <section class="beauty" aria-labelledby="h-beauty">
+    <section class="beauty" data-show="home" aria-labelledby="h-beauty">
       <figure class="before-after" style="--pos: 65%">
         <picture>
           <source media="(max-width: 767px)" srcset="./media/home-tall.webp">
@@ -416,9 +416,8 @@
           <h2 id="h-objects">Объекты</h2>
         </div>
         <article class="object-feature">
-          <div class="object-video">
-            <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-            <span class="object-wait">Видео с квадрокоптера — скоро здесь</span>
+          <div class="object-video object-soon">
+            <span class="object-wait">Видео с квадрокоптера готовится</span>
           </div>
           <div class="object-copy">
             <h3>«ТеслаДом», Батайск</h3>
@@ -491,7 +490,7 @@
     <section class="about" id="about" aria-labelledby="h-about">
       <div class="wrap about-grid">
         <div class="founder">
-          <figure class="founder-pic"><img src="./media/founder.webp" alt="Сергей Рябцев, основатель «Зелёного тарифа»" width="800" height="1000" loading="lazy"><figcaption>Сергей Рябцев, основатель</figcaption></figure>
+          <figure class="founder-pic"><span class="demo-tag">Демо</span><img src="./media/founder.webp" alt="Сергей Рябцев, основатель «Зелёного тарифа»" width="800" height="1000" loading="lazy"><figcaption>Сергей Рябцев, основатель</figcaption></figure>
         </div>
         <div>
           <h2 id="h-about">Основатель сам живёт со&nbsp;станцией</h2>

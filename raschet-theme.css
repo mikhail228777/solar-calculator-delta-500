@@ -195,3 +195,15 @@ html.motion .hero .lead-in { animation: fadeUp var(--motion-data) var(--ease) 80
 .calc-steps { display: block; width: 100%; max-width: 520px; margin-top: 20px; border-radius: 14px; }
 .calc-dims { display: block; width: 160px; margin: 12px 0 4px; mix-blend-mode: multiply; }
 .calc-steps, .calc-dims { height: auto; }
+
+/* Roof step: «На снимке / По размерам». In size mode the map steps aside and the fields come first. */
+.roof-input { margin: 0 0 14px; max-width: 420px; }
+.roof-input span { min-height: 44px; }
+.step.manual .mark-example, .step.manual #draw-hint, .step.manual .map-box, .step.manual #map-note { display: none; }
+.manual-lead { margin: 0 0 12px; }
+.step.manual .calc-dims { width: 200px; }
+
+/* Step navigation on small phones: short names stay, 44 px targets. */
+.progress a { min-height: 44px; }
+@media (max-width: 380px) { .progress .name { display: inline; font-size: 12px; } .progress a { flex-direction: column; gap: 2px; } }
+.step.manual > header p { display: none; }
