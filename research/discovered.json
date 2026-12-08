@@ -147,14 +147,14 @@
   },
   {
     "seed": "https://www.kp.ru/expert/dom/luchshie-solnechnye-elektrostantsii-dlya-doma-i-dachi/",
-    "title": "10 лучших солнечных электростанций для дома и дачи 2026: рейтинг топ лучших недорогих солнечных электростанций для частного дома, дачи и кемпинга, мобильных и в",
-    "status": "ok, 74 links, 0 company-like",
+    "title": "",
+    "status": "failed: Execution context was destroyed, most likely because of a navigation.",
     "links": []
   },
   {
     "seed": "https://altapress.ru/story/domashnyaya-ses-pod-klyuch-skolko-virabativayut-paneli-i-kogda-okupyatsya-v-375748",
     "title": "Домашняя СЭС под ключ: сколько вырабатывают панели и когда окупятся в 2025",
-    "status": "ok, 29 links, 6 company-like",
+    "status": "ok, 28 links, 6 company-like",
     "links": [
       {
         "origin": "https://max.ru",
@@ -190,9 +190,120 @@
   },
   {
     "seed": "https://www.e1.ru/text/house/2021/01/28/69729226/",
-    "title": "",
-    "status": "failed: Navigation timeout of 60000 ms exceeded",
-    "links": []
+    "title": "Купить солнечные батареи, Екатеринбург - 28 января 2021 | Е1.ру",
+    "status": "ok, 244 links, 22 company-like",
+    "links": [
+      {
+        "origin": "https://ekb.cian.ru",
+        "host": "ekb.cian.ru",
+        "text": "НЕДВИЖИМОСТЬ"
+      },
+      {
+        "origin": "https://tv.starhit.ru",
+        "host": "tv.starhit.ru",
+        "text": "ТЕЛЕПРОГРАММА"
+      },
+      {
+        "origin": "https://games.woman.ru",
+        "host": "games.woman.ru",
+        "text": "ИГРЫ"
+      },
+      {
+        "origin": "https://zody.woman.ru",
+        "host": "zody.woman.ru",
+        "text": "ZODY"
+      },
+      {
+        "origin": "https://egeburg.ru",
+        "host": "egeburg.ru",
+        "text": ""
+      },
+      {
+        "origin": "https://bs.serving-sys.ru",
+        "host": "bs.serving-sys.ru",
+        "text": ""
+      },
+      {
+        "origin": "https://ibp-ural.ru",
+        "host": "ibp-ural.ru",
+        "text": "купить"
+      },
+      {
+        "origin": "https://smi2.ru",
+        "host": "smi2.ru",
+        "text": ""
+      },
+      {
+        "origin": "https://v1.ru",
+        "host": "v1.ru",
+        "text": "Пропавший без вести студент ВолГУ из Волгограда подписал контракт спустя день по"
+      },
+      {
+        "origin": "https://14.ru",
+        "host": "14.ru",
+        "text": "«Бег в -50 проще, чем в -40». Как якутянка готовится к покорению «Полюса холода»"
+      },
+      {
+        "origin": "https://ngs55.ru",
+        "host": "ngs55.ru",
+        "text": "«Поставят живодера»: как омский приют для собак пережил смену директора и что те"
+      },
+      {
+        "origin": "https://msk1.ru",
+        "host": "msk1.ru",
+        "text": "«Для меня девушки — просто чтобы спустить бак». 12-летняя школьница покончила с "
+      },
+      {
+        "origin": "https://56.ru",
+        "host": "56.ru",
+        "text": "Доброе дело: рыжий кот Матвей нашел нового хозяина на домашнем матче волейбольно"
+      },
+      {
+        "origin": "https://shkulevholding.ru",
+        "host": "shkulevholding.ru",
+        "text": "Прайс-лист"
+      },
+      {
+        "origin": "https://support.shkulevholding.ru",
+        "host": "support.shkulevholding.ru",
+        "text": "Техподдержка"
+      },
+      {
+        "origin": "https://maxdash.ru",
+        "host": "maxdash.ru",
+        "text": "Статистика канала в MAX"
+      },
+      {
+        "origin": "https://appgallery.huawei.ru",
+        "host": "appgallery.huawei.ru",
+        "text": "App Gallery"
+      },
+      {
+        "origin": "https://apps.rustore.ru",
+        "host": "apps.rustore.ru",
+        "text": "RuStore"
+      },
+      {
+        "origin": "https://max.ru",
+        "host": "max.ru",
+        "text": "max"
+      },
+      {
+        "origin": "https://ekaterinburg.n1.ru",
+        "host": "ekaterinburg.n1.ru",
+        "text": ""
+      },
+      {
+        "origin": "https://mediakit.iportal.ru",
+        "host": "mediakit.iportal.ru",
+        "text": "© ООО «Интернет Технологии»"
+      },
+      {
+        "origin": "http://www.liveinternet.ru",
+        "host": "liveinternet.ru",
+        "text": ""
+      }
+    ]
   },
   {
     "seed": "https://productcenter.ru/producers/21612/ooo-sigma",

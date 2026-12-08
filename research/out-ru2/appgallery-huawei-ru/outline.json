@@ -1,0 +1,30 @@
+{
+  "id": "appgallery-huawei-ru",
+  "url": "https://appgallery.huawei.ru/",
+  "group": "ru-company",
+  "note": "App Gallery (найдено на: Купить солнечные батареи, Екатеринбург - 28 января 2021 | Е1.ру)",
+  "outline": {
+    "title": "AppGallery",
+    "description": null,
+    "h1": [],
+    "h2": [],
+    "buttons": [
+      "Download AppGallery",
+      "AppGallery User Agreement",
+      "Statement About AppGallery and Privacy",
+      "Rules of application of recommendation technologies",
+      "About cookies",
+      "Cookies settings",
+      "HUAWEI AppGallery. All rights reserved. © 2010-2026"
+    ],
+    "words": 125,
+    "images": 4,
+    "videos": 0,
+    "bodyFont": "Arial, \"Microsoft YaHei\", 黑体, 宋体, 微软雅黑, sans-serif",
+    "h1Font": null,
+    "bodyBackground": "rgba(0, 0, 0, 0)",
+    "ctaBackground": null
+  },
+  "finalUrl": "https://appgallery.huawei.ru/Featured",
+  "status": "ok"
+}

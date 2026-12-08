@@ -1,0 +1,22 @@
+{
+  "id": "msk1-ru",
+  "url": "https://msk1.ru/",
+  "group": "ru-company",
+  "note": "«Для меня девушки — просто чтобы спустить бак». 12-летняя школьница покончила с  (найдено на: Купить солнечные батареи, Екатеринбург - 28 января 2021 | Е1.ру)",
+  "outline": {
+    "title": "Проверяем соединение с сайтом <span class=\"site-title\">msk1.ru</span>",
+    "description": null,
+    "h1": [],
+    "h2": [],
+    "buttons": [],
+    "words": 26,
+    "images": 0,
+    "videos": 0,
+    "bodyFont": "Arial",
+    "h1Font": null,
+    "bodyBackground": "rgba(0, 0, 0, 0)",
+    "ctaBackground": null
+  },
+  "finalUrl": "https://msk1.ru/",
+  "status": "ok"
+}

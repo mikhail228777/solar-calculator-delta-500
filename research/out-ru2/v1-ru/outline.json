@@ -1,0 +1,22 @@
+{
+  "id": "v1-ru",
+  "url": "https://v1.ru/",
+  "group": "ru-company",
+  "note": "Пропавший без вести студент ВолГУ из Волгограда подписал контракт спустя день по (найдено на: Купить солнечные батареи, Екатеринбург - 28 января 2021 | Е1.ру)",
+  "outline": {
+    "title": "Проверяем соединение с сайтом <span class=\"site-title\">v1.ru</span>",
+    "description": null,
+    "h1": [],
+    "h2": [],
+    "buttons": [],
+    "words": 26,
+    "images": 0,
+    "videos": 0,
+    "bodyFont": "Arial",
+    "h1Font": null,
+    "bodyBackground": "rgba(0, 0, 0, 0)",
+    "ctaBackground": null
+  },
+  "finalUrl": "https://v1.ru/",
+  "status": "ok"
+}
