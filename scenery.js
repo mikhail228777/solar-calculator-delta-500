@@ -1,7 +1,8 @@
 // Scenery: the sun-path drawing behind sections and the scroll entrances.
 // Decorative only: everything here is aria-hidden, and with reduced motion the drawing is static and nothing moves.
 
-const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const motion = !reduced.matches;
 import { sunPath, CX, RX, BASE, ARCS } from './sunpath.js?v=1';
 
 // Where the drawing sits in each section. Light grounds get the line drawing, dark grounds a warm glow too.
@@ -60,30 +61,6 @@ function quizPlan(box) {
 const plan = document.getElementById('quiz-plan');
 if (plan) quizPlan(plan);
 
-// Prices: a corner of a full-black Delta module — black frame, black backsheet, black cells, no white grid — tilted and running off the right edge.
-function panelArt(box) {
-  const cw = 74, ch = 74, gap = 5, frame = 18, ox = 24, oy = 24;
-  let cells = '';
-  for (let r = 0; r < 9; r++) for (let c = 0; c < 12; c++) {
-    const x = ox + frame + 6 + c * (cw + gap), y = oy + frame + 6 + r * (ch + gap);
-    cells += `<rect class="pa-cell" x="${x}" y="${y}" width="${cw}" height="${ch}" rx="3"/>`;
-    for (let k = 1; k < 5; k++) cells += `<line class="pa-bus" x1="${(x + k * cw / 5).toFixed(1)}" y1="${y}" x2="${(x + k * cw / 5).toFixed(1)}" y2="${y + ch}"/>`;
-  }
-  box.innerHTML = `<svg viewBox="0 0 900 640" preserveAspectRatio="xMinYMin slice" focusable="false">
-    <defs>
-      <linearGradient id="pa-al" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A525A"/><stop offset=".3" stop-color="#1A1E23"/><stop offset="1" stop-color="#0B0D10"/></linearGradient>
-      <linearGradient id="pa-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2633"/><stop offset="1" stop-color="#0C121A"/></linearGradient>
-      <linearGradient id="pa-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".38" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    </defs>
-    <rect x="${ox}" y="${oy}" width="1100" height="900" rx="10" fill="url(#pa-al)"/>
-    <rect x="${ox + frame}" y="${oy + frame}" width="1100" height="900" rx="3" fill="#07090C"/>
-    ${cells}
-    <rect x="${ox + frame}" y="${oy + frame}" width="1100" height="900" fill="url(#pa-sheen)"/>
-  </svg>`;
-}
-const art = document.querySelector('.panel-art');
-if (art) panelArt(art);
-
 // The sun walks its summer arc while the section passes through the screen: sunrise as it enters, sunset as it leaves.
 function placeSun(host, progress) {
   const p = Math.min(1, Math.max(0, progress));
@@ -102,7 +79,7 @@ const CANDIDATES = [
   'li', 'figure', 'article', 'details', 'tbody tr', 'thead', 'form', '.chart-card', '.quiz',
   '.offer', '.panel-text', '.panel-art', '.quiz-plan', '.btn', '.faq-head > *'
 ].join(',');
-const SKIP = '.hero, .header, .footer, .chat-fab, .bottom-bar, .before-after, .sun-path, .night-glow';
+const SKIP = '.delta, .hero, .header, .footer, .chat-fab, .bottom-bar, .before-after, .sun-path, .night-glow';
 
 const entering = [];
 if (motion) {
@@ -135,7 +112,7 @@ function check() {
     ready.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     for (const [top, , element] of ready) {
       // Already above the screen (a jump by link): show it without a show.
-      const delay = top < -40 ? 0 : Math.min(batch++ * 70, 490);
+      const delay = top < 0 ? 0 : Math.min(batch++ * 65, 325);
       element.style.setProperty('--rv-d', `${delay}ms`);
       element.classList.add('shown');
       pending.delete(element);
@@ -145,7 +122,7 @@ function check() {
   for (const host of hosts) {
     const box = host.section.getBoundingClientRect();
     if (box.top < limit && !host.section.classList.contains('deco-in')) host.section.classList.add('deco-in');
-    if (motion && box.bottom > 0 && box.top < innerHeight) placeSun(host, (innerHeight - box.top) / (innerHeight + box.height));
+    if (motion && !reduced.matches && box.bottom > 0 && box.top < innerHeight) placeSun(host, (innerHeight - box.top) / (innerHeight + box.height));
   }
 }
 
@@ -157,5 +134,9 @@ window.addEventListener('load', check);
 // The mode switch shows other sections: let their blocks enter too.
 new MutationObserver(onScroll).observe(document.body, { attributes: true, attributeFilter: ['data-mode'] });
 check();
-// Safety net: nothing may stay invisible if a scroll event never arrives.
-setTimeout(() => { pending.forEach(element => { if (element.getBoundingClientRect().top < innerHeight) element.classList.add('shown'); }); }, 2500);
+// An accordion or a delayed font can move content into view without scrolling.
+if ('ResizeObserver' in window) new ResizeObserver(onScroll).observe(document.querySelector('main'));
+document.addEventListener('focusin', event => {
+  const block = event.target.closest('.rv, .rv-media');
+  if (block && pending.delete(block)) block.classList.add('shown');
+});

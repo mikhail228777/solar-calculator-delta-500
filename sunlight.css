@@ -160,12 +160,6 @@ body[data-mode=home] .hero h1 {clip-path:polygon(0 0,100% 0,100% 100%,89% 100%,8
 .system-parts:has(details:nth-child(1)[open]) + svg .part-one .part-number,
 .system-parts:has(details:nth-child(2)[open]) + svg .part-two .part-number,
 .system-parts:has(details:nth-child(3)[open]) + svg .part-three .part-number {fill:var(--sun)}
-@media(prefers-reduced-motion:no-preference) {
- .system-plan :is(.part-one,.part-two,.part-three) {transition:transform .35s var(--ease)}
- .system-parts:has(details:nth-child(1)[open]) + svg .part-one,
- .system-parts:has(details:nth-child(2)[open]) + svg .part-two,
- .system-parts:has(details:nth-child(3)[open]) + svg .part-three {transform:translateY(-9px)}
-}
 @media(max-width:1199px) {
  .night-view .roof-point{top:55%}
 

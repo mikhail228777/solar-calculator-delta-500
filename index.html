@@ -20,9 +20,9 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=24" type="module"></script>
-  <script src="./scenery.js?v=2" type="module"></script>
-  <script src="./panel3d.js?v=3" type="module"></script>
+  <script src="./landing.js?v=25" type="module"></script>
+  <script src="./scenery.js?v=3" type="module"></script>
+  <script src="./panel3d.js?v=5" type="module"></script>
   <script type="application/ld+json">
 [
  {
@@ -119,7 +119,10 @@
 ]
   </script>
   <link rel="stylesheet" href="./editorial.css?v=3">
-  <link rel="stylesheet" href="./sunlight.css?v=1">
+  <link rel="stylesheet" href="./sunlight.css?v=2">
+  <link rel="stylesheet" href="./motion.css?v=1">
+  <link rel="stylesheet" href="./delta.css?v=1">
+  <script type="module" src="./station.js?v=1"></script>
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -180,7 +183,8 @@
     <button class="menu-close" type="button" aria-label="Закрыть меню"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     <nav aria-label="Меню">
       <a href="#system">Как работает</a>
-        <a href="#objects">Объекты</a>
+      <a href="#delta">Панель Delta</a>
+      <a href="#objects">Объекты</a>
       <a href="#prices">Цены</a>
       <a href="#about">О компании</a>
       <a href="#faq">Вопросы</a>
@@ -202,7 +206,7 @@
         <img class="evening" src="./media/solar-night.webp" fetchpriority="low" alt="" width="1774" height="887">
       </div>
       <h1 id="h-hero">Энергия <span>солнца</span></h1>
-      <a class="roof-point" href="#system"><span class="beacon"></span><span class="point-label"><span>Delta 500 Вт</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="roof-point" href="#delta"><span class="beacon"></span><span class="point-label"><span>Delta 500 Вт</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
       <div class="scene-foot">
         <div class="station-intro">
           <p class="area-label"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Ростов-на-Дону и область</p>
@@ -246,7 +250,7 @@
         <div class="system-parts">
           <details name="system-part" open>
             <summary><span>01</span>Солнечные панели</summary>
-            <p>Панели превращают свет в постоянный ток. В этом примере на одном скате крыши стоят 10 панелей Delta по 500 Вт. Вместе они дают 5 кВт пиковой мощности.</p>
+            <p>Панели превращают свет в постоянный ток. В этом примере на одном скате крыши стоят 10 панелей Delta по 500 Вт. Вместе они дают 5 кВт пиковой мощности. <a class="explore-delta" href="#delta">Рассмотреть панель ↘</a></p>
           </details>
           <details name="system-part">
             <summary><span>02</span>Инвертор</summary>
@@ -257,7 +261,7 @@
             <p>В системе с резервным питанием аккумулятор запасает энергию днём. Вечером или при отключении сети гибридный инвертор питает от него выбранные приборы.</p>
           </details>
         </div>
-        <svg class="system-plan" viewBox="0 0 640 460" aria-hidden="true" fill="none" stroke="#42473b" stroke-linejoin="round">
+        <svg class="system-plan" viewBox="0 0 640 506" aria-hidden="true" fill="none" stroke="#42473b" stroke-linejoin="round">
           <defs>
             <pattern id="cells" width="10" height="10" patternUnits="userSpaceOnUse">
               <rect x=".35" y=".35" width="9.3" height="9.3" rx=".9" fill="#171c1f" stroke="none"/>
@@ -273,38 +277,69 @@
               <rect width="64" height="124" fill="#52595b" stroke="#101412" stroke-width="2"/>
               <rect width="60" height="120" transform="translate(2 2)" fill="url(#cells)" stroke="none"/>
             </g>
-            <g id="module-row">
-              <use href="#module"/><use href="#module" x="66"/><use href="#module" x="132"/><use href="#module" x="198"/><use href="#module" x="264"/>
-            </g>
+            <linearGradient id="lit-window" x2="0" y2="1">
+              <stop stop-color="#fffadf"/><stop offset="1" stop-color="#ffbf29"/>
+            </linearGradient>
+            <clipPath id="array-clip"><rect width="328" height="250"/></clipPath>
+            <linearGradient id="sun-reflection">
+              <stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="#fff5c3" stop-opacity=".36"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+            </linearGradient>
             <g id="rail"><rect x="-7" width="342" height="8" fill="#898c84"/><rect x="-7" width="342" height="4" fill="white"/></g>
           </defs>
-          <circle cx="175" cy="173" r="151" fill="#ffda59" stroke="none"/>
+          <circle class="plan-sun" cx="175" cy="173" r="151" fill="#ffda59" stroke="none"/>
           <circle cx="166" cy="169" r="150" stroke-opacity=".5"/>
           <path d="M14 67h474M63 14v410M364 40v400M14 390h611" stroke-dasharray="2 6" opacity=".45"/>
           <path d="M54 67h18M63 58v18M355 390h18M364 381v18"/>
+          <path d="M37 410l305 79 150-128-270-44Z" fill="#121a15" opacity=".09" stroke="none"/>
+          <path fill="#e2ded1" d="M347 370v106l148-128v-98Z"/>
+          <g transform="matrix(1 .26 0 1 43 306)">
+            <rect width="304" height="91" fill="#fffcf4"/>
+            <path d="M8 3v80h286V3M18 3v78m6-78v78m6-78v78m6-78v78M270 3v78m6-78v78m6-78v78" opacity=".4"/>
+            <g fill="url(#lit-window)" stroke-width="2.5">
+              <rect class="window" x="48" y="24" width="72" height="58"/>
+              <rect class="window" x="126" y="24" width="72" height="58"/>
+              <rect class="window" x="204" y="24" width="52" height="58"/>
+            </g>
+            <path d="M84 24v58m78-58v58m68-58v58M8 82h286" stroke-width="2"/>
+          </g>
           <g transform="matrix(1 .26 -.59 .51 187 173)">
             <path fill="#d0d2cb" d="M-14 263h356v12H-14z"/>
             <rect x="-14" y="-13" width="356" height="276" fill="url(#metal)"/>
           </g>
-          <g transform="matrix(1 .26 -.59 .51 187 133)">
+          <g transform="matrix(1 .26 -.59 .51 187 157)">
             <use href="#rail" y="23"/><use href="#rail" y="98"/><use href="#rail" y="149"/><use href="#rail" y="224"/>
           </g>
-          <path d="M187 58v115M515 143v115M40 185v116M368 270v116" stroke-dasharray="5 5" opacity=".7"/>
-          <path class="wire" d="M454 166h106q13 0 13 13v73m0 53v96q0 12-12 12h-52" stroke-width="3" stroke="#ca9300"/>
+          <g stroke-width="3" stroke="#dc9800" stroke-linecap="round">
+            <path class="wire" pathLength="1" d="M454 238l50-47h43q15 0 15 15v20"/>
+            <path class="wire" pathLength="1" d="M573 297v104q0 12-12 12h-52"/>
+            <path class="wire" pathLength="1" d="M465 429v22q0 12-12 12h-62q-12 0-12-12v-35"/>
+            <circle class="power-dot" cx="379" cy="416" r="6" fill="#ffca3b"/>
+          </g>
           <g class="part-one">
-            <g transform="matrix(1 .26 -.59 .51 187 58)">
-              <path fill="#191e1a" d="M0 250v11h328l5-11H0Z"/>
-              <use href="#module-row"/><use href="#module-row" y="126"/>
-              <rect width="328" height="250" fill="url(#glass)" stroke="none"/>
+            <g class="panel-array">
+              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="0" y="0"/></g></g>
+              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="66" y="0"/></g></g>
+              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="132" y="0"/></g></g>
+              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="198" y="0"/></g></g>
+              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="264" y="0"/></g></g>
+              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="0" y="126"/></g></g>
+              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="66" y="126"/></g></g>
+              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="132" y="126"/></g></g>
+              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="198" y="126"/></g></g>
+              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="264" y="126"/></g></g>
             </g>
-            <path d="M342 132l77-86h53"/><circle cx="342" cy="132" r="5" fill="#fff"/>
-            <circle class="part-number" cx="492" cy="46" r="21"/><text x="492" y="46">01</text>
+            <g transform="matrix(1 .26 -.59 .51 187 143)" clip-path="url(#array-clip)">
+              <rect class="panel-glass" width="328" height="250" fill="url(#glass)" stroke="none"/>
+              <path class="glint" d="M0 0h110L0 250h-110Z" fill="url(#sun-reflection)" opacity="0" stroke="none"/>
+            </g>
+            <path d="M333 207l94-146h44"/><circle cx="333" cy="207" r="5" fill="#fff"/>
+            <circle class="part-number" cx="492" cy="61" r="21"/><text x="492" y="61">01</text>
           </g>
           <g class="part-two">
             <path fill="#b4b6ae" d="M524 216l16-9h72v93l-16 9z"/>
             <rect x="524" y="216" width="76" height="93" rx="8" fill="#fffef8"/>
             <rect x="532" y="226" width="60" height="22" rx="4" fill="#1e2822"/>
-            <path d="M541 238h7l4-7 6 12 4-5h19" stroke="#ffda59" stroke-width="2"/>
+            <path class="inverter-signal" pathLength="1" d="M541 238h7l4-7 6 12 4-5h19" stroke="#ffda59" stroke-width="2"/>
             <path d="M538 295h48m-48-5h48m-48-5h48"/>
             <circle class="part-number" cx="512" cy="245" r="21"/><text x="512" y="245">02</text>
           </g>
@@ -312,11 +347,63 @@
             <path fill="#b4b6ae" d="M415 354l16-9h93v77l-16 9z"/>
             <rect x="415" y="354" width="95" height="77" rx="6" fill="#fffef8"/>
             <path d="M415 370h95m0 0 14-9M415 418h95m0 0 14-9"/>
-            <path d="M427 362h16" stroke="#161c16" stroke-width="4"/>
+            <path class="charge" pathLength="1" d="M427 362h68" stroke="#eca918" stroke-width="5"/>
             <path d="M466 379l-13 17h9l-3 12 13-17h-9z" fill="#171e17"/>
             <circle class="part-number" cx="407" cy="419" r="21"/><text x="407" y="419">03</text>
           </g>
         </svg>
+        <button type="button" class="replay" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+          <span>Повторить сборку</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="delta" id="delta" aria-labelledby="delta-title" data-view="0">
+      <div class="delta-sticky">
+        <div class="delta-layout">
+          <h2 class="visually-hidden" id="delta-title">Устройство панели Delta 500 Вт</h2>
+          <div class="delta-top">
+            <span><svg width="19" height="19" viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Delta · PV TOP</span>
+            <a href="./panel.pdf" target="_blank" rel="noopener">Паспорт PDF <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="delta-stage" aria-hidden="true">
+            <div class="orbit"><i></i><i></i><i></i><i></i></div>
+            <div class="delta-canvas">
+              <img class="delta-still" loading="lazy" src="./media/3d/delta-0.webp" width="1050" height="1050" alt="">
+            </div>
+          </div>
+          <div class="delta-info">
+            <div class="delta-copy">
+              <span class="delta-eyebrow">01 &nbsp; / &nbsp; Солнечный модуль</span>
+              <h3>Delta <em>500&nbsp;Вт</em></h3>
+              <p>108 монокристаллических ячеек под антибликовым стеклом. Десять таких панелей дают 5&nbsp;кВт пиковой мощности.</p>
+              <dl><div><dt>КПД модуля</dt><dd>22,48 %</dd></div><div><dt>Размеры, мм</dt><dd>1961 × 1134</dd></div></dl>
+            </div>
+            <div class="delta-copy" hidden>
+              <span class="delta-eyebrow">02 &nbsp; / &nbsp; Конструкция</span>
+              <h3>Двойное <em>стекло</em></h3>
+              <p>Два стекла защищают ячейки с обеих сторон. По краям их удерживает рама из анодированного алюминия.</p>
+              <dl><div><dt>Каждое стекло</dt><dd>2 мм</dd></div><div><dt>Толщина рамы</dt><dd>30 мм</dd></div></dl>
+            </div>
+            <div class="delta-copy" hidden>
+              <span class="delta-eyebrow">03 &nbsp; / &nbsp; Обратная сторона</span>
+              <h3>Свет <em>с двух сторон</em></h3>
+              <p>Тыльная сторона тоже вырабатывает энергию, когда на неё попадает отражённый свет. Прибавка зависит от места установки.</p>
+              <dl><div><dt>Защита коробки</dt><dd>IP68</dd></div><div><dt>Разъёмы</dt><dd>MC4</dd></div></dl>
+            </div>
+          </div>
+          <div class="delta-controls" role="group" aria-label="Ракурс панели">
+            <button type="button" aria-pressed="true">Модуль</button>
+            <button type="button" aria-pressed="false">Слои</button>
+            <button type="button" aria-pressed="false">Сзади</button>
+          </div>
+          <div class="delta-foot">
+            <span>Визуализация</span>
+            <a href="#quiz">Рассчитать выгоду <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="#prices">Смотреть цены <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -506,6 +593,29 @@
         </div>
         <article class="object-feature">
           <div class="object-video object-soon">
+            <svg class="survey" viewBox="0 0 360 172" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <defs>
+                <pattern id="survey-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <path d="M18 0H0V18" stroke="#f4f0e6" opacity=".14"/>
+                </pattern>
+                <linearGradient id="survey-light" x2="0" y2="1">
+                  <stop stop-color="#ffce55" stop-opacity="0"/><stop offset="1" stop-color="#ffce55" stop-opacity=".36"/>
+                </linearGradient>
+              </defs>
+              <rect x="1" y="1" width="358" height="170" fill="url(#survey-grid)"/>
+              <g transform="translate(180 86) rotate(-12)">
+                <path class="survey-outline" pathLength="1" stroke="#fbf4df" d="M-110-49H110V49H-110ZM-110-49l40 30H70l40-30M-70-19l-40 68M70-19l40 68"/>
+                <g class="survey-array" fill="#12191c" stroke="#ffce55">
+                  <path d="M-61-10H61V37H-61Z"/>
+                  <path d="M-61 13.5H61M-37-10V37M-12-10V37M12-10V37M37-10V37"/>
+                </g>
+              </g>
+              <g class="survey-scan" opacity="0">
+                <path d="M0-50H360V0H0Z" fill="url(#survey-light)"/>
+                <path d="M0 0h360" stroke="#ffce55" stroke-width="2"/>
+              </g>
+              <path class="survey-frame" stroke="#ffce55" stroke-width="2" d="M2 23V2H23M337 2H358V23M358 149V170H337M23 170H2V149"/>
+            </svg>
             <span class="object-wait">Видео с квадрокоптера готовится</span>
           </div>
           <div class="object-copy">
@@ -554,10 +664,10 @@
         <div class="panel-show">
           <div class="panel-text">
             <h3>Что ставим на крышу</h3>
-            <p>Монокристаллические панели Delta 500 Вт, 1961 × 1134 мм, в алюминиевой рамке. Изображения — для наглядности, точные характеристики и гарантия — в паспорте.</p>
+            <p>Монокристаллические панели Delta 500 Вт, 1961 × 1134 мм, в алюминиевой рамке. Панель весит 27,5 кг. Гарантия производителя — 12 лет. <a class="explore-delta" href="#delta">Рассмотреть в 3D ↗</a></p>
 <a class="doc-link" href="./panel.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Паспорт панели Delta 500 Вт<small>PDF: характеристики и гарантия производителя</small></span></a>
           </div>
-          <div class="panel-art" aria-hidden="true"></div>
+          <div class="panel-art" aria-hidden="true"><img src="./media/3d/delta-0.webp" width="1050" height="1050" loading="lazy" alt=""></div>
         </div>
       </div>
     </section>

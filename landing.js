@@ -82,8 +82,9 @@ function showDayExample() {
   plot.hidden = !annual;
   if (!annual) return;
   const max = Math.max(...annual.monthly);
-  plot.replaceChildren(...annual.monthly.map(value => {
+  plot.replaceChildren(...annual.monthly.map((value, month) => {
     const bar = document.createElement('i');
+    bar.style.setProperty('--month', month);
     bar.style.height = (100 * value / max) + '%';
     return bar;
   }));
@@ -94,6 +95,7 @@ function showLight() {
   document.querySelector('.energy-night').hidden = !night;
   document.querySelector('.energy-day').hidden = night;
   lightButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.light === light)));
+  document.querySelector('.roof-point').href = night ? '#system' : '#delta';
   document.querySelector('.point-label span').textContent = night ? 'Аккумулятор' : 'Delta 500 Вт';
 }
 lightButtons.forEach(b => b.addEventListener('click', () => {
@@ -109,7 +111,15 @@ function loadHeroMedia() {
   const src = mode === 'home' ? 'solar-day' : tallQuery.matches ? 'biz-tall' : 'biz-wide';
   document.querySelector('#hero-form input').placeholder = tallQuery.matches && mode === 'business'
     ? 'Адрес' : mode === 'business' ? 'Адрес объекта' : 'Адрес дома';
-  poster.setAttribute('src', './media/' + src + '.webp');
+  const url = './media/' + src + '.webp';
+  if (poster.getAttribute('src') !== url) {
+    poster.onload = () => {
+      if (motion && poster.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        poster.animate([{ opacity: .48 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
+      }
+    };
+    poster.setAttribute('src', url);
+  }
   showLight();
   showDayExample();
 }
@@ -231,6 +241,7 @@ function syncQuizSegment() {
 }
 
 function showStep(number, focus = true) {
+  document.getElementById('quiz-card').style.setProperty('--direction', number < current ? '-16px' : '16px');
   current = number;
   steps.forEach(step => {
     const active = Number(step.dataset.step) === number;
@@ -394,7 +405,19 @@ drawTariff();
 document.querySelectorAll('.before-after').forEach(figure => {
   const range = figure.querySelector('.ba-range');
   const set = value => figure.style.setProperty('--pos', `${value}%`);
-  range.addEventListener('input', () => { figure.classList.remove('hint'); set(range.value); });
+  range.addEventListener('input', () => set(range.value));
+  if (!motion || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .3) return;
+    observer.disconnect();
+    figure.classList.add('hint');
+  }, { threshold: .3 });
+  observer.observe(figure);
+  const stopHint = () => {
+    observer.disconnect();
+    figure.classList.remove('hint');
+  };
+  for (const event of ['pointerdown', 'keydown', 'focus', 'input']) range.addEventListener(event, stopHint);
 });
 
 // Data reveal: charts and numbers start once they reach the screen; anything already scrolled past shows at once.
@@ -407,7 +430,7 @@ const watch = (element, delay = 0) => {
 };
 // Only data moves on scroll: the tariff bars, the reserve scale and the numbers. Text and photos are simply there.
 if (motion) {
-  document.querySelectorAll('.chart-card, .bat, [data-count]').forEach(element => watch(element));
+  document.querySelectorAll('.chart-card, .bat, [data-count], .footer').forEach(element => watch(element));
   document.querySelectorAll('[data-count]').forEach(element => { element.textContent = `0${element.dataset.suffix || ''}`; });
 }
 function revealCheck() {

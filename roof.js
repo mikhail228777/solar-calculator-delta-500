@@ -187,7 +187,7 @@ document.querySelectorAll('input[name="roof-input"]').forEach(input => input.add
 }));
 
 $('roof-edit').addEventListener('click', () => {
-  $('step-roof').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('step-roof').scrollIntoView({ block: 'start' });
   view?.fitPoints(shapeCorners(state.shape));
 });
 
@@ -463,7 +463,7 @@ function goTo(point, zoom) {
   view?.here(point);
   updateHint();
   updateLayout();
-  $('step-type').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('step-type').scrollIntoView({ block: 'start' });
 }
 
 function selectPlace(place) {
@@ -690,7 +690,7 @@ function fail(message, stepId) {
   const error = $('calc-error');
   error.textContent = message;
   error.hidden = false;
-  if (stepId) $(stepId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (stepId) $(stepId).scrollIntoView({ block: 'start' });
 }
 
 function consumptionFrom(tariff) {
@@ -768,7 +768,7 @@ async function calculate({ scroll = true } = {}) {
   });
   state.shown = true;
   writeHash();
-  if (scroll) $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (scroll) $('result').scrollIntoView({ block: 'start' });
 }
 
 $('calculate').addEventListener('click', () => calculate());
@@ -883,7 +883,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   lastChart = { monthly: result.monthly, consumption };
   drawChart();
   $('show-map').addEventListener('click', () => {
-    $('step-roof').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('step-roof').scrollIntoView({ block: 'start' });
     view?.fitPoints(shapeCorners(state.shape));
   });
   $('pdf').addEventListener('click', downloadPdf);

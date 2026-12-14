@@ -1,0 +1,171 @@
+/* The replay control sits outside the interactive diagram's reading order. */
+.system-layout{position:relative}
+.replay{
+  grid-column:1;grid-row:1/3;align-self:end;justify-self:end;z-index:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;background:var(--card);border:1px solid #16221033;color:var(--ink);
+  font:550 14px/1.1 var(--font);border-radius:24px;padding:0 16px;
+}
+.replay:hover,.replay.playing{background:var(--sun)}
+.system-plan .wire,.system-plan .charge,.system-plan .inverter-signal{stroke-dasharray:1 1}
+@media(max-width:1000px){
+  .replay{width:44px;padding:0}
+  .replay span{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+}
+@media(max-width:767px){
+  .replay{position:absolute;top:-5px;right:var(--gutter)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .system-plan.awaiting :is(.part-one,.part-two,.part-three,.wire,.power-dot,use[href="#rail"]){opacity:0}
+ .system-plan.awaiting .plan-sun{transform:translate(-45px,84px);opacity:.08}
+ .system-plan.awaiting .window{fill:#2a3230}
+ .replay.playing svg{animation:turn-over .75s var(--ease)}
+ @keyframes turn-over{from{transform:rotate(-360deg)}}
+ .part-number{transform-box:fill-box;transform-origin:center}
+ .system-parts:has(details:nth-child(1)[open]) + svg .part-one .part-number,
+ .system-parts:has(details:nth-child(2)[open]) + svg .part-two .part-number,
+ .system-parts:has(details:nth-child(3)[open]) + svg .part-three .part-number{animation:locate .65s var(--ease)}
+ @keyframes locate{45%{transform:scale(1.23)}}
+}
+
+/* Interactions shared by the landing page and the calculator. */
+@media screen and (prefers-reduced-motion:no-preference) {
+ @keyframes rise-in {from{opacity:0;translate:0 16px}}
+ @keyframes dial-in {from{opacity:0;scale:.66} 65%{scale:1.04}}
+ @keyframes trace {from{scale:0 1}}
+ @keyframes generate {from{scale:1 0}}
+ @keyframes shine {from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0)}}
+ @keyframes exposure {0%{filter:brightness(.5) saturate(.35)} 75%{filter:brightness(1.09) saturate(1.15)} to{filter:none}}
+ @keyframes glide {from{opacity:0;translate:var(--direction,12px) 0}}
+
+ .btn :is(.icon,.ic),.roof-point .icon,.doc-link svg{transition:translate .26s var(--ease)}
+ .btn:active,.chips button:active,.scene-switch button:active{scale:.97}
+ .btn,.chips button{transition-property:background-color,border-color,color,scale,box-shadow;transition-duration:.2s}
+ .field input,.lead-form input,.unit input{transition:box-shadow .24s,border-color .24s,background-color .24s}
+ .hero-cta input:focus,.lead-form input:focus,.unit input:focus{box-shadow:0 0 0 4px #ffbf2936;border-color:#976500}
+ .field-error:not([hidden]),.error:not([hidden]),.lead-done:not([hidden]){animation:rise-in .26s var(--ease)}
+ .channel input:checked + span,.progress a.done .dot svg{animation:dial-in .35s var(--ease)}
+ .system-parts details[open] p,.mark-example[open] .mark-body,.assume[open] .grid3,
+ .table-view[open] table{animation:rise-in .32s var(--ease)}
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+   :is(.faq-list,.system-parts) details{interpolate-size:allow-keywords}
+   :is(.faq-list,.system-parts) details::details-content{
+     height:0;overflow:clip;transition:height .3s var(--ease),content-visibility .3s allow-discrete;
+   }
+   :is(.faq-list,.system-parts) details[open]::details-content{height:auto}
+ }
+ .menu:not([hidden]){animation:fadeUp .24s var(--ease)}
+ .menu:not([hidden]) nav a {animation:rise-in .34s var(--ease) backwards}
+ .menu nav a:nth-child(2){animation-delay:.045s}
+ .menu nav a:nth-child(3){animation-delay:.09s}
+ .menu nav a:nth-child(4){animation-delay:.135s}
+ .menu nav a:nth-child(5){animation-delay:.18s}
+ .bottom-bar:not([hidden]) .btn{animation:rise-in .32s var(--ease)}
+ @supports (animation-timeline:scroll()) {
+   .header.solid:after,.top:after{content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;background:#efb320;transform-origin:left;animation:trace linear both;animation-timeline:scroll(root)}
+ }
+ .nav a{position:relative}
+ .nav a:after{content:"";position:absolute;inset:auto 0 -4px;height:2px;scale:0 1;transform-origin:left;background:var(--sun);transition:scale .3s var(--ease)}
+ .nav a:is(:hover,:focus-visible){text-decoration:none}
+ .nav a:is(:hover,:focus-visible):after{scale:1 1}
+
+ /* Short opening sequence. The CTA and input stay usable during the entrance. */
+ .station-intro{animation:rise-in .58s var(--ease) .1s backwards}
+ .energy-wrap{animation:rise-in .58s var(--ease) .2s backwards}
+ .energy-day,.energy-night{animation:rise-in .42s var(--ease)}
+ #output-plot i{transform-origin:bottom;animation:generate .57s var(--ease) calc(.16s + 34ms * var(--month)) backwards}
+ .storage-meter{animation:shine .82s var(--ease) .12s backwards}
+ .roof-point .beacon{animation:dial-in .52s var(--ease) .28s backwards}
+ .roof-point:after{transform-origin:left;animation:trace .45s var(--ease) .4s backwards}
+ .point-label{animation:glide .47s var(--ease) .53s backwards}
+ .scene-switch{--knob:45px;--pad:4px;isolation:isolate;animation:rise-in .55s var(--ease) .22s backwards}
+ .scene-switch:before{content:"";position:absolute;width:var(--knob);height:var(--knob);top:var(--pad);left:var(--pad);background:var(--sun);border-radius:50%;z-index:-1;transition:translate .42s var(--ease)}
+ .night-view .scene-switch:before{translate:calc(var(--knob) + 2px) 0}
+ .scene-switch button{transition:color .26s,scale .2s}
+ .scene-switch [aria-pressed=true]{background:none}
+ .scene-switch .icon{transition:rotate .52s var(--ease)}
+ .scene-switch [aria-pressed=false] .icon{rotate:-55deg}
+ .night-view .roof-point,.roof-point{transition:top .6s var(--ease)}
+ .hero .hero-media:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 32% 45% at 14% 54%,#ffb34580,transparent);opacity:0}
+ [data-mode=home]:not(.night-view) .hero-media:before{animation:dawn 1.65s ease-out}
+ @keyframes dawn{35%{opacity:1}}
+ @media(max-width:767px){.scene-switch{--pad:3px}}
+ /* The comparison hint stops the moment the visitor moves the slider. */
+ @keyframes scan-house {0%{transform:translateX(50%)} 36%{transform:translateX(69%)} 73%{transform:translateX(34%)} 100%{transform:translateX(50%)}}
+ @keyframes scan-roof {0%,100%{clip-path:inset(0 50% 0 0)} 36%{clip-path:inset(0 31% 0 0)} 73%{clip-path:inset(0 66% 0 0)}}
+ .before-after.hint .ba-before{animation:scan-roof 1.65s ease-in-out}
+ .before-after.hint .ba-line{animation:scan-house 1.65s ease-in-out}
+ .before-after:has(.ba-range:active) .ba-handle{scale:1.15}
+ .ba-handle{transition:scale .2s}
+ .blackout-photo.shown img{animation:exposure 1.35s ease-in-out backwards}
+ .vs-table tr.shown .mark{animation:dial-in .45s var(--ease) calc(var(--rv-d,0ms) + .13s) backwards}
+ .vs-table tr.shown .best .mark{animation-delay:calc(var(--rv-d,0ms) + .27s)}
+ .quiz-step.enter{animation:glide .32s var(--ease) backwards}
+ .quiz-step.enter .option{animation:rise-in .32s var(--ease) backwards}
+ .quiz-step.enter .option:nth-child(2){animation-delay:.04s}
+ .quiz-step.enter .option:nth-child(3){animation-delay:.08s}
+ .quiz-step.enter .option:nth-child(4){animation-delay:.12s}
+ .quiz-progress span.done:after{transition-duration:.45s}
+ .bat.in .bat-pic img,.biz-list .shown .biz-pic{animation:rise-in .6s var(--ease) var(--rv-d,0ms) backwards}
+ html.motion .bat.in .bat-bar i{transition-duration:.9s;transition-delay:var(--rv-d,0ms)}
+ .steps-pics li{position:relative}
+ .steps-pics li.shown:after{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;transform-origin:left;background:var(--sun);animation:trace .65s var(--ease) var(--rv-d,0ms) backwards}
+ .steps-pics li.shown .step-n,.offer.shown .btn{animation:rise-in .42s var(--ease) calc(var(--rv-d,0ms) + .2s) backwards}
+ .lead-form.shown > label,.lead-form.shown .channel{animation:rise-in .48s var(--ease) calc(var(--rv-d,0ms) + .12s) backwards}
+ .footer.in .footer-grid > div{animation:rise-in .46s var(--ease) backwards}
+ @media(hover:hover) {
+  .btn:hover :is(.icon,.ic){translate:3px 0}
+  .header-cta:hover .icon,.roof-point:hover .icon{translate:2px -2px}
+  .doc-link:hover svg{translate:0 -3px}
+  .option:hover,.tile:hover{translate:0 -2px}
+  .tile,.option{transition-property:translate,transform,background-color,border-color}
+  .hero-cta .btn:hover,.lead-form .btn:hover{box-shadow:0 6px 18px #eea52340}
+ }
+}
+@media(prefers-reduced-motion:reduce),print{
+ .replay{display:none}
+ html.motion :is(.rv,.rv-media),html.motion .final .final-photo img{opacity:1!important;transform:none!important}
+ html.motion .bat .bat-bar i{transform:none}
+ html.motion .chart-card .bar b{transform:scaleY(var(--k))!important}
+ html.motion .chart-card .bar i{opacity:1!important;transform:translate(-50%,calc(var(--k) * var(--track) * -1 - 6px))!important}
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+ .step.arrived .step-head,.step.arrived .card-body{animation:rise-in .46s var(--ease) backwards}
+ .roof-card:nth-child(2) .card-body{animation-delay:65ms}
+ .roof-card:nth-child(3) .card-body{animation-delay:130ms}
+ .roof-card input:checked + .card-body .roof-img{animation:dial-in .42s var(--ease)}
+ .progress a.active .dot,.chips button.active{animation:dial-in .38s var(--ease)}
+ #mark-svg .mk-dot{transform-box:fill-box;transform-origin:center;animation:dial-in .4s var(--ease) backwards}
+ #mark-svg .mk-dot:nth-of-type(2){animation-delay:.11s}
+ #mark-svg .mk-dot:nth-of-type(3){animation-delay:.22s}
+ #mark-svg .mk-dot:nth-of-type(4){animation-delay:.33s}
+ #result .arrived .lay-panel{transform-origin:center;transform-box:fill-box;animation:mount .45s var(--ease) var(--delay) backwards}
+ @keyframes mount{from{opacity:0;transform:translateY(-13%) scale(.82)}}
+ #result .arrived .coverage i,#result .arrived .split{transform-origin:left;animation:trace .85s var(--ease) .12s backwards}
+ #result .arrived .saving,#result .arrived .saving-sub,
+ #result .arrived .kpi,#result .actions.arrived,#result .cta.arrived,#result .count-box.arrived{animation:rise-in .45s var(--ease) backwards}
+ #result .arrived .kpi:nth-child(2){animation-delay:.07s}
+ #result .arrived .kpi:nth-child(3){animation-delay:.14s}
+ #result .arrived .kpi:nth-child(4){animation-delay:.21s}
+ #result .arrived .batteries svg{animation:dial-in .45s var(--ease) backwards}
+ #result .arrived .batteries svg:nth-child(even){animation-delay:.1s}
+ #result .arrived .bar{transform-box:fill-box;transform-origin:bottom;animation:generate .6s var(--ease) backwards}
+ #result .arrived .bar:nth-of-type(2n){animation-delay:.08s}
+ #result .arrived .bar:nth-of-type(n+5){animation-delay:.16s}
+ #result .arrived .bar:nth-of-type(n+9){animation-delay:.24s}
+}
+
+.object-video.object-soon{justify-items:center;gap:14px}
+.survey{display:block;width:min(100%,360px);height:auto;overflow:hidden}
+.object-video.object-soon .object-wait{text-align:center}
+@media screen and (prefers-reduced-motion:no-preference) {
+ .shown .survey-frame{transform-box:fill-box;transform-origin:center;animation:dial-in .6s var(--ease) backwards}
+ .shown .survey-outline{stroke-dasharray:1;animation:draw-roof 1.15s var(--ease) .2s backwards}
+ .shown .survey-array{animation:shine .7s var(--ease) .84s backwards}
+ .shown .survey-scan{animation:survey-pass 1.15s ease-in-out .62s backwards}
+ @keyframes draw-roof{from{stroke-dashoffset:1}}
+ @keyframes survey-pass{0%{translate:0 0;opacity:0}20%,76%{opacity:1}100%{translate:0 180px;opacity:0}}
+ .footer.in .footer-grid>div:nth-child(2){animation-delay:.06s}
+ .footer.in .footer-grid>div:nth-child(3){animation-delay:.12s}
+}
