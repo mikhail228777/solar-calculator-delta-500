@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Солнечные станции под ключ в Ростове — Зелёный тариф</title>
-  <meta name="description" content="Солнечные станции под ключ в Ростове-на-Дону и области: свет в доме при отключениях, энергия для бизнеса дешевле сети. Расчёт по снимку крыши за минуту.">
+  <meta name="description" content="Солнечные станции под ключ в Ростове-на-Дону и области: оцените стоимость, выработку и экономию для дома или бизнеса по снимку или размерам крыши.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Солнечные станции под ключ в Ростове — Зелёный тариф">
@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=25" type="module"></script>
+  <script src="./landing.js?v=26" type="module"></script>
   <script src="./scenery.js?v=3" type="module"></script>
   <script src="./panel3d.js?v=5" type="module"></script>
   <script type="application/ld+json">
@@ -55,7 +55,7 @@
     "name": "Как станция работает ночью?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Как бесперебойник. Сначала дом тратит энергию от солнца, недостающее добирается из сети. Если свет отключили — дом работает от аккумуляторов, а днём они снова заряжаются от панелей."
+     "text": "Ночью панели не вырабатывают электричество. Дом получает энергию из сети или из заряженной батареи. Для работы при отключении сети нужен инвертор с резервным выходом."
     }
    },
    {
@@ -63,7 +63,7 @@
     "name": "Работают ли панели зимой и в облачную погоду?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Работают, но меньше: в Ростове декабрьская выработка примерно в 5 раз ниже июльской. Поэтому считаем станцию по году, месяц за месяцем, по многолетним данным NASA о солнце в вашей точке."
+     "text": "Да. Короткий день, облака и снег снижают выработку. В расчёте для крыши можно посмотреть каждый месяц отдельно."
     }
    },
    {
@@ -71,7 +71,7 @@
     "name": "Не протечёт ли крыша?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Используем только заводской крепёж, проверенный многолетним применением, и монтируем по технологии производителя кровли. Протечки появляются там, где технологию нарушают, — поэтому мы её не нарушаем."
+     "text": "Риск зависит от состояния кровли и способа монтажа. На осмотре инженер проверит покрытие и подберёт крепления. Способ герметизации и ответственность за работы стоит зафиксировать в договоре."
     }
    },
    {
@@ -79,7 +79,7 @@
     "name": "Не загорится ли дом?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Станцию монтируют профессионалы по технологии производителя, систему проверяют перед запуском."
+     "text": "Риск снижают правильно подобранные кабели и защита, совместимые разъёмы и проверка соединений. При приёмке попросите схему и результаты проверки, а также уточните график обслуживания."
     }
    },
    {
@@ -87,7 +87,7 @@
     "name": "Когда окупится станция?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Для дома: разница с ценой бесперебойника (30–35%) возвращается за 10–12 лет. Для бизнеса, который работает днём, — 3–4 года. Если считать всю цену домашней станции, а не разницу с ИБП, срок дольше. Точный срок для вашей крыши покажет расчёт."
+     "text": "Для простой оценки разделите стоимость станции на годовую экономию. Чем больше солнечной энергии используете в часы выработки, тем меньше покупаете из сети. Срок зависит от тарифа, тени, ориентации крыши и расходов на обслуживание."
     }
    },
    {
@@ -95,7 +95,7 @@
     "name": "Можно ли продавать излишки?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Да. Частный дом может выдавать в сеть до 50 кВт, бизнес — до 150 кВт. Уехали на море — дом продолжает зарабатывать."
+     "text": "Возможность продажи зависит от условий подключения. До начала выдачи в сеть нужно согласовать подключение, организовать учёт и оформить договор. В расчёт экономии доход от продажи не включён."
     }
    },
    {
@@ -103,7 +103,7 @@
     "name": "Сколько служат панели?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Десятилетия. Панели теряют около 0,5% мощности в год. Гарантия производителя — 12 лет, через 30 лет панели сохраняют не меньше 85% мощности."
+     "text": "Гарантия производителя на панель Delta 500 Вт составляет 12 лет. Срок гарантии и срок службы различаются. Для прогноза на несколько лет закладываем снижение выработки на 0,5% в год."
     }
    },
    {
@@ -111,7 +111,7 @@
     "name": "Можно ли взять станцию в лизинг?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Для бизнеса — да, как технику или автомобиль. Условия зависят от банка и ставок; посчитаем вместе с вами."
+     "text": "Для бизнеса возможен лизинг. Аванс, срок, ежемесячный платёж и выкупную стоимость определяет лизинговая компания."
     }
    }
   ]
@@ -122,6 +122,7 @@
   <link rel="stylesheet" href="./sunlight.css?v=2">
   <link rel="stylesheet" href="./motion.css?v=1">
   <link rel="stylesheet" href="./delta.css?v=1">
+  <link rel="stylesheet" href="./cinema.css?v=1">
   <script type="module" src="./station.js?v=1"></script>
 </head>
 <body data-mode="home">
@@ -209,7 +210,7 @@
       <a class="roof-point" href="#delta"><span class="beacon"></span><span class="point-label"><span>Delta 500 Вт</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
       <div class="scene-foot">
         <div class="station-intro">
-          <p class="area-label"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Ростов-на-Дону и область</p>
+          <p class="area-label"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Ростов-на-Дону и область<button type="button" class="watch" aria-label="Видео · 14 с — как работает станция"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Видео · </span>14 с</button></p>
           <p class="scene-offer" data-show="home">Солнечные станции<br>для дома под ключ</p>
           <p class="scene-offer" data-show="business">Солнечные станции<br>для бизнеса под ключ</p>
           <form class="address hero-cta" id="hero-form" data-goal="address_hero">
@@ -218,7 +219,7 @@
             </label>
             <button class="btn btn-gold" type="submit">Рассчитать выгоду <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </form>
-          <p class="hero-why">По спутниковому снимку крыши · Без регистрации</p>
+          <p class="hero-why">По снимку или размерам крыши · Без телефона</p>
         </div>
         <div class="scene-switch" data-show="home" role="group" aria-label="Освещение дома">
           <button type="button" aria-label="День" data-light="day" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
@@ -233,7 +234,7 @@
               <small id="output-size"></small>
             </div>
             <div class="energy-night" hidden>
-              <p><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Питание от батареи</p>
+              <p><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>С аккумулятором</p>
               <strong>≈ 4</strong> часа
               <div class="storage-meter" aria-hidden="true"></div>
               <small>Пример · 5 кВт·ч<br>Нагрузка 1 кВт</small>
@@ -407,25 +408,34 @@
       </div>
     </section>
 
-    <!-- 4. Дом: генератор, ИБП или станция / Бизнес: станция как вклад -->
-    <section class="compare" data-show="home" aria-labelledby="h-compare">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="h-compare">Генератор, бесперебойник или солнечная станция</h2>
-          <p class="lead">Станция — это бесперебойник, который ещё и экономит. Она дороже ИБП примерно на 30–35%, и эта разница возвращается за 10–12 лет за счёт экономии на свете.</p>
+    <section class="compare" id="savings" aria-labelledby="h-compare">
+      <div class="wrap example-grid">
+        <div>
+          <p class="eyebrow">Пример · Ростов-на-Дону</p>
+          <h2 id="h-compare">Как изменится счёт за свет</h2>
+          <p class="lead" id="example-intro"></p>
+          <label class="meter-label" for="usage-example">Расход в месяц <strong id="usage-value"></strong></label>
+          <input type="range" class="meter" id="usage-example" aria-describedby="example-intro">
+          <div class="meter-scale" aria-hidden="true"><span></span><span></span></div>
+          <details class="explain"><summary>Как считаем экономию</summary>
+            <p id="example-method"></p>
+            <p>Окупаемость считаем по экономии первого года при неизменном тарифе. В расчёт не входят обслуживание, износ, кредит, батареи и продажа излишков.</p>
+          </details>
+          <details class="explain" data-show="home"><summary>Что выбрать для резерва</summary>
+            <p>ИБП поддерживает несколько приборов, пока есть заряд. Генератор может работать дольше, но требует топлива и обслуживания.</p>
+            <p>Солнечная станция с гибридным инвертором и батареей совмещает экономию днём с резервом при отключениях. <a href="#h-battery">Оценить время работы</a></p>
+          </details>
         </div>
-        
-        <div class="vs">
-          <table class="vs-table">
-            <caption class="visually-hidden">Сравнение генератора, бесперебойника и солнечной станции</caption>
-            <thead>
-              <tr><td></td>
-                <th scope="col"><span class="vs-name">Генератор</span><span class="vs-score">0 из 6</span></th>
-                <th scope="col"><span class="vs-name">Бесперебойник</span><span class="vs-score">3 из 6</span></th>
-                <th scope="col" class="best"><span class="badge">Выбор для дома</span><span class="vs-name">Солнечная станция</span><span class="vs-score">6 из 6</span></th></tr>
-            </thead>
-            <tbody><tr><th scope="row">Работает тихо</th><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span><small>шум и выхлоп</small></td><td class="yes"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td><td class="yes best"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td></tr><tr><th scope="row">Включается сам, когда отключили свет</th><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span><small>вручную</small></td><td class="yes"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td><td class="yes best"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td></tr><tr><th scope="row">Не нужно топливо</th><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span><small>бензин</small></td><td class="yes"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td><td class="yes best"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td></tr><tr><th scope="row">Экономит каждый день</th><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span></td><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span><small>только тратит</small></td><td class="yes best"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span><small>днём дом работает от солнца</small></td></tr><tr><th scope="row">Излишки можно продавать в сеть</th><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span></td><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span></td><td class="yes best"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span></td></tr><tr><th scope="row">Окупается</th><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span></td><td class="no"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Нет</span></td><td class="yes best"><span class="mark" aria-hidden="true"></span><span class="visually-hidden">Да</span><small>разница с ИБП — за 10–12 лет</small></td></tr></tbody>
-          </table>
+        <div class="receipt">
+          <p>Экономия за первый год</p>
+          <output for="usage-example" id="saved-year" aria-label="Экономия за первый год">…</output>
+          <p class="line">Сейчас в месяц <strong id="bill-before"></strong></p>
+          <div class="bill-track"></div>
+          <p class="line">Со станцией в среднем <strong id="bill-after"></strong></p>
+          <div class="bill-track reduced"><i></i></div>
+          <p class="line">Цена без батарей <strong id="array-cost"></strong></p>
+          <p class="line">Окупаемость <strong id="break-even"></strong></p>
+          <a class="btn btn-gold" id="example-link" href="./raschet.html">Рассчитать для своей крыши <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -433,13 +443,12 @@
     <section class="invest" data-show="business" aria-labelledby="h-invest">
       <div class="wrap invest-grid">
         <div>
-          <h2 id="h-invest">Станция на крыше&nbsp;— как вклад, только выгоднее</h2>
-          <p class="lead">Окупаемость 3–4 года — это примерно 30% вложений в год. Для сравнения: ставки по вкладам заметно ниже. А цена своей энергии не меняется, пока тариф сети растёт.</p>
-          <figure class="editorial-shot shot-workshop"><img src="./media/invest-money.webp" alt="Монеты у банковской копилки и заметно более высокая стопка монет у чёрной солнечной панели" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure>
-          
+          <h2 id="h-invest">Когда станция выгодна бизнесу</h2>
+          <p class="lead">Сравните почасовой расход с выработкой панелей. Если станки, вентиляция и холодильники работают днём, больше энергии с крыши сразу идёт в дело.</p>
+          <figure class="editorial-shot shot-workshop"><img src="./media/workshop.webp" alt="Солнечный свет на упаковочной линии в работающем цехе" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Визуализация</figcaption></figure>
         </div>
         <figure class="chart-card" aria-labelledby="chart-caption">
-          <figcaption id="chart-caption">Цена кВт·ч, ₽. Тариф сети растёт на <span data-rate-text>8%</span> в год</figcaption>
+          <figcaption id="chart-caption">Цена кВт·ч в рублях при росте тарифа на <span data-rate-text>8%</span> в год</figcaption>
           <div class="bars" aria-hidden="true">
             <div class="bar-col"><span class="bar grid" data-year="0"><b></b><i>12,5</i></span><span class="bar own"><b></b><i>2</i></span><em>сейчас</em></div>
             <div class="bar-col"><span class="bar grid" data-year="5"><b></b><i>20</i></span><span class="bar own"><b></b><i>2</i></span><em>через 5 лет</em></div>
@@ -447,11 +456,11 @@
           </div>
           <p class="legend"><span class="sw grid"></span>из сети<span class="sw own"></span>своя энергия</p>
           
-          <p class="rate-note" id="rate-note" aria-live="polite">Через 10 лет киловатт-час из сети — 27 ₽, своя энергия — 2,1 ₽: в 13 раз дешевле.</p>
-          <p class="rate-source">Рост тарифа <span data-rate-text>8%</span> в год — средний прогноз на 10 лет по данным Минэкономразвития. Своя энергия — цена станции, делённая на её выработку за 20 лет.</p>
+          <p class="rate-note" id="rate-note" aria-live="polite"></p>
+          <p class="rate-source">Для сравнения делим цену станции на всю выработку за 20 лет с учётом износа панелей. Себестоимость использованного киловатт-часа будет выше, если часть энергии останется невостребованной.</p>
           <a class="btn btn-gold rate-cta" href="#quiz" data-goal="cta_invest">Посчитать для своей крыши</a>
         </figure>
-        <p class="footnote">Оценка для предприятия, которое работает днём, по тарифу 12,5&nbsp;₽ за кВт·ч и цене 50&nbsp;000&nbsp;₽ за 1&nbsp;кВт. «≈&nbsp;2,1&nbsp;₽» — цена станции, делённая на её выработку за 20 лет с учётом износа панелей. Рост тарифа — прогноз, а не обещание. Точные цифры для вашего объекта — в расчёте.</p>
+        <p class="footnote">Рост тарифа на <span data-rate-text>8%</span> в год взят для примера. Реальный тариф зависит от договора с поставщиком. Расходы на финансирование, ремонт и обслуживание не учтены.</p>
       </div>
     </section>
 
@@ -460,11 +469,11 @@
       <div class="wrap quiz-grid">
         <div class="quiz-intro">
           <h2 id="h-quiz">Сколько даст станция на&nbsp;вашей крыше</h2>
-          <p class="lead">Четыре вопроса и снимок крыши — около минуты.</p>
+          <p class="lead">Ответьте на четыре вопроса, затем отметьте крышу на карте или введите размеры.</p>
           <ul class="ticks">
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Сколько панелей встанет на ваш скат</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Экономия в месяц и окупаемость</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Цена под ключ и резерв аккумуляторов</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Цена станции без аккумуляторов</li>
           </ul>
           <p class="quiz-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Инженер проверит расчёт и перезвонит, если оставите телефон.</p>
         </div>
@@ -495,7 +504,7 @@
                 <span class="visually-hidden">Адрес</span>
                 <input name="q" type="text" placeholder="Город, улица, дом" autocomplete="street-address" maxlength="160">
               </label>
-              <button class="btn btn-gold" type="submit" data-goal="quiz_done">Показать расчёт</button>
+              <button class="btn btn-gold" type="submit" data-goal="quiz_done">Перейти к разметке</button>
             </form>
             <figure class="quiz-preview"><img src="./media/quiz-roof.webp" alt="Пример: скат на спутниковом снимке обведён, на нём разложены панели" width="900" height="675" loading="lazy"><span class="demo-tag">Пример</span></figure>
             <p class="hint">Откроется спутниковый снимок: отметите скат, и мы разложим панели.</p>
@@ -547,25 +556,35 @@
         <span class="demo-tag">Демо</span>
       </figure>
       <div class="wrap blackout-copy">
-        <h2 id="h-blackout">Отключили свет&nbsp;— у&nbsp;вас горит</h2>
-        <p>Котёл, холодильник, насос, свет и интернет работают, пока у соседей темно. Если отключение днём, аккумуляторы ещё и подзаряжаются от солнца.</p>
+        <h2 id="h-blackout">Если отключится сеть</h2>
+        <p>Обычная сетевая станция отключится вместе с ней. Для резерва нужны гибридный инвертор с автономным выходом и аккумулятор. К ним подключают выбранные приборы, например котёл, свет и холодильник.</p>
       </div>
     </section>
 
     <section class="battery" data-show="home" aria-labelledby="h-battery">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="h-battery">Честные аккумуляторы</h2>
-          <p class="lead">Аккумуляторы — около 40% стоимости станции. Цену часто занижают, ставя минимум: при отключении такая станция держит дом полчаса. Мы считаем резерв, который реально спасает.</p>
+      <div class="wrap example-grid">
+        <div>
+          <p class="eyebrow">Резервное питание · Отдельная опция</p>
+          <h2 id="h-battery">На сколько хватит заряда</h2>
+          <p class="lead">Выберите ёмкость батарей и укажите суммарную мощность приборов, которые хотите оставить включёнными.</p>
+          <fieldset class="storage-options">
+            <legend>Ёмкость батарей</legend>
+            <label><input type="radio" name="storage" value="5" data-image="min" checked><span>5 кВт·ч</span></label>
+            <label><input type="radio" name="storage" value="15" data-image="opt"><span>15 кВт·ч</span></label>
+            <label><input type="radio" name="storage" value="30" data-image="max"><span>30 кВт·ч</span></label>
+          </fieldset>
+          <label class="meter-label" for="load-example">Мощность приборов <strong id="load-value"></strong></label>
+          <input type="range" class="meter" id="load-example" min="250" max="2500" step="250" value="1000">
+          <div class="meter-scale" aria-hidden="true"><span>250 Вт</span><span>2 500 Вт</span></div>
+          <details class="explain"><summary>Что влияет на время работы</summary>
+            <p>Считаем от полного заряда без подзарядки, с глубиной разряда 90% и КПД инвертора 90%. Время зависит от температуры, состояния батареи и работы приборов. Мощность инвертора подбирают с учётом пусковых токов.</p>
+          </details>
         </div>
-        <ol class="reserve">
-          <li class="bat"><figure class="bat-pic"><img src="./media/bat-min.webp" alt="Один аккумуляторный модуль под инвертором" width="700" height="525" loading="lazy"></figure><div class="reserve-name"><h3>Минимум</h3><p class="bat-time">≈ 30 минут</p></div><div class="bat-bar" aria-hidden="true"><i style="--w:2%"></i></div><p>Станция «работает», но при отключении быстро сядет. Так выглядят самые дешёвые предложения.</p></li>
-          <li class="bat best"><figure class="bat-pic"><img src="./media/bat-opt.webp" alt="Три аккумуляторных модуля под инвертором" width="700" height="525" loading="lazy"></figure><div class="reserve-name"><h3>Оптимум <span class="badge">Рекомендуем</span></h3><p class="bat-time">4–6 часов</p></div><div class="bat-bar" aria-hidden="true"><i style="--w:21%"></i></div><p>Котёл, холодильник, свет и связь держатся весь вечер. Баланс цены и спокойствия.</p></li>
-          <li class="bat"><figure class="bat-pic"><img src="./media/bat-max.webp" alt="Шесть аккумуляторных модулей под инвертором" width="700" height="525" loading="lazy"></figure><div class="reserve-name"><h3>Максимум</h3><p class="bat-time">сутки и больше</p></div><div class="bat-bar" aria-hidden="true"><i style="--w:100%"></i></div><p>Для домов, где отключения долгие или нужна полная автономность.</p></li>
-        </ol>
-        <p class="reserve-note">Фото — иллюстрация: то же помещение с одним, тремя и шестью модулями.</p>
-        <p class="reserve-scale" aria-hidden="true"><span>0</span><span>12 часов</span><span>24 часа</span></p>
-      </div>
+        <figure class="reserve-preview">
+          <img width="700" height="525" loading="lazy" src="./media/bat-min.webp" alt="">
+          <figcaption>Визуализация</figcaption>
+          <div><p>Время работы от батарей</p><output id="hours" for="load-example" aria-label="Время работы"></output></div>
+        </figure>
       </div>
     </section>
 
@@ -575,12 +594,12 @@
         <span class="demo-tag">Демо</span>
       </figure>
       <div class="wrap">
-        <h2 id="h-biz">Почему бизнесу выгоднее всех</h2>
+        <h2 id="h-biz">Что проверить до покупки</h2>
         <ul class="biz-list">
-          <li><img class="biz-pic" src="./media/biz-day.webp" alt="Торговый павильон днём, панели на крыше" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><h3>Работаете днём — аккумуляторы не нужны</h3><p>Энергия сразу замещает сетевую, станция проще и дешевле.</p></li>
-          <li><img class="biz-pic" src="./media/biz-tariff.webp" alt="Крыша склада с рядами панелей вокруг холодильного оборудования" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg><h3>Тариф юрлиц выше на 20–30%</h3><p>Поэтому каждый свой киловатт-час экономит больше, чем у частного дома.</p></li>
-          <li><img class="biz-pic" src="./media/biz-power.webp" alt="Цех с панелями на крыше и трансформаторной подстанцией у стены" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Добавит мощность</h3><p>Сеть выделила 100 кВт, а нужно 150? Днём станция добавит недостающее.</p></li>
-          <li><img class="biz-pic" src="./media/biz-lease.webp" alt="Папка и калькулятор на столе, за окном крыша цеха с панелями" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><h3>Лизинг, как для техники</h3><p>Станцию можно взять в лизинг и платить частями. Платёж посчитаем рядом с экономией.</p></li>
+          <li><img class="biz-pic" src="./media/biz-day.webp" alt="Торговый павильон днём, панели на крыше" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><h3>График работы</h3><p>Сравните дневной расход в будни и выходные. В дни простоя часть выработки может остаться невостребованной.</p></li>
+          <li><img class="biz-pic" src="./media/biz-tariff.webp" alt="Крыша склада с рядами панелей вокруг холодильного оборудования" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg><h3>Тариф из счёта</h3><p>Уточните, какая часть платежа зависит от потреблённых киловатт-часов. Фиксированные платежи сохранятся.</p></li>
+          <li><img class="biz-pic" src="./media/biz-power.webp" alt="Цех с панелями на крыше и трансформаторной подстанцией у стены" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Мощность сети</h3><p>В солнечные часы панели снижают нагрузку на сеть. Разрешённая мощность подключения при этом остаётся прежней.</p></li>
+          <li><img class="biz-pic" src="./media/biz-lease.webp" alt="Папка и калькулятор на столе, за окном крыша цеха с панелями" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><h3>Условия лизинга</h3><p>Сопоставьте график платежей с сезонной экономией. Зимой выработка ниже, чем летом.</p></li>
         </ul>
       </div>
     </section>
@@ -589,7 +608,7 @@
     <section class="objects" id="objects" aria-labelledby="h-objects">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="h-objects">Объекты</h2>
+          <h2 id="h-objects">Станция в Батайске</h2>
         </div>
         <article class="object-feature">
           <div class="object-video object-soon">
@@ -616,7 +635,7 @@
               </g>
               <path class="survey-frame" stroke="#ffce55" stroke-width="2" d="M2 23V2H23M337 2H358V23M358 149V170H337M23 170H2V149"/>
             </svg>
-            <span class="object-wait">Видео с квадрокоптера готовится</span>
+            <span class="object-wait">Схема размещения панелей</span>
           </div>
           <div class="object-copy">
             <h3>«ТеслаДом», Батайск</h3>
@@ -631,8 +650,8 @@
     <section class="prices" id="prices" aria-labelledby="h-prices">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="h-prices">Цена солнечной станции под ключ&nbsp;— без доплат после монтажа</h2>
-          <p class="lead">Цены на декабрь 2026 года. В январе могут измениться.</p>
+          <h2 id="h-prices">Сколько стоит станция под ключ</h2>
+          <p class="lead">Базовые цены на декабрь 2026 года. Итоговая смета зависит от кровли и подключения. Резервное питание рассчитываем отдельно.</p>
         </div>
         <div class="offer-pair">
           <article class="offer" data-mode-offer="home">
@@ -674,14 +693,19 @@
 
     <!-- 11. Как работаем -->
     <section class="how" aria-labelledby="h-how">
-      <div class="wrap">
-        <h2 id="h-how">Пять шагов до своей энергии</h2>
-        <ol class="steps steps-pics">
-          <li><img class="step-pic" src="./media/step-1.webp" alt="" width="380" height="435" loading="lazy"><span class="step-n">01</span><h3>Расчёт по снимку</h3><p>Отмечаете скат на карте — сразу видите панели и экономию.</p></li>
-          <li><img class="step-pic" src="./media/step-2.webp" alt="" width="380" height="435" loading="lazy"><span class="step-n">02</span><h3>Выезд инженера</h3><p>Проверяем кровлю, электрику и место под оборудование.</p></li>
-          <li><img class="step-pic" src="./media/step-3.webp" alt="" width="380" height="435" loading="lazy"><span class="step-n">03</span><h3>Договор и проект</h3><p>Фиксируем цену, раскладку, резерв и сроки.</p></li>
-          <li><img class="step-pic" src="./media/step-4.webp" alt="" width="380" height="435" loading="lazy"><span class="step-n">04</span><h3>Монтаж</h3><p>Заводской крепёж, аккуратная укладка кабелей, запуск.</p></li>
-          <li><img class="step-pic" src="./media/step-5.webp" alt="" width="380" height="435" loading="lazy"><span class="step-n">05</span><h3>Подключение к сети</h3><p>Готовим документы на продажу излишков.</p></li>
+      <div class="wrap process">
+        <h2 id="h-how">От расчёта до запуска</h2>
+        <figure class="crew">
+          <img src="./media/installers.webp" width="1920" height="1072" loading="lazy" decoding="async" alt="Монтажники закрепляют солнечную панель на направляющих">
+          <figcaption>Визуализация</figcaption>
+          <button type="button" class="watch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Как устроена панель · 14 с</button>
+        </figure>
+        <ol class="timeline">
+          <li><h3>Предварительный расчёт</h3><p>По снимку или размерам крыши оцениваем число панелей, стоимость и экономию.</p></li>
+          <li><h3>Выезд инженера</h3><p>Проверяем кровлю, тени на скате и электрический щит.</p></li>
+          <li><h3>Проект и договор</h3><p>Согласуем оборудование, схему подключения, смету и сроки.</p></li>
+          <li><h3>Монтаж</h3><p>Устанавливаем крепления, панели и инвертор, прокладываем кабели.</p></li>
+          <li><h3>Запуск станции</h3><p>Проверяем выработку, показываем, как её отслеживать, и готовим документы для сети.</p></li>
         </ol>
       </div>
     </section>
@@ -712,14 +736,14 @@
           <a class="btn btn-ghost" data-contact="whatsapp" data-goal="wa_faq">Спросить в WhatsApp</a>
         </div>
         <div class="faq-list">
-          <details><summary>Как станция работает ночью?</summary><p>Как бесперебойник. Сначала дом тратит энергию от солнца, недостающее добирается из сети. Если свет отключили — дом работает от аккумуляторов, а днём они снова заряжаются от панелей.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-night.webp" alt="Дом с панелями поздним вечером, в окнах свет" width="820" height="547" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
-          <details><summary>Работают ли панели зимой и в облачную погоду?</summary><p>Работают, но меньше: в Ростове декабрьская выработка примерно в 5 раз ниже июльской. Поэтому считаем станцию по году, месяц за месяцем, по многолетним данным NASA о солнце в вашей точке.</p><figure class="editorial-shot shot-winter"><img src="./media/editorial/winter.webp" alt="Солнечная станция на крыше дома зимой" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
-          <details><summary>Не протечёт ли крыша?</summary><p>Используем только заводской крепёж, проверенный многолетним применением, и монтируем по технологии производителя кровли. Протечки появляются там, где технологию нарушают, — поэтому мы её не нарушаем.</p></details>
-          <details><summary>Не загорится ли дом?</summary><p>Станцию монтируют профессионалы по технологии производителя, систему проверяют перед запуском.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-fire.webp" alt="Инвертор на стене дома, кабели убраны в короб" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
-          <details><summary>Когда окупится станция?</summary><p>Для дома: разница с ценой бесперебойника (30–35%) возвращается за 10–12 лет. Для бизнеса, который работает днём, — 3–4 года. Если считать всю цену домашней станции, а не разницу с ИБП, срок дольше. Точный срок для вашей крыши покажет расчёт.</p></details>
-          <details><summary>Можно ли продавать излишки?</summary><p>Да. Частный дом может выдавать в сеть до 50 кВт, бизнес — до 150 кВт. Уехали на море — дом продолжает зарабатывать.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-surplus.webp" alt="Открытый щит учёта на стене дома, на крыше панели" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
-          <details><summary>Сколько служат панели?</summary><p>Десятилетия. Панели теряют около 0,5% мощности в год. Гарантия производителя — 12 лет, через 30 лет панели сохраняют не меньше 85% мощности.</p></details>
-          <details><summary>Можно ли взять станцию в лизинг?</summary><p>Для бизнеса — да, как технику или автомобиль. Условия зависят от банка и ставок; посчитаем вместе с вами.</p></details>
+          <details><summary>Как станция работает ночью?</summary><p>Ночью панели не вырабатывают электричество. Дом получает энергию из сети или из заряженной батареи. Для работы при отключении сети нужен инвертор с резервным выходом.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-night.webp" alt="Дом с панелями поздним вечером, в окнах свет" width="820" height="547" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
+          <details><summary>Работают ли панели зимой и в облачную погоду?</summary><p>Да. Короткий день, облака и снег снижают выработку. В расчёте для крыши можно посмотреть каждый месяц отдельно.</p><figure class="editorial-shot shot-winter"><img src="./media/editorial/winter.webp" alt="Солнечная станция на крыше дома зимой" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
+          <details><summary>Не протечёт ли крыша?</summary><p>Риск зависит от состояния кровли и способа монтажа. На осмотре инженер проверит покрытие и подберёт крепления. Способ герметизации и ответственность за работы стоит зафиксировать в договоре.</p></details>
+          <details><summary>Не загорится ли дом?</summary><p>Риск снижают правильно подобранные кабели и защита, совместимые разъёмы и проверка соединений. При приёмке попросите схему и результаты проверки, а также уточните график обслуживания.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-fire.webp" alt="Инвертор на стене дома, кабели убраны в короб" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
+          <details><summary>Когда окупится станция?</summary><p>Для простой оценки разделите стоимость станции на годовую экономию. Чем больше солнечной энергии используете в часы выработки, тем меньше покупаете из сети. Срок зависит от тарифа, тени, ориентации крыши и расходов на обслуживание.</p></details>
+          <details><summary>Можно ли продавать излишки?</summary><p>Возможность продажи зависит от условий подключения. До начала выдачи в сеть нужно согласовать подключение, организовать учёт и оформить договор. В расчёт экономии доход от продажи не включён.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-surplus.webp" alt="Открытый щит учёта на стене дома, на крыше панели" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
+          <details><summary>Сколько служат панели?</summary><p>Гарантия производителя на панель Delta 500 Вт составляет 12 лет. Срок гарантии и срок службы различаются. Для прогноза на несколько лет закладываем снижение выработки на 0,5% в год.</p></details>
+          <details><summary>Можно ли взять станцию в лизинг?</summary><p>Для бизнеса возможен лизинг. Аванс, срок, ежемесячный платёж и выкупную стоимость определяет лизинговая компания.</p></details>
         </div>
       </div>
     </section>
@@ -759,6 +783,15 @@
       </div>
     </section>
   </main>
+
+  <dialog id="film" aria-labelledby="film-title" aria-describedby="film-summary">
+    <div class="film-head">
+      <h2 id="film-title">Как работает станция</h2>
+      <button type="button" aria-label="Закрыть видео" autofocus>×</button>
+    </div>
+    <video playsinline controls preload="none" aria-labelledby="film-title" aria-describedby="film-summary"></video>
+    <p id="film-summary"></p>
+  </dialog>
 
   <!-- 15. Подвал -->
   <footer class="footer">

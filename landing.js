@@ -1,3 +1,4 @@
+import { showSavings } from './cinema.js?v=1';
 import { calculateSolar, PANEL } from './solar.js?v=3';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
@@ -73,9 +74,9 @@ let irradiation;
 function showDayExample() {
   const kw = mode === 'home' ? 5 : 50;
   const plot = document.querySelector('#output-plot');
-  const annual = irradiation && calculateSolar(irradiation, {
-    panels: kw / PANEL.kilowatts, lat: 47.2357, tilt: mode === 'home' ? 30 : 45, azimuth: 180, loss: .14
-  });
+  const site = { lat: 47.2357, tilt: mode === 'home' ? 30 : 45, azimuth: 180, loss: .14 };
+  showSavings(mode, kw, site, irradiation);
+  const annual = irradiation && calculateSolar(irradiation, { ...site, panels: kw / PANEL.kilowatts });
   const yieldKwh = annual ? annual.annual : kw * PRICES.specificYield;
   document.querySelector('#output-kwh').textContent = '≈ ' + format(Math.round(yieldKwh / 10) * 10);
   document.querySelector('#output-size').textContent = 'Пример · Станция ' + kw + ' кВт';
@@ -374,13 +375,6 @@ const GRID_NOW = PRICES.business.tariff;
 const OWN = Math.round(PRICES.business.price / (PRICES.specificYield * PRICES.lifeYears * (1 - PRICES.degradation / 100 * (PRICES.lifeYears - 1) / 2)) * 10) / 10;
 const chart = document.querySelector('.chart-card');
 const price = value => (value >= 20 ? String(Math.round(value)) : value.toFixed(1).replace('.0', '').replace('.', ','));
-function timesText(value) {
-  const whole = value >= 10 || Number.isInteger(Math.round(value * 10) / 10);
-  if (!whole) return `${value.toFixed(1).replace('.', ',')}\u00a0раза`;
-  const n = Math.round(value);
-  const few = n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);
-  return `${n}\u00a0${few ? 'раза' : 'раз'}`;
-}
 function drawTariff() {
   if (!chart) return;
   const rate = PRICES.tariffGrowth / 100;
@@ -395,9 +389,7 @@ function drawTariff() {
   const percent = `${PRICES.tariffGrowth}%`;
   document.querySelectorAll('[data-rate-text]').forEach(node => { node.textContent = percent; });
   const later = at(10);
-  const times = later / OWN;
-  document.getElementById('rate-note').textContent = `Через 10 лет киловатт-час из сети — ${price(later)} ₽, своя энергия — ${price(OWN)} ₽: `
-    + `в ${timesText(times)} дешевле.`;
+  document.getElementById('rate-note').textContent = `При таком росте через 10 лет киловатт-час из сети будет стоить около ${price(later)} ₽. Средняя стоимость выработки на крыше за ${PRICES.lifeYears} лет — ${price(OWN)} ₽ за кВт·ч.`;
 }
 drawTariff();
 

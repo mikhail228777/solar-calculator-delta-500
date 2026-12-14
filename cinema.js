@@ -1,0 +1,105 @@
+import { PRICES } from './prices.js?v=2';
+import { calculateSolar, PANEL } from './solar.js?v=3';
+
+const byId = id => document.getElementById(id);
+const dialog = byId('film');
+const video = dialog.querySelector('video');
+const close = dialog.querySelector('button');
+const number = n => n.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+const rubles = n => number(Math.round(n)) + ' ₽';
+
+for (const trigger of document.querySelectorAll('.watch')) {
+  trigger.addEventListener('click', () => {
+    const home = document.body.dataset.mode === 'home';
+    byId('film-title').textContent = home ? 'Станция для дома' : 'Станция для бизнеса';
+    byId('film-summary').textContent = 'Визуализация · В панели Delta 500 Вт между двумя стёклами по 2 мм расположены 108 ячеек. ' +
+      (home ? 'При отключении сети резерв обеспечивают гибридный инвертор и аккумулятор.' :
+        'Днём цех использует энергию с крыши и покупает меньше электричества из сети.');
+    video.src = home ? './media/films/home.mp4' : './media/films/biz.mp4';
+    dialog.showModal();
+    video.play().catch(() => { /* Keep native controls available if playback requires a second tap. */ });
+  });
+}
+close.addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', e => {
+  if (e.target !== dialog) return;
+  const r = dialog.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+});
+dialog.addEventListener('close', () => {
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+});
+
+function setMeter(input, value) {
+  input.style.setProperty('--position', (input.value - input.min) / (input.max - input.min) * 100 + '%');
+  input.setAttribute('aria-valuetext', value);
+}
+
+const consumption = byId('usage-example');
+const examples = {
+  home: { min: 100, max: 1500, step: 50, value: 500 },
+  business: { min: 1000, max: 30000, step: 500, value: 9500 }
+};
+let current;
+export function showSavings(mode, kw, site, irradiation) {
+  const profile = examples[mode];
+  const p = PRICES[mode];
+  const cost = kw * p.price;
+  const home = mode === 'home';
+  if (current !== mode) {
+    Object.assign(consumption, profile);
+    const scale = consumption.nextElementSibling;
+    scale.firstElementChild.textContent = number(profile.min) + ' кВт·ч';
+    scale.lastElementChild.textContent = number(profile.max) + ' кВт·ч';
+    current = mode;
+  }
+  byId('example-intro').textContent = 'Станция ' + kw + ' кВт, тариф ' + number(p.tariff) +
+    ' ₽ за кВт·ч. Выберите свой средний расход по квитанции.';
+  byId('example-method').textContent = (irradiation ?
+    'Используем данные NASA POWER для южного ската с наклоном ' + site.tilt + '° и потерями 14%. ' :
+    'Упрощённая оценка по выработке ' + number(PRICES.specificYield) + ' кВт·ч в год на 1 кВт мощности. ') +
+    'Для собственных нужд учитываем до ' + p.selfUse + '% выработки, максимум ' + PRICES.maxCoverage +
+    '% расхода ' + (irradiation ? 'за каждый месяц.' : 'за год.');
+  function update() {
+    const monthly = consumption.valueAsNumber;
+    profile.value = monthly;
+    const before = monthly * p.tariff;
+    const selfUse = p.selfUse / 100;
+    const maxShare = PRICES.maxCoverage / 100;
+    const saving = irradiation ? calculateSolar(irradiation, {
+      ...site, panels: kw / PANEL.kilowatts, consumption: monthly, tariff: p.tariff, cost, selfUse, maxShare
+    }).saving : Math.min(PRICES.specificYield * kw * selfUse, monthly * 12 * maxShare) * p.tariff;
+    const label = number(monthly) + ' кВт·ч';
+    byId('usage-value').textContent = label;
+    setMeter(consumption, label);
+    byId('saved-year').textContent = '≈ ' + rubles(saving);
+    byId('bill-before').textContent = rubles(before);
+    byId('bill-after').textContent = rubles(before - saving / 12);
+    document.querySelector('.bill-track i').style.width = 100 * (1 - saving / (12 * before)) + '%';
+    byId('array-cost').textContent = rubles(cost);
+    const years = Math.round(cost / saving * 10) / 10;
+    const unit = { one: 'год', few: 'года', many: 'лет', other: 'года' }[new Intl.PluralRules('ru').select(years)];
+    byId('break-even').textContent = '≈ ' + number(years) + ' ' + unit;
+    byId('example-link').hash = 'mode=' + mode + (home ? '&kwh=' : '&kwhb=') + monthly;
+  }
+  consumption.oninput = update;
+  update();
+}
+
+const load = byId('load-example');
+function backup() {
+  const battery = document.querySelector('[name="storage"]:checked');
+  const img = document.querySelector('.reserve-preview img');
+  const src = './media/bat-' + battery.dataset.image + '.webp';
+  if (img.getAttribute('src') !== src) img.src = src;
+  const label = number(load.valueAsNumber) + ' Вт';
+  byId('load-value').textContent = label;
+  setMeter(load, label);
+  const hours = Number(battery.value) * .9 * .9 * 1000 / load.valueAsNumber;
+  byId('hours').textContent = '≈ ' + number(Math.round(hours * 10) / 10) + ' ч';
+}
+load.addEventListener('input', backup);
+document.querySelector('.storage-options').addEventListener('change', backup);
+backup();

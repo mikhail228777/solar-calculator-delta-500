@@ -11,7 +11,7 @@ import { PRICES } from './prices.js?v=2';
 // Prices, tariffs and limits live in prices.js so the company can change them without touching the code.
 const MODES = { home: PRICES.home, business: PRICES.business };
 const SYSTEM_LOSS = 0.14;
-const MAX_COVERAGE = PRICES.maxCoverage / 100; // evening hours and the inverter always take some energy from the grid
+const MAX_COVERAGE = PRICES.maxCoverage / 100; // model assumption for monthly self-consumption
 const BASE_KWH = 150;
 const KWH_PER_M2 = 2;
 const BATTERY_KWH = 5;
@@ -20,7 +20,7 @@ const DISCHARGE_EFFICIENCY = 0.9;
 const BACKUP_LOAD_KW = 1;
 const NIGHT_SHARE = 0.5;
 const DEGRADATION = 0.005;
-const HOME_GRID_KW = 50; // microgeneration limit for households since 26.09.2026
+const HOME_GRID_KW = 50; // estimate threshold, not a connection entitlement
 const BUSINESS_GRID_KW = 150; // and for businesses
 const DRAW_MIN_ZOOM = 16;
 const MAX_DRAWN_PANELS = 3000;
@@ -788,7 +788,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   let note;
   if (count === recommended) {
     if (recommended < needed && home && recommended === homeLimit) {
-      note = `Для частного дома — до ${homeLimit} панелей (${HOME_GRID_KW} кВт): с такой станции излишки можно продавать в сеть.`;
+      note = `В расчёте для дома рекомендуем до ${homeLimit} панелей (${HOME_GRID_KW} кВт). Условия подключения нужно уточнить у сетевой компании.`;
     } else if (recommended < needed) {
       note = 'Больше на этот скат не помещается. Можно отметить ещё один скат — например, восточный или западный.';
     } else {
@@ -797,7 +797,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   } else {
     note = `Под ваше потребление рекомендуем ${fmt(recommended)}. На скате помещается до ${fmt(capacity)}.`;
   }
-  if (!home && power > BUSINESS_GRID_KW) note += ` Продавать излишки в сеть бизнес может со станции до ${BUSINESS_GRID_KW} кВт.`;
+  if (!home && power > BUSINESS_GRID_KW) note += ` Для такой мощности отдельно уточните условия подключения в сетевой компании.`;
   $('count-note').textContent = note;
 
   const yearUse = consumption * 12;
@@ -817,11 +817,11 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
     : `панели лежат по скату: уклон ${layout.tilt}°, скат смотрит на ${direction(layout.azimuth)} (${layout.azimuth}°); площадь ската ${fmt(layout.trueArea)} м² вместо ${fmt(layout.planArea)} м² на снимке`;
 
   $('result-hero').innerHTML = `
-    <p class="saving-label">Вы сэкономите</p>
+    <p class="saving-label">Расчётная экономия</p>
     <p class="saving">≈ ${money(monthSaving)} ₽<small> в месяц</small></p>
     <p class="saving-sub">≈ ${money(result.saving)} ₽ в год</p>
     <div class="coverage" role="img" aria-label="Панели закроют ${coverage}% счёта за свет"><i style="width:${coverage}%"></i><b style="left:${MAX_COVERAGE * 100}%"></b></div>
-    <div class="coverage-label"><span>Панели закроют ${coverage}% счёта</span><span>предел ≈ ${MAX_COVERAGE * 100}%</span></div>
+    <div class="coverage-label"><span>Панели закроют ${coverage}% счёта</span><span>в модели до ${MAX_COVERAGE * 100}%</span></div>
     <span class="station">${icon('panel')}${fmt(count)} ${panelsWord} · ${fmt(power, 1)} кВт</span>`;
 
   const sideNote = layout.roof === 'pitched' && sidePercent >= 3
@@ -835,7 +835,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
         <small>летом ≈ ${fmt(summer, summer < 10 ? 1 : 0)} кВт·ч в день, зимой ≈ ${fmt(winter, 1)}</small></div>
       <div class="kpi"><i class="kpi-icon">${icon('clock')}</i><span>Окупаемость</span><b>${result.payback ? `≈ ${years(result.payback)}` : '—'}</b>
         <small>без учёта продажи излишков</small></div>
-      <div class="kpi"><i class="kpi-icon">${icon('wallet')}</i><span>Стоимость станции</span><b>${money(cost)} ₽</b>
+      <div class="kpi"><i class="kpi-icon">${icon('wallet')}</i><span>Цена без батарей</span><b>${money(cost)} ₽</b>
         <small>${money(price)} ₽ за 1 кВт под ключ</small></div>
       <div class="kpi"><i class="kpi-icon">${icon('home')}</i><span>Ваш расход</span><b>${energy(consumption)} кВт·ч</b>
         <small>в месяц · ≈ ${fmt(consumption / 730, 2)} кВт·ч каждый час</small></div>
@@ -854,14 +854,14 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
       <h3>${icon('zap')}Куда уходит энергия</h3>
       <div class="split" role="img" aria-label="Тратите сами ${selfShare}%, излишки ${100 - selfShare}%"><i class="self" style="width:${selfShare}%"></i><i class="extra" style="flex:1"></i></div>
       <div class="legend"><span><i class="sw-self"></i>Тратите сами — ${energy(result.used)} кВт·ч</span><span><i class="sw-extra"></i>Излишки — ${energy(surplus)} кВт·ч</span></div>
-      <p>${surplus > 1 ? `Излишки можно продать в сеть${home ? ' или запасти в аккумуляторе' : ''}. В экономию они не включены.` : 'Излишков почти нет — вся энергия уходит на свои нужды.'}
-      Совсем без сети не обойтись: инвертор и вечерние часы всё равно берут часть энергии из неё, поэтому больше ${MAX_COVERAGE * 100}% счёта станция не закрывает.</p>
+      <p>${surplus > 1 ? `Продажа излишков требует согласования и договора. Доход от неё не учтён.` : 'Излишков почти нет — вся энергия уходит на свои нужды.'}
+      В модели солнечная энергия покрывает до ${MAX_COVERAGE * 100}% месячного расхода. Реальная доля зависит от того, когда вы пользуетесь электричеством.</p>
     </div>
     ${home ? `<div class="card">
       <h3>${icon('battery')}Аккумуляторы</h3>
       <div class="batteries" aria-hidden="true">${icon('battery').repeat(batteries)}</div>
-      <p>Чтобы вечером и ночью тоже жить от солнца, нужно примерно <b>${batteries} ${plural(batteries, ['аккумулятор', 'аккумулятора', 'аккумуляторов'])} по ${BATTERY_KWH} кВт·ч</b>.
-      Если отключат свет, один аккумулятор продержит основные приборы — холодильник, свет, котёл, насос (≈ ${fmt(BACKUP_LOAD_KW, 1)} кВт) — около <b>${backupHours} ${plural(backupHours, ['часа', 'часов', 'часов'])}</b>.</p>
+      <p>Для запаса на половину суточного расхода ориентир — <b>${batteries} ${plural(batteries, ['аккумулятор', 'аккумулятора', 'аккумуляторов'])} по ${BATTERY_KWH} кВт·ч</b>.
+      Батареи и резервный выход гибридного инвертора считаются отдельно. При постоянной нагрузке ${fmt(BACKUP_LOAD_KW, 1)} кВт одной заряженной батареи хватит примерно на <b>${backupHours} ${plural(backupHours, ['час', 'часа', 'часов'])}</b>.</p>
     </div>` : `<div class="card">
       <h3>${icon('wallet')}За 10 лет</h3>
       <p>Экономия за 10 лет — около <b>${money(decade)} ₽</b> по сегодняшнему тарифу, с учётом износа панелей 0,5% в год. Если тариф будет расти, экономия будет больше.</p>
@@ -878,7 +878,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
     <li>Потери в инверторе, проводах, от нагрева и пыли — ${Math.round(SYSTEM_LOSS * 100)}%.</li>
     <li>Потребление ${consumptionText}.</li>
     <li>${home ? 'Дом' : 'Предприятие'} сам${home ? '' : 'о'} тратит ${fmt(settings().selfUse * 100)}% выработки, но не больше ${MAX_COVERAGE * 100}% своего потребления; остальное — излишки.</li>
-    <li>Тариф ${fmt(tariff, 2)} ₽ за кВт·ч — средний, перед запуском подставим тарифы региона. Цена ${money(price)} ₽ за кВт под ключ.</li>`;
+    <li>Тариф ${fmt(tariff, 2)} ₽ за кВт·ч взят для расчёта. Сверьте его со своим счётом. Цена ${money(price)} ₽ за кВт под ключ.</li>`;
 
   lastChart = { monthly: result.monthly, consumption };
   drawChart();
@@ -1005,7 +1005,7 @@ async function downloadPdf() {
     sheet.append(result);
     const foot = document.createElement('p');
     foot.className = 'pdf-foot';
-    foot.textContent = `Предварительный расчёт по спутниковому снимку и многолетним данным о солнце. Цены — на ${PRICES.updated}. Точную стоимость инженер назовёт после осмотра.`;
+    foot.textContent = `Предварительный расчёт по параметрам крыши и многолетним данным о солнце. Цены — на ${PRICES.updated}. Точную стоимость инженер назовёт после осмотра.`;
     sheet.append(foot);
     stage.append(sheet);
     document.body.append(stage);
