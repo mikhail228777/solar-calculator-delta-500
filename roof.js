@@ -1,3 +1,4 @@
+import { quote } from './scenarios.js?v=1';
 import { calculateSolar, PANEL, panelSpec } from './solar.js?v=4';
 import { sunPath, CX, RX, BASE, ARCS } from './sunpath.js?v=1';
 import { loadClimate, localCity, searchAddresses } from './providers.js';
@@ -79,6 +80,7 @@ const state = {
   selfUse: null,
   panels: null,
   chosen: null,
+  alternative: null,
   here: null,
   shown: false
 };
@@ -483,6 +485,7 @@ function scheduleCalc(delay = 250) {
 }
 
 function roofChanged() {
+  state.alternative = null;
   state.panels = null;
   state.chosen = null;
   updateDims();
@@ -803,8 +806,9 @@ async function calculate({ scroll = true } = {}) {
   const limit = state.mode === 'home' ? Math.min(capacity, homeLimit) : capacity;
   const recommended = Math.min(needed, limit);
   const count = state.panels ? Math.min(state.panels, capacity) : recommended;
-  const cost = count * state.panel.kilowatts * price;
-  const result = calculateSolar(climate.irradiation, { ...options, panels: count, cost });
+  const result = quote(climate.irradiation, options, price, count);
+  const cost = result.cost;
+  comparison = { main: result, capacity, estimate: n => quote(climate.irradiation, options, price, n) };
   state.chosen = count;
   drawPanels();
   const firstShow = $('result').hidden;
@@ -815,6 +819,7 @@ async function calculate({ scroll = true } = {}) {
     consumptionText: usage.text, tariff, price, cost, lat: center.lat, sideLoss: 1 - perPanel / southPanel
   });
   state.shown = true;
+  renderComparison();
   writeHash();
   if (scroll) $('result').scrollIntoView({ block: 'start' });
 }
@@ -938,6 +943,65 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   $('share').addEventListener('click', share);
 }
 
+// The main slider drives the roof. The second slider uses the same climate snapshot.
+let comparison;
+function renderComparison() {
+  const container = $('variants');
+  const { main, capacity, estimate } = comparison;
+  container.hidden = capacity < 2;
+  if (container.hidden) container.open = false;
+  if (!container.open) {
+    state.alternative = null;
+    return;
+  }
+  const input = $('compare-range');
+  const suggestion = main.panels === 1 ? 2 : Math.max(1, Math.round(main.panels * .7));
+  state.alternative = Math.min(capacity, state.alternative || suggestion);
+  input.max = capacity;
+  input.value = state.alternative;
+  $('compare-count').textContent = fmt(state.alternative);
+  const other = estimate(state.alternative);
+  const rub = value => fmt(Math.round(value)) + ' ₽';
+  const lines = [
+    ['Панели, шт.', q => fmt(q.panels)],
+    ['Мощность', q => fmt(q.power, 3) + ' кВт'],
+    ['Цена станции', q => rub(q.cost)],
+    ['Выработка за год', q => fmt(Math.round(q.annual)) + ' кВт·ч'],
+    ['Экономия за год', q => rub(q.saving)],
+    ['Окупаемость', q => q.payback ? years(q.payback) : '—']
+  ];
+  $('compare-rows').innerHTML = lines.map(([title, show]) =>
+    `<tr><th scope="row">${title}</th><td>${show(main)}</td><td>${show(other)}</td></tr>`).join('');
+  const [smaller, larger] = main.panels < other.panels ? [main, other] : [other, main];
+  const extra = Math.round(larger.saving) - Math.round(smaller.saving);
+  const gap = Math.round(larger.cost) - Math.round(smaller.cost);
+  const same = main.panels === other.panels;
+  $('compare-swap').disabled = same;
+  container.querySelector('.quote-delta').textContent = same
+    ? 'Число панелей одинаковое. Сдвиньте ползунок, чтобы сравнить варианты.'
+    : `Станция на ${fmt(larger.power, 3)} кВт стоит на ${rub(gap)} дороже. ` +
+      (extra > 0 ? `За первый год она сэкономит ещё около ${rub(extra)}.`
+                 : 'При таком расходе дополнительная выработка почти не уменьшит счёт.');
+}
+$('variants').addEventListener('toggle', () => {
+  if (!state.shown || !comparison) return;
+  renderComparison();
+  writeHash();
+});
+$('compare-range').addEventListener('input', event => {
+  state.alternative = event.target.valueAsNumber;
+  renderComparison();
+  writeHash();
+});
+$('compare-swap').addEventListener('click', async () => {
+  if (!state.alternative || !state.shown) return;
+  [state.panels, state.alternative] = [state.alternative, state.chosen];
+  clearTimeout(recalcTimer);
+  await calculate({scroll: true});
+  $('h-result').setAttribute('tabindex', '-1');
+  $('h-result').focus({preventScroll: true});
+});
+
 // ---------- Chart ----------
 let lastChart = null;
 
@@ -1047,7 +1111,7 @@ async function downloadPdf() {
     const result = $('result').cloneNode(true);
     result.removeAttribute('id');
     result.hidden = false;
-    // Build two fixed-width pages independent of the screen and open controls.
+    // The optional third page compares the selected installation with the alternative.
     const first = document.createElement('div');
     first.className = 'pdf-overview';
     first.append(...sheet.childNodes);
@@ -1055,6 +1119,8 @@ async function downloadPdf() {
     second.className = 'pdf-breakdown';
     result.querySelectorAll('.actions, .cta, .table-view, button, .grid3, .batteries, .kpi-icon, .ic').forEach(element => element.remove());
     result.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+    const variants = result.querySelector('.variants');
+    variants.remove();
     const overview = result.querySelector('.result-top');
     const card = result.querySelector('.chart');
     drawChart(card, 680);
@@ -1075,6 +1141,21 @@ async function downloadPdf() {
     foot.textContent = `Расчёт предварительный. Цены на ${PRICES.updated}. Точную стоимость инженер назовёт после осмотра.`;
     second.append(foot);
     sheet.append(first, second);
+    if (variants.open && state.alternative) {
+      second.style.minHeight = '1039px';
+      const third = document.createElement('div');
+      third.className = 'pdf-comparison';
+      third.innerHTML = '<header class="pdf-head"><b>Сравнение станций</b><span>Один скат · одинаковый расход и тариф</span></header>';
+      const preview = overview.querySelector('.roof-preview').cloneNode(true);
+      preview.querySelectorAll('.rp-panel').forEach((panel, i) => panel.classList.toggle('on', i < state.alternative));
+      preview.querySelector('figcaption').textContent = 'Вариант 2 · ' + fmt(state.alternative) + ' ' + plural(state.alternative, ['панель', 'панели', 'панелей']);
+      third.append(preview, variants.querySelector('.quote-data'));
+      const note = document.createElement('p');
+      note.className = 'pdf-spec';
+      note.textContent = 'В колонке «На схеме» указана станция с первой страницы. В обоих вариантах использованы одинаковые панели. Резервное питание рассчитывается отдельно.';
+      third.append(note);
+      sheet.append(third);
+    }
     stage.append(sheet);
     document.body.append(stage);
     await document.fonts.ready;
@@ -1124,6 +1205,9 @@ function writeHash() {
   if (state.panel !== PANEL) {
     const { watts, lengthMm, widthMm } = state.panel;
     params.set('module', [watts, lengthMm, widthMm].join(','));
+  }
+  if ($('variants').open && state.alternative && state.shown) {
+    params.set('alt', state.alternative);
   }
   params.set('roof', state.roof);
   if (state.roof === 'hip') params.set('shape', state.hipShape);
@@ -1184,7 +1268,8 @@ function restore() {
     state.shape = shapeFromPoints(shapeKind(), points.slice(0, neededPoints()));
     if (state.shape) state.points = handlePositions();
   }
-  return { ready: Boolean(state.shape && hasUsage()), panels };
+  const alt = Number(params.get('alt'));
+  return { ready: Boolean(state.shape && hasUsage()), panels, alt: Number.isSafeInteger(alt) && alt > 0 ? alt : null };
 }
 
 $('count-range').addEventListener('input', () => {
@@ -1257,6 +1342,8 @@ async function start() {
   roofChanged();
   if (restored.ready) {
     state.panels = restored.panels && Math.round(restored.panels);
+    state.alternative = restored.alt;
+    $('variants').open = Boolean(restored.alt);
     calculate({ scroll: false });
   }
   // An address typed on the landing page arrives as ?q= and starts the search right away.

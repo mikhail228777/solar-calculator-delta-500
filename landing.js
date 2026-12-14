@@ -1,4 +1,4 @@
-import { showSavings } from './cinema.js?v=2';
+import { showSavings } from './cinema.js?v=3';
 import { calculateSolar, PANEL } from './solar.js?v=4';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';

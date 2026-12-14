@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=27" type="module"></script>
+  <script src="./landing.js?v=28" type="module"></script>
   <script src="./scenery.js?v=3" type="module"></script>
   <script src="./panel3d.js?v=5" type="module"></script>
   <script type="application/ld+json">
@@ -122,7 +122,7 @@
   <link rel="stylesheet" href="./sunlight.css?v=3">
   <link rel="stylesheet" href="./motion.css?v=1">
   <link rel="stylesheet" href="./delta.css?v=2">
-  <link rel="stylesheet" href="./cinema.css?v=1">
+  <link rel="stylesheet" href="./cinema.css?v=2">
   <script type="module" src="./station.js?v=2"></script>
 </head>
 <body data-mode="home">
@@ -578,25 +578,51 @@
         <div>
           <p class="eyebrow">Резервное питание · Отдельная опция</p>
           <h2 id="h-battery">На сколько хватит заряда</h2>
-          <p class="lead">Выберите ёмкость батарей и укажите суммарную мощность приборов, которые хотите оставить включёнными.</p>
+          <p class="lead">Что должно работать, пока нет света? Отметьте приборы и проверьте, хватит ли заряда до возвращения электричества.</p>
           <fieldset class="storage-options">
             <legend>Ёмкость батарей</legend>
             <label><input type="radio" name="storage" value="5" data-image="min" checked><span>5 кВт·ч</span></label>
             <label><input type="radio" name="storage" value="15" data-image="opt"><span>15 кВт·ч</span></label>
             <label><input type="radio" name="storage" value="30" data-image="max"><span>30 кВт·ч</span></label>
           </fieldset>
-          <label class="meter-label" for="load-example">Мощность приборов <strong id="load-value"></strong></label>
-          <input type="range" class="meter" id="load-example" min="250" max="2500" step="250" value="1000">
-          <div class="meter-scale" aria-hidden="true"><span>250 Вт</span><span>2 500 Вт</span></div>
+          <fieldset class="load-modes" aria-label="Как указать нагрузку">
+            <label><input type="radio" name="load-mode" value="devices" checked><span>По приборам</span></label>
+            <label><input type="radio" name="load-mode" value="manual"><span>Вручную</span></label>
+          </fieldset>
+          <fieldset id="devices" aria-label="Приборы и их примерная мощность">
+            <label><input type="checkbox" value="60" checked><span>Свет<small>60 Вт</small></span></label>
+            <label><input type="checkbox" value="20" checked><span>Роутер<small>20 Вт</small></span></label>
+            <label><input type="checkbox" value="150" checked><span>Холодильник<small>150 Вт</small></span></label>
+            <label><input type="checkbox" value="120" checked><span>Газовый котёл<small>120 Вт</small></span></label>
+            <label><input type="checkbox" value="650"><span>Насос<small>650 Вт</small></span></label>
+            <label><input type="checkbox" value="65"><span>Ноутбук<small>65 Вт</small></span></label>
+          </fieldset>
+          <div id="manual-load" hidden>
+            <label class="meter-label" for="load-example">Мощность приборов <strong id="load-value"></strong></label>
+            <input type="range" class="meter" id="load-example" min="250" max="2500" step="250" value="1000">
+            <div class="meter-scale" aria-hidden="true"><span>250 Вт</span><span>2 500 Вт</span></div>
+          </div>
+          <div class="reserve-target">
+            <label>Нужен резерв на
+              <select id="duration">
+                <option value="4">4 ч</option><option value="8" selected>8 ч</option>
+                <option value="12">12 ч</option><option value="24">24 ч</option>
+              </select>
+            </label>
+            <strong id="device-total"></strong>
+          </div>
           <details class="explain"><summary>Что влияет на время работы</summary>
-            <p>Считаем от полного заряда без подзарядки, с глубиной разряда 90% и КПД инвертора 90%. Время зависит от температуры, состояния батареи и работы приборов. Мощность инвертора подбирают с учётом пусковых токов.</p>
+            <p>Мощности приборов примерные. Считаем непрерывную работу от полного заряда без подзарядки. Глубина разряда и КПД инвертора — по 90%. Не учитываем собственный расход инвертора, износ батареи и циклы включения. Пусковые токи насоса и холодильника нужно отдельно проверить при подборе инвертора.</p>
           </details>
         </div>
-        <figure class="reserve-preview">
-          <img width="700" height="525" loading="lazy" src="./media/bat-min.webp" alt="">
-          <figcaption>Визуализация</figcaption>
-          <div><p>Время работы от батарей</p><output id="hours" for="load-example" aria-label="Время работы"></output></div>
-        </figure>
+        <div class="reserve-result">
+          <figure class="reserve-preview">
+            <img width="700" height="525" loading="lazy" src="./media/bat-min.webp" alt="">
+            <figcaption>Визуализация</figcaption>
+            <div><p>Время работы от батарей</p><output id="hours" aria-label="Время работы"></output></div>
+          </figure>
+          <p id="reserve-note" role="status"></p>
+        </div>
       </div>
     </section>
 

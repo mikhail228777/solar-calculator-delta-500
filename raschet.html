@@ -12,10 +12,10 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./roof.css?v=9">
-  <link rel="stylesheet" href="./raschet-theme.css?v=15">
+  <link rel="stylesheet" href="./raschet-theme.css?v=16">
   <meta name="color-scheme" content="light">
   <script src="./raschet-motion.js?v=4" type="module"></script>
-  <script src="./roof.js?v=17" type="module"></script>
+  <script src="./roof.js?v=18" type="module"></script>
   <link rel="stylesheet" href="./editorial.css?v=3">
   <link rel="stylesheet" href="./motion.css?v=1">
 </head>
@@ -254,6 +254,22 @@
         <input type="range" id="count-range" min="1" max="10" step="1">
         <p class="small" id="count-note"></p>
       </div>
+      <details class="variants" id="variants">
+        <summary>Сравнить две мощности</summary>
+        <p>Оставим крышу, расход и тариф прежними. Измените число панелей во втором варианте и посмотрите, как меняется экономия.</p>
+        <label class="count-head" for="compare-range">Панелей во втором варианте <output id="compare-count" for="compare-range"></output></label>
+        <input type="range" min="1" id="compare-range">
+        <div class="quote-data">
+          <table class="quote-table">
+            <caption>Сравнение на одной крыше</caption>
+            <thead><tr><th scope="col">Показатель</th><th scope="col">На схеме</th><th scope="col">Вариант 2</th></tr></thead>
+            <tbody id="compare-rows"></tbody>
+          </table>
+          <p class="quote-delta" role="status"></p>
+        </div>
+        <button type="button" class="btn primary" id="compare-swap">Показать второй на схеме</button>
+        <p class="quote-help">Пока сравнение открыто, оба варианта сохраняются в ссылке и PDF. Стоимость резервного питания в расчёт не входит.</p>
+      </details>
       <div id="result-body"></div>
       <details class="card assume">
         <summary>Как считали и что можно поменять</summary>

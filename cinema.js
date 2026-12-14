@@ -1,3 +1,4 @@
+import { reserveEstimate } from './scenarios.js?v=1';
 import { PRICES } from './prices.js?v=2';
 import { calculateSolar, PANEL } from './solar.js?v=4';
 
@@ -110,9 +111,19 @@ function backup() {
   const label = number(load.valueAsNumber) + ' Вт';
   byId('load-value').textContent = label;
   setMeter(load, label);
-  const hours = Number(battery.value) * .9 * .9 * 1000 / load.valueAsNumber;
-  byId('hours').textContent = '≈ ' + number(Math.round(hours * 10) / 10) + ' ч';
+  const manual = document.querySelector('[name="load-mode"]:checked').value === 'manual';
+  byId('manual-load').hidden = !manual;
+  byId('devices').hidden = manual;
+  const watts = manual ? load.valueAsNumber : Array.from(byId('devices').querySelectorAll(':checked'))
+    .reduce((sum, item) => sum + Number(item.value), 0);
+  const target = Number(byId('duration').value);
+  const estimate = reserveEstimate(Number(battery.value), watts, target);
+  byId('device-total').textContent = number(watts) + ' Вт';
+  byId('hours').textContent = estimate ? '≈ ' + number(Math.round(estimate.hours * 10) / 10) + ' ч' : '—';
+  byId('reserve-note').textContent = estimate
+    ? 'На ' + target + ' ч при нагрузке ' + number(watts) + ' Вт нужно около ' + number(estimate.required) + ' кВт·ч. ' +
+      (estimate.enough ? 'По расчёту заряда хватит.' : 'Выберите батарею большей ёмкости или уменьшите нагрузку.')
+    : 'Выберите хотя бы один прибор или укажите мощность вручную.';
 }
-load.addEventListener('input', backup);
-document.querySelector('.storage-options').addEventListener('change', backup);
+document.querySelector('.battery').addEventListener('input', backup);
 backup();
