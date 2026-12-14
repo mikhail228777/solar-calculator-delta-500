@@ -1,0 +1,47 @@
+name: Vivix solar video
+on:
+  push:
+    branches: [vivix-setup]
+    paths: ['.github/vivix/request.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vivix-solar-video
+  cancel-in-progress: false
+
+jobs:
+  clip:
+    if: github.ref == 'refs/heads/vivix-setup' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/vivix
+            media
+      - name: Prepare or resume one Vivix job
+        env:
+          VIVIX_TOKEN: ${{ secrets.VIVIX }}
+        run: python3 -I .github/vivix/video.py prepare
+      - name: Save job ID before waiting
+        uses: actions/upload-artifact@v4
+        with:
+          name: vivix-job
+          path: vivix-job.json
+          retention-days: 7
+          if-no-files-found: error
+      - name: Wait for Vivix and download video
+        env:
+          VIVIX_TOKEN: ${{ secrets.VIVIX }}
+        run: python3 -I .github/vivix/video.py download
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vivix-solar
+          path: vivix-solar.mp4
+          retention-days: 30
+          if-no-files-found: error
