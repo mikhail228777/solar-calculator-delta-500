@@ -82,7 +82,7 @@ def prepare(token):
 
 def download(url):
     dest = urlsplit(url)
-    if dest.scheme != "https" or dest.hostname not in ("static.vivi-x.ai", "clipgen-us.vivi-x.ai") or dest.port not in (443, None):
+    if dest.scheme != "https" or dest.hostname not in ("static.vivi-x.ai", "clipgen-us.vivi-x.ai", "clipgen-us.vivix.ai", "static.vivix.ai") or dest.port not in (443, None):
         host = dest.hostname or ""
         if re.fullmatch(r"[0-9a-z.-]{1,120}", host):
             print("Media host:", host, flush=True)
