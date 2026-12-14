@@ -1,5 +1,5 @@
-import { showSavings } from './cinema.js?v=1';
-import { calculateSolar, PANEL } from './solar.js?v=3';
+import { showSavings } from './cinema.js?v=2';
+import { calculateSolar, PANEL } from './solar.js?v=4';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
 // Landing page v2: contacts, home/business mode, hero media, quiz, lead form, slow reveals.
@@ -96,8 +96,8 @@ function showLight() {
   document.querySelector('.energy-night').hidden = !night;
   document.querySelector('.energy-day').hidden = night;
   lightButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.light === light)));
-  document.querySelector('.roof-point').href = night ? '#system' : '#delta';
-  document.querySelector('.point-label span').textContent = night ? 'Аккумулятор' : 'Delta 500 Вт';
+  document.querySelector('.roof-point').href = night ? '#system' : '#equipment';
+  document.querySelector('.point-label span').textContent = night ? 'Аккумулятор' : 'Панель в 3D';
 }
 lightButtons.forEach(b => b.addEventListener('click', () => {
   light = b.dataset.light;
@@ -180,7 +180,7 @@ document.getElementById('hero-form').addEventListener('submit', event => {
 
 // Quiz: one question per screen, four steps, then the calculator with the map.
 // Home: usage in kWh, as on the meter, with the rubles shown as a hint. Business: the monthly bill in rubles.
-const HOME_TARIFF = 7; // ₽ per kWh, only for the hint under the options
+const HOME_TARIFF = PRICES.home.tariff; // ₽ per kWh, only for the hint under the options
 const format = value => Math.round(value).toLocaleString('ru-RU').replace(/ |\s/g, ' ');
 const QUIZ = {
   home: {
@@ -330,7 +330,7 @@ lead.addEventListener('submit', async event => {
   if (sent) reachGoal('lead_sent');
   if (!LEAD_ENDPOINT) {
     leadDone.querySelector('h3').textContent = 'Форма работает в демо-режиме';
-    document.getElementById('lead-done-text').textContent = 'Заявка пока никуда не отправляется. Подключим, когда заказчик скажет, куда её присылать.';
+    document.getElementById('lead-done-text').textContent = 'Заявка не отправлена. Вы можете сохранить предварительный расчёт в PDF.';
   }
   lead.hidden = true;
   leadDone.hidden = false;

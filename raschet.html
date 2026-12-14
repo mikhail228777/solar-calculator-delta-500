@@ -11,11 +11,11 @@
   <link rel="apple-touch-icon" href="./media/icon-180.png">
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
-  <link rel="stylesheet" href="./roof.css?v=8">
-  <link rel="stylesheet" href="./raschet-theme.css?v=14">
+  <link rel="stylesheet" href="./roof.css?v=9">
+  <link rel="stylesheet" href="./raschet-theme.css?v=15">
   <meta name="color-scheme" content="light">
   <script src="./raschet-motion.js?v=4" type="module"></script>
-  <script src="./roof.js?v=16" type="module"></script>
+  <script src="./roof.js?v=17" type="module"></script>
   <link rel="stylesheet" href="./editorial.css?v=3">
   <link rel="stylesheet" href="./motion.css?v=1">
 </head>
@@ -52,14 +52,14 @@
         <svg width="33" height="30" viewBox="0 0 50 44" aria-hidden="true"><path fill="#ffbe24" d="M11 21a15 15 0 1 1 30 0Z"/><path stroke="#ffbe24" stroke-width="2.6" d="M26 0v4M15 3l2 4M7 11l4 2M37 3l-2 4M45 11l-4 2"/><path fill="currentColor" d="M11 19h11l-4 9H7zm13 0h11l-4 9H20zm13 0h11l-4 9H33zM6 30h11l-5 10H1zm13 0h11l-5 10H14zm13 0h11l-5 10H27z"/></svg>
         Зелёный тариф
       </a>
-      <a class="top-link" href="./">О компании</a>
+      <a class="top-link" href="./">К сайту</a>
     </div>
   </header>
 
   <section class="hero compact" aria-label="О расчёте">
     <div class="wrap">
-      <h1>Сколько сэкономит ваша крыша</h1>
-      <p class="lead-in">Четыре шага и около минуты: дом, тип крыши, скат на снимке и расход электричества.</p>
+      <h1>Сколько вы сэкономите со станцией</h1>
+      <p class="lead-in">Отметьте крышу на снимке или введите размеры. Покажем раскладку, цену и экономию по вашему расходу.</p>
     </div>
   </section>
 
@@ -176,6 +176,22 @@
       </div>
       <p class="facing" id="facing-out" hidden></p>
       <p class="fit" id="fit-out" hidden></p>
+      <details class="module-settings assume">
+        <summary>Панель для расчёта <span id="module-description"></span></summary>
+        <p class="small">Для первой оценки подойдёт пример. Если у вас есть смета, укажите данные одной панели из её паспорта. Цена за кВт меняется отдельно в настройках результата.</p>
+        <form id="module-form">
+          <div class="grid3">
+            <label>Мощность, Вт<input id="module-watts" type="number" inputmode="numeric" min="50" max="1200" required></label>
+            <label>Длина, мм<input id="module-length" type="number" inputmode="numeric" min="500" max="4000" required></label>
+            <label>Ширина, мм<input id="module-width" type="number" inputmode="numeric" min="500" max="4000" required></label>
+          </div>
+          <div class="module-actions">
+            <button type="submit" class="btn primary">Применить</button>
+            <button type="button" class="link-btn" id="module-reset">Вернуть пример</button>
+          </div>
+          <p role="status" id="module-status" class="small"></p>
+        </form>
+      </details>
       <p class="small">Дома нет на снимке? Введите размеры вручную: линия А — низ ската, линия Б — его глубина на виде сверху.</p>
     </section>
 

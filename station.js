@@ -12,6 +12,7 @@ function finish() {
 }
 
 function assemble() {
+  if (system.dataset.flow !== 'day') showFlow('day');
   finish();
   if (reduced.matches) return;
   replay.classList.add('playing');
@@ -58,7 +59,7 @@ if (plan.animate && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(([entry]) => {
     if (entry.intersectionRatio < .27) return;
     observer.disconnect();
-    assemble();
+    if (plan.classList.contains('awaiting')) assemble();
   }, { threshold: .27 });
   replay.hidden = reduced.matches;
   if (!reduced.matches) {
@@ -72,3 +73,41 @@ if (plan.animate && 'IntersectionObserver' in window) {
     if (reduced.matches) { observer.disconnect(); finish(); }
   });
 }
+
+// Light pulses follow the actual wires in the diagram and stop after two passes.
+const system = document.getElementById('system');
+const flowButtons = [...system.querySelectorAll('[data-flow-set]')];
+const captions = {
+  day: document.getElementById('flow-description').textContent,
+  night: 'После заката выработка прекращается. В этом примере часть энергии даёт батарея, остальное поступает из сети.',
+  outage: 'Сеть отключена. Гибридный инвертор питает от батареи только резервную линию. Обычная сетевая станция остановится.'
+};
+const traces = [...plan.querySelectorAll('.wire')].map(wire => {
+  const pulse = wire.cloneNode(false);
+  pulse.setAttribute('class', 'current');
+  wire.after(pulse);
+  return pulse;
+});
+function showFlow(mode) {
+  finish();
+  system.dataset.flow = mode;
+  for (const button of flowButtons) {
+    button.setAttribute('aria-pressed', String(mode === button.dataset.flowSet));
+  }
+  document.getElementById('flow-description').textContent = captions[mode];
+  if (!plan.animate || reduced.matches) return;
+  for (const index of mode === 'day' ? [0,1,2] : [1,2]) {
+    const reverse = index === 1 && mode !== 'day';
+    const offset = mode === 'day' ? (index ? 450 : 0) : (index === 2 ? 520 : 0);
+    sequence.push(traces[index].animate([
+      { strokeDashoffset: reverse ? '-1' : '0.13', opacity: .8 },
+      { strokeDashoffset: reverse ? '0.13' : '-1', opacity: 1 }
+    ], { duration: index === 2 ? 1200 : 650, iterations: 2, delay: offset }));
+  }
+}
+for (const button of flowButtons) {
+  button.addEventListener('click', () => showFlow(button.dataset.flowSet));
+}
+document.querySelector('.roof-point').addEventListener('click', () => {
+  showFlow(document.body.classList.contains('night-view') ? 'night' : 'day');
+});

@@ -192,3 +192,60 @@ body[data-mode=home] .hero h1 {clip-path:polygon(0 0,100% 0,100% 100%,89% 100%,8
 .ba-label-after{color:var(--ink);background:var(--sun)}
 .ba-handle{background:var(--sun)}
 @media(forced-colors:active){.hero h1{color:CanvasText}}
+
+/* The wiring and the caption describe the same installation in three conditions. */
+#savings {padding-block:clamp(54px,7vw,100px)}
+#savings .example-grid h2 {max-width:18ch;font-size:clamp(34px,3.8vw,56px)}
+#system {padding-top:0}
+#system .system-layout {grid-template-rows:auto 1fr auto;align-content:center}
+#system .system-parts {grid-row:2/4}
+#system .system-parts small {font:500 13px/1.2 var(--font);letter-spacing:0;border:1px solid #ccc9ba;border-radius:20px;padding:4px 8px}
+.flow-scenarios {grid-column:1;grid-row:3;display:grid;justify-items:center;gap:14px;text-align:center;padding-top:10px;z-index:1}
+.flow-options {display:flex;gap:3px;padding:4px;background:#eae5d9;border-radius:30px}
+.flow-options button {cursor:pointer;color:var(--ink);border:0;background:transparent;padding:0 20px;min-height:44px;font:550 15px var(--font);border-radius:24px}
+.flow-options button[aria-pressed=true] {background:var(--sun)}
+.flow-options button:hover:not([aria-pressed=true]) {background:#fff8}
+#flow-description {font-size:16px;line-height:1.45;max-width:48ch;color:var(--ink-2);min-height:4.35em}
+#system .system-plan {align-self:center}
+#system .outage-cross {opacity:0}
+#system:not([data-flow=day]) .plan-sun {fill:#283e55}
+#system:not([data-flow=day]) .solar-feed {stroke:#bbb8ae}
+#system:not([data-flow=day]) .panel-array {filter:brightness(.7)}
+#system[data-flow=outage] .outage-cross {opacity:1}
+#system[data-flow=outage] .grid-feed {opacity:0}
+#system[data-flow=outage] .window:last-child {fill:#323c44}
+#system[data-flow=outage] .charge {stroke-dasharray:.38 1}
+#system[data-flow=night] .charge {stroke-dasharray:.75 1}
+#system .current {fill:none;stroke:#ffdd6b;stroke-width:6;stroke-linecap:round;stroke-dasharray:.13 1;opacity:0}
+@media (prefers-reduced-motion:no-preference) {
+ .flow-options button,.system-plan .plan-sun,.system-plan .window {transition:background .22s,fill .45s}
+ .system-plan .panel-array {transition:filter .65s}
+}
+@media(max-width:767px){
+ #savings .example-grid h2 {font-size:clamp(29px,8.5vw,39px)}
+ #h-system {font-size:clamp(26px,8vw,36px);max-width:84%}
+ .flow-scenarios {order:1;padding-top:0;margin:0 auto 15px;gap:10px}
+ .flow-options button {padding:0 15px;font-size:14px}
+ #flow-description {font-size:14px}
+ #system .system-parts small {font-size:11px;padding:4px 6px}
+ .system-parts summary {font-size:clamp(17px,5vw,20px)}
+}
+@media(min-width:768px) and (max-width:1100px){
+ #system .system-layout {grid-template-rows:auto auto 1fr}
+ #system .system-plan {grid-row:1/3}
+ #system .system-parts summary {gap:8px;font-size:18px}
+ #system .system-parts p {padding-left:0;font-size:16px}
+}
+
+#savings .size-options {margin:0 0 24px;max-width:395px}
+#savings .size-options button {padding:0 6px;flex:1}
+#savings .lead {margin-bottom:18px}
+#savings .receipt {align-self:center}
+#savings .receipt > p:first-child {font-size:clamp(14px,1.3vw,18px)}
+#savings .receipt .line {flex-wrap:wrap;row-gap:2px}
+#savings .receipt strong {margin-left:auto}
+@media(min-width:768px) {
+  #system .system-plan {align-self:start}
+  #system .system-layout {grid-template-rows:auto auto 1fr}
+  #system .system-parts {align-self:start}
+}

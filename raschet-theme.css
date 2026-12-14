@@ -239,3 +239,24 @@ html.motion .hero .sp-arc-1 { animation-delay: .15s; } html.motion .hero .sp-arc
 .roof-card input:checked + .card-body { box-shadow: inset 0 0 0 2px #14532D, 0 12px 28px -16px rgba(11, 26, 18, .45); }
 @media (max-width: 520px) { .roof-img { width: 76px; height: 76px; } .roof-card input:checked + .card-body::after { width: 20px; height: 20px; top: 6px; right: 6px; background-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .roof-card:hover .roof-img { transform: none; } }
+
+.module-actions .link-btn {padding:8px 0;color:#14532d;font:550 14px var(--font);cursor:pointer;border:none;background:none;text-decoration:underline;text-underline-offset:3px}
+#module-status {font-size:14px;line-height:1.45}
+.pdf-sheet .pdf-overview {height:1039px}
+.pdf-sheet .result-top {grid-template-columns:1fr}
+.pdf-sheet .roof-preview {justify-items:center;align-content:center;padding:16px}
+.pdf-sheet .roof-preview figcaption {color:#fffde8;font-size:16px}
+.pdf-sheet img {display:block;width:680px;max-width:100%;object-fit:contain}
+.pdf-sheet .kpis {margin-top:24px;gap:12px}
+.pdf-sheet .kpi b {font:600 23px/1.26 var(--font)}
+.pdf-sheet .pdf-spec {padding:15px 20px;font-size:15px;background:#faf6ec;border-radius:12px}
+.pdf-sheet .pdf-breakdown {padding-top:12px;color:#0b1a12;font:400 15px/1.35 var(--font)}
+.pdf-sheet .pdf-breakdown .card {padding:14px 16px;margin:0 0 12px}
+.pdf-sheet .pdf-breakdown .card p {margin:0}
+.pdf-sheet .pdf-breakdown .assume ul {margin:0}
+.pdf-sheet .pdf-breakdown .assume li+li {margin:4px 0 0}
+.pdf-sheet .pdf-address {overflow-wrap:anywhere}
+
+.pdf-sheet .pdf-breakdown .card.side {padding:8px 16px}
+.pdf-sheet .pdf-breakdown .card.side h3 {margin-bottom:3px}
+.pdf-sheet .pdf-spec {margin-block:10px}

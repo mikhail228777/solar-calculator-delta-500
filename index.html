@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=26" type="module"></script>
+  <script src="./landing.js?v=27" type="module"></script>
   <script src="./scenery.js?v=3" type="module"></script>
   <script src="./panel3d.js?v=5" type="module"></script>
   <script type="application/ld+json">
@@ -100,10 +100,10 @@
    },
    {
     "@type": "Question",
-    "name": "Сколько служат панели?",
+    "name": "Можно ли выбрать другого производителя?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Гарантия производителя на панель Delta 500 Вт составляет 12 лет. Срок гарантии и срок службы различаются. Для прогноза на несколько лет закладываем снижение выработки на 0,5% в год."
+     "text": "Да. Если вы уже выбрали панель, пришлите её характеристики. Проверим, сколько таких панелей поместится на крыше, подойдёт ли инвертор и как изменится смета. Сроки гарантии зависят от выбранного оборудования."
     }
    },
    {
@@ -119,11 +119,11 @@
 ]
   </script>
   <link rel="stylesheet" href="./editorial.css?v=3">
-  <link rel="stylesheet" href="./sunlight.css?v=2">
+  <link rel="stylesheet" href="./sunlight.css?v=3">
   <link rel="stylesheet" href="./motion.css?v=1">
-  <link rel="stylesheet" href="./delta.css?v=1">
+  <link rel="stylesheet" href="./delta.css?v=2">
   <link rel="stylesheet" href="./cinema.css?v=1">
-  <script type="module" src="./station.js?v=1"></script>
+  <script type="module" src="./station.js?v=2"></script>
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -164,7 +164,7 @@
       </div>
       <nav class="nav" aria-label="Разделы">
         <a href="#system">Как работает</a>
-        <a href="#objects">Объекты</a>
+        <a href="#savings">Экономия</a>
         <a href="#prices">Цены</a>
         <a href="#about">О компании</a>
         <a href="#faq">Вопросы</a>
@@ -184,9 +184,10 @@
     <button class="menu-close" type="button" aria-label="Закрыть меню"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     <nav aria-label="Меню">
       <a href="#system">Как работает</a>
-      <a href="#delta">Панель Delta</a>
-      <a href="#objects">Объекты</a>
+      <a href="#equipment">Подбор панелей</a>
+      <a href="#savings">Экономия</a>
       <a href="#prices">Цены</a>
+      <a href="#objects">Объекты</a>
       <a href="#about">О компании</a>
       <a href="#faq">Вопросы</a>
     </nav>
@@ -207,19 +208,19 @@
         <img class="evening" src="./media/solar-night.webp" fetchpriority="low" alt="" width="1774" height="887">
       </div>
       <h1 id="h-hero">Энергия <span>солнца</span></h1>
-      <a class="roof-point" href="#delta"><span class="beacon"></span><span class="point-label"><span>Delta 500 Вт</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="roof-point" href="#equipment"><span class="beacon"></span><span class="point-label"><span>Панель в 3D</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
       <div class="scene-foot">
         <div class="station-intro">
           <p class="area-label"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Ростов-на-Дону и область<button type="button" class="watch" aria-label="Видео · 14 с — как работает станция"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Видео · </span>14 с</button></p>
-          <p class="scene-offer" data-show="home">Солнечные станции<br>для дома под ключ</p>
-          <p class="scene-offer" data-show="business">Солнечные станции<br>для бизнеса под ключ</p>
+          <p class="scene-offer" data-show="home">Солнечная станция<br>для вашего дома</p>
+          <p class="scene-offer" data-show="business">Солнечная станция<br>для бизнеса</p>
           <form class="address hero-cta" id="hero-form" data-goal="address_hero">
             <label class="field"><span class="visually-hidden">Адрес объекта</span>
               <input name="q" type="text" placeholder="Адрес дома" autocomplete="street-address" maxlength="160">
             </label>
             <button class="btn btn-gold" type="submit">Рассчитать выгоду <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </form>
-          <p class="hero-why">По снимку или размерам крыши · Без телефона</p>
+          <p class="hero-why">Цена и экономия по вашей крыше · Без телефона</p>
         </div>
         <div class="scene-switch" data-show="home" role="group" aria-label="Освещение дома">
           <button type="button" aria-label="День" data-light="day" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
@@ -228,7 +229,7 @@
         <div class="energy-wrap">
           <div class="energy-tile" aria-live="polite">
             <div class="energy-day">
-              <p><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Выработка за год</p>
+              <p><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Энергия за год</p>
               <strong id="output-kwh"></strong> кВт·ч
               <div id="output-plot" aria-hidden="true"></div>
               <small id="output-size"></small>
@@ -245,21 +246,58 @@
       </div>
     </section>
 
-    <section id="system" aria-labelledby="h-system">
+    <section class="compare" id="savings" aria-labelledby="h-compare">
+      <div class="wrap example-grid">
+        <div>
+          <p class="eyebrow">Пример · Ростов-на-Дону</p>
+          <h2 id="h-compare"><span data-show="home">Как изменится счёт за свет</span><span data-show="business">Сколько сэкономит предприятие</span></h2>
+          <p class="lead" id="example-intro"></p>
+          <div class="size-options flow-options" role="group" aria-label="Мощность станции для сравнения">
+            <button type="button" aria-pressed="false">3 кВт</button>
+            <button type="button" aria-pressed="true">5 кВт</button>
+            <button type="button" aria-pressed="false">10 кВт</button>
+          </div>
+          <label class="meter-label" for="usage-example">Расход в месяц <strong id="usage-value"></strong></label>
+          <input type="range" class="meter" id="usage-example" aria-describedby="example-intro">
+          <div class="meter-scale" aria-hidden="true"><span></span><span></span></div>
+          <details class="explain"><summary>Что входит в расчёт</summary>
+            <p id="example-method"></p>
+            <p>Окупаемость считаем по экономии первого года при неизменном тарифе. В расчёт не входят обслуживание, износ, кредит, батареи и продажа излишков.</p>
+          </details>
+          <details class="explain" data-show="home"><summary>Что выбрать для резерва</summary>
+            <p>ИБП поддерживает несколько приборов, пока есть заряд. Генератор может работать дольше, но требует топлива и обслуживания.</p>
+            <p>Солнечная станция с гибридным инвертором и батареей совмещает экономию днём с резервом при отключениях. <a href="#h-battery">Оценить время работы</a></p>
+          </details>
+        </div>
+        <div class="receipt">
+          <p>Экономия за первый год · <span id="example-size"></span></p>
+          <output for="usage-example" id="saved-year" aria-label="Экономия за первый год">…</output>
+          <p class="line">Без станции в месяц <strong id="bill-before"></strong></p>
+          <div class="bill-track"></div>
+          <p class="line">Со станцией в среднем <strong id="bill-after"></strong></p>
+          <div class="bill-track reduced"><i></i></div>
+          <p class="line">Станция без батарей <strong id="array-cost"></strong></p>
+          <p class="line">Окупаемость <strong id="break-even"></strong></p>
+          <a class="btn btn-gold" id="example-link" href="./raschet.html">Рассчитать для своей крыши <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="system" data-flow="day" aria-labelledby="h-system">
       <div class="wrap system-layout">
-        <h2 id="h-system">Как работает<br>солнечная станция</h2>
+        <h2 id="h-system">Откуда берётся<br>энергия в розетке</h2>
         <div class="system-parts">
           <details name="system-part" open>
             <summary><span>01</span>Солнечные панели</summary>
-            <p>Панели превращают свет в постоянный ток. В этом примере на одном скате крыши стоят 10 панелей Delta по 500 Вт. Вместе они дают 5 кВт пиковой мощности. <a class="explore-delta" href="#delta">Рассмотреть панель ↘</a></p>
+            <p>Солнце освещает панели, и они вырабатывают постоянный ток. Сколько энергии вы получите за год, зависит от наклона ската, тени и направления крыши. <a class="explore-delta" href="#equipment">Как выбираем панели ↘</a></p>
           </details>
           <details name="system-part">
             <summary><span>02</span>Инвертор</summary>
-            <p>Инвертор преобразует постоянный ток в переменный для розеток и освещения. Если энергии солнца мало, недостающую мощность даёт сеть.</p>
+            <p>Инвертор превращает постоянный ток в переменный. Приборы используют энергию с крыши, а если её не хватает, остальное поступает из сети.</p>
           </details>
           <details name="system-part">
-            <summary><span>03</span>Аккумулятор</summary>
-            <p>В системе с резервным питанием аккумулятор запасает энергию днём. Вечером или при отключении сети гибридный инвертор питает от него выбранные приборы.</p>
+            <summary><span>03</span>Аккумулятор <small>опция</small></summary>
+            <p>Аккумулятор хранит дневной избыток энергии. Для питания при отключении нужны также гибридный инвертор с резервным выходом и отдельная линия для выбранных приборов.</p>
           </details>
         </div>
         <svg class="system-plan" viewBox="0 0 640 506" aria-hidden="true" fill="none" stroke="#42473b" stroke-linejoin="round">
@@ -311,9 +349,11 @@
             <use href="#rail" y="23"/><use href="#rail" y="98"/><use href="#rail" y="149"/><use href="#rail" y="224"/>
           </g>
           <g stroke-width="3" stroke="#dc9800" stroke-linecap="round">
-            <path class="wire" pathLength="1" d="M454 238l50-47h43q15 0 15 15v20"/>
-            <path class="wire" pathLength="1" d="M573 297v104q0 12-12 12h-52"/>
-            <path class="wire" pathLength="1" d="M465 429v22q0 12-12 12h-62q-12 0-12-12v-35"/>
+            <path class="wire solar-feed" pathLength="1" d="M454 238l50-47h43q15 0 15 15v20"/>
+            <path class="wire storage-feed" pathLength="1" d="M573 297v104q0 12-12 12h-52"/>
+            <path class="wire house-feed" pathLength="1" d="M592 302v150q0 11-11 11H391q-12 0-12-12v-35"/>
+            <path class="grid-feed" d="M630 263h-26" stroke-width="4" stroke-dasharray="4 5"/>
+            <path class="outage-cross" d="M614 255l14 16m0-16-14 16" stroke="#a53b1a" stroke-width="4"/>
             <circle class="power-dot" cx="379" cy="416" r="6" fill="#ffca3b"/>
           </g>
           <g class="part-one">
@@ -353,6 +393,14 @@
             <circle class="part-number" cx="407" cy="419" r="21"/><text x="407" y="419">03</text>
           </g>
         </svg>
+        <div class="flow-scenarios">
+          <div class="flow-options" role="group" aria-label="Режим работы станции">
+            <button type="button" data-flow-set="day" aria-pressed="true">День</button>
+            <button type="button" data-flow-set="night" aria-pressed="false">Вечер</button>
+            <button type="button" data-flow-set="outage" aria-pressed="false">Нет сети</button>
+          </div>
+          <p id="flow-description" aria-live="polite">Панели питают приборы через инвертор. Избыток энергии заряжает батарею, если она установлена.</p>
+        </div>
         <button type="button" class="replay" hidden>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
           <span>Повторить сборку</span>
@@ -360,13 +408,13 @@
       </div>
     </section>
 
-    <section class="delta" id="delta" aria-labelledby="delta-title" data-view="0">
+    <section class="delta" id="equipment" aria-labelledby="delta-title" data-view="0">
       <div class="delta-sticky">
         <div class="delta-layout">
-          <h2 class="visually-hidden" id="delta-title">Устройство панели Delta 500 Вт</h2>
+          <h2 class="visually-hidden" id="delta-title">Как подбираем оборудование для станции</h2>
           <div class="delta-top">
-            <span><svg width="19" height="19" viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Delta · PV TOP</span>
-            <a href="./panel.pdf" target="_blank" rel="noopener">Паспорт PDF <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span><svg width="19" height="19" viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Подбор панелей</span>
+            <a href="#prices">Цены <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
           <div class="delta-stage" aria-hidden="true">
             <div class="orbit"><i></i><i></i><i></i><i></i></div>
@@ -376,66 +424,30 @@
           </div>
           <div class="delta-info">
             <div class="delta-copy">
-              <span class="delta-eyebrow">01 &nbsp; / &nbsp; Солнечный модуль</span>
-              <h3>Delta <em>500&nbsp;Вт</em></h3>
-              <p>108 монокристаллических ячеек под антибликовым стеклом. Десять таких панелей дают 5&nbsp;кВт пиковой мощности.</p>
-              <dl><div><dt>КПД модуля</dt><dd>22,48 %</dd></div><div><dt>Размеры, мм</dt><dd>1961 × 1134</dd></div></dl>
+              <span class="delta-eyebrow">01 &nbsp; / &nbsp; Раскладка</span>
+              <h3>Размер <em>панели</em></h3>
+              <p>Проверяем, куда падает тень от деревьев и труб. Подбираем размер панелей, чтобы использовать солнечную часть ската и оставить доступ для обслуживания.</p>
             </div>
             <div class="delta-copy" hidden>
               <span class="delta-eyebrow">02 &nbsp; / &nbsp; Конструкция</span>
-              <h3>Двойное <em>стекло</em></h3>
-              <p>Два стекла защищают ячейки с обеих сторон. По краям их удерживает рама из анодированного алюминия.</p>
-              <dl><div><dt>Каждое стекло</dt><dd>2 мм</dd></div><div><dt>Толщина рамы</dt><dd>30 мм</dd></div></dl>
+              <h3>Что под <em>стеклом</em></h3>
+              <p>Внутри панели свет превращается в электричество. Здесь ячейки защищены двумя стёклами. Проверяем вес модуля и допустимую нагрузку на кровлю.</p>
             </div>
             <div class="delta-copy" hidden>
-              <span class="delta-eyebrow">03 &nbsp; / &nbsp; Обратная сторона</span>
-              <h3>Свет <em>с двух сторон</em></h3>
-              <p>Тыльная сторона тоже вырабатывает энергию, когда на неё попадает отражённый свет. Прибавка зависит от места установки.</p>
-              <dl><div><dt>Защита коробки</dt><dd>IP68</dd></div><div><dt>Разъёмы</dt><dd>MC4</dd></div></dl>
+              <span class="delta-eyebrow">03 &nbsp; / &nbsp; Подключение</span>
+              <h3>Путь <em>тока</em></h3>
+              <p>Кабели на обратной стороне соединяют панели в цепочки. Подбираем инвертор с учётом их напряжения и мощности. Для резерва предусматриваем отдельный выход.</p>
             </div>
           </div>
           <div class="delta-controls" role="group" aria-label="Ракурс панели">
-            <button type="button" aria-pressed="true">Модуль</button>
+            <button type="button" aria-pressed="true">Подбор</button>
             <button type="button" aria-pressed="false">Слои</button>
-            <button type="button" aria-pressed="false">Сзади</button>
+            <button type="button" aria-pressed="false">Кабели</button>
           </div>
           <div class="delta-foot">
-            <span>Визуализация</span>
-            <a href="#quiz">Рассчитать выгоду <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a href="#prices">Смотреть цены <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span>Пример модуля</span>
+            <a href="#quiz">Подобрать станцию <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="compare" id="savings" aria-labelledby="h-compare">
-      <div class="wrap example-grid">
-        <div>
-          <p class="eyebrow">Пример · Ростов-на-Дону</p>
-          <h2 id="h-compare">Как изменится счёт за свет</h2>
-          <p class="lead" id="example-intro"></p>
-          <label class="meter-label" for="usage-example">Расход в месяц <strong id="usage-value"></strong></label>
-          <input type="range" class="meter" id="usage-example" aria-describedby="example-intro">
-          <div class="meter-scale" aria-hidden="true"><span></span><span></span></div>
-          <details class="explain"><summary>Как считаем экономию</summary>
-            <p id="example-method"></p>
-            <p>Окупаемость считаем по экономии первого года при неизменном тарифе. В расчёт не входят обслуживание, износ, кредит, батареи и продажа излишков.</p>
-          </details>
-          <details class="explain" data-show="home"><summary>Что выбрать для резерва</summary>
-            <p>ИБП поддерживает несколько приборов, пока есть заряд. Генератор может работать дольше, но требует топлива и обслуживания.</p>
-            <p>Солнечная станция с гибридным инвертором и батареей совмещает экономию днём с резервом при отключениях. <a href="#h-battery">Оценить время работы</a></p>
-          </details>
-        </div>
-        <div class="receipt">
-          <p>Экономия за первый год</p>
-          <output for="usage-example" id="saved-year" aria-label="Экономия за первый год">…</output>
-          <p class="line">Сейчас в месяц <strong id="bill-before"></strong></p>
-          <div class="bill-track"></div>
-          <p class="line">Со станцией в среднем <strong id="bill-after"></strong></p>
-          <div class="bill-track reduced"><i></i></div>
-          <p class="line">Цена без батарей <strong id="array-cost"></strong></p>
-          <p class="line">Окупаемость <strong id="break-even"></strong></p>
-          <a class="btn btn-gold" id="example-link" href="./raschet.html">Рассчитать для своей крыши <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -443,7 +455,7 @@
     <section class="invest" data-show="business" aria-labelledby="h-invest">
       <div class="wrap invest-grid">
         <div>
-          <h2 id="h-invest">Когда станция выгодна бизнесу</h2>
+          <h2 id="h-invest">Почему важны часы работы</h2>
           <p class="lead">Сравните почасовой расход с выработкой панелей. Если станки, вентиляция и холодильники работают днём, больше энергии с крыши сразу идёт в дело.</p>
           <figure class="editorial-shot shot-workshop"><img src="./media/workshop.webp" alt="Солнечный свет на упаковочной линии в работающем цехе" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Визуализация</figcaption></figure>
         </div>
@@ -468,14 +480,14 @@
     <section class="quiz-section" id="quiz" aria-labelledby="h-quiz">
       <div class="wrap quiz-grid">
         <div class="quiz-intro">
-          <h2 id="h-quiz">Сколько даст станция на&nbsp;вашей крыше</h2>
-          <p class="lead">Ответьте на четыре вопроса, затем отметьте крышу на карте или введите размеры.</p>
+          <h2 id="h-quiz">Какая станция подойдёт вам</h2>
+          <p class="lead">Укажите расход и размеры ската. Получите раскладку панелей и расчёт, который можно сохранить в PDF.</p>
           <ul class="ticks">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Сколько панелей встанет на ваш скат</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Мощность станции и выработка по месяцам</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Экономия в месяц и окупаемость</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Цена станции без аккумуляторов</li>
           </ul>
-          <p class="quiz-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Инженер проверит расчёт и перезвонит, если оставите телефон.</p>
+          <p class="quiz-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Для расчёта не нужны телефон и регистрация.</p>
         </div>
         <div class="quiz" id="quiz-card">
           <div class="quiz-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
@@ -507,7 +519,7 @@
               <button class="btn btn-gold" type="submit" data-goal="quiz_done">Перейти к разметке</button>
             </form>
             <figure class="quiz-preview"><img src="./media/quiz-roof.webp" alt="Пример: скат на спутниковом снимке обведён, на нём разложены панели" width="900" height="675" loading="lazy"><span class="demo-tag">Пример</span></figure>
-            <p class="hint">Откроется спутниковый снимок: отметите скат, и мы разложим панели.</p>
+            <p class="hint">Можно пропустить адрес и ввести размеры крыши вручную.</p>
           </fieldset>
           <button type="button" class="link-btn" id="quiz-back" hidden>Назад</button>
         </div>
@@ -530,22 +542,22 @@
         <span class="ba-label ba-label-before" aria-hidden="true">Без станции</span>
         <span class="ba-label ba-label-after" aria-hidden="true">Со станцией</span>
         <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Сравнить дом без станции и со станцией: двигайте ползунок">
-        <span class="demo-tag">Демо</span>
+        <span class="demo-tag">Визуализация</span>
       </figure>
       <div class="wrap beauty-grid">
         <div>
-          <h2 id="h-beauty">Как меняется дом с&nbsp;панелями</h2>
-          <p class="lead">Ровные ряды одинаковых панелей, скрытые рейки и кабели. Передвиньте разделитель, чтобы сравнить крышу до и после монтажа.</p>
+          <h2 id="h-beauty">Как будет выглядеть крыша</h2>
+          <p class="lead">Проведите по фото, чтобы сравнить дом до и после установки. Раскладку для вашей крыши покажем до монтажа.</p>
         </div>
         <ul class="assure">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><div><h3>Вид дома</h3><p>Проектируем раскладку под форму крыши и фасад, без «лесенок» и разнокалиберных панелей.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><div><h3>Крыша</h3><p>Только заводской крепёж, проверенный годами. Монтируем по технологии производителя кровли и панелей — протечки появляются там, где её нарушают.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Пожарная безопасность</h3><p>Монтаж по технологии производителя и проверка всей системы перед запуском.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><div><h3>Вид дома</h3><p>Выравниваем ряды по линии карниза, прячем крепления и кабели под панелями.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><div><h3>Крыша</h3><p>Выбираем крепёж под покрытие и заранее согласуем места прохода кабелей и способ герметизации.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Пожарная безопасность</h3><p>Перед запуском проверяем соединения, изоляцию кабелей и работу защиты.</p></div></li>
         </ul>
       </div>
       <div class="wrap closeups">
-        <figure class="closeup"><img src="./media/detail-edge.webp" alt="Край ряда панелей над черепицей: рамка, стекло и крепление" width="1100" height="619" loading="lazy"><figcaption>Панели лежат в плоскости кровли, крепления спрятаны под рамой</figcaption><span class="demo-tag">Демо</span></figure>
-        <figure class="closeup"><img src="./media/detail-modules.webp" alt="Четыре одинаковые панели с ровными швами" width="1100" height="825" loading="lazy"><figcaption>Одинаковые модули, ровные швы, без «лесенок»</figcaption><span class="demo-tag">Демо</span></figure>
+        <figure class="closeup"><img src="./media/detail-edge.webp" alt="Край ряда панелей над черепицей: рамка, стекло и крепление" width="1100" height="619" loading="lazy"><figcaption>Панели лежат в плоскости кровли, крепления спрятаны под рамой</figcaption><span class="demo-tag">Визуализация</span></figure>
+        <figure class="closeup"><img src="./media/detail-modules.webp" alt="Четыре одинаковые панели с ровными швами" width="1100" height="825" loading="lazy"><figcaption>Одинаковый зазор между соседними панелями</figcaption><span class="demo-tag">Визуализация</span></figure>
       </div>
     </section>
 
@@ -553,7 +565,7 @@
     <section class="blackout" data-show="home" aria-labelledby="h-blackout">
       <figure class="blackout-photo">
         <img src="./media/blackout.webp" alt="Улица без света, в одном доме с панелями горят окна" width="1600" height="900" loading="lazy">
-        <span class="demo-tag">Демо</span>
+        <span class="demo-tag">Визуализация</span>
       </figure>
       <div class="wrap blackout-copy">
         <h2 id="h-blackout">Если отключится сеть</h2>
@@ -591,7 +603,7 @@
     <section class="biz" data-show="business" aria-labelledby="h-biz">
       <figure class="blackout-photo">
         <img src="./media/biz-rows.webp" alt="Ряды панелей под углом на плоской крыше предприятия, проход между рядами" width="1536" height="1024" loading="lazy">
-        <span class="demo-tag">Демо</span>
+        <span class="demo-tag">Визуализация</span>
       </figure>
       <div class="wrap">
         <h2 id="h-biz">Что проверить до покупки</h2>
@@ -608,7 +620,7 @@
     <section class="objects" id="objects" aria-labelledby="h-objects">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="h-objects">Станция в Батайске</h2>
+          <h2 id="h-objects">Пример проекта</h2>
         </div>
         <article class="object-feature">
           <div class="object-video object-soon">
@@ -635,11 +647,11 @@
               </g>
               <path class="survey-frame" stroke="#ffce55" stroke-width="2" d="M2 23V2H23M337 2H358V23M358 149V170H337M23 170H2V149"/>
             </svg>
-            <span class="object-wait">Схема размещения панелей</span>
+            <span class="object-wait">Пример раскладки</span>
           </div>
           <div class="object-copy">
             <h3>«ТеслаДом», Батайск</h3>
-            <p>Сетевая солнечная станция 5 кВт на крыше многоквартирного дома.</p>
+            <p>Сетевая станция мощностью 5 кВт на крыше многоквартирного дома. Днём часть электричества поступает прямо с крыши.</p>
             <a class="btn btn-ghost" href="#quiz">Посчитать для своей крыши</a>
           </div>
         </article>
@@ -651,40 +663,41 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="h-prices">Сколько стоит станция под ключ</h2>
-          <p class="lead">Базовые цены на декабрь 2026 года. Итоговая смета зависит от кровли и подключения. Резервное питание рассчитываем отдельно.</p>
+          <p class="lead">В цену входят проект, оборудование, монтаж и запуск. На итоговую сумму влияют кровля и условия подключения. Цены приведены на декабрь 2026 года.</p>
         </div>
         <div class="offer-pair">
           <article class="offer" data-mode-offer="home">
             <h3>Частный дом</h3>
             <p class="offer-price"><span>90&nbsp;000</span> ₽<small>за 1 кВт под ключ</small></p>
             <table>
-              <thead><tr><th scope="col">Мощность</th><th scope="col">Панелей</th><th scope="col">Цена</th></tr></thead>
-              <tbody><tr><td>3 кВт</td><td>6</td><td>270 000 ₽</td></tr><tr><td>5 кВт</td><td>10</td><td>450 000 ₽</td></tr><tr><td>10 кВт</td><td>20</td><td>900 000 ₽</td></tr></tbody>
+              <thead><tr><th scope="col">Мощность</th><th scope="col">Цена</th></tr></thead>
+              <tbody><tr><td>3 кВт</td><td>270 000 ₽</td></tr><tr><td>5 кВт</td><td>450 000 ₽</td></tr><tr><td>10 кВт</td><td>900 000 ₽</td></tr></tbody>
             </table>
-            <p class="offer-note">Аккумуляторы — отдельно, по выбранному резерву.</p>
+            <p class="offer-note">Резерв для котла, света и других приборов считаем отдельно.</p>
           </article>
           <article class="offer" data-mode-offer="business">
             <h3>Бизнес</h3>
             <p class="offer-price"><span>50&nbsp;000</span> ₽<small>за 1 кВт под ключ</small></p>
             <table>
-              <thead><tr><th scope="col">Мощность</th><th scope="col">Панелей</th><th scope="col">Цена</th></tr></thead>
-              <tbody><tr><td>30 кВт</td><td>60</td><td>1 500 000 ₽</td></tr><tr><td>50 кВт</td><td>100</td><td>2 500 000 ₽</td></tr><tr><td>100 кВт</td><td>200</td><td>5 000 000 ₽</td></tr></tbody>
+              <thead><tr><th scope="col">Мощность</th><th scope="col">Цена</th></tr></thead>
+              <tbody><tr><td>30 кВт</td><td>1 500 000 ₽</td></tr><tr><td>50 кВт</td><td>2 500 000 ₽</td></tr><tr><td>100 кВт</td><td>5 000 000 ₽</td></tr></tbody>
             </table>
             <p class="offer-note">Без аккумуляторов. Возможен лизинг.</p>
           </article>
         </div>
         <ul class="included">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Проект и замеры</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Панели Delta 500 Вт</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Замеры и проект</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Панели под вашу крышу</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Инвертор и заводской крепёж</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Монтаж и запуск</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Документы для сети</li>
         </ul>
         <div class="panel-show">
           <div class="panel-text">
-            <h3>Что ставим на крышу</h3>
-            <p>Монокристаллические панели Delta 500 Вт, 1961 × 1134 мм, в алюминиевой рамке. Панель весит 27,5 кг. Гарантия производителя — 12 лет. <a class="explore-delta" href="#delta">Рассмотреть в 3D ↗</a></p>
-<a class="doc-link" href="./panel.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Паспорт панели Delta 500 Вт<small>PDF: характеристики и гарантия производителя</small></span></a>
+            <h3>Как выбираем оборудование</h3>
+            <p>Работаем с разными производителями. Сначала определяем, сколько энергии вы сможете использовать днём. Затем сравниваем панели по выработке на вашем скате, цене и условиям гарантии.</p>
+            <p>До подписания договора согласуем модели панелей и инвертора, их количество и полную стоимость работ.</p>
+            <a class="doc-link" href="./checklist.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Как сравнить две сметы<small>Памятка для покупателя · PDF, 1 страница</small></span></a>
           </div>
           <div class="panel-art" aria-hidden="true"><img src="./media/3d/delta-0.webp" width="1050" height="1050" loading="lazy" alt=""></div>
         </div>
@@ -698,7 +711,7 @@
         <figure class="crew">
           <img src="./media/installers.webp" width="1920" height="1072" loading="lazy" decoding="async" alt="Монтажники закрепляют солнечную панель на направляющих">
           <figcaption>Визуализация</figcaption>
-          <button type="button" class="watch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Как устроена панель · 14 с</button>
+          <button type="button" class="watch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Станция в работе · 14 с</button>
         </figure>
         <ol class="timeline">
           <li><h3>Предварительный расчёт</h3><p>По снимку или размерам крыши оцениваем число панелей, стоимость и экономию.</p></li>
@@ -714,15 +727,15 @@
     <section class="about" id="about" aria-labelledby="h-about">
       <div class="wrap about-grid">
         <div class="founder">
-          <figure class="founder-pic"><span class="demo-tag">Демо</span><img src="./media/founder.webp" alt="Сергей Рябцев, основатель «Зелёного тарифа»" width="800" height="1000" loading="lazy"><figcaption>Сергей Рябцев, основатель</figcaption></figure>
+          <figure class="founder-pic"><span class="demo-tag">Визуализация</span><img src="./media/founder.webp" alt="Сергей Рябцев, основатель «Зелёного тарифа»" width="800" height="1000" loading="lazy"><figcaption>Сергей Рябцев, основатель</figcaption></figure>
         </div>
         <div>
-          <h2 id="h-about">Основатель сам живёт со&nbsp;станцией</h2>
-          <p class="lead">Сергей Рябцев, основатель «Зелёного тарифа», дома пользуется станцией из 10 панелей и знает её не по каталогу.</p>
+          <h2 id="h-about">Кто отвечает за&nbsp;проект</h2>
+          <p class="lead">«Зелёный тариф» проектирует и устанавливает солнечные станции в Ростове-на-Дону и области. У основателя компании Сергея Рябцева дома тоже работает солнечная станция.</p>
           <ul class="about-points">
-            <li>Проектируем станцию под дом, а не продаём «комплект из коробки».</li>
-            <li>Отвечаем за результат по договору.</li>
-            <li>Работаем в Ростове и области.</li>
+            <li>Проверяем расчёт на месте до начала монтажа.</li>
+            <li>Фиксируем состав работ, цену и сроки в договоре.</li>
+            <li>При запуске показываем, как следить за выработкой.</li>
           </ul>
         </div>
       </div>
@@ -736,13 +749,13 @@
           <a class="btn btn-ghost" data-contact="whatsapp" data-goal="wa_faq">Спросить в WhatsApp</a>
         </div>
         <div class="faq-list">
-          <details><summary>Как станция работает ночью?</summary><p>Ночью панели не вырабатывают электричество. Дом получает энергию из сети или из заряженной батареи. Для работы при отключении сети нужен инвертор с резервным выходом.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-night.webp" alt="Дом с панелями поздним вечером, в окнах свет" width="820" height="547" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
-          <details><summary>Работают ли панели зимой и в облачную погоду?</summary><p>Да. Короткий день, облака и снег снижают выработку. В расчёте для крыши можно посмотреть каждый месяц отдельно.</p><figure class="editorial-shot shot-winter"><img src="./media/editorial/winter.webp" alt="Солнечная станция на крыше дома зимой" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
+          <details><summary>Как станция работает ночью?</summary><p>Ночью панели не вырабатывают электричество. Дом получает энергию из сети или из заряженной батареи. Для работы при отключении сети нужен инвертор с резервным выходом.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-night.webp" alt="Дом с панелями поздним вечером, в окнах свет" width="820" height="547" loading="lazy" decoding="async"><figcaption>Визуализация</figcaption></figure></details>
+          <details><summary>Работают ли панели зимой и в облачную погоду?</summary><p>Да. Короткий день, облака и снег снижают выработку. В расчёте для крыши можно посмотреть каждый месяц отдельно.</p><figure class="editorial-shot shot-winter"><img src="./media/editorial/winter.webp" alt="Солнечная станция на крыше дома зимой" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Визуализация</figcaption></figure></details>
           <details><summary>Не протечёт ли крыша?</summary><p>Риск зависит от состояния кровли и способа монтажа. На осмотре инженер проверит покрытие и подберёт крепления. Способ герметизации и ответственность за работы стоит зафиксировать в договоре.</p></details>
-          <details><summary>Не загорится ли дом?</summary><p>Риск снижают правильно подобранные кабели и защита, совместимые разъёмы и проверка соединений. При приёмке попросите схему и результаты проверки, а также уточните график обслуживания.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-fire.webp" alt="Инвертор на стене дома, кабели убраны в короб" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
+          <details><summary>Не загорится ли дом?</summary><p>Риск снижают правильно подобранные кабели и защита, совместимые разъёмы и проверка соединений. При приёмке попросите схему и результаты проверки, а также уточните график обслуживания.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-fire.webp" alt="Инвертор на стене дома, кабели убраны в короб" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Визуализация</figcaption></figure></details>
           <details><summary>Когда окупится станция?</summary><p>Для простой оценки разделите стоимость станции на годовую экономию. Чем больше солнечной энергии используете в часы выработки, тем меньше покупаете из сети. Срок зависит от тарифа, тени, ориентации крыши и расходов на обслуживание.</p></details>
-          <details><summary>Можно ли продавать излишки?</summary><p>Возможность продажи зависит от условий подключения. До начала выдачи в сеть нужно согласовать подключение, организовать учёт и оформить договор. В расчёт экономии доход от продажи не включён.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-surplus.webp" alt="Открытый щит учёта на стене дома, на крыше панели" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure></details>
-          <details><summary>Сколько служат панели?</summary><p>Гарантия производителя на панель Delta 500 Вт составляет 12 лет. Срок гарантии и срок службы различаются. Для прогноза на несколько лет закладываем снижение выработки на 0,5% в год.</p></details>
+          <details><summary>Можно ли продавать излишки?</summary><p>Возможность продажи зависит от условий подключения. До начала выдачи в сеть нужно согласовать подключение, организовать учёт и оформить договор. В расчёт экономии доход от продажи не включён.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-surplus.webp" alt="Открытый щит учёта на стене дома, на крыше панели" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Визуализация</figcaption></figure></details>
+          <details><summary>Можно ли выбрать другого производителя?</summary><p>Да. Если вы уже выбрали панель, пришлите её характеристики. Проверим, сколько таких панелей поместится на крыше, подойдёт ли инвертор и как изменится смета. Сроки гарантии зависят от выбранного оборудования.</p></details>
           <details><summary>Можно ли взять станцию в лизинг?</summary><p>Для бизнеса возможен лизинг. Аванс, срок, ежемесячный платёж и выкупную стоимость определяет лизинговая компания.</p></details>
         </div>
       </div>
@@ -756,8 +769,8 @@
       </div>
       <div class="wrap final-grid">
         <div>
-          <h2 id="h-final">Обсудим станцию для вашего&nbsp;объекта</h2>
-          <p class="lead">Перезвоним, ответим на вопросы и договоримся о выезде инженера.</p>
+          <h2 id="h-final">Обсудим вашу крышу и&nbsp;счёт за свет</h2>
+          <p class="lead">Подготовьте квитанцию за обычный месяц. Инженер уточнит, что работает днём и каким приборам нужен резерв, чтобы подобрать мощность станции.</p>
         </div>
         <form class="lead-form" id="lead" novalidate data-goal="lead_final">
           <label>Имя<input name="name" type="text" autocomplete="name" maxlength="60"></label>
@@ -772,7 +785,7 @@
           </fieldset>
           <label class="consent"><input type="checkbox" name="consent" aria-describedby="consent-error"><span>Согласен на обработку персональных данных</span></label>
           <p class="field-error" id="consent-error" hidden></p>
-          <button class="btn btn-gold" type="submit">Жду звонка</button>
+          <button class="btn btn-gold" type="submit">Заказать консультацию</button>
           <p class="lead-status" id="lead-status" role="status"></p>
         </form>
         <div class="lead-done" id="lead-done" hidden tabindex="-1">
@@ -806,8 +819,8 @@
       </div>
       <div>
         <p><a href="./raschet.html">Расчёт выгоды</a></p>
-        <p><a href="./panel.pdf" target="_blank" rel="noopener">Паспорт панели</a></p>
-        <p class="footer-note">Изображения с меткой «Демо» временные и будут заменены фото реальных объектов.</p>
+        <p><a href="./checklist.pdf" target="_blank" rel="noopener">Как сравнить сметы</a></p>
+        <p class="footer-note">Иллюстрации и ролики показывают примеры решений. Комплектацию согласуем в проекте.</p>
       </div>
     </div>
   </footer>

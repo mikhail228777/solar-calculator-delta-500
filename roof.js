@@ -1,10 +1,10 @@
-import { calculateSolar } from './solar.js?v=3';
+import { calculateSolar, PANEL, panelSpec } from './solar.js?v=4';
 import { sunPath, CX, RX, BASE, ARCS } from './sunpath.js?v=1';
 import { loadClimate, localCity, searchAddresses } from './providers.js';
 import {
   layoutPanels, manualShape, planArea, resizeShape, shapeCenter, shapeCorners, shapeDepth, shapeFromPoints,
-  shapeHandles, toLocal, winterNoonElevation, designSunElevation, FLAT_TILT, PANEL_KW, PANEL_LONG, SHAPE_POINTS, EDGE
-} from './geometry.js?v=4';
+  shapeHandles, toLocal, winterNoonElevation, designSunElevation, FLAT_TILT, SHAPE_POINTS, EDGE
+} from './geometry.js?v=5';
 import { createMapView } from './map-view.js?v=4';
 import { PRICES } from './prices.js?v=2';
 
@@ -61,6 +61,7 @@ function parseNumber(text) {
 }
 
 const state = {
+  panel: PANEL,
   points: [],
   shape: null,
   layout: null,
@@ -175,7 +176,7 @@ function drawRoofPreview(count, capacity) {
 }
 function updateRoofPreview(count, capacity) {
   $('roof-svg').querySelectorAll('.rp-panel').forEach(panel => panel.classList.toggle('on', Number(panel.dataset.i) < count));
-  $('roof-caption').textContent = `${fmt(count)} ${plural(count, ['панель', 'панели', 'панелей'])} · ${fmt(count * PANEL_KW, 1)} кВт · на скат помещается до ${fmt(capacity)}`;
+  $('roof-caption').textContent = `${fmt(count)} ${plural(count, ['панель', 'панели', 'панелей'])} · ${fmt(count * state.panel.kilowatts, 3)} кВт · на скат помещается до ${fmt(capacity)}`;
 }
 // Two ways to describe the slope: tap it on the satellite image, or type its two sizes.
 document.querySelectorAll('input[name="roof-input"]').forEach(input => input.addEventListener('change', () => {
@@ -373,12 +374,58 @@ function sunSeason(lat, sun) {
   return [day(spring), day(365 - spring - 20)];
 }
 
+const moduleFields = ['module-watts', 'module-length', 'module-width'].map($);
+function readModule(values) {
+  if (values.length !== 3 || !values.every((v, i) => Number.isInteger(v) &&
+      v >= Number(moduleFields[i].min) && v <= Number(moduleFields[i].max))) return null;
+  const panel = panelSpec(...values);
+  return panel.watts / panel.squareMeters <= 350 ? panel : null;
+}
+
+function moduleLabel() {
+  const { watts, lengthMm, widthMm } = state.panel;
+  return watts + ' Вт · ' + lengthMm + ' × ' + widthMm + ' мм';
+}
+function syncModule() {
+  const { watts, lengthMm, widthMm } = state.panel;
+  moduleFields.forEach((field, i) => { field.value = [watts, lengthMm, widthMm][i]; });
+  $('module-description').textContent = moduleLabel();
+}
+function applyModule(panel) {
+  if (!panel) {
+    $('module-status').textContent = 'Проверьте мощность и размеры. Для такой площади указана слишком высокая мощность. В расчёте остались прежние данные.';
+    return;
+  }
+  state.panel = panel;
+  syncModule();
+  $('module-status').textContent = 'Применено · ' + moduleLabel();
+  const refresh = state.shown || $('calculate').disabled;
+  clearTimeout(recalcTimer);
+  ++calcToken;
+  $('calculate').disabled = false;
+  $('calculate').firstChild.textContent = 'Рассчитать';
+  state.shown = false;
+  $('result').hidden = true;
+  $('calc-error').hidden = true;
+  roofChanged();
+  writeHash();
+  if (refresh && state.layout?.count && !blocked()) calculate({scroll: false});
+}
+$('module-form').addEventListener('submit', event => {
+  event.preventDefault();
+  applyModule(readModule(moduleFields.map(input => input.valueAsNumber)));
+});
+$('module-form').addEventListener('input', () => {
+  $('module-status').textContent = 'Нажмите «Применить», чтобы обновить расчёт.';
+});
+$('module-reset').addEventListener('click', () => applyModule(PANEL));
+
 function flatNote(lat) {
   const winter = winterNoonElevation(lat);
   const sun = designSunElevation(lat, PRICES.flatDesignSun);
-  const gap = PANEL_LONG * Math.sin(FLAT_TILT * Math.PI / 180) / Math.tan(sun * Math.PI / 180);
+  const gap = state.layout?.roof === 'flat' ? state.layout.rowGap : state.panel.long * Math.sin(FLAT_TILT * Math.PI / 180) / Math.tan(sun * Math.PI / 180);
   const season = sunSeason(lat, sun);
-  let text = `Ряды панелей смотрят на юг под углом ${FLAT_TILT}° — так зимой снег скатывается сам. `
+  let text = `Для примера ставим панели с наклоном ${FLAT_TILT}°. `
     + `Расстояние между рядами — около ${fmt(gap, 1)} м: считаем его по солнцу на высоте ${fmt(sun, 0)}°.`;
   if (season && sun > winter + 0.5) {
     text += ` Так ряды не затеняют друг друга в полдень примерно с ${season[0]} по ${season[1]}. В самые короткие дни солнце поднимается `
@@ -389,17 +436,18 @@ function flatNote(lat) {
 
 function updateLayout() {
   const lat = state.shape ? shapeCenter(state.shape).lat : (view ? view.getCenter().lat : START.lat);
-  $('flat-note').textContent = flatNote(lat);
   const fit = $('fit-out');
   const facing = $('facing-out');
   if (!state.shape) {
     state.layout = null;
+    $('flat-note').textContent = flatNote(lat);
     fit.hidden = true;
     facing.hidden = true;
     drawPanels();
     return;
   }
-  state.layout = layoutPanels(state.shape, { roof: state.roof === 'flat' ? 'flat' : 'pitched', tilt: state.tilt, lat, designSun: PRICES.flatDesignSun });
+  state.layout = layoutPanels(state.shape, { roof: state.roof === 'flat' ? 'flat' : 'pitched', tilt: state.tilt, lat, designSun: PRICES.flatDesignSun, panel: state.panel });
+  $('flat-note').textContent = flatNote(lat);
   const { count, azimuth, trueArea } = state.layout;
   $('true-area-out').textContent = `${fmt(trueArea)} м²`;
   facing.hidden = state.roof === 'flat';
@@ -409,9 +457,9 @@ function updateLayout() {
   if (blocked()) {
     fit.textContent = 'Это северный скат — на него панели не ставят. Отметьте южный, восточный или западный скат: первые две точки — его нижний край.';
   } else if (!count) {
-    fit.textContent = `Панель размером 2 × 1,1 м не помещается с отступом ${fmt(EDGE, 1)} м от краёв. Отметьте скат побольше.`;
+    fit.textContent = `Панель ${moduleLabel()} не помещается с отступом ${fmt(EDGE, 1)} м от краёв. Отметьте скат побольше.`;
   } else {
-    fit.innerHTML = `Поместится до <b>${fmt(count)} ${plural(count, ['панели', 'панелей', 'панелей'])}</b> — до ${fmt(count * PANEL_KW, 1)} кВт.`;
+    fit.innerHTML = `Поместится до <b>${fmt(count)} ${plural(count, ['панели', 'панелей', 'панелей'])}</b> — до ${fmt(count * state.panel.kilowatts, 3)} кВт.`;
   }
   drawPanels();
 }
@@ -744,18 +792,18 @@ async function calculate({ scroll = true } = {}) {
   const layout = state.layout;
   const options = {
     lat: center.lat, tilt: layout.tilt, azimuth: layout.azimuth, tariff, selfUse, consumption,
-    loss: SYSTEM_LOSS, maxShare: MAX_COVERAGE
+    panel: state.panel, loss: SYSTEM_LOSS, maxShare: MAX_COVERAGE
   };
   // Size the station so that a year's output roughly equals a year's consumption, within the slope.
   const perPanel = calculateSolar(climate.irradiation, { ...options, panels: 1 }).annual;
   const southPanel = calculateSolar(climate.irradiation, { ...options, azimuth: 180, panels: 1 }).annual;
   const capacity = layout.count;
   const needed = Math.max(1, Math.ceil(consumption * 12 / perPanel));
-  const homeLimit = Math.floor(HOME_GRID_KW / PANEL_KW);
+  const homeLimit = Math.floor(HOME_GRID_KW / state.panel.kilowatts);
   const limit = state.mode === 'home' ? Math.min(capacity, homeLimit) : capacity;
   const recommended = Math.min(needed, limit);
   const count = state.panels ? Math.min(state.panels, capacity) : recommended;
-  const cost = count * PANEL_KW * price;
+  const cost = count * state.panel.kilowatts * price;
   const result = calculateSolar(climate.irradiation, { ...options, panels: count, cost });
   state.chosen = count;
   drawPanels();
@@ -773,7 +821,7 @@ async function calculate({ scroll = true } = {}) {
 
 $('calculate').addEventListener('click', () => calculate());
 $('lead-button').addEventListener('click', () => {
-  $('lead-note').textContent = 'Это демо-версия: форму заявки подключим, когда будут контакты для отправки (Telegram или почта).';
+  $('lead-note').textContent = 'Демо-режим. Заявка не отправлена. Сохраните расчёт в PDF или скопируйте ссылку.';
 });
 
 function renderResult({ result, layout, count, capacity, needed, recommended, homeLimit, consumption, consumptionText, tariff, price, cost, lat, sideLoss }) {
@@ -788,7 +836,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   let note;
   if (count === recommended) {
     if (recommended < needed && home && recommended === homeLimit) {
-      note = `В расчёте для дома рекомендуем до ${homeLimit} панелей (${HOME_GRID_KW} кВт). Условия подключения нужно уточнить у сетевой компании.`;
+      note = `В модели для дома ограничиваем подбор мощностью ${HOME_GRID_KW} кВт. Это до ${homeLimit} панелей. Условия подключения нужно уточнить у сетевой компании.`;
     } else if (recommended < needed) {
       note = 'Больше на этот скат не помещается. Можно отметить ещё один скат — например, восточный или западный.';
     } else {
@@ -807,7 +855,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   const winter = result.daily[11];
   const decade = Array.from({ length: 10 }, (_, year) => result.saving * (1 - DEGRADATION) ** year).reduce((a, b) => a + b, 0);
   const dailyUse = consumption * 12 / 365;
-  const batteries = Math.min(6, Math.max(1, Math.ceil(dailyUse * NIGHT_SHARE / (BATTERY_KWH * BATTERY_USABLE))));
+  const batteries = Math.max(1, Math.ceil(dailyUse * NIGHT_SHARE / (BATTERY_KWH * BATTERY_USABLE * DISCHARGE_EFFICIENCY)));
   const backupHours = Math.floor(BATTERY_KWH * BATTERY_USABLE * DISCHARGE_EFFICIENCY / BACKUP_LOAD_KW);
   const monthSaving = result.saving / 12;
   const selfShare = result.annual ? Math.round(result.used / result.annual * 100) : 0;
@@ -822,11 +870,11 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
     <p class="saving-sub">≈ ${money(result.saving)} ₽ в год</p>
     <div class="coverage" role="img" aria-label="Панели закроют ${coverage}% счёта за свет"><i style="width:${coverage}%"></i><b style="left:${MAX_COVERAGE * 100}%"></b></div>
     <div class="coverage-label"><span>Панели закроют ${coverage}% счёта</span><span>в модели до ${MAX_COVERAGE * 100}%</span></div>
-    <span class="station">${icon('panel')}${fmt(count)} ${panelsWord} · ${fmt(power, 1)} кВт</span>`;
+    <span class="station">${icon('panel')}${fmt(count)} ${panelsWord} · ${fmt(power, 3)} кВт</span>`;
 
   const sideNote = layout.roof === 'pitched' && sidePercent >= 3
     ? `<div class="card side"><h3>${icon('compass')}Скат на ${direction(layout.azimuth)}</h3>
-        <p>Выработка на ${sidePercent}% ниже, чем у южного ската. Это нормально: ${layout.azimuth < 180 ? 'утром' : 'вечером'} дом как раз тратит больше, и энергия идёт в дело.</p></div>`
+        <p>Выработка на ${sidePercent}% ниже, чем у южного ската. Сравните этот вариант с графиком расхода ${layout.azimuth < 180 ? 'утром' : 'вечером'}.</p></div>`
     : '';
 
   $('result-body').innerHTML = `
@@ -859,8 +907,8 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
     </div>
     ${home ? `<div class="card">
       <h3>${icon('battery')}Аккумуляторы</h3>
-      <div class="batteries" aria-hidden="true">${icon('battery').repeat(batteries)}</div>
-      <p>Для запаса на половину суточного расхода ориентир — <b>${batteries} ${plural(batteries, ['аккумулятор', 'аккумулятора', 'аккумуляторов'])} по ${BATTERY_KWH} кВт·ч</b>.
+      <div class="batteries" aria-hidden="true">${icon('battery').repeat(Math.min(6, batteries))}</div>
+      <p>Для запаса на половину суточного расхода при глубине разряда и КПД по 90% нужно примерно <b>${batteries} ${plural(batteries, ['аккумулятор', 'аккумулятора', 'аккумуляторов'])} по ${BATTERY_KWH} кВт·ч</b>.
       Батареи и резервный выход гибридного инвертора считаются отдельно. При постоянной нагрузке ${fmt(BACKUP_LOAD_KW, 1)} кВт одной заряженной батареи хватит примерно на <b>${backupHours} ${plural(backupHours, ['час', 'часа', 'часов'])}</b>.</p>
     </div>` : `<div class="card">
       <h3>${icon('wallet')}За 10 лет</h3>
@@ -874,7 +922,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
 
   $('assume-list').innerHTML = `
     <li>Солнце: многолетние данные NASA POWER (2001–2020) для точки ${fmt(lat, 2)}° с. ш.</li>
-    <li>Панель Delta PV TOP 500 Вт, 1961 × 1134 мм: ${placement}; отступ от краёв ${fmt(EDGE, 1)} м.</li>
+    <li>Параметры для расчёта — ${moduleLabel()}. Раскладка — ${placement}. Отступ от краёв ${fmt(EDGE, 1)} м.</li>
     <li>Потери в инверторе, проводах, от нагрева и пыли — ${Math.round(SYSTEM_LOSS * 100)}%.</li>
     <li>Потребление ${consumptionText}.</li>
     <li>${home ? 'Дом' : 'Предприятие'} сам${home ? '' : 'о'} тратит ${fmt(settings().selfUse * 100)}% выработки, но не больше ${MAX_COVERAGE * 100}% своего потребления; остальное — излишки.</li>
@@ -899,11 +947,10 @@ function niceStep(max) {
   return [1, 2, 2.5, 5, 10].map(k => k * power).find(step => step >= raw);
 }
 
-function drawChart() {
-  const box = $('chart');
+function drawChart(box = $('chart'), exportWidth = null) {
   if (!box || !lastChart) return;
   const { monthly, consumption } = lastChart;
-  const width = Math.max(280, box.clientWidth || 600);
+  const width = exportWidth ?? Math.max(280, box.clientWidth || 600);
   const height = 210;
   const left = 46;
   const right = 6;
@@ -935,6 +982,7 @@ function drawChart() {
   svg += '</svg><div class="tip" hidden></div>';
   box.innerHTML = svg;
 
+  if (exportWidth) return;
   const tip = box.querySelector('.tip');
   const bars = box.querySelectorAll('.bar');
   const show = index => {
@@ -999,23 +1047,63 @@ async function downloadPdf() {
     const result = $('result').cloneNode(true);
     result.removeAttribute('id');
     result.hidden = false;
+    // Build two fixed-width pages independent of the screen and open controls.
+    const first = document.createElement('div');
+    first.className = 'pdf-overview';
+    first.append(...sheet.childNodes);
+    const second = document.createElement('div');
+    second.className = 'pdf-breakdown';
+    result.querySelectorAll('.actions, .cta, .table-view, button, .grid3, .batteries, .kpi-icon, .ic').forEach(element => element.remove());
     result.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
-    result.querySelectorAll('.actions, .cta, .table-view, input[type="range"], .grid3').forEach(element => element.remove());
-    result.querySelectorAll('details').forEach(element => { element.open = true; });
-    sheet.append(result);
+    const overview = result.querySelector('.result-top');
+    const card = result.querySelector('.chart');
+    drawChart(card, 680);
+    first.append(overview, result.querySelector('.kpis'));
+    const spec = document.createElement('p');
+    spec.className = 'pdf-spec';
+    spec.textContent = 'Пример раскладки · ' + moduleLabel() + ' на панель. Модель и комплектацию согласуем после осмотра.';
+    first.append(spec);
+    const assumption = result.querySelector('.assume');
+    const params = document.createElement('div');
+    params.className = 'card assume';
+    params.innerHTML = '<h3>Как считали</h3>';
+    params.append(assumption.querySelector('ul'));
+    assumption.remove();
+    second.append(...result.querySelectorAll('.card:not(.count-box)'), params);
     const foot = document.createElement('p');
     foot.className = 'pdf-foot';
-    foot.textContent = `Предварительный расчёт по параметрам крыши и многолетним данным о солнце. Цены — на ${PRICES.updated}. Точную стоимость инженер назовёт после осмотра.`;
-    sheet.append(foot);
+    foot.textContent = `Расчёт предварительный. Цены на ${PRICES.updated}. Точную стоимость инженер назовёт после осмотра.`;
+    second.append(foot);
+    sheet.append(first, second);
     stage.append(sheet);
     document.body.append(stage);
+    await document.fonts.ready;
+    // Serialize the SVG with its own styles. html2canvas otherwise clips the roof
+    // to the phone viewport and loses the strokes of the suggested modules.
+    for (const svg of sheet.querySelectorAll('svg')) {
+      const roof = svg.closest('.roof-preview');
+      const width = 680, height = roof ? 300 : 210;
+      for (const item of svg.querySelectorAll('polygon,line,rect,path,text')) {
+        const styles = getComputedStyle(item);
+        for (const prop of ['fill','stroke','stroke-width','stroke-dasharray','font-size','font-family']) {
+          item.style.setProperty(prop, styles.getPropertyValue(prop));
+        }
+      }
+      svg.setAttribute('width', width * 2);
+      svg.setAttribute('height', height * 2);
+      svg.style.width = svg.style.height = '';
+      const image = new Image(width, height);
+      image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+      await image.decode();
+      svg.replaceWith(image);
+    }
     await window.html2pdf().set({
       margin: [10, 10, 12, 10],
       filename: 'raschet-solnechnoy-stancii.pdf',
       image: { type: 'jpeg', quality: 0.94 },
       html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, windowWidth: 716 },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      pagebreak: { mode: ['css', 'legacy'], avoid: ['.card', '.result-hero', '.pdf-head'] }
+      pagebreak: { mode: [] }
     }).from(sheet).save();
   } catch (error) {
     console.warn('PDF не собрался, открываем печать.', error);
@@ -1032,6 +1120,10 @@ function writeHash() {
   const params = new URLSearchParams();
   if (state.shape) {
     params.set('r', handlePositions().map(point => `${point.lat.toFixed(7)},${point.lng.toFixed(7)}`).join(';'));
+  }
+  if (state.panel !== PANEL) {
+    const { watts, lengthMm, widthMm } = state.panel;
+    params.set('module', [watts, lengthMm, widthMm].join(','));
   }
   params.set('roof', state.roof);
   if (state.roof === 'hip') params.set('shape', state.hipShape);
@@ -1067,6 +1159,8 @@ function setRadio(name, value) {
 
 function restore() {
   const params = new URLSearchParams(location.hash.slice(1));
+  state.panel = readModule((params.get('module') || '').split(',').map(Number)) ?? PANEL;
+  syncModule();
   const roof = params.get('roof') === 'pitched' ? 'gable' : params.get('roof');
   if (setRadio('roof', roof)) state.roof = roof;
   if (setRadio('hip-shape', params.get('shape'))) state.hipShape = params.get('shape');

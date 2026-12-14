@@ -1,4 +1,10 @@
-export const PANEL = Object.freeze({ kilowatts: 0.5, squareMeters: 1961 * 1134 / 1e6 });
+// An illustrative module for preliminary estimates, independent of the supplier.
+export function panelSpec(watts, lengthMm, widthMm) {
+  return Object.freeze({ watts, lengthMm, widthMm, kilowatts: watts / 1000,
+    long: Math.max(lengthMm, widthMm) / 1000, short: Math.min(lengthMm, widthMm) / 1000,
+    squareMeters: lengthMm * widthMm / 1e6 });
+}
+export const PANEL = panelSpec(500, 1961, 1134);
 export const SYSTEM_LOSS = 0.20;
 export const SELF_USE = 0.60;
 export const BACKUP_EFFICIENCY = 0.90;
@@ -65,11 +71,11 @@ function tiltedIrradiation(horizontal, month, latitude, tilt, azimuth) {
 }
 
 export function calculateSolar(irradiation, {
-  lat, tilt, azimuth, panels, tariff = null, selfUse = SELF_USE, cost = null, maintenance = 0,
+  lat, tilt, azimuth, panels, panel = PANEL, tariff = null, selfUse = SELF_USE, cost = null, maintenance = 0,
   loss = SYSTEM_LOSS, maxShare = 1,
   bill = null, consumption = bill !== null && tariff !== null ? bill / tariff : null
 }) {
-  const power = panels * PANEL.kilowatts;
+  const power = panels * panel.kilowatts;
   const daily = irradiation.map((dailyIrradiation, index) => (
     tiltedIrradiation(dailyIrradiation, index, lat, tilt, azimuth)
       * power * (1 - loss)
@@ -86,7 +92,7 @@ export function calculateSolar(irradiation, {
   const saving = grossSaving === null ? null : grossSaving - maintenance;
   const payback = cost !== null && saving > 0 ? cost / saving : null;
 
-  return { daily, monthly, annual, power, used, grossSaving, saving, payback, panelArea: panels * PANEL.squareMeters };
+  return { daily, monthly, annual, power, used, grossSaving, saving, payback, panelArea: panels * panel.squareMeters };
 }
 
 export function calculateBackup({ battery, load, charge, inverter }) {

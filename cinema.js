@@ -1,5 +1,5 @@
 import { PRICES } from './prices.js?v=2';
-import { calculateSolar, PANEL } from './solar.js?v=3';
+import { calculateSolar, PANEL } from './solar.js?v=4';
 
 const byId = id => document.getElementById(id);
 const dialog = byId('film');
@@ -12,7 +12,7 @@ for (const trigger of document.querySelectorAll('.watch')) {
   trigger.addEventListener('click', () => {
     const home = document.body.dataset.mode === 'home';
     byId('film-title').textContent = home ? 'Станция для дома' : 'Станция для бизнеса';
-    byId('film-summary').textContent = 'Визуализация · В панели Delta 500 Вт между двумя стёклами по 2 мм расположены 108 ячеек. ' +
+    byId('film-summary').textContent = 'Визуализация · Станцию подбирают по форме крыши, затенению и дневному расходу энергии. ' +
       (home ? 'При отключении сети резерв обеспечивают гибридный инвертор и аккумулятор.' :
         'Днём цех использует энергию с крыши и покупает меньше электричества из сети.');
     video.src = home ? './media/films/home.mp4' : './media/films/biz.mp4';
@@ -46,23 +46,29 @@ let current;
 export function showSavings(mode, kw, site, irradiation) {
   const profile = examples[mode];
   const p = PRICES[mode];
-  const cost = kw * p.price;
+  const sizes = mode === 'home' ? [3, 5, 10] : [30, 50, 100];
+  const options = [...document.querySelectorAll('.size-options button')];
+  profile.selected ??= kw;
   const home = mode === 'home';
   if (current !== mode) {
-    Object.assign(consumption, profile);
+    const { min, max, step, value } = profile;
+    Object.assign(consumption, { min, max, step, value });
     const scale = consumption.nextElementSibling;
     scale.firstElementChild.textContent = number(profile.min) + ' кВт·ч';
     scale.lastElementChild.textContent = number(profile.max) + ' кВт·ч';
     current = mode;
   }
-  byId('example-intro').textContent = 'Станция ' + kw + ' кВт, тариф ' + number(p.tariff) +
-    ' ₽ за кВт·ч. Выберите свой средний расход по квитанции.';
+  byId('example-intro').textContent = 'Сравните три станции при одном и том же расходе. Для примера берём тариф ' + number(p.tariff) + ' ₽ за кВт·ч.';
   byId('example-method').textContent = (irradiation ?
     'Используем данные NASA POWER для южного ската с наклоном ' + site.tilt + '° и потерями 14%. ' :
     'Упрощённая оценка по выработке ' + number(PRICES.specificYield) + ' кВт·ч в год на 1 кВт мощности. ') +
     'Для собственных нужд учитываем до ' + p.selfUse + '% выработки, максимум ' + PRICES.maxCoverage +
     '% расхода ' + (irradiation ? 'за каждый месяц.' : 'за год.');
   function update() {
+    const kw = profile.selected;
+    const cost = kw * p.price;
+    byId('example-size').textContent = kw + ' кВт';
+    options.forEach((button, i) => button.setAttribute('aria-pressed', String(kw === sizes[i])));
     const monthly = consumption.valueAsNumber;
     profile.value = monthly;
     const before = monthly * p.tariff;
@@ -84,6 +90,13 @@ export function showSavings(mode, kw, site, irradiation) {
     byId('break-even').textContent = '≈ ' + number(years) + ' ' + unit;
     byId('example-link').hash = 'mode=' + mode + (home ? '&kwh=' : '&kwhb=') + monthly;
   }
+  options.forEach((button, i) => {
+    button.textContent = sizes[i] + ' кВт';
+    button.onclick = () => {
+      profile.selected = sizes[i];
+      update();
+    };
+  });
   consumption.oninput = update;
   update();
 }

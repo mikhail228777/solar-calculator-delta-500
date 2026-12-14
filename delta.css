@@ -93,5 +93,15 @@
 .panel-art:before{content:"";position:absolute;inset:auto 25% 1% 25%;height:10%;background:radial-gradient(ellipse,#151d1552,transparent 69%)}
 .panel-art .panel-3d{opacity:1;animation:none}
 @media(max-width:899px){.panel-show .panel-art{min-height:380px}}
-@media(min-width:1100px){.delta-foot a[href="#prices"]{display:none}}
-@media(max-width:1099px){.delta-foot a[href="#quiz"]{display:none}}
+.delta-copy h3,.delta-copy:last-child h3 {font-size:clamp(42px,min(5.3vw,10vh),88px)}
+.delta-top a .icon {rotate:90deg}
+@media(max-width:767px) {
+  .delta-layout {grid-template-rows:8% 45% 28% 10% 9%}
+  .delta-copy h3,.delta-copy:last-child h3 {font-size:clamp(29px,8vw,39px)}
+  .delta-top span {letter-spacing:.05em}
+}
+@media(max-width:767px) and (max-height:750px){
+  .delta-layout {grid-template-rows:9% 39% 31% 12% 9%}
+  .delta-copy h3,.delta-copy:last-child h3 {font-size:clamp(25px,7vw,32px)}
+  .delta-foot {display:flex}
+}
