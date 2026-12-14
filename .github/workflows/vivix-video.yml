@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: vivix-solar-video
@@ -24,6 +25,26 @@ jobs:
           sparse-checkout: |
             .github/vivix
             media
+      - name: Read action
+        id: request
+        run: |
+          python3 -I - <<'PY'
+          import json, os, re
+          request = json.load(open(".github/vivix/request.json"))
+          if request["action"] == "resume":
+              if not re.fullmatch(r"[0-9]+", request["run"]):
+                  raise SystemExit("Invalid run ID")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print("resume=" + request["run"], file=out)
+          PY
+      - name: Recover job ID without submitting
+        if: steps.request.outputs.resume
+        uses: actions/download-artifact@v4
+        with:
+          name: vivix-job
+          run-id: ${{ steps.request.outputs.resume }}
+          github-token: ${{ github.token }}
+          path: recovered
       - name: Prepare or resume one Vivix job
         env:
           VIVIX_TOKEN: ${{ secrets.VIVIX }}

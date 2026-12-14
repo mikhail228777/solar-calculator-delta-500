@@ -1,5 +1,4 @@
 {
-  "action": "generate",
-  "image": "home-wide.webp",
-  "prompt": "One continuous photorealistic architectural drone shot at blue hour. Slowly and smoothly rise and glide forward toward the black solar panel array on the sloped roof, revealing its dark glass with subtle blue sky reflections. Keep the house geometry, identical panel count, chimney, warm lit windows, garden and all roof lines perfectly stable. A very gentle breeze stirs the leaves. Natural light, premium real estate cinematography, controlled slow camera, no cuts. No people, no added objects, no graphics, no text, no logos."
+  "action": "resume",
+  "run": "49362083791"
 }

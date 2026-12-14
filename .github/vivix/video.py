@@ -63,7 +63,7 @@ def validate_id(value):
 def prepare(token):
     config = json.loads(Path(".github/vivix/request.json").read_text())
     if config["action"] == "resume":
-        job_id = config["job_id"]
+        job_id = json.loads(Path("recovered/vivix-job.json").read_text())["job_id"]
     elif config["action"] == "generate":
         if not 1 <= len(config["prompt"].strip()) <= 1800:
             fail("Invalid prompt")
@@ -83,6 +83,9 @@ def prepare(token):
 def download(url):
     dest = urlsplit(url)
     if dest.scheme != "https" or dest.hostname not in ("static.vivi-x.ai", "clipgen-us.vivi-x.ai") or dest.port not in (443, None):
+        host = dest.hostname or ""
+        if re.fullmatch(r"[0-9a-z.-]{1,120}", host):
+            print("Media host:", host, flush=True)
         fail("Unrecognized media origin. Resume after checking the CDN.")
     # No Vivix credentials on media requests, even for trusted CDNs.
     conn = http.client.HTTPSConnection(dest.hostname, timeout=90)
