@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Солнечные станции под ключ в Ростове — Зелёный тариф">
-  <meta property="og:description" content="Свет в доме при любых отключениях и энергия для бизнеса дешевле сети. Посчитайте выгоду по снимку своей крыши.">
+  <meta property="og:description" content="Солнечная энергия и резервное питание для дома и бизнеса. Посчитайте выгоду по снимку своей крыши.">
   <meta property="og:image" content="https://mikhail228777.github.io/solar-calculator-delta-500/media/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -17,15 +17,12 @@
   <meta name="theme-color" content="#0B1A12">
   <link rel="icon" type="image/png" href="./media/icon-64.png">
   <link rel="apple-touch-icon" href="./media/icon-180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
-  <link rel="preload" as="image" href="./media/home-wide.webp" media="(min-width: 768px)">
-  <link rel="preload" as="image" href="./media/home-tall.webp" media="(max-width: 767px)">
+  <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=23" type="module"></script>
+  <script src="./landing.js?v=24" type="module"></script>
   <script src="./scenery.js?v=2" type="module"></script>
-  <script src="./panel3d.js?v=2" type="module"></script>
+  <script src="./panel3d.js?v=3" type="module"></script>
   <script type="application/ld+json">
 [
  {
@@ -122,6 +119,7 @@
 ]
   </script>
   <link rel="stylesheet" href="./editorial.css?v=3">
+  <link rel="stylesheet" href="./sunlight.css?v=1">
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -155,12 +153,13 @@
   <!-- 1. Шапка -->
   <header class="header" id="header">
     <div class="wrap header-inner">
-      <a class="logo" href="./"><span class="logo-mark"><svg aria-hidden="true"><use href="#i-sun"/></svg></span><span>Зелёный тариф</span></a>
+      <a class="logo" href="./"><svg class="solar-logo" viewBox="0 0 50 44" aria-hidden="true"><path fill="#ffbe24" d="M11 21a15 15 0 1 1 30 0Z"/><path stroke="#ffbe24" stroke-width="2.6" d="M26 0v4M15 3l2 4M7 11l4 2M37 3l-2 4M45 11l-4 2"/><path fill="currentColor" d="M11 19h11l-4 9H7zm13 0h11l-4 9H20zm13 0h11l-4 9H33zM6 30h11l-5 10H1zm13 0h11l-5 10H14zm13 0h11l-5 10H27z"/></svg><span>Зелёный тариф</span></a>
       <div class="mode-switch" role="radiogroup" aria-label="Для кого станция">
         <button type="button" role="radio" aria-checked="true" data-mode-set="home">Для дома</button>
         <button type="button" role="radio" aria-checked="false" data-mode-set="business">Для бизнеса</button>
       </div>
       <nav class="nav" aria-label="Разделы">
+        <a href="#system">Как работает</a>
         <a href="#objects">Объекты</a>
         <a href="#prices">Цены</a>
         <a href="#about">О компании</a>
@@ -171,7 +170,7 @@
         <a class="tile wa" data-contact="whatsapp" aria-label="Написать в WhatsApp" data-goal="wa_header"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
         <a class="tile mx" data-contact="max" aria-label="Написать в MAX" data-goal="max_header"><img src="./media/max.png" alt="" width="40" height="40"></a>
         <a class="tile tg" data-contact="telegram" aria-label="Написать в Telegram" data-goal="tg_header"><svg aria-hidden="true"><use href="#i-telegram"/></svg></a>
-        <a class="btn btn-gold header-cta" href="#quiz" data-goal="cta_header">Рассчитать</a>
+        <a class="btn btn-gold header-cta" href="#quiz" data-goal="cta_header">Рассчитать <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
@@ -180,7 +179,8 @@
   <div class="menu" id="menu" hidden>
     <button class="menu-close" type="button" aria-label="Закрыть меню"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     <nav aria-label="Меню">
-      <a href="#objects">Объекты</a>
+      <a href="#system">Как работает</a>
+        <a href="#objects">Объекты</a>
       <a href="#prices">Цены</a>
       <a href="#about">О компании</a>
       <a href="#faq">Вопросы</a>
@@ -195,43 +195,129 @@
   </div>
 
   <main id="main">
-    <!-- 2. Первый экран -->
+    <!-- Первый экран. Изображения служат иллюстрациями, цифры — пример для Ростова. -->
     <section class="hero" aria-labelledby="h-hero">
       <div class="hero-media" aria-hidden="true">
-        <img class="hero-poster" data-home-wide="./media/home-wide.webp" data-home-tall="./media/home-tall.webp" data-business-wide="./media/biz-wide.webp" data-business-tall="./media/biz-tall.webp" src="./media/home-wide.webp" alt="" width="1920" height="1080">
-        <video class="hero-video" muted playsinline preload="none"
-          data-home-wide="./media/home-16x9.mp4" data-home-tall="./media/home-9x16.mp4" data-business-wide="./media/biz-16x9.mp4" data-business-tall="./media/biz-9x16.mp4"></video>
+        <img class="hero-poster" fetchpriority="high" src="./media/solar-day.webp" alt="" width="1774" height="887">
+        <img class="evening" src="./media/solar-night.webp" fetchpriority="low" alt="" width="1774" height="887">
       </div>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <span class="demo-tag demo-tag-hero">Демо</span>
-      <div class="wrap hero-inner">
-        <div class="mode-switch mode-switch-hero" role="radiogroup" aria-label="Для кого станция">
-          <button type="button" role="radio" aria-checked="true" data-mode-set="home">Для дома</button>
-          <button type="button" role="radio" aria-checked="false" data-mode-set="business">Для бизнеса</button>
+      <h1 id="h-hero">Энергия <span>солнца</span></h1>
+      <a class="roof-point" href="#system"><span class="beacon"></span><span class="point-label"><span>Delta 500 Вт</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <div class="scene-foot">
+        <div class="station-intro">
+          <p class="area-label"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Ростов-на-Дону и область</p>
+          <p class="scene-offer" data-show="home">Солнечные станции<br>для дома под ключ</p>
+          <p class="scene-offer" data-show="business">Солнечные станции<br>для бизнеса под ключ</p>
+          <form class="address hero-cta" id="hero-form" data-goal="address_hero">
+            <label class="field"><span class="visually-hidden">Адрес объекта</span>
+              <input name="q" type="text" placeholder="Адрес дома" autocomplete="street-address" maxlength="160">
+            </label>
+            <button class="btn btn-gold" type="submit">Рассчитать выгоду <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </form>
+          <p class="hero-why">По спутниковому снимку крыши · Без регистрации</p>
         </div>
-        <h1 id="h-hero">
-          <span data-show="home"><span class="line"><span>Свет в доме —</span></span><span class="line"><span>при любых отключениях</span></span></span>
-          <span data-show="business"><span class="line"><span>Энергия по&nbsp;2&nbsp;₽</span></span><span class="line"><span>вместо 12,5&nbsp;₽ из&nbsp;сети</span></span></span>
-        </h1>
-        <p class="hero-lead" data-show="home">Солнечная станция под ключ работает как бесперебойник и со временем окупается. Красиво, тихо, без генератора.</p>
-        <p class="hero-lead" data-show="business">Станция на крыше закрывает до 70% потребления предприятия и окупается примерно за 3–4 года.</p>
-        <form class="address hero-cta" id="hero-form" data-goal="address_hero">
-          <label class="field">
-            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            <span class="visually-hidden">Адрес объекта</span>
-            <input name="q" type="text" placeholder="Адрес дома" autocomplete="street-address" maxlength="160">
-          </label>
-          <button class="btn btn-gold" type="submit">Рассчитать выгоду</button>
-        </form>
-        <p class="hero-why">Найдём ваш дом на спутниковом снимке, разложим панели на крыше и покажем экономию в рублях. Около минуты, без звонков и регистрации.</p>
+        <div class="scene-switch" data-show="home" role="group" aria-label="Освещение дома">
+          <button type="button" aria-label="День" data-light="day" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+          <button type="button" aria-label="Вечер" data-light="night" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+        </div>
+        <div class="energy-wrap">
+          <div class="energy-tile" aria-live="polite">
+            <div class="energy-day">
+              <p><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Выработка за год</p>
+              <strong id="output-kwh"></strong> кВт·ч
+              <div id="output-plot" aria-hidden="true"></div>
+              <small id="output-size"></small>
+            </div>
+            <div class="energy-night" hidden>
+              <p><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Питание от батареи</p>
+              <strong>≈ 4</strong> часа
+              <div class="storage-meter" aria-hidden="true"></div>
+              <small>Пример · 5 кВт·ч<br>Нагрузка 1 кВт</small>
+            </div>
+          </div>
+          <span class="scene-tag">Визуализация</span>
+        </div>
       </div>
-      <ul class="hero-facts wrap" aria-label="Коротко">
-        <li><b>12 лет</b><span>гарантия на панели</span></li>
-        <li><b>под ключ</b><span>проект, монтаж, документы</span></li>
-        <li data-show="home"><b>4–6 часов</b><span>резерва при отключении</span></li>
-        <li data-show="business"><b>3–4 года</b><span>окупаемость для бизнеса</span></li>
-        <li><b>1 минута</b><span>расчёт по снимку крыши</span></li>
-      </ul>
+    </section>
+
+    <section id="system" aria-labelledby="h-system">
+      <div class="wrap system-layout">
+        <h2 id="h-system">Как работает<br>солнечная станция</h2>
+        <div class="system-parts">
+          <details name="system-part" open>
+            <summary><span>01</span>Солнечные панели</summary>
+            <p>Панели превращают свет в постоянный ток. В этом примере на одном скате крыши стоят 10 панелей Delta по 500 Вт. Вместе они дают 5 кВт пиковой мощности.</p>
+          </details>
+          <details name="system-part">
+            <summary><span>02</span>Инвертор</summary>
+            <p>Инвертор преобразует постоянный ток в переменный для розеток и освещения. Если энергии солнца мало, недостающую мощность даёт сеть.</p>
+          </details>
+          <details name="system-part">
+            <summary><span>03</span>Аккумулятор</summary>
+            <p>В системе с резервным питанием аккумулятор запасает энергию днём. Вечером или при отключении сети гибридный инвертор питает от него выбранные приборы.</p>
+          </details>
+        </div>
+        <svg class="system-plan" viewBox="0 0 640 460" aria-hidden="true" fill="none" stroke="#42473b" stroke-linejoin="round">
+          <defs>
+            <pattern id="cells" width="10" height="10" patternUnits="userSpaceOnUse">
+              <rect x=".35" y=".35" width="9.3" height="9.3" rx=".9" fill="#171c1f" stroke="none"/>
+            </pattern>
+            <linearGradient id="glass" x2=".95" y2=".65">
+              <stop stop-color="#f6f7fa" stop-opacity=".05"/><stop offset=".48" stop-color="#edf0fb" stop-opacity=".2"/><stop offset=".68" stop-color="#e4edff" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id="metal" width="22" height="240" patternUnits="userSpaceOnUse">
+              <rect width="22" height="240" fill="#fffef9" stroke="none"/>
+              <path d="M1 0v240M5 0v240" stroke="#a9aca5"/>
+            </pattern>
+            <g id="module">
+              <rect width="64" height="124" fill="#52595b" stroke="#101412" stroke-width="2"/>
+              <rect width="60" height="120" transform="translate(2 2)" fill="url(#cells)" stroke="none"/>
+            </g>
+            <g id="module-row">
+              <use href="#module"/><use href="#module" x="66"/><use href="#module" x="132"/><use href="#module" x="198"/><use href="#module" x="264"/>
+            </g>
+            <g id="rail"><rect x="-7" width="342" height="8" fill="#898c84"/><rect x="-7" width="342" height="4" fill="white"/></g>
+          </defs>
+          <circle cx="175" cy="173" r="151" fill="#ffda59" stroke="none"/>
+          <circle cx="166" cy="169" r="150" stroke-opacity=".5"/>
+          <path d="M14 67h474M63 14v410M364 40v400M14 390h611" stroke-dasharray="2 6" opacity=".45"/>
+          <path d="M54 67h18M63 58v18M355 390h18M364 381v18"/>
+          <g transform="matrix(1 .26 -.59 .51 187 173)">
+            <path fill="#d0d2cb" d="M-14 263h356v12H-14z"/>
+            <rect x="-14" y="-13" width="356" height="276" fill="url(#metal)"/>
+          </g>
+          <g transform="matrix(1 .26 -.59 .51 187 133)">
+            <use href="#rail" y="23"/><use href="#rail" y="98"/><use href="#rail" y="149"/><use href="#rail" y="224"/>
+          </g>
+          <path d="M187 58v115M515 143v115M40 185v116M368 270v116" stroke-dasharray="5 5" opacity=".7"/>
+          <path class="wire" d="M454 166h106q13 0 13 13v73m0 53v96q0 12-12 12h-52" stroke-width="3" stroke="#ca9300"/>
+          <g class="part-one">
+            <g transform="matrix(1 .26 -.59 .51 187 58)">
+              <path fill="#191e1a" d="M0 250v11h328l5-11H0Z"/>
+              <use href="#module-row"/><use href="#module-row" y="126"/>
+              <rect width="328" height="250" fill="url(#glass)" stroke="none"/>
+            </g>
+            <path d="M342 132l77-86h53"/><circle cx="342" cy="132" r="5" fill="#fff"/>
+            <circle class="part-number" cx="492" cy="46" r="21"/><text x="492" y="46">01</text>
+          </g>
+          <g class="part-two">
+            <path fill="#b4b6ae" d="M524 216l16-9h72v93l-16 9z"/>
+            <rect x="524" y="216" width="76" height="93" rx="8" fill="#fffef8"/>
+            <rect x="532" y="226" width="60" height="22" rx="4" fill="#1e2822"/>
+            <path d="M541 238h7l4-7 6 12 4-5h19" stroke="#ffda59" stroke-width="2"/>
+            <path d="M538 295h48m-48-5h48m-48-5h48"/>
+            <circle class="part-number" cx="512" cy="245" r="21"/><text x="512" y="245">02</text>
+          </g>
+          <g class="part-three">
+            <path fill="#b4b6ae" d="M415 354l16-9h93v77l-16 9z"/>
+            <rect x="415" y="354" width="95" height="77" rx="6" fill="#fffef8"/>
+            <path d="M415 370h95m0 0 14-9M415 418h95m0 0 14-9"/>
+            <path d="M427 362h16" stroke="#161c16" stroke-width="4"/>
+            <path d="M466 379l-13 17h9l-3 12 13-17h-9z" fill="#171e17"/>
+            <circle class="part-number" cx="407" cy="419" r="21"/><text x="407" y="419">03</text>
+          </g>
+        </svg>
+      </div>
     </section>
 
     <!-- 4. Дом: генератор, ИБП или станция / Бизнес: станция как вклад -->
@@ -335,7 +421,7 @@
 
     <!-- 6. Красиво и надёжно -->
     <section class="beauty" data-show="home" aria-labelledby="h-beauty">
-      <figure class="before-after" style="--pos: 65%">
+      <figure class="before-after" style="--pos: 50%">
         <picture>
           <source media="(max-width: 767px)" srcset="./media/home-tall.webp">
           <img class="ba-after" src="./media/home-wide.webp" alt="Тот же дом со станцией: ровный прямоугольник панелей на скате" width="1920" height="1086" loading="lazy">
@@ -347,13 +433,13 @@
         <span class="ba-line" aria-hidden="true"><span class="ba-handle"></span></span>
         <span class="ba-label ba-label-before" aria-hidden="true">Без станции</span>
         <span class="ba-label ba-label-after" aria-hidden="true">Со станцией</span>
-        <input class="ba-range" type="range" min="0" max="100" value="65" aria-label="Сравнить дом без станции и со станцией: двигайте ползунок">
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Сравнить дом без станции и со станцией: двигайте ползунок">
         <span class="demo-tag">Демо</span>
       </figure>
       <div class="wrap beauty-grid">
         <div>
-          <h2 id="h-beauty">Станция, которая не&nbsp;портит вид дома</h2>
-          <p class="lead">Ровные ряды одинаковых панелей, скрытые рейки и кабели. Станция выглядит частью архитектуры, а не заплаткой на крыше.</p>
+          <h2 id="h-beauty">Как меняется дом с&nbsp;панелями</h2>
+          <p class="lead">Ровные ряды одинаковых панелей, скрытые рейки и кабели. Передвиньте разделитель, чтобы сравнить крышу до и после монтажа.</p>
         </div>
         <ul class="assure">
           <li><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><div><h3>Вид дома</h3><p>Проектируем раскладку под форму крыши и фасад, без «лесенок» и разнокалиберных панелей.</p></div></li>
@@ -568,7 +654,7 @@
   <footer class="footer">
     <div class="wrap footer-grid">
       <div>
-        <a class="logo" href="./"><span class="logo-mark"><svg aria-hidden="true"><use href="#i-sun"/></svg></span><span>Зелёный тариф</span></a>
+        <a class="logo" href="./"><svg class="solar-logo" viewBox="0 0 50 44" aria-hidden="true"><path fill="#ffbe24" d="M11 21a15 15 0 1 1 30 0Z"/><path stroke="#ffbe24" stroke-width="2.6" d="M26 0v4M15 3l2 4M7 11l4 2M37 3l-2 4M45 11l-4 2"/><path fill="currentColor" d="M11 19h11l-4 9H7zm13 0h11l-4 9H20zm13 0h11l-4 9H33zM6 30h11l-5 10H1zm13 0h11l-5 10H14zm13 0h11l-5 10H27z"/></svg><span>Зелёный тариф</span></a>
         <p>Солнечные станции под ключ для домов и предприятий. Ростов-на-Дону и область.</p>
       </div>
       <div>
@@ -588,6 +674,7 @@
   </div>
 
   <aside class="chat-fab" id="chat-fab" aria-label="Мессенджеры">
+    <a class="write-us" href="#contact">Связаться с нами</a>
     <ul class="chat-list" id="chat-list" aria-label="Написать нам">
       <li><a class="chat-item" data-contact="whatsapp" data-goal="wa_fab" aria-label="Написать в WhatsApp"><span class="tile wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="chat-label">WhatsApp</span></a></li>
       <li><a class="chat-item" data-contact="max" data-goal="max_fab" aria-label="Написать в MAX"><span class="tile mx"><img src="./media/max.png" alt="" width="44" height="44"></span><span class="chat-label">MAX</span></a></li>

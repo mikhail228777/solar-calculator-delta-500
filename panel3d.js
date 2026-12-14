@@ -1,4 +1,4 @@
-// «Что ставим на крышу»: the full-black Delta module in 3D. It stands slightly turned and sways slowly.
+// «Что ставим на крышу»: the full-black Delta module in 3D. It turns gently with the pointer.
 // Loads only when the block comes near the screen, pauses off screen, and keeps the drawing if WebGL is missing.
 // With reduced motion it stands still. Decorative: the text beside it says everything.
 
@@ -69,41 +69,34 @@ async function start() {
     camera.updateProjectionMatrix();
   }
 
-  let pointerX = 0, pointerY = 0, targetX = 0, targetY = 0;
+  let pointerX = 0, pointerY = 0, targetX = 0, targetY = 0, frameId = 0;
+  function frame() {
+    frameId = 0;
+    pointerX += (targetX - pointerX) * 0.12;
+    pointerY += (targetY - pointerY) * 0.12;
+    panel.rotation.y = -0.45 + pointerX * 0.28;
+    panel.rotation.x = -0.12 + pointerY * 0.08;
+    renderer.render(scene, camera);
+    if (Math.abs(targetX - pointerX) + Math.abs(targetY - pointerY) > 0.001) requestFrame();
+  }
+  function requestFrame() {
+    if (!frameId) frameId = requestAnimationFrame(frame);
+  }
   if (!reduce && window.matchMedia('(hover: hover)').matches) {
-    box.closest('.panel-show').addEventListener('pointermove', event => {
+    const host = box.closest('.panel-show');
+    host.addEventListener('pointermove', event => {
       const r = box.getBoundingClientRect();
       targetX = Math.max(-1, Math.min(1, (event.clientX - r.left) / r.width * 2 - 1));
       targetY = Math.max(-1, Math.min(1, (event.clientY - r.top) / r.height * 2 - 1));
+      requestFrame();
     });
+    host.addEventListener('pointerleave', () => { targetX = targetY = 0; requestFrame(); });
   }
-
-  const clock = new THREE.Clock();
-  let visible = false, running = false;
-  function frame() {
-    if (!visible) { running = false; return; }
-    const t = clock.getElapsedTime();
-    pointerX += (targetX - pointerX) * 0.05;
-    pointerY += (targetY - pointerY) * 0.05;
-    panel.rotation.y = -0.45 + Math.sin(t * 0.32) * 0.42 + pointerX * 0.2;
-    panel.rotation.x = -0.12 + pointerY * 0.08;
-    panel.position.y = Math.sin(t * 0.7) * 0.025;
-    renderer.render(scene, camera);
-    requestAnimationFrame(frame);
-  }
-
   size();
-  if (reduce) { panel.rotation.y = -0.5; renderer.render(scene, camera); }
+  frame();
   box.appendChild(canvas);
   box.classList.add('has-3d');
-
-  new ResizeObserver(() => { size(); if (reduce || !running) renderer.render(scene, camera); }).observe(box);
-  if (!reduce) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible && !running) { running = true; clock.getDelta(); requestAnimationFrame(frame); }
-    }).observe(box);
-  }
+  new ResizeObserver(() => { size(); requestFrame(); }).observe(box);
 }
 
 if (box && webgl()) {

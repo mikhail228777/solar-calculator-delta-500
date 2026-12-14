@@ -544,6 +544,19 @@ function syncRoofControls() {
 // A new shape keeps the marked eave and asks for the upper point(s) again.
 function shapeKindChanged(previousKind) {
   if (shapeKind() === previousKind) return roofChanged();
+  // The same manual dimensions are valid for another shape even if the
+  // visitor never edits the inputs again. Keep the eave and orientation.
+  if (state.shape && document.querySelector('[name="roof-input"][value="dims"]').checked) {
+    const { a, origin, u, v } = state.shape;
+    state.shape = { ...manualShape(shapeKind(), origin, a, shapeDepth(state.shape)), origin, u, v };
+    state.points = handlePositions();
+    clearPreview();
+    syncHandles();
+    redraw();
+    updateHint();
+    updateTools();
+    return roofChanged();
+  }
   const eave = handlePositions().slice(0, 2);
   state.shape = null;
   state.points = eave;

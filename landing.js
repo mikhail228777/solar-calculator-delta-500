@@ -1,3 +1,5 @@
+import { calculateSolar, PANEL } from './solar.js?v=3';
+import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
 // Landing page v2: contacts, home/business mode, hero media, quiz, lead form, slow reveals.
 
@@ -60,27 +62,56 @@ const store = {
   set: value => { try { localStorage.setItem('zt-mode', value); } catch { /* storage is optional */ } }
 };
 const poster = document.querySelector('.hero-poster');
-const video = document.querySelector('.hero-video');
+const lightButtons = document.querySelectorAll('[data-light]');
 const tallQuery = window.matchMedia('(max-width: 767px)');
 let mode = 'home';
+let light = 'day';
 
-function heroSource(element) {
-  return element.dataset[`${mode}${tallQuery.matches ? 'Tall' : 'Wide'}`];
+// One illustrative system per segment. Monthly bars use the same local climatology
+// and panel model as the full calculator. No network request to the map provider.
+let irradiation;
+function showDayExample() {
+  const kw = mode === 'home' ? 5 : 50;
+  const plot = document.querySelector('#output-plot');
+  const annual = irradiation && calculateSolar(irradiation, {
+    panels: kw / PANEL.kilowatts, lat: 47.2357, tilt: mode === 'home' ? 30 : 45, azimuth: 180, loss: .14
+  });
+  const yieldKwh = annual ? annual.annual : kw * PRICES.specificYield;
+  document.querySelector('#output-kwh').textContent = '≈ ' + format(Math.round(yieldKwh / 10) * 10);
+  document.querySelector('#output-size').textContent = 'Пример · Станция ' + kw + ' кВт';
+  plot.hidden = !annual;
+  if (!annual) return;
+  const max = Math.max(...annual.monthly);
+  plot.replaceChildren(...annual.monthly.map(value => {
+    const bar = document.createElement('i');
+    bar.style.height = (100 * value / max) + '%';
+    return bar;
+  }));
 }
+function showLight() {
+  const night = mode === 'home' && light === 'night';
+  document.body.classList.toggle('night-view', night);
+  document.querySelector('.energy-night').hidden = !night;
+  document.querySelector('.energy-day').hidden = night;
+  lightButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.light === light)));
+  document.querySelector('.point-label span').textContent = night ? 'Аккумулятор' : 'Delta 500 Вт';
+}
+lightButtons.forEach(b => b.addEventListener('click', () => {
+  light = b.dataset.light;
+  showLight();
+  reachGoal('scene_' + light);
+}));
+document.querySelector('.roof-point').addEventListener('click', () => {
+  const part = mode === 'home' && light === 'night' ? 'last' : 'first';
+  document.querySelector('.system-parts details:' + part + '-child').open = true;
+});
 function loadHeroMedia() {
-  const nextPoster = heroSource(poster);
-  if (nextPoster && !poster.src.endsWith(nextPoster.replace('./', '/'))) poster.src = nextPoster;
-  if (!video || !motion) return;
-  const nextVideo = heroSource(video);
-  if (!nextVideo || video.dataset.current === nextVideo) return;
-  video.dataset.current = nextVideo;
-  video.classList.remove('playing');
-  video.src = nextVideo;
-  video.play().catch(() => {});
-}
-if (video) {
-  video.addEventListener('playing', () => video.classList.add('playing'));
-  video.addEventListener('error', () => video.classList.remove('playing'));
+  const src = mode === 'home' ? 'solar-day' : tallQuery.matches ? 'biz-tall' : 'biz-wide';
+  document.querySelector('#hero-form input').placeholder = tallQuery.matches && mode === 'business'
+    ? 'Адрес' : mode === 'business' ? 'Адрес объекта' : 'Адрес дома';
+  poster.setAttribute('src', './media/' + src + '.webp');
+  showLight();
+  showDayExample();
 }
 
 function setMode(next, { user = false } = {}) {
@@ -88,9 +119,11 @@ function setMode(next, { user = false } = {}) {
   const changed = next !== mode;
   mode = next;
   document.body.dataset.mode = next;
-  document.querySelectorAll('[data-mode-set]').forEach(button => button.setAttribute('aria-checked', String(button.dataset.modeSet === next)));
-  const input = document.querySelector('#hero-form input');
-  input.placeholder = next === 'business' ? 'Адрес предприятия' : 'Адрес дома';
+  document.querySelectorAll('[data-mode-set]').forEach(button => {
+    const active = button.dataset.modeSet === next;
+    button.setAttribute('aria-checked', String(active));
+    button.tabIndex = active ? 0 : -1;
+  });
   loadHeroMedia();
   if (user) {
     store.set(next);
@@ -103,10 +136,18 @@ function setMode(next, { user = false } = {}) {
       });
     }
     syncQuizSegment();
+    if (changed && current > 1) showStep(1, false);
     requestAnimationFrame(onScroll);
   }
 }
 document.querySelectorAll('[data-mode-set]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.modeSet, { user: true })));
+document.querySelector('.mode-switch').addEventListener('keydown', event => {
+  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+  event.preventDefault();
+  const other = event.currentTarget.querySelector('[aria-checked="false"]');
+  other.click();
+  other.focus();
+});
 tallQuery.addEventListener('change', loadHeroMedia);
 
 // Hand-off to the calculator: the address in ?q=, the mode and usage in the hash it understands.
@@ -274,7 +315,7 @@ lead.addEventListener('submit', async event => {
       return;
     }
   }
-  reachGoal('lead_sent');
+  if (sent) reachGoal('lead_sent');
   if (!LEAD_ENDPOINT) {
     leadDone.querySelector('h3').textContent = 'Форма работает в демо-режиме';
     document.getElementById('lead-done-text').textContent = 'Заявка пока никуда не отправляется. Подключим, когда заказчик скажет, куда её присылать.';
@@ -383,16 +424,12 @@ function revealCheck() {
   }
 }
 
-// Scroll: header, bottom bar, reveals and a slow parallax on the hero media.
-const heroMedia = document.querySelector('.hero-media');
-// Parallax only on wide screens: on phones it costs frames and adds nothing.
-const parallax = motion && window.matchMedia('(min-width: 900px)').matches;
+// Scroll: header, bottom bar and reveals.
 let ticking = false;
 function onScroll() {
   ticking = false;
   setHeader();
   updateBar();
-  if (parallax && scrollY < innerHeight * 1.2) heroMedia.style.setProperty('--shift', `${(scrollY * 0.22).toFixed(1)}px`);
   revealCheck();
 }
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -427,7 +464,8 @@ document.addEventListener('keydown', event => {
 
 // Start: mode from the link, then the visitor's last choice, then "home".
 const linkMode = new URLSearchParams(location.search).get('mode');
-setMode(linkMode || store.get() || 'home');
+setMode([linkMode, store.get()].find(v => ['home', 'business'].includes(v)) || 'home');
+loadClimate({lat: 47.2357, lon: 39.7015}).then(data => { irradiation = data.irradiation; showDayExample(); }).catch(() => { /* Keep the regional estimate. */ });
 answers.segment = mode;
 renderQuiz();
 showStep(1, false);

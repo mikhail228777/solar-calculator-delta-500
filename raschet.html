@@ -9,15 +9,13 @@
   <meta name="theme-color" content="#0E3B20">
   <link rel="icon" type="image/png" href="./media/icon-64.png">
   <link rel="apple-touch-icon" href="./media/icon-180.png">
-  <link rel="preconnect" href="https://api-maps.yandex.ru">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
+  <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./roof.css?v=8">
   <link rel="stylesheet" href="./raschet-theme.css?v=14">
   <meta name="color-scheme" content="light">
   <script src="./raschet-motion.js?v=3" type="module"></script>
-  <script src="./roof.js?v=13" type="module"></script>
+  <script src="./roof.js?v=14" type="module"></script>
   <link rel="stylesheet" href="./editorial.css?v=3">
 </head>
 <body>
@@ -50,7 +48,7 @@
   <header class="top">
     <div class="wrap top-inner">
       <a class="logo" href="./" aria-label="Зелёный тариф — на главную">
-        <span class="logo-mark" aria-hidden="true"><svg><use href="#i-sun"/></svg></span>
+        <svg width="33" height="30" viewBox="0 0 50 44" aria-hidden="true"><path fill="#ffbe24" d="M11 21a15 15 0 1 1 30 0Z"/><path stroke="#ffbe24" stroke-width="2.6" d="M26 0v4M15 3l2 4M7 11l4 2M37 3l-2 4M45 11l-4 2"/><path fill="currentColor" d="M11 19h11l-4 9H7zm13 0h11l-4 9H20zm13 0h11l-4 9H33zM6 30h11l-5 10H1zm13 0h11l-5 10H14zm13 0h11l-5 10H27z"/></svg>
         Зелёный тариф
       </a>
       <a class="top-link" href="./">О компании</a>
@@ -66,10 +64,10 @@
 
   <nav class="progress" aria-label="Шаги расчёта">
     <ol class="wrap">
-      <li><a href="#step-place" data-step="place" aria-label="Шаг: Адрес"><span class="dot">1</span><span class="name">Дом</span></a></li>
-      <li><a href="#step-type" data-step="type" aria-label="Шаг: Тип крыши"><span class="dot">2</span><span class="name">Крыша</span></a></li>
-      <li><a href="#step-roof" data-step="roof" aria-label="Шаг: Разметка ската"><span class="dot">3</span><span class="name">Скат</span></a></li>
-      <li><a href="#step-use" data-step="use" aria-label="Шаг: Расход"><span class="dot">4</span><span class="name">Расход</span></a></li>
+      <li><a href="#step-place" data-step="place"><span class="dot">1</span><span class="name">Дом</span></a></li>
+      <li><a href="#step-type" data-step="type"><span class="dot">2</span><span class="name">Крыша</span></a></li>
+      <li><a href="#step-roof" data-step="roof"><span class="dot">3</span><span class="name">Скат</span></a></li>
+      <li><a href="#step-use" data-step="use"><span class="dot">4</span><span class="name">Расход</span></a></li>
     </ol>
   </nav>
 
