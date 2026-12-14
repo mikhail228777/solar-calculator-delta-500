@@ -1,0 +1,55 @@
+name: Vivix connection check
+
+# Check on the dedicated setup branch or manually. No checkout, generation, media upload or publication.
+on:
+  workflow_dispatch:
+  push:
+    branches: [vivix-setup]
+    paths: ['.github/workflows/vivix-check.yml']
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/vivix-setup'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Проверить авторизацию Vivix без генерации
+        env:
+          VIVIX_TOKEN: ${{ secrets.VIVIX }}
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          from http.client import HTTPSConnection
+          import json
+          import os
+          import sys
+
+          token = os.environ.pop("VIVIX_TOKEN", "").strip()
+          if not token or not token.isascii() or not token.isprintable() or " " in token:
+              sys.exit("Проверьте наличие и формат секрета VIVIX в настройках GitHub Actions.")
+
+          # HTTPSConnection verifies TLS and never follows redirects.
+          conn = HTTPSConnection("api.vivix.ai", timeout=15)
+          try:
+              conn.request("GET", "/v1/balance", headers={
+                  "Authorization": "Bearer " + token,
+                  "Accept": "application/json",
+              })
+              response = conn.getresponse()
+              if response.status in (401, 403):
+                  sys.exit("Vivix отклонил запрос. Проверьте ключ и разрешения.")
+              if response.status != 200:
+                  sys.exit(f"Проверка Vivix не завершена. HTTP {response.status}.")
+              data = json.loads(response.read(65536))
+          except Exception:
+              sys.exit("Нет корректного ответа Vivix. Проверьте доступность API.")
+          finally:
+              conn.close()
+
+          payload = data.get("data") if isinstance(data, dict) else None
+          if not isinstance(payload, dict) or data.get("code") != 0 or not isinstance(payload.get("balances"), list):
+              sys.exit("Ожидаемый ответ о балансе не получен. Авторизация не подтверждена.")
+          print("Vivix подтвердил доступ к балансу. Генерация не запускалась.")
+          PY
