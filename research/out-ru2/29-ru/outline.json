@@ -1,0 +1,22 @@
+{
+  "id": "29-ru",
+  "url": "https://29.ru/",
+  "group": "ru-company",
+  "note": "«Он ждёт вкусняшки, ласку и внимание»: в Архангельске ищут дом для кота Барона (найдено на: Купить солнечные батареи, Екатеринбург - 28 января 2021 | Е1.ру)",
+  "outline": {
+    "title": "Проверяем соединение с сайтом <span class=\"site-title\">29.ru</span>",
+    "description": null,
+    "h1": [],
+    "h2": [],
+    "buttons": [],
+    "words": 26,
+    "images": 0,
+    "videos": 0,
+    "bodyFont": "Arial",
+    "h1Font": null,
+    "bodyBackground": "rgba(0, 0, 0, 0)",
+    "ctaBackground": null
+  },
+  "finalUrl": "https://29.ru/",
+  "status": "ok"
+}

@@ -9,10 +9,17 @@
     "h1": [],
     "h2": [],
     "buttons": [
-      "Download AppGallery"
+      "Download AppGallery",
+      "Install",
+      "AppGallery User Agreement",
+      "Statement About AppGallery and Privacy",
+      "Rules of application of recommendation technologies",
+      "About cookies",
+      "Cookies settings",
+      "HUAWEI AppGallery. All rights reserved. © 2010-2026"
     ],
-    "words": 97,
-    "images": 4,
+    "words": 195,
+    "images": 57,
     "videos": 0,
     "bodyFont": "Arial, \"Microsoft YaHei\", 黑体, 宋体, 微软雅黑, sans-serif",
     "h1Font": null,

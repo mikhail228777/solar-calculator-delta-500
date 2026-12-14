@@ -3,5 +3,5 @@
   "url": "https://sk.ru/",
   "group": "ru-company",
   "note": "sk.ru (найдено на: Дизайн сайта Solo-Energy: портфолио фрилансера Максим Башмаков, ID работы: 65066)",
-  "status": "failed: net::ERR_CERT_AUTHORITY_INVALID at https://sk.ru/"
+  "status": "failed: Navigation timeout of 60000 ms exceeded"
 }

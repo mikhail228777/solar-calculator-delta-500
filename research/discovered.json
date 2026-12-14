@@ -82,8 +82,13 @@
   {
     "seed": "https://ruward.ru/cases/7912/",
     "title": "Корпоративный сайт Unigreen Energy",
-    "status": "ok, 9 links, 2 company-like",
+    "status": "ok, 10 links, 3 company-like",
     "links": [
+      {
+        "origin": "http://www.liveinternet.ru",
+        "host": "liveinternet.ru",
+        "text": ""
+      },
       {
         "origin": "http://redcollar.ru",
         "host": "redcollar.ru",
@@ -186,7 +191,7 @@
   {
     "seed": "https://www.e1.ru/text/house/2021/01/28/69729226/",
     "title": "Купить солнечные батареи, Екатеринбург - 28 января 2021 | Е1.ру",
-    "status": "ok, 233 links, 22 company-like",
+    "status": "ok, 243 links, 21 company-like",
     "links": [
       {
         "origin": "https://ekb.cian.ru",
@@ -214,11 +219,6 @@
         "text": ""
       },
       {
-        "origin": "https://bs.serving-sys.ru",
-        "host": "bs.serving-sys.ru",
-        "text": ""
-      },
-      {
         "origin": "https://ibp-ural.ru",
         "host": "ibp-ural.ru",
         "text": "купить"
@@ -229,29 +229,29 @@
         "text": ""
       },
       {
-        "origin": "https://ngs24.ru",
-        "host": "ngs24.ru",
-        "text": "«Уйду и никто меня больше не найдет»: история красноярки, которая сменила имя и "
+        "origin": "https://161.ru",
+        "host": "161.ru",
+        "text": "«Тогда страна жила космосом, и это отражалось на елках»: как в Ростове торгуют н"
       },
       {
-        "origin": "https://ngs55.ru",
-        "host": "ngs55.ru",
-        "text": "Студентку, которую порезали ножом в Большеречье, выписали домой"
+        "origin": "https://29.ru",
+        "host": "29.ru",
+        "text": "«Он ждёт вкусняшки, ласку и внимание»: в Архангельске ищут дом для кота Барона"
       },
       {
-        "origin": "https://www.chita.ru",
-        "host": "chita.ru",
-        "text": "Отец держал детей на цепи два дня, пока они не сбежали — дома у забайкальца нашл"
+        "origin": "https://voronezh1.ru",
+        "host": "voronezh1.ru",
+        "text": "А вы помните вкус детства? Сладкий тест по легендарным конфетам из СССР, которые"
       },
       {
-        "origin": "https://14.ru",
-        "host": "14.ru",
-        "text": "«Бег в -50 проще, чем в -40». Как якутянка готовится к покорению «Полюса холода»"
+        "origin": "https://www.fontanka.ru",
+        "host": "fontanka.ru",
+        "text": "Сотни людей пришли проститься с Панчем — маленьким макаком, покорившим весь мир"
       },
       {
         "origin": "https://53.ru",
         "host": "53.ru",
-        "text": "Словесный экзамен для взрослых: сколько слов вы сможете составить из этих семи б"
+        "text": "Не верю, но на всякий случай постучу: почему мы до сих пор соблюдаем народные пр"
       },
       {
         "origin": "https://shkulevholding.ru",
