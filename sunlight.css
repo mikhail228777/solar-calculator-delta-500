@@ -187,7 +187,6 @@ body[data-mode=home] .hero h1 {clip-path:polygon(0 0,100% 0,100% 100%,89% 100%,8
  .roof-point,.night-view .roof-point{top:calc(var(--photo)*.56)}
  .hero{--under:181px}
 }
-.ba-before{filter:saturate(.55) brightness(.84)}
 .ba-label{border-radius:24px}
 .ba-label-after{color:var(--ink);background:var(--sun)}
 .ba-handle{background:var(--sun)}

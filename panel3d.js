@@ -207,17 +207,17 @@ async function init() {
         vec2 st=(abs(vLocal.xy)-vec2(0.,.0022))/vec2(.184,.107);
         vec2 edge=min(fract(st),1.-fract(st))/fwidth(st);
         float gap=smoothstep(.04,1.06,min(edge.x,edge.y));
-        col=vec3(.010,.015,.022)*(.68+.28*offset)+.009*cool*line*fade;
+        col=vec3(.009,.010,.011)*(.68+.28*offset)+.009*cool*line*fade;
         col+=light*.007+rim*.045+.021*shine*cool;
         col*=mix(.07,1.,gap);
       } else if(surface==1) {
         float edge=1.-abs(dot(n,face));
         float glare=shine*.84+sliver*.15+.31*soft(g+.49,.025);
-        col=vec3(.04,.068,.084)+.48*cool*glare+rim*.12+edge*.51*cool;
+        col=vec3(.028,.03,.033)+.48*cool*glare+rim*.12+edge*.51*cool;
         col+=warm*.48*soft(g-.08,.24)*smoothstep(.14,.55,vLocal.x);
         alpha=clamp(.085+.21*glare+.42*rim+edge*.6,.06,.91);
       } else {
-        col=vec3(.012,.016,.018)+.022*abs(n.y)+.07*light+.10*rim+.24*shine;
+        col=vec3(.011,.012,.013)+.022*abs(n.y)+.07*light+.10*rim+.24*shine;
         col+=warm*.46*soft(r.x-.9,.078)+cool*.32*soft(r.y-.89,.12);
       }
       gl_FragColor=vec4(col,alpha);

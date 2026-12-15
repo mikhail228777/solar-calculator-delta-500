@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./landing.css?v=28">
   <script src="./landing.js?v=29" type="module"></script>
   <script src="./scenery.js?v=3" type="module"></script>
-  <script src="./panel3d.js?v=6" type="module"></script>
+  <script src="./panel3d.js?v=7" type="module"></script>
   <script type="application/ld+json">
 [
  {
@@ -119,13 +119,13 @@
 ]
   </script>
   <link rel="stylesheet" href="./editorial.css?v=3">
-  <link rel="stylesheet" href="./sunlight.css?v=3">
+  <link rel="stylesheet" href="./sunlight.css?v=4">
   <link rel="stylesheet" href="./motion.css?v=1">
   <link rel="stylesheet" href="./delta.css?v=2">
   <link rel="stylesheet" href="./cinema.css?v=2">
-  <link rel="stylesheet" href="./journey.css?v=2">
-  <link rel="stylesheet" href="./roof-study.css?v=1">
-  <script type="module" src="./roof-study.js?v=1"></script>
+  <link rel="stylesheet" href="./journey.css?v=3">
+  <link rel="stylesheet" href="./roof-study.css?v=2">
+  <script type="module" src="./roof-study.js?v=2"></script>
   <script type="module" src="./journey.js?v=2"></script>
   <script type="module" src="./station.js?v=2"></script>
 </head>
@@ -226,6 +226,23 @@
               <stop offset=".32" stop-color="#ffb243" stop-opacity=".44"/><stop offset="1" stop-color="#ff991b" stop-opacity="0"/>
             </radialGradient>
           </defs>
+          <g clip-path="url(#roof-face)">
+            <g data-pv="cover"></g>
+            <linearGradient id="sunset-glass" x1="0" x2="1" y1="0" y2=".057">
+              <stop stop-color="#ff9e4f" stop-opacity=".03"/>
+              <stop offset=".14" stop-color="#ffa943" stop-opacity=".24"/>
+              <stop offset=".19" stop-color="#ffbf64" stop-opacity=".76"/>
+              <stop offset=".25" stop-color="#fb9946" stop-opacity=".21"/>
+              <stop offset=".53" stop-color="#ffe4c7" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="moon-glass" x1="0" x2="1" y1="0" y2=".057">
+              <stop stop-color="#4173a1" stop-opacity=".08"/>
+              <stop offset=".22" stop-color="#75acf0" stop-opacity=".3"/>
+              <stop offset=".52" stop-color="#4562a1" stop-opacity="0"/>
+            </linearGradient>
+            <rect class="moonlight" x="110" y="130" width="770" height="195" fill="url(#moon-glass)"/>
+            <rect class="daylight" x="110" y="130" width="770" height="195" fill="url(#sunset-glass)"/>
+          </g>
           <g class="daylight">
             <circle cx="105" cy="270" r="95" fill="url(#sun-glow)"/>
             <g clip-path="url(#roof-face)"><rect class="specular" x="-142" y="126" width="275" height="220" fill="url(#sun-streak)"/></g>
@@ -381,17 +398,17 @@
         <svg class="system-plan" viewBox="0 0 640 506" aria-hidden="true" fill="none" stroke="#42473b" stroke-linejoin="round">
           <defs>
             <pattern id="cells" width="10" height="10" patternUnits="userSpaceOnUse">
-              <rect x=".35" y=".35" width="9.3" height="9.3" rx=".9" fill="#171c1f" stroke="none"/>
+              <rect x=".35" y=".35" width="9.3" height="9.3" rx=".9" fill="#0b0c0e" stroke="none"/>
             </pattern>
             <linearGradient id="glass" x2=".95" y2=".65">
-              <stop stop-color="#f6f7fa" stop-opacity=".05"/><stop offset=".48" stop-color="#edf0fb" stop-opacity=".2"/><stop offset=".68" stop-color="#e4edff" stop-opacity="0"/>
+              <stop stop-color="#f6f7fa" stop-opacity=".05"/><stop offset=".48" stop-color="#f8f6f1" stop-opacity=".12"/><stop offset=".68" stop-color="#e4edff" stop-opacity="0"/>
             </linearGradient>
             <pattern id="metal" width="22" height="240" patternUnits="userSpaceOnUse">
               <rect width="22" height="240" fill="#fffef9" stroke="none"/>
               <path d="M1 0v240M5 0v240" stroke="#a9aca5"/>
             </pattern>
             <g id="module">
-              <rect width="64" height="124" fill="#52595b" stroke="#101412" stroke-width="2"/>
+              <rect width="64" height="124" fill="#303135" stroke="#070809" stroke-width="2"/>
               <rect width="60" height="120" transform="translate(2 2)" fill="url(#cells)" stroke="none"/>
             </g>
             <linearGradient id="lit-window" x2="0" y2="1">
@@ -423,7 +440,7 @@
             <path fill="#d0d2cb" d="M-14 263h356v12H-14z"/>
             <rect x="-14" y="-13" width="356" height="276" fill="url(#metal)"/>
           </g>
-          <g transform="matrix(1 .26 -.59 .51 187 157)">
+          <g transform="matrix(.93 .2418 -.5487 .4743 193 177)">
             <use href="#rail" y="23"/><use href="#rail" y="98"/><use href="#rail" y="149"/><use href="#rail" y="224"/>
           </g>
           <g stroke-width="3" stroke="#dc9800" stroke-linecap="round">
@@ -435,23 +452,25 @@
             <circle class="power-dot" cx="379" cy="416" r="6" fill="#ffca3b"/>
           </g>
           <g class="part-one">
-            <g class="panel-array">
-              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="0" y="0"/></g></g>
-              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="66" y="0"/></g></g>
-              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="132" y="0"/></g></g>
-              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="198" y="0"/></g></g>
-              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="264" y="0"/></g></g>
-              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="0" y="126"/></g></g>
-              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="66" y="126"/></g></g>
-              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="132" y="126"/></g></g>
-              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="198" y="126"/></g></g>
-              <g class="module-piece"><g transform="matrix(1 .26 -.59 .51 187 143)"><use href="#module" x="264" y="126"/></g></g>
+            <g transform="matrix(.93 .2418 -.5487 .4743 193 174)">
+              <g class="panel-array">
+                <g class="module-piece"><use href="#module" x="0" y="0"/></g>
+                <g class="module-piece"><use href="#module" x="66" y="0"/></g>
+                <g class="module-piece"><use href="#module" x="132" y="0"/></g>
+                <g class="module-piece"><use href="#module" x="198" y="0"/></g>
+                <g class="module-piece"><use href="#module" x="264" y="0"/></g>
+                <g class="module-piece"><use href="#module" x="0" y="126"/></g>
+                <g class="module-piece"><use href="#module" x="66" y="126"/></g>
+                <g class="module-piece"><use href="#module" x="132" y="126"/></g>
+                <g class="module-piece"><use href="#module" x="198" y="126"/></g>
+                <g class="module-piece"><use href="#module" x="264" y="126"/></g>
+              </g>
+              <g clip-path="url(#array-clip)">
+                <rect class="panel-glass" width="328" height="250" fill="url(#glass)" stroke="none"/>
+                <path class="glint" d="M0 0h110L0 250h-110Z" fill="url(#sun-reflection)" opacity="0" stroke="none"/>
+              </g>
             </g>
-            <g transform="matrix(1 .26 -.59 .51 187 143)" clip-path="url(#array-clip)">
-              <rect class="panel-glass" width="328" height="250" fill="url(#glass)" stroke="none"/>
-              <path class="glint" d="M0 0h110L0 250h-110Z" fill="url(#sun-reflection)" opacity="0" stroke="none"/>
-            </g>
-            <path d="M333 207l94-146h44"/><circle cx="333" cy="207" r="5" fill="#fff"/>
+            <path d="M333 227l94-166h44"/><circle cx="333" cy="227" r="5" fill="#fff"/>
             <circle class="part-number" cx="492" cy="61" r="21"/><text x="492" y="61">01</text>
           </g>
           <g class="part-two">
@@ -578,9 +597,10 @@
       </div>
       <figure class="before-after" style="--pos: 50%">
         <picture>
-          <source media="(max-width: 659px)" srcset="./media/home-tall.webp">
-          <img class="ba-after" src="./media/home-wide.webp" alt="Тот же дом со станцией: ряды панелей на скате" width="1920" height="1086" loading="lazy">
+          <source media="(max-width: 659px)" srcset="./media/home-bare-tall.webp">
+          <img class="ba-after" src="./media/home-bare-wide.webp" alt="Два ряда по пять чёрных панелей на скате дома" width="1920" height="1086" loading="lazy">
         </picture>
+        <svg class="house-array" aria-hidden="true"></svg>
         <picture>
           <source media="(max-width: 659px)" srcset="./media/home-bare-tall.webp">
           <img class="ba-before" src="./media/home-bare-wide.webp" alt="Дом без станции" width="1920" height="1086" loading="lazy">
@@ -651,6 +671,7 @@
             <defs>
               <radialGradient id="warm-window"><stop stop-color="#ffb434" stop-opacity=".85"/><stop offset="1" stop-color="#ffad28" stop-opacity="0"/></radialGradient>
             </defs>
+            <g data-pv="model"></g>
             <ellipse class="warm-light" cx="389" cy="339" rx="162" ry="78" fill="url(#warm-window)"/>
             <g stroke="#ffdb72" stroke-width="3">
               <path class="circuit from-sky" d="M398 239L543 263L610 319V346" pathLength="1"/>
@@ -746,7 +767,8 @@
     <!-- 7. Дом: свет при отключениях и честные аккумуляторы / Бизнес: преимущества -->
     <section class="blackout" data-show="home" aria-labelledby="h-blackout">
       <figure class="blackout-photo">
-        <img src="./media/blackout.webp" alt="Улица без света, в одном доме с панелями горят окна" width="1600" height="900" loading="lazy">
+        <img src="./media/blackout.webp" alt="Улица без света, в одном доме с панелями горят окна" width="1920" height="1086" loading="lazy">
+        <svg class="house-array" aria-hidden="true" viewBox="0 0 1920 1086" preserveAspectRatio="xMidYMid slice"><g data-pv="blackout"></g></svg>
         <span class="demo-tag">Визуализация</span>
       </figure>
       <div class="wrap blackout-copy">

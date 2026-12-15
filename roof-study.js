@@ -1,27 +1,44 @@
-// Each photograph has a different roof projection. Coordinates use the
-// native pixel space of each source, including the point under the loupe.
-const views = {
-  wide: {
-    width:1920, height:1086, lens:[307,297], radius:188,
-    outline:'M649 409L1069 219L1456 170L1698 313L649 409Z',
-    array:'M768 379L807 338L878 330L913 291L978 284L1009 249L1469 191L1449 232L1524 224L1479 313Z',
-    guides:'M738 385L1495 317M760 370l17 19M1472 303l15 19M994 232L1484 171M1001 223l11 15M1465 165l11 14',
-    rails:'M798 354L1492 287M871 320L1512 249M1008 269L1452 215',
-    mounts:[[840,350],[979,337],[1133,322],[1299,305],[1443,292],[964,310],[1133,292],[1320,269],[1462,254],[1065,262],[1219,243],[1380,224]],
-    wire:'M1075 248L1422 205L1394 251L964 299L932 345L1445 298L1485 337L1569 330L1598 352L1601 563L1532 572',
-    points:[[1092,308],[1299,305],[1598,442]]
-  },
-  tall: {
-    width:1080, height:1910, lens:[283,302], radius:191,
-    outline:'M54 815L436 654L638 664L1039 850L54 815Z',
-    array:'M295 806L297 730L353 731L353 697L740 717L764 730L880 828Z',
-    guides:'M267 815L906 839M287 803l18 22M865 827l19 22M329 677L769 699M342 667l17 21M730 687l19 22',
-    rails:'M303 786L842 810M301 748L793 773M365 714L742 733',
-    mounts:[[339,788],[446,793],[559,798],[674,803],[791,807],[354,751],[468,756],[580,761],[697,769],[401,716],[514,721],[644,728]],
-    wire:'M368 710L703 726L730 762L319 746L318 786L811 807L877 842L980 847L988 874L991 1097L929 1096',
-    points:[[469,771],[674,803],[990,948]]
+import {scenes, projection, line, renderPanels} from './pv-array.js?v=1';
+
+// Every guide and every hotspot on the array follows the same projection
+// as its corresponding module. Only the house and the cable exit are fixed.
+function study(name, photo) {
+  const {corners,cols,rows} = scenes[name];
+  const at = projection(corners);
+  const guides = [-.1,1.1].map(v => line(at(-.03,v),at(1.03,v))+
+    [0,1].map(u => line(at(u-.012,v-.05),at(u+.012,v+.05))).join('')).join('');
+  const rails = [], mounts = [], route = [];
+  for (let j=0; j<rows; j++) {
+    for (const fraction of [.24,.76]) {
+      const v = (j+fraction)/rows;
+      rails.push(line(at(.01,v),at(.99,v)));
+      for (let i=0; i<cols; i++) mounts.push(at((i+.5)/cols,v));
+    }
+    const v = (j+.5)/rows;
+    route.push(...(j%2 ? [.06,.94] : [.94,.06]).map(u=>at(u,v)));
   }
+  return {
+    ...photo, array:line(...corners)+'Z', guides, rails:rails.join(''), mounts,
+    wire:line(...route, ...photo.exit),
+    points:[at(2/cols,1/rows),mounts.at(-2),photo.inverter]
+  };
+}
+const views = {
+  wide: study('wide', {
+    width:1920, height:1086, lens:[307,297], radius:188,
+    outline:'M649 409L1069 219L1456 170L1698 313Z',
+    exit:[[1432,342],[1569,330],[1598,352],[1601,563],[1532,572]], inverter:[1598,442]
+  }),
+  tall: study('tall', {
+    width:1080, height:1910, lens:[283,302], radius:191,
+    outline:'M54 815L436 654L638 664L1039 850Z',
+    exit:[[877,842],[980,847],[988,874],[991,1097],[929,1096]], inverter:[990,948]
+  })
 };
+
+for (const surface of document.querySelectorAll('[data-pv]')) {
+  surface.innerHTML = renderPanels(surface.dataset.pv);
+}
 
 const section = document.getElementById('roof-study');
 const find = selector => section.querySelector(selector);
@@ -105,7 +122,18 @@ function setMode(mode) {
 }
 viewButtons.forEach(b => b.addEventListener('click', () => setMode(b.dataset.roofView)));
 layerButtons.forEach((b,i) => b.addEventListener('click', () => select(i)));
-portrait.addEventListener('change',drawing);
+function fitArray() {
+  const name = portrait.matches ? 'tall' : 'wide';
+  const {width,height} = views[name];
+  const array = find('.house-array');
+  array.setAttribute('viewBox', '0 0 '+width+' '+height);
+  array.innerHTML = renderPanels(name);
+}
+fitArray();
+portrait.addEventListener('change', () => {
+  fitArray();
+  drawing();
+});
 lens.addEventListener('click', () => {
   find('.roof-zoom img').src = shots[layer].src;
   zoom.showModal();
