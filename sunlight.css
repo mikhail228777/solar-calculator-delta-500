@@ -157,9 +157,9 @@ body[data-mode=home] .hero h1 {clip-path:polygon(0 0,100% 0,100% 100%,89% 100%,8
 .system-parts p {padding:0 12px 24px 56px;line-height:1.45;color:#41463b;max-width:52ch}
 .system-plan text {fill:var(--ink);font:600 19px var(--font);stroke:none;text-anchor:middle;dominant-baseline:central}
 .system-plan .part-number {fill:white;transition:fill .25s}
-.system-parts:has(details:nth-child(1)[open]) + svg .part-one .part-number,
-.system-parts:has(details:nth-child(2)[open]) + svg .part-two .part-number,
-.system-parts:has(details:nth-child(3)[open]) + svg .part-three .part-number {fill:var(--sun)}
+.system-parts:has(details:nth-child(1)[open]) + .system-media .part-one .part-number,
+.system-parts:has(details:nth-child(2)[open]) + .system-media .part-two .part-number,
+.system-parts:has(details:nth-child(3)[open]) + .system-media .part-three .part-number {fill:var(--sun)}
 @media(max-width:1199px) {
  .night-view .roof-point{top:55%}
 

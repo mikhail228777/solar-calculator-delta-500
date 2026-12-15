@@ -119,8 +119,8 @@
 ]
   </script>
   <link rel="stylesheet" href="./editorial.css?v=3">
-  <link rel="stylesheet" href="./sunlight.css?v=4">
-  <link rel="stylesheet" href="./motion.css?v=1">
+  <link rel="stylesheet" href="./sunlight.css?v=5">
+  <link rel="stylesheet" href="./motion.css?v=2">
   <link rel="stylesheet" href="./delta.css?v=3">
   <link rel="stylesheet" href="./cinema.css?v=4">
   <link rel="stylesheet" href="./journey.css?v=4">
@@ -128,7 +128,9 @@
   <link rel="stylesheet" href="./estate.css?v=6">
   <script type="module" src="./roof-study.js?v=3"></script>
   <script type="module" src="./journey.js?v=5"></script>
-  <script type="module" src="./station.js?v=2"></script>
+  <link rel="stylesheet" href="./media/reserve/scenes.css">
+  <script type="module" src="./station.js?v=3"></script>
+  <script type="module" src="./media/reserve/scenes.js"></script>
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -417,6 +419,17 @@
             <p>Аккумулятор хранит дневной избыток энергии. Для питания при отключении нужны также гибридный инвертор с резервным выходом и отдельная линия для выбранных приборов.</p>
           </details>
         </div>
+        <div class="system-media">
+          <div class="view-bar">
+            <div class="view-switch" role="group" aria-label="Вид станции">
+              <button type="button" data-view="plan" aria-pressed="true">Схема</button>
+              <button type="button" data-view="room" aria-pressed="false"><span data-show="home">В доме</span><span data-show="business">На объекте</span></button>
+            </div>
+            <button type="button" class="replay" hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+              <span>Повторить сборку</span>
+            </button>
+          </div>
         <svg class="system-plan" viewBox="0 0 640 506" aria-hidden="true" fill="none" stroke="#42473b" stroke-linejoin="round">
           <defs>
             <pattern id="cells" width="10" height="10" patternUnits="userSpaceOnUse">
@@ -512,18 +525,27 @@
             <circle class="part-number" cx="407" cy="419" r="21"/><text x="407" y="419">03</text>
           </g>
         </svg>
+          <figure class="plant-room" hidden>
+            <img src="./media/reserve/room.webp" width="1360" height="1020" alt="В технической комнате инвертор закреплён на стене над аккумулятором" loading="lazy">
+            <svg viewBox="0 0 640 480" fill="none" stroke="white" aria-hidden="true">
+              <path d="M167 123h48q8 0 16 8l40 40h29M477 303h-42q-10 0-18 8l-31 31h-52" stroke-width="1.5"/>
+              <g fill="#ffca3b" stroke-width="3"><circle cx="300" cy="171" r="6"/><circle cx="334" cy="342" r="6"/></g>
+              <path class="power-link" d="M320 217v91" stroke-width="5" stroke-linecap="round"/>
+              <path class="power-head" d="M312 258l8 9 8-9" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <button type="button" data-part="1" aria-pressed="false">Инвертор</button>
+            <button type="button" data-part="2" aria-pressed="false">Батарея</button>
+            <figcaption>Визуализация</figcaption>
+          </figure>
+        </div>
         <div class="flow-scenarios">
           <div class="flow-options" role="group" aria-label="Режим работы станции">
             <button type="button" data-flow-set="day" aria-pressed="true">День</button>
             <button type="button" data-flow-set="night" aria-pressed="false">Вечер</button>
             <button type="button" data-flow-set="outage" aria-pressed="false">Нет сети</button>
           </div>
-          <p id="flow-description" aria-live="polite">Панели питают приборы через инвертор. Избыток энергии заряжает батарею, если она установлена.</p>
+          <p id="flow-description" aria-live="polite">Днём панели через инвертор питают приборы. Избыток идёт на заряд батареи.</p>
         </div>
-        <button type="button" class="replay" hidden>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
-          <span>Повторить сборку</span>
-        </button>
       </div>
     </section>
 
@@ -789,13 +811,23 @@
     <!-- 7. Дом: свет при отключениях и честные аккумуляторы / Бизнес: преимущества -->
     <section class="blackout" data-show="home" aria-labelledby="h-blackout">
       <figure class="blackout-photo">
-        <img src="./media/blackout.webp" alt="Улица без света, в одном доме с панелями горят окна" width="1920" height="1086" loading="lazy">
-        <svg class="house-array" aria-hidden="true" viewBox="0 0 1920 1086" preserveAspectRatio="xMidYMid slice"><g data-pv="blackout"></g></svg>
+        <img src="./media/reserve/grid.webp" width="1920" height="1080" alt="Вечерний посёлок и дом с солнечными панелями в центре" loading="lazy">
+        <img class="island" src="./media/reserve/island.webp" width="1920" height="1080" alt="" loading="lazy">
+        <video playsinline muted preload="none" aria-hidden="true" src="./media/films/reserve.mp4"></video>
         <span class="demo-tag">Визуализация</span>
+        <span class="power-state" role="status">Сеть работает</span>
       </figure>
       <div class="wrap blackout-copy">
-        <h2 id="h-blackout">Если отключится сеть</h2>
-        <p>Обычная сетевая станция отключится вместе с ней. Для резерва нужны гибридный инвертор с автономным выходом и аккумулятор. К ним подключают выбранные приборы, например котёл, свет и холодильник.</p>
+        <div>
+          <h2 id="h-blackout">А если погаснет весь посёлок?</h2>
+          <p>Свет, котёл и холодильник могут работать от батареи. Для этого их подключают к резервному выходу гибридного инвертора.</p>
+        </div>
+        <button type="button" class="grid-toggle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 2v10M6 5a9 9 0 1 0 12 0"/>
+          </svg>
+          <span>Отключить сеть</span>
+        </button>
       </div>
     </section>
 
@@ -816,12 +848,12 @@
             <label><input type="radio" name="load-mode" value="manual"><span>Вручную</span></label>
           </fieldset>
           <fieldset id="devices" aria-label="Приборы и их примерная мощность">
-            <label><input type="checkbox" value="60" checked><span>Свет<small>60 Вт</small></span></label>
-            <label><input type="checkbox" value="20" checked><span>Роутер<small>20 Вт</small></span></label>
-            <label><input type="checkbox" value="150" checked><span>Холодильник<small>150 Вт</small></span></label>
-            <label><input type="checkbox" value="120" checked><span>Газовый котёл<small>120 Вт</small></span></label>
-            <label><input type="checkbox" value="650"><span>Насос<small>650 Вт</small></span></label>
-            <label><input type="checkbox" value="65"><span>Ноутбук<small>65 Вт</small></span></label>
+            <label><input type="checkbox" value="60" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg><span>Свет<small>60 Вт</small></span></label>
+            <label><input type="checkbox" value="20" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13V6m16 7V6M2 13h20v7H2zM6 16.5h1m3 0h1M8 6q4-4 8 0m-6 2q2-2 4 0"/></svg><span>Роутер<small>20 Вт</small></span></label>
+            <label><input type="checkbox" value="150" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v19H5zM5 9h14M8 5v1m0 6v3"/></svg><span>Холодильник<small>150 Вт</small></span></label>
+            <label><input type="checkbox" value="120" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v17H5zM8 19v3m8-3v3M5 15h14m-7-10c0 3-3 4-3 6a3 3 0 0 0 6 0q0-2-3-6z"/></svg><span>Газовый котёл<small>120 Вт</small></span></label>
+            <label><input type="checkbox" value="650"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20h14M8 18v2m8-2v2M12 5V2h8v3h-4v2M5 10H2v4h3m14-2a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-4 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>Насос<small>650 Вт</small></span></label>
+            <label><input type="checkbox" value="65"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v13H4zM4 17l-2 3h20l-2-3"/></svg><span>Ноутбук<small>65 Вт</small></span></label>
           </fieldset>
           <div id="manual-load" hidden>
             <label class="meter-label" for="load-example">Мощность приборов <strong id="load-value"></strong></label>
@@ -842,9 +874,18 @@
           </details>
         </div>
         <div class="reserve-result">
+          <div class="view-switch" role="group" aria-label="Вид аккумулятора">
+            <button type="button" data-battery="photo" aria-pressed="true">Установка</button>
+            <button type="button" data-battery="cutaway" aria-pressed="false">Внутри батареи · 3D</button>
+          </div>
           <figure class="reserve-preview">
             <img width="700" height="525" loading="lazy" src="./media/bat-min.webp" alt="">
             <figcaption>Визуализация</figcaption>
+            <section class="cutaway" aria-label="Устройство одного модуля" hidden>
+              <span class="cell-stage" role="group" aria-label="Разборная модель аккумулятора с крышкой, ячейками, платой и корпусом"></span>
+              <p class="part-caption" aria-live="polite"></p>
+              <label class="unpack">Собрать<input type="range" min="0" max="100" value="0" aria-label="Степень разборки модуля">Разобрать</label>
+            </section>
             <div><p>Время работы от батарей</p><output id="hours" aria-label="Время работы"></output></div>
           </figure>
           <p id="reserve-note" role="status"></p>

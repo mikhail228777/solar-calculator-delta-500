@@ -22,9 +22,9 @@
  .replay.playing svg{animation:turn-over .75s var(--ease)}
  @keyframes turn-over{from{transform:rotate(-360deg)}}
  .part-number{transform-box:fill-box;transform-origin:center}
- .system-parts:has(details:nth-child(1)[open]) + svg .part-one .part-number,
- .system-parts:has(details:nth-child(2)[open]) + svg .part-two .part-number,
- .system-parts:has(details:nth-child(3)[open]) + svg .part-three .part-number{animation:locate .65s var(--ease)}
+ .system-parts:has(details:nth-child(1)[open]) + .system-media .part-one .part-number,
+ .system-parts:has(details:nth-child(2)[open]) + .system-media .part-two .part-number,
+ .system-parts:has(details:nth-child(3)[open]) + .system-media .part-three .part-number{animation:locate .65s var(--ease)}
  @keyframes locate{45%{transform:scale(1.23)}}
 }
 
