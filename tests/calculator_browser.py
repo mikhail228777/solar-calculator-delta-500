@@ -114,6 +114,26 @@ class Calculator(unittest.TestCase):
         p.click('#share-full')
         self.assertIn('r', parse_qs(urlsplit(p.input_value('#share-manual input')).fragment))
 
+    def test_shifts(self):
+        p = self.page
+        p.goto(self.base + 'raschet.html#mode=business&billb=40000&input=dims')
+        self.dimensions(p)
+        p.click('#calculate')
+        p.wait_for_selector('#shift')
+        self.assertEqual(p.input_value('#shift'), '')
+        self.assertEqual(p.locator('.shift-row').count(), 4)
+        savings = []
+        for shift in ['day', 'round', 'night']:
+            p.select_option('#shift', shift)
+            p.wait_for_function("key => location.hash.includes('shift=' + key)", arg=shift)
+            savings.append(int(''.join(c for c in p.inner_text('.saving-sub') if c.isdigit())))
+        self.assertGreater(savings[0], savings[1])
+        self.assertGreater(savings[1], savings[2])
+        p.reload()
+        p.wait_for_selector('#shift')
+        self.assertEqual(p.input_value('#shift'), 'night')
+        self.assertIn('22–06', self.request_text(p))
+
     def test_survey_round_trip(self):
         p = self.page
         p.goto(self.base + '?mode=business')

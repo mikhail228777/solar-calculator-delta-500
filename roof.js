@@ -1,3 +1,4 @@
+import { SHIFTS, solarWeights, balance, applyBalance } from './energy-balance.js?v=1';
 import { quote } from './scenarios.js?v=1';
 import { calculateSolar, PANEL, panelSpec } from './solar.js?v=4';
 import { sunPath, CX, RX, BASE, ARCS } from './sunpath.js?v=1';
@@ -70,6 +71,7 @@ const state = {
   hipShape: 'tri',
   tilt: 30,
   mode: 'home',
+  shift: '',
   bill: null,
   kwh: null,
   kwhBusiness: null,
@@ -711,6 +713,7 @@ function consumptionChanged() {
 
 document.querySelectorAll('input[name="mode"]').forEach(input => input.addEventListener('change', () => {
   state.mode = input.value;
+  state.shift = '';
   state.tariff = null;
   state.price = null;
   state.selfUse = null;
@@ -728,6 +731,7 @@ for (const [id, key] of [['bill', 'bill'], ['kwh-home', 'kwh'], ['kwh', 'kwhBusi
 function assumptionChanged(key, id) {
   $(id).addEventListener('change', () => {
     state[key] = parseNumber($(id).value);
+    if (key === 'selfUse' && state[key] > 100) state[key] = 100;
     syncModeControls();
     consumptionChanged();
   });
@@ -795,7 +799,8 @@ async function calculate({ scroll = true } = {}) {
   const layout = state.layout;
   const options = {
     lat: center.lat, tilt: layout.tilt, azimuth: layout.azimuth, tariff, selfUse, consumption,
-    panel: state.panel, loss: SYSTEM_LOSS, maxShare: MAX_COVERAGE
+    panel: state.panel, loss: SYSTEM_LOSS, maxShare: MAX_COVERAGE,
+    shift: state.shift, weights: state.mode === 'business' ? solarWeights(center.lat) : null
   };
   // Size the station so that a year's output roughly equals a year's consumption, within the slope.
   const perPanel = calculateSolar(climate.irradiation, { ...options, panels: 1 }).annual;
@@ -806,9 +811,11 @@ async function calculate({ scroll = true } = {}) {
   const limit = state.mode === 'home' ? Math.min(capacity, homeLimit) : capacity;
   const recommended = Math.min(needed, limit);
   const count = state.panels ? Math.min(state.panels, capacity) : recommended;
-  const result = quote(climate.irradiation, options, price, count);
+  const estimate = n => applyBalance(quote(climate.irradiation, options, price, n), options);
+  const result = estimate(count);
   const cost = result.cost;
-  comparison = { main: result, capacity, estimate: n => quote(climate.irradiation, options, price, n) };
+  comparison = { main: result, capacity, estimate, options };
+  renderShifts(result, options);
   state.chosen = count;
   drawPanels();
   const firstShow = $('result').hidden;
@@ -836,6 +843,7 @@ $('lead-button').addEventListener('click', () => {
     'Здравствуйте! Прошу проверить предварительный расчёт станции для ' + (home ? 'дома.' : 'предприятия.'),
     $('roof-caption').textContent,
     ...(comparison ? ['Цена без батарей в расчёте — ' + fmt(comparison.main.cost) + ' ₽.'] : []),
+    ...(state.shift ? ['Пример в расчёте — ' + SHIFTS.get(state.shift) + '.'] : []),
     ...(survey[state.mode].has(quizContext) ? [survey[state.mode].get(quizContext)] : []),
     'Прошу уточнить выработку с учётом затенения и дневного расхода, прислать смету с моделями оборудования, монтажом, сроками и гарантиями.',
     home ? 'Если понадобится резерв, прошу указать его стоимость отдельно.' : 'Прошу учесть график смен и условия подключения.'
@@ -848,6 +856,26 @@ $('lead-button').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 3000);
   $('lead-note').textContent = 'Запрос подготовлен. Сайт ничего не отправляет. Проверьте текст перед отправкой инженеру.';
 });
+
+for (const [key, name] of SHIFTS) $('shift').add(new Option(name, key));
+$('shift').addEventListener('change', () => {
+  state.shift = $('shift').value;
+  clearTimeout(recalcTimer);
+  calculate({ scroll: false });
+});
+
+function renderShifts(result, options) {
+  $('shift-card').hidden = state.mode !== 'business';
+  if (state.mode !== 'business') return;
+  $('shift').value = options.shift;
+  $('shift-bars').innerHTML = [...SHIFTS].map(([shift, name]) => {
+    const { grid } = balance(result.monthly, { ...options, shift });
+    const width = 100 * grid / (12 * options.consumption);
+    return `<div class="shift-row${shift === options.shift ? ' selected' : ''}">
+      <span>${name}</span><b>${energy(grid)}</b><i style="width:${width}%"></i></div>`;
+  }).join('');
+  $('shift-total').textContent = `За год из сети — ${energy(result.grid)} кВт·ч. Экономия — ${money(result.saving)} ₽.`;
+}
 
 function renderResult({ result, layout, count, capacity, needed, recommended, homeLimit, consumption, consumptionText, tariff, price, cost, lat, sideLoss }) {
   const home = state.mode === 'home';
@@ -927,6 +955,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
       <h3>${icon('zap')}Куда уходит энергия</h3>
       <div class="split" role="img" aria-label="Тратите сами ${selfShare}%, излишки ${100 - selfShare}%"><i class="self" style="width:${selfShare}%"></i><i class="extra" style="flex:1"></i></div>
       <div class="legend"><span><i class="sw-self"></i>Тратите сами — ${energy(result.used)} кВт·ч</span><span><i class="sw-extra"></i>Излишки — ${energy(surplus)} кВт·ч</span></div>
+      <p>Покупка из сети за год — <b>${energy(result.grid)} кВт·ч</b>.</p>
       <p>${surplus > 1 ? `Продажа излишков требует согласования и договора. Доход от неё не учтён.` : 'Излишков почти нет — вся энергия уходит на свои нужды.'}
       В модели солнечная энергия покрывает до ${MAX_COVERAGE * 100}% месячного расхода. Реальная доля зависит от того, когда вы пользуетесь электричеством.</p>
     </div>
@@ -950,7 +979,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
     <li>Параметры для расчёта — ${moduleLabel()}. Раскладка — ${placement}. Отступ от краёв ${fmt(EDGE, 1)} м.</li>
     <li>Потери в инверторе, проводах, от нагрева и пыли — ${Math.round(SYSTEM_LOSS * 100)}%.</li>
     <li>Потребление ${consumptionText}.</li>
-    <li>${home ? 'Дом' : 'Предприятие'} сам${home ? '' : 'о'} тратит ${fmt(settings().selfUse * 100)}% выработки, но не больше ${MAX_COVERAGE * 100}% своего потребления; остальное — излишки.</li>
+    <li>На свои нужды идёт до ${fmt(settings().selfUse * 100)}% выработки и до ${MAX_COVERAGE * 100}% расхода.${state.shift ? ' Пример смены — ' + SHIFTS.get(state.shift) + '. Учитываем совпадение нагрузки с выработкой по солнечным часам.' : ''}</li>
     <li>Тариф ${fmt(tariff, 2)} ₽ за кВт·ч взят для расчёта. Сверьте его со своим счётом. Цена ${money(price)} ₽ за кВт под ключ.</li>`;
 
   lastChart = { monthly: result.monthly, consumption };
@@ -1234,6 +1263,7 @@ function writeHash() {
   if (state.roof === 'hip') params.set('shape', state.hipShape);
   if (state.roof !== 'flat') params.set('tilt', state.tilt);
   params.set('mode', state.mode);
+  if (state.mode === 'business' && SHIFTS.has(state.shift)) params.set('shift', state.shift);
   if (survey[state.mode].has(quizContext)) params.set('context', quizContext);
   for (const [key, name] of [['bill', 'bill'], ['kwh', 'kwh'], ['kwhBusiness', 'kwhb'], ['billBusiness', 'billb'], ['houseArea', 'area'], ['tariff', 'tariff'], ['price', 'price'], ['selfUse', 'self'], ['panels', 'n']]) {
     if (state[key]) params.set(name, state[key]);
@@ -1294,6 +1324,7 @@ function restore() {
   if (setRadio('hip-shape', params.get('shape'))) state.hipShape = params.get('shape');
   if (setRadio('tilt', params.get('tilt'))) state.tilt = Number(params.get('tilt'));
   if (setRadio('mode', params.get('mode'))) state.mode = params.get('mode');
+  if (state.mode === 'business' && SHIFTS.has(params.get('shift'))) state.shift = params.get('shift');
   for (const [key, name, input] of [['bill', 'bill', 'bill'], ['kwh', 'kwh', 'kwh-home'], ['kwhBusiness', 'kwhb', 'kwh'], ['billBusiness', 'billb', 'bill-b'], ['houseArea', 'area', 'house-area']]) {
     state[key] = parseNumber(params.get(name) ?? '');
     if (state[key]) $(input).value = fmt(state[key]);
@@ -1303,7 +1334,7 @@ function restore() {
   if (state.kwhBusiness) $('by-kwh').open = true;
   state.tariff = parseNumber(params.get('tariff') ?? '');
   state.price = parseNumber(params.get('price') ?? '');
-  state.selfUse = parseNumber(params.get('self') ?? '');
+  state.selfUse = Math.min(100, parseNumber(params.get('self')) || 0) || null;
   const panels = parseNumber(params.get('n') ?? '');
   const points = (params.get('r') ?? '').split(';').map(pair => pair.split(',').map(Number))
     .filter(([lat, lng]) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180)

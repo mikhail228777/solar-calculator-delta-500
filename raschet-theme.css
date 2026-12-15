@@ -299,3 +299,19 @@ html.motion .hero .sp-arc-1 { animation-delay: .15s; } html.motion .hero .sp-arc
 #share-dialog p {font-size:15px;line-height:1.45;color:var(--ink-2)}
 #share-dialog .btn,#share-manual input {width:100%;margin-top:8px;white-space:normal}
 #share-manual input {padding:10px;border:1px solid var(--ink-2);border-radius:8px}
+
+#shift-card {display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;align-items:start}
+#shift-card[hidden] {display:none}
+#shift-heading,#shift-total {grid-column:1/-1}
+#shift-card select {width:100%;padding:12px;border:1px solid var(--ink-3);border-radius:12px;background:var(--surface);font:inherit;color:var(--ink)}
+#shift-card .grid-title {grid-column:2;grid-row:2;font-weight:600}
+#shift-bars {grid-column:2;grid-row:3/5}
+.shift-row {display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:14px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.shift-row i {grid-column:1/-1;height:6px;border-radius:4px;background:#759081}
+.shift-row.selected i {background:var(--gold)}
+.shift-row.selected {font-weight:700}
+#shift-card #shift-total {padding:14px 18px;background:#11291d;color:#fff9e9;border-radius:12px;margin:0}
+@media (max-width:740px) {
+  #shift-card {display:flex;flex-direction:column;align-items:stretch}
+  #shift-card select {font-size:16px}
+}

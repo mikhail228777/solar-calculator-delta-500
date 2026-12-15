@@ -13,10 +13,10 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./roof.css?v=9">
-  <link rel="stylesheet" href="./raschet-theme.css?v=17">
+  <link rel="stylesheet" href="./raschet-theme.css?v=18">
   <meta name="color-scheme" content="light">
   <script src="./raschet-motion.js?v=4" type="module"></script>
-  <script src="./roof.js?v=21" type="module"></script>
+  <script src="./roof.js?v=22" type="module"></script>
   <link rel="stylesheet" href="./editorial.css?v=3">
   <link rel="stylesheet" href="./motion.css?v=1">
 </head>
@@ -241,6 +241,15 @@
     </section>
 
     <section class="result" id="result" aria-labelledby="h-result" hidden>
+      <section id="shift-card" class="card" hidden aria-labelledby="shift-heading">
+        <h3 id="shift-heading">Как смена влияет на счёт</h3>
+        <label for="shift">Примерный график предприятия</label>
+        <select id="shift" aria-describedby="shift-note"><option value="">Базовый расчёт без графика</option></select>
+        <p id="shift-note" class="small">Для примера распределяем весь расход равномерно по часам смены. Время солнечное. Ночью выработка мала. Уточните результат по почасовым показаниям счётчика.</p>
+        <p class="grid-title">Покупка из сети за год, кВт·ч</p>
+        <div id="shift-bars"></div>
+        <p id="shift-total" role="status"></p>
+      </section>
       <div class="result-top">
         <figure class="roof-preview" id="roof-preview">
           <svg id="roof-svg" role="img" aria-label="Ваш скат и панели на нём"></svg>
