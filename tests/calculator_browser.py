@@ -1,0 +1,120 @@
+"""Run with python3 tests/calculator_browser.py (Python Playwright + Chromium).
+Set SITE_ROOT to test the extracted hosting archive. No external traffic or HTTP logs.
+"""
+import os
+import shutil
+import threading
+import unittest
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlencode, urlsplit
+
+from playwright.sync_api import sync_playwright
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+class Calculator(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        root = os.getenv('SITE_ROOT', Path(__file__).resolve().parents[1])
+        cls.server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=root))
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.base = f'http://127.0.0.1:{cls.server.server_port}/'
+        cls.pw = sync_playwright().start()
+        cls.browser = cls.pw.chromium.launch(executable_path=shutil.which('chromium'))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.pw.stop()
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def setUp(self):
+        self.errors = []
+        self.page = self.new_page()
+
+    def new_page(self, width=390):
+        page = self.browser.new_page(viewport={'width': width, 'height': 844},
+                                     reduced_motion='reduce', service_workers='block')
+        self.addCleanup(page.close)
+        page.set_default_timeout(7000)
+        page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(
+            (self.base, 'blob:', 'data:')) else r.abort())
+        page.on('pageerror', lambda e: self.errors.append(e.name))
+        page.on('response', lambda r: self.errors.append(r.status)
+                if r.url.startswith(self.base) and r.status >= 400 else None)
+        return page
+
+    def tearDown(self):
+        self.assertEqual(self.errors, [])
+
+    def dimensions(self, page):
+        page.locator('[name=roof-input][value=dims]').evaluate('el => el.click()')
+        page.fill('#len-a', '12')
+        page.fill('#len-b', '7')
+        page.press('#len-b', 'Tab')
+
+    def request_text(self, page):
+        with page.expect_download() as download:
+            page.click('#lead-button')
+        return download.value.path().read_text(encoding='utf-8-sig')
+
+    def test_survey_round_trip(self):
+        p = self.page
+        p.goto(self.base + '?mode=business')
+        for value in ['business', '40000', 'round']:
+            p.click(f'#quiz-card [data-value="{value}"]')
+        p.fill('#quiz-form input', 'Ростов-на-Дону')
+        p.click('#quiz-form button')
+        p.wait_for_function('document.querySelector("#address")?.value.length > 0')
+        self.dimensions(p)
+        p.click('.module-settings summary')
+        for field, value in [('watts', '450'), ('length', '1900'), ('width', '1100')]:
+            p.fill('#module-' + field, value)
+        p.click('#module-form [type=submit]')
+        p.click('#calculate')
+        p.click('#variants summary')
+        p.wait_for_function("location.hash.includes('alt=')")
+        rows = p.inner_text('#compare-rows')
+        saved = p.url
+        self.assertIn('круглосуточно', self.request_text(p))
+        p.reload()
+        self.assertIn('круглосуточно', self.request_text(p))
+        other = self.new_page(1366)
+        other.goto(saved)
+        self.assertIn('круглосуточно', self.request_text(other))
+        self.assertEqual(other.inner_text('#compare-rows'), rows)
+        self.assertIn('450 Вт · 1900 × 1100 мм', other.text_content('#module-description'))
+
+    def test_legacy_and_home(self):
+        p = self.page
+        p.goto(self.base + 'raschet.html#mode=home&context=often&kwh=300&input=dims')
+        self.dimensions(p)
+        p.click('#calculate')
+        p.wait_for_selector('#pdf')
+        p.reload()
+        self.assertIn('отключают часто', self.request_text(p))
+        parts = urlsplit(p.url)
+        params = parse_qs(parts.fragment)
+        params.pop('context', None)
+        params['roof'] = ['pitched']
+        for context in [None, 'round', 'invalid']:
+            if context:
+                params['context'] = [context]
+            p.goto('about:blank')
+            p.goto(parts._replace(fragment=urlencode(params, doseq=True)).geturl())
+            result = self.request_text(p)
+            self.assertNotIn('круглосуточно', result)
+            self.assertNotIn('отключают часто', result)
+            self.assertNotIn('context=', urlsplit(p.url).fragment)
+            self.assertEqual(p.input_value('#kwh-home'), '300')
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

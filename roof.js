@@ -1233,6 +1233,7 @@ function writeHash() {
   if (state.roof === 'hip') params.set('shape', state.hipShape);
   if (state.roof !== 'flat') params.set('tilt', state.tilt);
   params.set('mode', state.mode);
+  if (survey[state.mode].has(quizContext)) params.set('context', quizContext);
   for (const [key, name] of [['bill', 'bill'], ['kwh', 'kwh'], ['kwhBusiness', 'kwhb'], ['billBusiness', 'billb'], ['houseArea', 'area'], ['tariff', 'tariff'], ['price', 'price'], ['selfUse', 'self'], ['panels', 'n']]) {
     if (state[key]) params.set(name, state[key]);
   }
