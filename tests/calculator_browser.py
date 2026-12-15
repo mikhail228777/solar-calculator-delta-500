@@ -1,6 +1,7 @@
 """Run with python3 tests/calculator_browser.py (Python Playwright + Chromium).
 Set SITE_ROOT to test the extracted hosting archive. No external traffic or HTTP logs.
 """
+import json
 import os
 import re
 import shutil
@@ -72,7 +73,7 @@ class Calculator(unittest.TestCase):
         p.on('request', lambda r: remote_searches.append(True) if 'photon.komoot.io' in r.url else None)
         p.add_init_script("""window.sent = [];
           Object.defineProperty(navigator, 'share', {value: async data => sent.push(data.url)});""")
-        p.goto(self.base + 'raschet.html?q=synthetic-place#kwh=300&mode=home&unknown=private')
+        p.goto(self.base + 'raschet.html?q=synthetic-place#kwh=300&mode=home&billb=40000&unknown=private')
         p.wait_for_function('document.querySelector("#address").value.length > 0')
         self.dimensions(p)
         p.click('#calculate')
@@ -91,6 +92,7 @@ class Calculator(unittest.TestCase):
             self.assertFalse(url.query)
             params = parse_qs(url.fragment)
             self.assertNotIn('unknown', params)
+            self.assertNotIn('billb', params)
             self.assertEqual(params['kwh'], ['300'])
             self.assertEqual('r' in params, option == 'full')
             self.assertEqual('alt' in params, option == 'full')
@@ -204,6 +206,25 @@ class Calculator(unittest.TestCase):
                     '#forecast, #shift-card, #variants, .quote-table, #result-hero'
                 )].every(el => el.scrollWidth <= el.clientWidth + 1)'''))
                 p.close()
+
+    def test_zero_share_and_metadata(self):
+        p = self.page
+        p.goto(self.base + 'raschet.html#mode=home&kwh=300&input=dims')
+        self.assertIn('noindex', p.locator('meta[name=robots]').get_attribute('content'))
+        self.assertEqual(p.locator('meta[name=referrer]').get_attribute('content'), 'strict-origin')
+        schema = json.loads(p.locator('script[type="application/ld+json"]').text_content())
+        self.assertEqual(schema['@type'], 'WebApplication')
+        self.dimensions(p)
+        p.click('#calculate')
+        p.click('#result .assume summary')
+        p.fill('#a-self', '0')
+        p.press('#a-self', 'Tab')
+        p.wait_for_function("location.hash.includes('self=0')")
+        p.reload()
+        p.wait_for_selector('#pdf')
+        self.assertEqual(p.input_value('#a-self'), '0')
+        self.assertEqual(p.inner_text('.saving-sub').split()[1], '0')
+        self.assertIn('не окупается', p.inner_text('#forecast-break'))
 
     def test_forecast(self):
         p = self.page

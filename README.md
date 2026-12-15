@@ -51,7 +51,9 @@
 
 ## Проверка
 
-Запустите `node --test tests/*.mjs` и `git diff --check`. Для сквозных сценариев используйте `python3 tests/calculator_browser.py` с установленными Playwright для Python и Chromium. Проверки поднимают локальный HTTP-сервер, блокируют внешние запросы и не ведут журнал адресов. Для проверки распакованного архива укажите `SITE_ROOT=/путь/к/сайту python3 tests/calculator_browser.py`.
+Полная локальная проверка калькулятора — `python3 tools/check_calculator.py`. Нужны Node.js 24, Python 3, Playwright для Python и Chromium. Команда пересобирает ZIP на уровень выше корня и проверяет его во временной папке.
+
+Для отдельных проверок запустите `node --test tests/*.mjs` и `git diff --check`. Для сквозных сценариев используйте `python3 tests/calculator_browser.py` с установленными Playwright для Python и Chromium. Проверки поднимают локальный HTTP-сервер, блокируют внешние запросы и не ведут журнал адресов. Для проверки распакованного архива укажите `SITE_ROOT=/путь/к/сайту python3 tests/calculator_browser.py`.
 
 Workflow «Map preview» открывает опубликованную страницу в Chrome и пишет в лог, какая карта загрузилась (`yandex` или `esri`). Там же — снимок карты в base64 между строками `PREVIEW-BEGIN` и `PREVIEW-END`.
 

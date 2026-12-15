@@ -731,10 +731,15 @@ for (const [id, key] of [['bill', 'bill'], ['kwh-home', 'kwh'], ['kwh', 'kwhBusi
   });
 }
 
+function readShare(value) {
+  const clean = value?.trim().replace(',', '.');
+  if (!clean || !Number.isFinite(Number(clean))) return null;
+  return Math.min(100, Math.max(0, Number(clean)));
+}
+
 function assumptionChanged(key, id) {
   $(id).addEventListener('change', () => {
-    state[key] = parseNumber($(id).value);
-    if (key === 'selfUse' && state[key] > 100) state[key] = 100;
+    state[key] = key === 'selfUse' ? readShare($(id).value) : parseNumber($(id).value);
     syncModeControls();
     consumptionChanged();
   });
@@ -1308,8 +1313,12 @@ function writeHash() {
   params.set('mode', state.mode);
   if (state.mode === 'business' && SHIFTS.has(state.shift)) params.set('shift', state.shift);
   if (survey[state.mode].has(quizContext)) params.set('context', quizContext);
-  for (const [key, name] of [['bill', 'bill'], ['kwh', 'kwh'], ['kwhBusiness', 'kwhb'], ['billBusiness', 'billb'], ['houseArea', 'area'], ['tariff', 'tariff'], ['price', 'price'], ['selfUse', 'self'], ['panels', 'n']]) {
-    if (state[key]) params.set(name, state[key]);
+  // Exclude the other segment's consumption even if it is still filled in on screen.
+  const usage = state.mode === 'home'
+    ? [['bill', 'bill'], ['kwh', 'kwh'], ['houseArea', 'area']]
+    : [['kwhBusiness', 'kwhb'], ['billBusiness', 'billb']];
+  for (const [key, name] of [...usage, ['tariff', 'tariff'], ['price', 'price'], ['selfUse', 'self'], ['panels', 'n']]) {
+    if (state[key] !== null) params.set(name, state[key]);
   }
   forecast.save(params);
   history.replaceState(null, '', location.pathname + '#' + params);
@@ -1378,7 +1387,7 @@ function restore() {
   if (state.kwhBusiness) $('by-kwh').open = true;
   state.tariff = parseNumber(params.get('tariff') ?? '');
   state.price = parseNumber(params.get('price') ?? '');
-  state.selfUse = Math.min(100, parseNumber(params.get('self')) || 0) || null;
+  state.selfUse = readShare(params.get('self'));
   const panels = Number(params.get('n'));
   const points = (params.get('r') ?? '').split(';').map(pair => pair.split(',').map(Number))
     .filter(([lat, lng]) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180)
@@ -1486,7 +1495,7 @@ function start() {
   roofChanged();
   if (restored.ready) {
     state.panels = restored.panels && Math.round(restored.panels);
-    state.alternative = restored.alt;
+    state.alternative = restored.alt && Math.min(restored.alt, state.layout?.count || 0);
     $('variants').open = Boolean(restored.alt);
     calculate({ scroll: false });
   }
