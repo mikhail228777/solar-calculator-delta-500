@@ -3,6 +3,16 @@ const street = document.querySelector('.blackout');
 const film = street.querySelector('video');
 const toggle = street.querySelector('.grid-toggle');
 const state = street.querySelector('.power-state');
+const cut = document.querySelector('#cut-power');
+// One simulated grid for the phone and the street. Only the street starts a film.
+function syncPhone(off) {
+  if (cut.checked === off) return;
+  cut.checked = off;
+  cut.dispatchEvent(new Event('change'));
+}
+cut.addEventListener('change', () => {
+  if (cut.checked !== street.classList.contains('disconnected') || (!cut.checked && street.classList.contains('playing'))) showStreet(cut.checked);
+});
 let attempt = 0;
 let watchdog;
 
@@ -12,6 +22,7 @@ function showStreet(off) {
   film.pause();
   street.classList.toggle('disconnected', off);
   street.classList.remove('playing');
+  syncPhone(off);
   state.textContent = off ? 'Дом на резерве' : 'Сеть работает';
   toggle.querySelector('span').textContent = off ? 'Вернуть сеть' : 'Отключить сеть';
 }
@@ -37,6 +48,7 @@ toggle.addEventListener('click', () => {
 film.addEventListener('timeupdate', () => {
   if (film.currentTime > 3.2 && street.classList.contains('playing')) {
     street.classList.add('disconnected');
+    syncPhone(true);
     if (state.textContent !== 'Дом на резерве') state.textContent = 'Дом на резерве';
   }
 });

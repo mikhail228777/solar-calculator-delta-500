@@ -107,17 +107,40 @@ function display() {
   byId('energy-tip').textContent = cut.checked
     ? 'Работает резервная линия. ' + (stats.charging ? 'Избыток уходит в батарею.' : 'Батарея питает нужные приборы.')
     : stats.charging ? 'Солнце питает дом и заряжает батарею.' :
-      stats.grid ? 'Заряд бережём на ночь. Часть энергии даёт сеть.' :
+      stats.grid ? 'Батарея отдаёт энергию. Остальное поступает из сети.' :
       stats.pv ? 'Батарея дополняет выработку панелей.' : 'Панели отдыхают. Дом питается от батареи.';
   // A discharge graph must not show the midday charging peak, or vice versa.
   const values = samples.map(s => sensor === 'bat' && s.charging !== stats.charging ? 0 : s[sensor]);
   const peak = Math.max(1, ...values);
   const coords = values.map((value,i) => [4 + i * 10, 76 - 66*value/peak]);
-  const path = 'M' + coords.join(' L');
-  byId('curve-line').setAttribute('d', path);
-  byId('curve-area').setAttribute('d', path+' V76 H4 Z');
-  byId('curve-mark').setAttribute('transform','translate('+coords[h][0]+' 0)');
-  byId('curve-mark').lastElementChild.setAttribute('cy',coords[h][1]);
+  drawChart(coords, h);
+  monitor.style.setProperty('--hour-glint', (h/23*90-45) + '%');
+}
+
+// Interpolate the actual 24 samples on channel changes. Scrubbing stays under
+// the finger and the marker always sits on the currently displayed curve.
+let rendered, animation;
+function drawChart(target, hourIndex) {
+  cancelAnimationFrame(animation);
+  const from = rendered || target;
+  function paint(points) {
+    rendered = points;
+    const path = 'M' + points.join(' L');
+    byId('curve-line').setAttribute('d', path);
+    byId('curve-area').setAttribute('d', path+' V76 H4 Z');
+    const [x,y] = points[hourIndex];
+    byId('curve-mark').setAttribute('transform','translate('+x+' 0)');
+    byId('curve-mark').querySelectorAll('circle').forEach(circle => circle.setAttribute('cy',y));
+  }
+  if (motionOff.matches || from.every((point,i) => point[1] === target[i][1])) return paint(target);
+  const start = performance.now();
+  function step(now) {
+    const t = limit((now-start)/340);
+    if (t >= 1 || motionOff.matches) return paint(target);
+    paint(target.map(([x,y],i) => [x,y + (from[i][1]-y)*(1-t)**3]));
+    animation = requestAnimationFrame(step);
+  }
+  step(start);
 }
 times.forEach(b => b.addEventListener('click', () => {hour.value = b.dataset.hour; display();}));
 [...sensors, ...channels].forEach(b => b.addEventListener('click', () => {
@@ -132,3 +155,43 @@ byId('chart-hour').addEventListener('input', event => {
 });
 display();
 new IntersectionObserver(([entry]) => monitor.classList.toggle('awake', entry.isIntersecting)).observe(monitor);
+
+// A deliberate tap plays 24 illustrative samples. Any manual input takes over.
+const run = monitor.querySelector('.day-run');
+let clock, paused = false;
+function running(active) {
+  clearInterval(clock);
+  run.classList.toggle('running', active);
+  const title = active ? 'Приостановить показ суток' : paused ? 'Продолжить показ суток' : 'Показать сутки';
+  run.title = title;
+  run.setAttribute('aria-label', title);
+  run.querySelector('span').textContent = active ? 'Пауза' : 'Сутки';
+  for (const id of ['screen-value','energy-tip']) byId(id).setAttribute('aria-live', active ? 'off' : 'polite');
+}
+run.addEventListener('click', () => {
+  if (run.classList.contains('running')) {
+    paused = true;
+    return running(false);
+  }
+  if (!paused) hour.value = 0;
+  paused = false;
+  running(true);
+  display();
+  clock = setInterval(() => {
+    hour.stepUp();
+    display();
+    if (hour.valueAsNumber === 23) running(false);
+  }, 490);
+});
+function interruptDay() {
+  if (!paused && !run.classList.contains('running')) return;
+  paused = false;
+  running(false);
+}
+for (const item of [...times,...channels,...sensors]) item.addEventListener('click',interruptDay);
+for (const input of [hour,cut,byId('chart-hour')]) input.addEventListener('input',interruptDay);
+cut.addEventListener('change', interruptDay);
+document.addEventListener('visibilitychange', () => { if (document.hidden) interruptDay(); });
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) interruptDay();
+}).observe(monitor.querySelector(".smartphone"));

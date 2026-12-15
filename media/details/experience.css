@@ -1,0 +1,127 @@
+/* A separate paper insert keeps the monthly bill distinct from capital costs. */
+#savings .receipt {padding:clamp(22px,3vw,42px);min-width:0}
+#savings .receipt output {margin-bottom:20px;font-size:clamp(33px,4.2vw,60px)}
+.bill-paper {
+  position:relative;background:linear-gradient(120deg,#fffefa,#f6f0e2);
+  margin:0 -4% 24px;padding:20px 5% 23px;color:#162a20;box-shadow:0 12px 25px #0002;
+  border-radius:9px 9px 0 0
+}
+.bill-paper:after {content:"";position:absolute;inset:auto 0 -6px;height:7px;
+  background:linear-gradient(135deg,#f8f3e7 50%,transparent 51%) 0 0/14px 7px repeat-x,
+             linear-gradient(-135deg,#f8f3e7 50%,transparent 51%) 0 0/14px 7px repeat-x}
+.bill-top {display:flex;align-items:center;gap:8px;font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-.03em}
+#bill-percent {background:#ffe5a0;font-size:15px;padding:6px 10px;border-radius:20px;margin-left:auto}
+.bill-paper .bill-track {height:7px;background:#a6ada5}
+.bill-paper .bill-track.reduced {background:#dedfd6;margin:8px 0 0}
+.bill-paper .bill-track i {background:#1b674e}
+.bill-difference {border-top:1px dashed #9f9e94;padding-top:14px}
+#saved-month {color:#15583c;border-radius:4px}
+@media (max-width:767px){
+  #savings .receipt {padding:22px 18px}
+  #savings .receipt output {font-size:clamp(27px,9vw,46px)}
+  .bill-paper {margin-inline:-2%;padding:14px 12px 17px}
+  .bill-top {gap:5px}
+  #bill-percent {padding:5px 8px;font-size:13px}
+}
+@media (prefers-reduced-motion:no-preference) {
+ .bill-paper.printed {animation:paper-print .82s cubic-bezier(.15,.7,.2,1) both}
+ .printed .bill-track {animation:ink-print .52s .24s both;transform-origin:left}
+ .printed .reduced {animation-delay:.4s}
+ @keyframes paper-print {from {clip-path:inset(0 0 100%);transform:translateY(-13px)} to {clip-path:inset(-25px -30px -40px)}}
+ @keyframes ink-print {from {transform:scaleX(0)}}
+}
+
+/* Glass layer above the UI, below the phone frame. */
+.smartphone {--glass-falloff:.46}
+.phone-reflection {
+  position:absolute;inset:-22% -38%;pointer-events:none;z-index:2;opacity:var(--glass-falloff);
+  background:linear-gradient(119deg,transparent 23%,#fff3 34%,#ffffff66 38%,#fff1 38.3%,transparent 40%,#fff3 41%,transparent 46%);
+  transform:translateX(calc(var(--glint-x,0%) + var(--hour-glint,0%) * .52));
+}
+.device-display {box-shadow:0 0 0 1px #141619}
+.device-display:before {content:"";z-index:2;position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 2px 2px 4px #07111b38,inset -2px -1px 5px #fff3}
+.smartphone .app-report {box-shadow:0 -2cqw 6cqw #10241b19}
+.smartphone .app-stats [aria-pressed=true] {box-shadow:inset 0 0 0 1px #efbb4466}
+[data-phase=night] .smartphone {--glass-falloff:.32}
+[data-phase=night] .app-report {background:#14231f;color:#fffaf0}
+[data-phase=night] :is(#screen-label,.app-hours) {color:#d8e2db}
+[data-phase=night] .app-stats button {border-color:#ffffff20}
+[data-phase=night] .app-stats button[aria-pressed=true] {color:#14241d}
+[data-phase=night] .app-stats button[aria-pressed=false]:hover {background:#ffffff18}
+[data-phase=night] .device-display:after {background:#dce7dc}
+[data-phase=night] #curve-line {stroke:#ffcf56}
+[data-phase=night] #curve-mark path {stroke:#fff}
+[data-phase=night] #curve-mark circle:last-child {fill:#ffcc45}
+[data-phase=night] .power-chart>path:first-of-type {stroke:#ffffff42}
+[data-phase=night] .app-stats button:focus-visible,[data-phase=night] .graph-control:has(:focus-visible) {outline-color:#ffc43d}
+@media(prefers-reduced-motion:no-preference){
+ .phone-reflection {transition:transform .65s ease-out}
+ .monitor.awake .curve-halo {animation:sample-glow 1.4s ease-out 3}
+ @keyframes sample-glow {from{opacity:.55;r:5px}to{opacity:0;r:14px}}
+}
+@media(prefers-reduced-motion:reduce){.phone-reflection {transform:none}}
+
+/* Macro gallery */
+.macro-study {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);margin-top:22px}
+.macro-study button {
+  position:relative;overflow:hidden;border-radius:20px;aspect-ratio:4/3;cursor:zoom-in;
+  background:#10231b;border:0;text-align:left;color:#fff;padding:0
+}
+.macro-study img {display:block;width:100%;height:100%;object-fit:cover}
+.macro-study button:before {content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,#040c10ce);z-index:1}
+.macro-study button:after {content:"+";display:grid;place-items:center;position:absolute;top:15px;right:15px;background:#14241d85;border:1px solid #fff9;width:36px;height:36px;border-radius:50%;font:400 24px/1 var(--font);z-index:1}
+.macro-study span {position:absolute;z-index:1;left:6%;bottom:8%;font:550 clamp(21px,2vw,30px)/1.1 var(--font);letter-spacing:-.04em}
+.macro-study button:hover:after,.macro-study button:focus-visible:after {background:var(--sun);color:#15211c;border-color:var(--sun)}
+.macro-hint {margin-top:15px;color:var(--ink-2);font-size:14px;line-height:1.45}
+html:has(#macro[open]) {overflow:hidden}
+#macro {margin:auto;padding:0 0 22px;max-height:92dvh;width:min(92vw,840px,98dvh);border:0;border-radius:21px;background:#12211b;color:#fff}
+#macro::backdrop {background:#020a07db;backdrop-filter:blur(8px)}
+#macro img {display:block;width:100%;height:auto;max-height:65dvh;object-fit:contain;background:#081310}
+#macro button,.orbit-control {width:44px;height:44px;display:grid;place-items:center;cursor:pointer;background:#0b1814be;color:#fff;border:1px solid #ffffff79;border-radius:50%;font:400 24px/1 var(--font)}
+#macro button:hover,.orbit-control:hover {color:#16251e;background:var(--sun)}
+#macro .macro-close {position:absolute;top:12px;right:12px}
+#macro :focus-visible {outline-color:var(--sun)}
+.macro-nav {display:flex;align-items:center;gap:10px;padding:16px 5% 9px}
+#macro-title {margin:0 auto 0 0;font:580 clamp(21px,3vw,32px)/1.12 var(--font);letter-spacing:-.04em}
+#macro-info {font-size:16px;line-height:1.45;padding:0 5%;max-width:70ch}
+@media(max-width:640px) {
+  .macro-study {grid-template-columns:1fr 1fr;gap:10px}
+  .macro-study button {border-radius:14px;aspect-ratio:1/1}
+  .macro-study button:first-child {grid-column:span 2;aspect-ratio:2/1}
+  .macro-study button:after {right:10px;top:10px;width:28px;height:28px;font-size:19px}
+  .macro-study span {font-size:clamp(18px,5vw,23px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .macro-study img {transition:transform .65s var(--ease)}
+ .macro-study button:is(:hover,:focus-visible) img {transform:scale(1.09)}
+}
+.crew img {object-position:center}
+
+/* The house remains clear of the final form. */
+body[data-mode=home] #contact {padding-top:0;background:var(--night)}
+.villa-orbit {position:relative;width:100%;margin:0;aspect-ratio:2.22;isolation:isolate;background:#0c1a31}
+.villa-orbit :is(img,video) {position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:50% 49%}
+.villa-orbit video {opacity:0}
+.villa-orbit.started video {opacity:1}
+.villa-orbit:after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 71%,var(--night));pointer-events:none}
+.orbit-control {position:absolute;right:var(--gutter);top:20px;z-index:1}
+.orbit-control:not(.running) .orbit-pause,.orbit-control.running .orbit-play {display:none}
+body[data-mode=home] .final-grid {margin-top:-1.5vw}
+@media(max-width:680px){
+  .villa-orbit {aspect-ratio:1.28}
+  body[data-mode=home] .final-grid {margin-top:0;gap:25px;padding-top:15px}
+  .orbit-control {top:12px}
+}
+
+[data-phase=night] .app-villa {filter:brightness(.85)}
+.monitor:not([data-phase=day]) .app-windows {fill:#ffcc71;filter:drop-shadow(0 0 4px #ffb347)}
+.power-reading {display:flex;align-items:center;justify-content:space-between}
+.power-reading output {font-size:11.5cqw;white-space:nowrap;letter-spacing:-.07em}
+.day-run {
+  border:none;display:flex;align-items:center;justify-content:center;gap:1cqw;
+  border-radius:8cqw;cursor:pointer;background:#162d23;color:white;
+  font:570 4.45cqw/1 var(--font);padding:0 2.45cqw;min-height:12.5cqw
+}
+.day-run:focus-visible {outline-color:#a96007}
+.day-run:hover,.day-run.running,[data-phase=night] .day-run {background:var(--sun);color:#14241d}
+.day-run:not(.running) .pause,.day-run.running .start {display:none}
