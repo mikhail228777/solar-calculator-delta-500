@@ -157,6 +157,54 @@ class Calculator(unittest.TestCase):
                 self.assertEqual(len(re.findall(rb'/Type\s*/Page\b', data)), count)
             p.close()
 
+    def test_manual_without_maps(self):
+        p = self.page
+        urls = []
+        p.on('request', lambda r: urls.append(urlsplit(r.url).path))
+        p.goto(self.base + 'raschet.html#mode=home&input=dims&kwh=300')
+        self.dimensions(p)
+        p.click('#calculate')
+        p.wait_for_selector('#pdf')
+        p.reload()
+        p.wait_for_selector('#pdf')
+        self.assertNotIn('/map-view.js', urls)
+        self.assertNotIn('/leaflet.js', urls)
+        self.assertNotIn('/vendor/html2pdf.bundle.min.js', urls)
+        p.click('#show-map')
+        p.wait_for_selector('#map.leaflet-container')
+        self.assertEqual(p.locator('html').get_attribute('data-map'), 'esri')
+        self.assertEqual(urls.count('/map-view.js'), 1)
+
+    def test_viewports_and_keyboard(self):
+        for width, mode in [(320, 'home'), (390, 'business'), (768, 'home'), (1366, 'business')]:
+            with self.subTest(width=width):
+                p = self.new_page(width)
+                p.goto(self.base + 'raschet.html#mode=' + mode + '&input=dims&kwh=300&billb=40000')
+                p.wait_for_selector('#len-a')
+                p.fill('#len-a', '12')
+                p.fill('#len-b', '7')
+                p.press('#len-b', 'Tab')
+                for roof, count in [('gable', '30'), ('hip', '10'), ('flat', '18')]:
+                    p.press(f'[name=roof][value={roof}]', 'Space')
+                    self.assertEqual(p.inner_text('#fit-out b').split()[0], count)
+                p.press('#calculate', 'Enter')
+                p.wait_for_selector('#forecast-rows td')
+                p.press('#variants summary', 'Enter')
+                p.wait_for_selector('#compare-rows td')
+                p.press('#forecast-settings summary', 'Enter')
+                p.press('#forecast-year', 'ArrowRight')
+                self.assertEqual(p.inner_text('#forecast-index'), '11')
+                p.press('#share', 'Enter')
+                p.wait_for_selector('#share-dialog[open]')
+                self.assertTrue(p.evaluate('document.activeElement.id === "share-cancel"'))
+                p.keyboard.press('Escape')
+                self.assertTrue(p.evaluate('document.activeElement.id === "share"'))
+                self.assertTrue(p.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+                self.assertTrue(p.evaluate('''[...document.querySelectorAll(
+                    '#forecast, #shift-card, #variants, .quote-table, #result-hero'
+                )].every(el => el.scrollWidth <= el.clientWidth + 1)'''))
+                p.close()
+
     def test_forecast(self):
         p = self.page
         p.goto(self.base + 'raschet.html#mode=home&kwh=300&input=dims')

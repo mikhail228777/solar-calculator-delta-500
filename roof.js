@@ -7,8 +7,7 @@ import { loadClimate, localCity, searchAddresses } from './providers.js';
 import {
   layoutPanels, manualShape, planArea, resizeShape, shapeCenter, shapeCorners, shapeDepth, shapeFromPoints,
   shapeHandles, toLocal, winterNoonElevation, designSunElevation, FLAT_TILT, SHAPE_POINTS, EDGE
-} from './geometry.js?v=5';
-import { createMapView } from './map-view.js?v=4';
+} from './geometry.js?v=6';
 import { PRICES } from './prices.js?v=2';
 
 // Prices, tariffs and limits live in prices.js so the company can change them without touching the code.
@@ -181,7 +180,8 @@ function drawRoofPreview(count, capacity) {
 }
 function updateRoofPreview(count, capacity) {
   $('roof-svg').querySelectorAll('.rp-panel').forEach(panel => panel.classList.toggle('on', Number(panel.dataset.i) < count));
-  $('roof-caption').textContent = `${fmt(count)} ${plural(count, ['панель', 'панели', 'панелей'])} · ${fmt(count * state.panel.kilowatts, 3)} кВт · на скат помещается до ${fmt(capacity)}`;
+  $('roof-caption').textContent = `${fmt(count)} ${plural(count, ['панель', 'панели', 'панелей'])} · ${fmt(count * state.panel.kilowatts, 3)} кВт · на скат помещается до ${fmt(capacity)}`
+    + (capacity > MAX_DRAWN_PANELS ? ` · показаны первые ${fmt(MAX_DRAWN_PANELS)} мест` : '');
 }
 // Two ways to describe the slope: tap it on the satellite image, or type its two sizes.
 document.querySelectorAll('input[name="roof-input"]').forEach(input => input.addEventListener('change', () => {
@@ -190,6 +190,7 @@ document.querySelectorAll('input[name="roof-input"]').forEach(input => input.add
   $('step-roof').classList.toggle('manual', manual);
   $('manual-lead').hidden = !manual;
   if (manual) $('len-a').focus({ preventScroll: true });
+  else ensureMap();
 }));
 
 $('roof-edit').addEventListener('click', () => {
@@ -354,7 +355,7 @@ function typedDims() {
   if (state.shape) {
     state.shape = resizeShape(state.shape, a, b);
   } else {
-    state.shape = manualShape(shapeKind(), view ? view.getCenter() : START, a, b);
+    state.shape = manualShape(shapeKind(), view?.getCenter() ?? state.here ?? START, a, b);
     view?.fitPoints(shapeCorners(state.shape));
   }
   state.points = handlePositions();
@@ -451,7 +452,7 @@ function updateLayout() {
     drawPanels();
     return;
   }
-  state.layout = layoutPanels(state.shape, { roof: state.roof === 'flat' ? 'flat' : 'pitched', tilt: state.tilt, lat, designSun: PRICES.flatDesignSun, panel: state.panel });
+  state.layout = layoutPanels(state.shape, { roof: state.roof === 'flat' ? 'flat' : 'pitched', tilt: state.tilt, lat, designSun: PRICES.flatDesignSun, panel: state.panel, drawLimit: MAX_DRAWN_PANELS });
   $('flat-note').textContent = flatNote(lat);
   const { count, azimuth, trueArea } = state.layout;
   $('true-area-out').textContent = `${fmt(trueArea)} м²`;
@@ -512,6 +513,7 @@ const closeZoom = () => (window.innerWidth < 600 ? 20 : 19);
 
 function goTo(point, zoom) {
   state.here = point;
+  hereZoom = zoom;
   updateProgress();
   view?.setView(point, zoom);
   view?.here(point);
@@ -743,6 +745,8 @@ assumptionChanged('selfUse', 'a-self');
 
 // ---------- Calculation ----------
 function fail(message, stepId) {
+  $('result').hidden = true;
+  state.shown = false;
   const error = $('calc-error');
   error.textContent = message;
   error.hidden = false;
@@ -984,6 +988,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   drawChart();
   $('show-map').addEventListener('click', () => {
     $('step-roof').scrollIntoView({ block: 'start' });
+    document.querySelector('[name="roof-input"][value="map"]').click();
     view?.fitPoints(shapeCorners(state.shape));
   });
   $('pdf').addEventListener('click', downloadPdf);
@@ -1374,7 +1379,7 @@ function restore() {
   state.tariff = parseNumber(params.get('tariff') ?? '');
   state.price = parseNumber(params.get('price') ?? '');
   state.selfUse = Math.min(100, parseNumber(params.get('self')) || 0) || null;
-  const panels = parseNumber(params.get('n') ?? '');
+  const panels = Number(params.get('n'));
   const points = (params.get('r') ?? '').split(';').map(pair => pair.split(',').map(Number))
     .filter(([lat, lng]) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180)
     .map(([lat, lng]) => ({ lat, lng }));
@@ -1383,7 +1388,7 @@ function restore() {
     if (state.shape) state.points = handlePositions();
   }
   const alt = Number(params.get('alt'));
-  return { ready: Boolean(state.shape && hasUsage()), panels, alt: Number.isSafeInteger(alt) && alt > 0 ? alt : null };
+  return { ready: Boolean(state.shape && hasUsage()), panels: Number.isSafeInteger(panels) && panels > 0 ? panels : null, alt: Number.isSafeInteger(alt) && alt > 0 ? alt : null };
 }
 
 $('count-range').addEventListener('input', () => {
@@ -1394,6 +1399,27 @@ $('count-range').addEventListener('input', () => {
 });
 
 // ---------- Map events ----------
+let hereZoom = 12;
+let loadingMap = false;
+
+// Keep manual entry and shared estimates independent of map script latency.
+async function ensureMap() {
+  if (loadingMap || view) return;
+  loadingMap = true;
+  try {
+    const { createMapView } = await import('./map-view.js?v=4');
+    view = await createMapView($('map'), { center: state.here ?? START, zoom: hereZoom });
+    attachView();
+    if (state.shape) view.fitPoints(shapeCorners(state.shape));
+    else if (state.here) view.setView(state.here, hereZoom);
+  } catch {
+    document.documentElement.dataset.map = 'none';
+    $('map').textContent = 'Карта не загрузилась. Введите размеры ската вручную.';
+  } finally {
+    loadingMap = false;
+  }
+}
+
 function attachView() {
   document.documentElement.dataset.map = view?.provider ?? 'none';
   $('map-note').hidden = view?.provider !== 'esri';
@@ -1436,7 +1462,7 @@ if ('IntersectionObserver' in window) {
 }
 
 // ---------- Start ----------
-async function start() {
+function start() {
   const query = new URLSearchParams(location.search).get('q')?.trim().slice(0, 160);
   if (location.search) history.replaceState(null, '', location.pathname + location.hash);
   const manualEntry = new URLSearchParams(location.hash.slice(1)).get('input') === 'dims';
@@ -1456,14 +1482,7 @@ async function start() {
   updateLayout();
   updateTools();
   updateHint();
-  try {
-    view = await createMapView($('map'), { center: START, zoom: 12 });
-  } catch (error) {
-    console.error(error);
-    $('map').textContent = 'Карта не загрузилась. Введите размеры ската вручную.';
-  }
-  attachView();
-  if (view && state.shape) view.fitPoints(shapeCorners(state.shape));
+  if (!manualEntry) ensureMap();
   roofChanged();
   if (restored.ready) {
     state.panels = restored.panels && Math.round(restored.panels);

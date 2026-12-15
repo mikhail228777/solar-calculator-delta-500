@@ -124,7 +124,8 @@ function fit(length, size) {
 
 // Rows of panels parallel to the eave, from the eave upwards. In a convex shape the narrowest
 // part of each row is at its bottom or top edge, so the row may use the overlap of those two spans.
-function packRows(points, along, up) {
+function packRows(points, along, up, drawLimit) {
+  let capacity = 0;
   const ys = points.map(p => p.y);
   const top = Math.max(...ys);
   const panels = [];
@@ -135,12 +136,13 @@ function packRows(points, along, up) {
     const right = Math.min(r0, r1);
     const count = fit(right - left, along);
     const start = left + (right - left - (count * (along + GAP) - GAP)) / 2;
-    for (let i = 0; i < count; i += 1) {
+    capacity += count;
+    for (let i = 0; i < count && panels.length < drawLimit; i += 1) {
       const x0 = start + i * (along + GAP);
       panels.push([{ x: x0, y: y0 }, { x: x0 + along, y: y0 }, { x: x0 + along, y: y0 + up }, { x: x0, y: y0 + up }]);
     }
   }
-  return panels;
+  return { count: capacity, panels };
 }
 
 // ---------- Slope shapes ----------
@@ -232,7 +234,7 @@ export function shapeAzimuth(shape) {
   return Math.round(bearing({ x: -shape.v.x, y: -shape.v.y }));
 }
 
-function slopeLayout(shape, tilt, panel) {
+function slopeLayout(shape, tilt, panel, drawLimit) {
   const cos = Math.cos(tilt * RAD);
   let poly = shape.pts.map(p => ({ x: p.s, y: p.t / cos }));
   if (polygonArea(poly) < 0) poly = poly.reverse();
@@ -241,11 +243,11 @@ function slopeLayout(shape, tilt, panel) {
   const options = [
     { orientation: 'portrait', along: panel.short, up: panel.long },
     { orientation: 'landscape', along: panel.long, up: panel.short }
-  ].map(option => ({ ...option, panels: inner ? packRows(inner, option.along, option.up) : [] }));
-  const best = options[1].panels.length > options[0].panels.length ? options[1] : options[0];
+  ].map(option => ({ ...option, ...(inner ? packRows(inner, option.along, option.up, drawLimit) : { count: 0, panels: [] }) }));
+  const best = options[1].count > options[0].count ? options[1] : options[0];
   return {
     roof: 'pitched', kind: shape.kind, tilt, azimuth: shapeAzimuth(shape),
-    count: best.panels.length, orientation: best.orientation,
+    count: best.count, orientation: best.orientation,
     planArea: planArea(shape), trueArea,
     panels: best.panels.map(panel => panel.map(p => toMap(shape, p.x, p.y * cos)))
   };
@@ -258,7 +260,7 @@ export function designSunElevation(lat, designSun = 30) {
   return Math.max(winterNoonElevation(lat), designSun);
 }
 
-function flatLayout(shape, lat, designSun, panel) {
+function flatLayout(shape, lat, designSun, panel, drawLimit) {
   const a = shape.a;
   const b = shapeDepth(shape);
   const rowIsU = Math.abs(shape.u.x) >= Math.abs(shape.v.x);
@@ -292,10 +294,10 @@ function flatLayout(shape, lat, designSun, panel) {
     const used = best.depth + (best.rows - 1) * best.pitch;
     const frontStart = EDGE + (depthUse - used) / 2;
     const depthCoord = d => (towardSouth > 0 ? depthLength - d : d);
-    for (let row = 0; row < best.rows; row += 1) {
+    for (let row = 0; row < best.rows && panels.length < drawLimit; row += 1) {
       const d0 = depthCoord(frontStart + row * best.pitch);
       const d1 = depthCoord(frontStart + row * best.pitch + best.depth);
-      for (let col = 0; col < best.perRow; col += 1) {
+      for (let col = 0; col < best.perRow && panels.length < drawLimit; col += 1) {
         const r0 = rowStart + col * (best.along + GAP);
         const r1 = r0 + best.along;
         const corner = (r, d) => (rowIsU ? toMap(shape, r, d) : toMap(shape, d, r));
@@ -310,8 +312,8 @@ function flatLayout(shape, lat, designSun, panel) {
   };
 }
 
-export function layoutPanels(shape, { roof, tilt, lat, designSun, panel = { long: PANEL_LONG, short: PANEL_SHORT } }) {
+export function layoutPanels(shape, { roof, tilt, lat, designSun, drawLimit = Infinity, panel = { long: PANEL_LONG, short: PANEL_SHORT } }) {
   if (!shape) return null;
   if (![panel.long, panel.short].every(v => Number.isFinite(v) && v > 0)) throw new RangeError('Invalid module size');
-  return roof === 'flat' ? flatLayout(shape, lat, designSun, panel) : slopeLayout(shape, tilt, panel);
+  return roof === 'flat' ? flatLayout(shape, lat, designSun, panel, drawLimit) : slopeLayout(shape, tilt, panel, drawLimit);
 }
