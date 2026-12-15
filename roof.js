@@ -1,3 +1,4 @@
+import { mountForecast } from './forecast-view.js?v=1';
 import { SHIFTS, solarWeights, balance, applyBalance } from './energy-balance.js?v=1';
 import { quote } from './scenarios.js?v=1';
 import { calculateSolar, PANEL, panelSpec } from './solar.js?v=4';
@@ -21,7 +22,7 @@ const BATTERY_USABLE = 0.9;
 const DISCHARGE_EFFICIENCY = 0.9;
 const BACKUP_LOAD_KW = 1;
 const NIGHT_SHARE = 0.5;
-const DEGRADATION = 0.005;
+const forecast = mountForecast(writeHash);
 const HOME_GRID_KW = 50; // estimate threshold, not a connection entitlement
 const BUSINESS_GRID_KW = 150; // and for businesses
 const DRAW_MIN_ZOOM = 16;
@@ -816,6 +817,7 @@ async function calculate({ scroll = true } = {}) {
   const cost = result.cost;
   comparison = { main: result, capacity, estimate, options };
   renderShifts(result, options);
+  forecast.update(result, options);
   state.chosen = count;
   drawPanels();
   const firstShow = $('result').hidden;
@@ -906,7 +908,6 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   const surplus = Math.max(0, result.annual - result.used);
   const summer = result.daily[6];
   const winter = result.daily[11];
-  const decade = Array.from({ length: 10 }, (_, year) => result.saving * (1 - DEGRADATION) ** year).reduce((a, b) => a + b, 0);
   const dailyUse = consumption * 12 / 365;
   const batteries = Math.max(1, Math.ceil(dailyUse * NIGHT_SHARE / (BATTERY_KWH * BATTERY_USABLE * DISCHARGE_EFFICIENCY)));
   const backupHours = Math.floor(BATTERY_KWH * BATTERY_USABLE * DISCHARGE_EFFICIENCY / BACKUP_LOAD_KW);
@@ -964,10 +965,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
       <div class="batteries" aria-hidden="true">${icon('battery').repeat(Math.min(6, batteries))}</div>
       <p>Для запаса на половину суточного расхода при глубине разряда и КПД по 90% нужно примерно <b>${batteries} ${plural(batteries, ['аккумулятор', 'аккумулятора', 'аккумуляторов'])} по ${BATTERY_KWH} кВт·ч</b>.
       Батареи и резервный выход гибридного инвертора считаются отдельно. При постоянной нагрузке ${fmt(BACKUP_LOAD_KW, 1)} кВт одной заряженной батареи хватит примерно на <b>${backupHours} ${plural(backupHours, ['час', 'часа', 'часов'])}</b>.</p>
-    </div>` : `<div class="card">
-      <h3>${icon('wallet')}За 10 лет</h3>
-      <p>Экономия за 10 лет — около <b>${money(decade)} ₽</b> по сегодняшнему тарифу, с учётом износа панелей 0,5% в год. Если тариф будет расти, экономия будет больше.</p>
-    </div>`}
+    </div>` : ''}
     <div class="actions">
       <button type="button" class="btn ghost" id="show-map">${icon('map')}Панели на карте</button>
       <button type="button" class="btn ghost" id="pdf">${icon('file')}Скачать PDF</button>
@@ -1167,6 +1165,8 @@ async function downloadPdf() {
     const second = document.createElement('div');
     second.className = 'pdf-breakdown';
     result.querySelectorAll('.actions, .cta, .table-view, button, .grid3, .batteries, .kpi-icon, .ic').forEach(element => element.remove());
+    result.querySelector('#shift-card')?.remove();
+    result.querySelector('#forecast')?.remove();
     result.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
     const variants = result.querySelector('.variants');
     variants.remove();
@@ -1268,6 +1268,7 @@ function writeHash() {
   for (const [key, name] of [['bill', 'bill'], ['kwh', 'kwh'], ['kwhBusiness', 'kwhb'], ['billBusiness', 'billb'], ['houseArea', 'area'], ['tariff', 'tariff'], ['price', 'price'], ['selfUse', 'self'], ['panels', 'n']]) {
     if (state[key]) params.set(name, state[key]);
   }
+  forecast.save(params);
   history.replaceState(null, '', location.pathname + '#' + params);
   return params;
 }

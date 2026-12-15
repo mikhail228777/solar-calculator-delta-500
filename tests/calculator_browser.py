@@ -114,6 +114,31 @@ class Calculator(unittest.TestCase):
         p.click('#share-full')
         self.assertIn('r', parse_qs(urlsplit(p.input_value('#share-manual input')).fragment))
 
+    def test_forecast(self):
+        p = self.page
+        p.goto(self.base + 'raschet.html#mode=home&kwh=300&input=dims')
+        self.dimensions(p)
+        p.click('#calculate')
+        p.click('#forecast-settings summary')
+        self.assertIn('Нужна смета', p.inner_text('#forecast-totals'))
+        for key, value in [('wear', '0'), ('growth', '2'), ('reserve', '73000'), ('service', '1200')]:
+            p.fill(f'#forecast-fields [name={key}]', value)
+        p.press('#forecast-year', 'End')
+        self.assertEqual(p.inner_text('#forecast-index'), '25')
+        rows = p.locator('#forecast-rows tr').all_inner_texts()
+        self.assertEqual(len(rows), 4)
+        for row in rows:
+            _, net, backup = row.split('\t')
+            amount = lambda s: int(''.join(s.replace('₽', '').split()))
+            self.assertEqual(amount(net) - amount(backup), 73000)
+        p.fill('#forecast-fields [name=wear]', '150')
+        self.assertTrue(p.is_visible('#forecast-status'))
+        p.reload()
+        p.wait_for_selector('#forecast-rows td')
+        self.assertEqual(p.locator('#forecast-rows tr').all_inner_texts(), rows)
+        self.assertEqual(p.input_value('#forecast-year'), '25')
+        self.assertEqual(p.input_value('[name=wear]'), '0')
+
     def test_shifts(self):
         p = self.page
         p.goto(self.base + 'raschet.html#mode=business&billb=40000&input=dims')

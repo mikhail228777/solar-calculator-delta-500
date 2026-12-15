@@ -13,10 +13,10 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./roof.css?v=9">
-  <link rel="stylesheet" href="./raschet-theme.css?v=18">
+  <link rel="stylesheet" href="./raschet-theme.css?v=19">
   <meta name="color-scheme" content="light">
   <script src="./raschet-motion.js?v=4" type="module"></script>
-  <script src="./roof.js?v=22" type="module"></script>
+  <script src="./roof.js?v=23" type="module"></script>
   <link rel="stylesheet" href="./editorial.css?v=3">
   <link rel="stylesheet" href="./motion.css?v=1">
 </head>
@@ -282,6 +282,28 @@
         <p class="quote-help">Пока сравнение открыто, оба варианта сохраняются в ссылке и PDF. Стоимость резервного питания в расчёт не входит.</p>
       </details>
       <div id="result-body"></div>
+      <section id="forecast" class="card" aria-labelledby="forecast-title">
+        <h3 id="forecast-title">Когда станция окупится</h3>
+        <p>Посмотрите, сколько останется от экономии после покупки станции и ежегодного обслуживания.</p>
+        <details id="forecast-settings">
+          <summary>Изменить условия прогноза</summary>
+          <form id="forecast-fields"></form>
+          <p id="forecast-status" role="alert" hidden></p>
+        </details>
+        <p id="forecast-method" class="small"></p>
+        <p><b id="forecast-break"></b></p>
+        <div id="forecast-plot"></div>
+        <p id="forecast-note" class="small"></p>
+        <label class="forecast-label" for="forecast-year">Итог к концу года <b id="forecast-index">10</b></label>
+        <input id="forecast-year" type="range" min="1" max="25" value="10">
+        <div id="forecast-totals" role="status"></div>
+        <table class="quote-table">
+          <caption>Накопленный итог после расходов</caption>
+          <thead><tr><th scope="col">Лет</th><th scope="col">Без резерва</th><th scope="col">С резервом</th></tr></thead>
+          <tbody id="forecast-rows"></tbody>
+        </table>
+        <p class="small" id="forecast-limit">Сценарий условный, в рублях без дисконтирования. Нулевые расходы означают, что их не учли. Резерв даёт питание при отключении. Дополнительную экономию от батареи, замены оборудования и продажу излишков не учитываем. Уточните стоимость, срок службы и тариф по смете и договору.</p>
+      </section>
       <details class="card assume">
         <summary>Как считали и что можно поменять</summary>
         <div class="grid3">
