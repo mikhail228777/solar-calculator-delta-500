@@ -2,6 +2,7 @@
 Set SITE_ROOT to test the extracted hosting archive. No external traffic or HTTP logs.
 """
 import os
+import re
 import shutil
 import threading
 import unittest
@@ -113,6 +114,48 @@ class Calculator(unittest.TestCase):
         self.assertEqual(p.input_value('#share-manual input'), private)
         p.click('#share-full')
         self.assertIn('r', parse_qs(urlsplit(p.input_value('#share-manual input')).fragment))
+
+    def test_pdf_and_print(self):
+        for mode, width in [('home', 320), ('business', 1366)]:
+            p = self.new_page(width)
+            p.goto(self.base + 'raschet.html#mode=' + mode +
+                   '&billb=40000&kwh=300&input=dims&growth=4&reserve=75000')
+            self.dimensions(p)
+            p.fill('#address', 'А' * 160)
+            p.click('#calculate')
+            count = 3
+            if mode == 'business':
+                p.select_option('#shift', 'night')
+                p.wait_for_function("location.hash.includes('shift=night')")
+                p.click('#variants summary')
+                p.wait_for_selector('#compare-rows td')
+                count += 1
+            p.wait_for_selector('#forecast-rows td')
+            p.evaluate('document.fonts.ready')
+            metrics = [p.inner_text(selector) for selector in
+                       ['.saving-sub', '#forecast-method', '#forecast-break', '#forecast-totals b']]
+            p.emulate_media(media='print')
+            p.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+            report = p.locator('.print-report')
+            self.assertEqual(report.locator('.pdf-page').count(), count)
+            self.assertTrue(report.evaluate("""sheet => [...sheet.children].every(page => {
+                const foot = page.lastElementChild;
+                return foot.getBoundingClientRect().top > foot.previousElementSibling.getBoundingClientRect().bottom
+                  && page.scrollWidth <= page.clientWidth + 1;
+            })"""))
+            text = ''.join(report.inner_text().split())
+            self.assertTrue(all(''.join(metric.split()) in text for metric in metrics))
+            self.assertTrue('А' * 160 in text)
+            p.evaluate("window.dispatchEvent(new Event('afterprint'))")
+            printed = p.pdf(prefer_css_page_size=True, print_background=True)
+            p.emulate_media(media='screen')
+            with p.expect_download(timeout=25000) as ev:
+                p.click('#pdf')
+            exported = ev.value.path().read_bytes()
+            for data in [printed, exported]:
+                self.assertTrue(data.startswith(b'%PDF'))
+                self.assertEqual(len(re.findall(rb'/Type\s*/Page\b', data)), count)
+            p.close()
 
     def test_forecast(self):
         p = self.page

@@ -35,8 +35,8 @@ const DIRECTIONS = ['север', 'северо-восток', 'восток', '
 
 const $ = id => document.getElementById(id);
 const fmt = (value, digits = 0) => value.toLocaleString('ru-RU', { maximumFractionDigits: digits });
-const money = value => fmt(Math.round(value / (Math.abs(value) >= 10000 ? 100 : 10)) * (Math.abs(value) >= 10000 ? 100 : 10));
-const energy = value => fmt(value >= 1000 ? Math.round(value / 10) * 10 : Math.round(value));
+const money = value => fmt(Math.round(value));
+const energy = value => fmt(Math.round(value));
 const icon = (name, cls = 'ic') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const escapeHtml = text => text.replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
 const direction = azimuth => DIRECTIONS[Math.round(((azimuth % 360) + 360) % 360 / 45) % 8];
@@ -935,8 +935,8 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
     <div class="kpis">
       <div class="kpi"><i class="kpi-icon">${icon('zap')}</i><span>Выработка за год</span><b>${energy(result.annual)} кВт·ч</b>
         <small>летом ≈ ${fmt(summer, summer < 10 ? 1 : 0)} кВт·ч в день, зимой ≈ ${fmt(winter, 1)}</small></div>
-      <div class="kpi"><i class="kpi-icon">${icon('clock')}</i><span>Окупаемость</span><b>${result.payback ? `≈ ${years(result.payback)}` : '—'}</b>
-        <small>без учёта продажи излишков</small></div>
+      <div class="kpi"><i class="kpi-icon">${icon('clock')}</i><span>Простая окупаемость</span><b>${result.payback ? `≈ ${years(result.payback)}` : '—'}</b>
+        <small>по первому году без обслуживания</small></div>
       <div class="kpi"><i class="kpi-icon">${icon('wallet')}</i><span>Цена без батарей</span><b>${money(cost)} ₽</b>
         <small>${money(price)} ₽ за 1 кВт под ключ</small></div>
       <div class="kpi"><i class="kpi-icon">${icon('home')}</i><span>Ваш расход</span><b>${energy(consumption)} кВт·ч</b>
@@ -1139,72 +1139,110 @@ function loadScript(src) {
   });
 }
 
+function buildReport() {
+  const today = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  const sheet = document.createElement('div');
+  sheet.className = 'pdf-sheet';
+  const page = (style, title) => {
+    const box = document.createElement('section');
+    box.className = 'pdf-page ' + style;
+    box.innerHTML = `<header class="pdf-head"><b>${title}</b><span>Зелёный тариф · ${today}</span></header>`;
+    sheet.append(box);
+    return box;
+  };
+  const copy = (selector, style) => {
+    const node = document.querySelector(selector).cloneNode(true);
+    node.querySelectorAll('button, .ic, .kpi-icon, .batteries, .table-view, .tip').forEach(el => el.remove());
+    node.removeAttribute('id');
+    node.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    if (style) node.classList.add(style);
+    return node;
+  };
+  const first = page('pdf-overview', state.mode === 'home' ? 'Станция для дома' : 'Станция для предприятия');
+  const address = $('address').value.trim();
+  if (address) {
+    const line = document.createElement('p');
+    line.className = 'pdf-address';
+    // html2canvas treats unbroken words as one run, even across a CSS wrap.
+    for (const part of address.match(/.{1,36}/gu)) {
+      line.append(document.createTextNode(part), document.createElement('wbr'));
+    }
+    first.append(line);
+  }
+  first.append(copy('.result-top'), copy('.kpis'));
+  const spec = document.createElement('p');
+  spec.className = 'pdf-spec';
+  spec.textContent = 'Пример раскладки · ' + moduleLabel() + ' на панель. Модель и комплектацию согласуем после осмотра.';
+  first.append(spec);
+
+  const second = page('pdf-breakdown', 'Энергия и допущения');
+  for (const card of $('result-body').querySelectorAll('.card')) {
+    const section = card.cloneNode(true);
+    section.querySelectorAll('.ic, .batteries, .table-view').forEach(el => el.remove());
+    const chart = section.querySelector('.chart');
+    if (chart) {
+      chart.removeAttribute('id');
+      drawChart(chart, 680);
+    }
+    second.append(section);
+  }
+  const params = document.createElement('div');
+  params.className = 'card assume';
+  params.innerHTML = '<h3>Как считали</h3>';
+  params.append(copy('#assume-list'));
+  second.append(params);
+
+  if ($('variants').open && state.alternative) {
+    const third = page('pdf-comparison', 'Сравнение станций');
+    const preview = copy('.roof-preview');
+    preview.querySelectorAll('.rp-panel').forEach((panel, i) => panel.classList.toggle('on', i < state.alternative));
+    preview.querySelector('figcaption').textContent = 'Вариант 2 · ' + fmt(state.alternative) + ' '
+      + plural(state.alternative, ['панель', 'панели', 'панелей']);
+    const note = document.createElement('p');
+    note.className = 'pdf-spec';
+    note.textContent = 'В колонке «На схеме» указана станция с первой страницы. В обоих вариантах одинаковые панели, скат, расход и тариф. Окупаемость простая, без резерва и обслуживания.';
+    third.append(preview, copy('.quote-data'), note);
+  }
+  const last = page('pdf-forecast', 'Прогноз на 25 лет');
+  const selected = copy('.forecast-label', 'pdf-selected');
+  selected.removeAttribute('for');
+  last.append(copy('#forecast-method'), copy('#forecast-break'), copy('#forecast-plot', 'pdf-plot'),
+    copy('#forecast-note'), selected, copy('#forecast-totals', 'pdf-totals'),
+    copy('#forecast .quote-table'), copy('#forecast-limit', 'pdf-spec'));
+  Array.from(sheet.children).forEach((box, i) => {
+    const foot = document.createElement('footer');
+    foot.className = 'pdf-foot';
+    foot.innerHTML = `<span>Предварительная оценка · цены на ${PRICES.updated} · требуется проверка инженера</span>
+      <b>${i + 1} / ${sheet.children.length}</b>`;
+    box.append(foot);
+  });
+  return sheet;
+}
+
+// Use the same summary for the print command and the export fallback.
+let printSheet;
+window.addEventListener('beforeprint', () => {
+  if ($('result').hidden || printSheet) return;
+  printSheet = buildReport();
+  printSheet.classList.add('print-report');
+  document.body.append(printSheet);
+});
+window.addEventListener('afterprint', () => {
+  printSheet?.remove();
+  printSheet = null;
+});
+
 async function downloadPdf() {
   const button = $('pdf');
   const label = button.lastChild;
   const text = label.textContent;
   label.textContent = 'Готовим PDF…';
   button.disabled = true;
-  const sheet = document.createElement('div');
   const stage = document.createElement('div');
   stage.className = 'pdf-stage';
   try {
+    const sheet = buildReport();
     if (!window.html2pdf) await loadScript(PDF_LIBRARY);
-    const today = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
-    const address = $('address').value.trim();
-    sheet.className = 'pdf-sheet';
-    sheet.innerHTML = `<header class="pdf-head"><b>Зелёный тариф</b><span>Расчёт солнечной станции · ${today}</span></header>`
-      + (address ? `<p class="pdf-address">Адрес: ${escapeHtml(address)}</p>` : '');
-    const result = $('result').cloneNode(true);
-    result.removeAttribute('id');
-    result.hidden = false;
-    // The optional third page compares the selected installation with the alternative.
-    const first = document.createElement('div');
-    first.className = 'pdf-overview';
-    first.append(...sheet.childNodes);
-    const second = document.createElement('div');
-    second.className = 'pdf-breakdown';
-    result.querySelectorAll('.actions, .cta, .table-view, button, .grid3, .batteries, .kpi-icon, .ic').forEach(element => element.remove());
-    result.querySelector('#shift-card')?.remove();
-    result.querySelector('#forecast')?.remove();
-    result.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
-    const variants = result.querySelector('.variants');
-    variants.remove();
-    const overview = result.querySelector('.result-top');
-    const card = result.querySelector('.chart');
-    drawChart(card, 680);
-    first.append(overview, result.querySelector('.kpis'));
-    const spec = document.createElement('p');
-    spec.className = 'pdf-spec';
-    spec.textContent = 'Пример раскладки · ' + moduleLabel() + ' на панель. Модель и комплектацию согласуем после осмотра.';
-    first.append(spec);
-    const assumption = result.querySelector('.assume');
-    const params = document.createElement('div');
-    params.className = 'card assume';
-    params.innerHTML = '<h3>Как считали</h3>';
-    params.append(assumption.querySelector('ul'));
-    assumption.remove();
-    second.append(...result.querySelectorAll('.card:not(.count-box)'), params);
-    const foot = document.createElement('p');
-    foot.className = 'pdf-foot';
-    foot.textContent = `Расчёт предварительный. Цены на ${PRICES.updated}. Точную стоимость инженер назовёт после осмотра.`;
-    second.append(foot);
-    sheet.append(first, second);
-    if (variants.open && state.alternative) {
-      second.style.minHeight = '1039px';
-      const third = document.createElement('div');
-      third.className = 'pdf-comparison';
-      third.innerHTML = '<header class="pdf-head"><b>Сравнение станций</b><span>Один скат · одинаковый расход и тариф</span></header>';
-      const preview = overview.querySelector('.roof-preview').cloneNode(true);
-      preview.querySelectorAll('.rp-panel').forEach((panel, i) => panel.classList.toggle('on', i < state.alternative));
-      preview.querySelector('figcaption').textContent = 'Вариант 2 · ' + fmt(state.alternative) + ' ' + plural(state.alternative, ['панель', 'панели', 'панелей']);
-      third.append(preview, variants.querySelector('.quote-data'));
-      const note = document.createElement('p');
-      note.className = 'pdf-spec';
-      note.textContent = 'В колонке «На схеме» указана станция с первой страницы. В обоих вариантах использованы одинаковые панели. Резервное питание рассчитывается отдельно.';
-      third.append(note);
-      sheet.append(third);
-    }
     stage.append(sheet);
     document.body.append(stage);
     await document.fonts.ready;
@@ -1212,7 +1250,7 @@ async function downloadPdf() {
     // to the phone viewport and loses the strokes of the suggested modules.
     for (const svg of sheet.querySelectorAll('svg')) {
       const roof = svg.closest('.roof-preview');
-      const width = 680, height = roof ? 300 : 210;
+      const width = 680, height = roof ? 220 : svg.closest('.pdf-plot') ? 245 : 210;
       for (const item of svg.querySelectorAll('polygon,line,rect,path,text')) {
         const styles = getComputedStyle(item);
         for (const prop of ['fill','stroke','stroke-width','stroke-dasharray','font-size','font-family']) {
