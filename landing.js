@@ -4,7 +4,7 @@ import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
 // Landing page v2: contacts, home/business mode, hero media, quiz, lead form, slow reveals.
 
-// Company contacts. Fill these in when the client sends them; unconfigured links are hidden.
+// Company contacts. Only use confirmed destinations. Each chat can be enabled independently.
 const CONTACTS = {
   phone: '',      // e.g. '+79289881964'
   phoneText: '',  // e.g. '+7 (928) 988-19-64'
@@ -25,7 +25,9 @@ document.querySelectorAll('[data-goal]').forEach(element => {
 const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (motion) document.documentElement.classList.add('motion');
 
-// Contacts: real links when filled in, hide unconfigured channels.
+// A missing chat opens a local notice. Only real outgoing links track contact goals.
+const notice = document.getElementById('chat-notice');
+const channelNames = { whatsapp: 'WhatsApp', max: 'MAX', telegram: 'Telegram' };
 const contactHref = {
   phone: CONTACTS.phone && `tel:${CONTACTS.phone}`,
   whatsapp: CONTACTS.whatsapp && `https://wa.me/${CONTACTS.whatsapp}`,
@@ -37,6 +39,22 @@ document.querySelectorAll('[data-contact]').forEach(link => {
   if (href) {
     link.href = href;
     if (link.dataset.contact !== 'phone') { link.target = '_blank'; link.rel = 'noopener'; }
+  } else if (channelNames[link.dataset.contact]) {
+    const button = document.createElement('button');
+    const channel = link.dataset.contact;
+    button.type = 'button';
+    button.className = link.className;
+    button.dataset.contact = channel;
+    button.setAttribute('aria-label', link.getAttribute('aria-label') || link.textContent);
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', notice.id);
+    button.append(...link.childNodes);
+    button.addEventListener('click', () => {
+      notice.querySelector('h2').textContent = channelNames[channel];
+      notice.querySelector('a').href = document.getElementById('end-estimate').href;
+      notice.showModal();
+    });
+    link.replaceWith(button);
   } else {
     link.hidden = true;
   }
@@ -359,8 +377,6 @@ const leadDone = document.getElementById('lead-done');
 if (!LEAD_ENDPOINT) {
   lead.hidden = true;
   document.querySelector('.estimate-exit').hidden = false;
-  document.querySelector('.write-us').hidden = true;
-  if (!contactHref.telegram && !contactHref.whatsapp && !contactHref.max) document.getElementById('chat-fab').hidden = true;
 }
 const phoneError = document.getElementById('phone-error');
 const consentError = document.getElementById('consent-error');
@@ -521,30 +537,14 @@ window.addEventListener('scroll', () => { if (!ticking) { ticking = true; reques
 window.addEventListener('resize', () => requestAnimationFrame(onScroll));
 window.addEventListener('load', onScroll);
 
-// Floating chat: opens the three messengers, closes on a second tap, Escape or a click outside.
-const fab = document.getElementById('chat-fab');
-const fabToggle = fab.querySelector('.chat-toggle') || document.createElement('button');
-const headerChat = document.querySelector('.header-chat');
-const setFab = (open, { returnFocus = false } = {}) => {
-  const wasOpen = fab.classList.contains('open');
-  fab.classList.toggle('open', open);
-  fabToggle.setAttribute('aria-expanded', String(open));
-  headerChat?.setAttribute('aria-expanded', String(open));
-  if (open) fab.classList.remove('over-hero', 'near-form');
-  if (wasOpen && !open && returnFocus) fabToggle.focus();
-};
-headerChat?.addEventListener('click', event => {
-  event.stopPropagation();
-  setFab(!fab.classList.contains('open'));
-  if (fab.classList.contains('open')) fab.querySelector('.chat-item')?.focus();
-  reachGoal('chat_open');
+// The messenger row is always visible. Closing the notice keeps the menu open.
+notice.addEventListener('click', event => {
+  if (event.target !== notice) return;
+  const r = notice.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) notice.close();
 });
-fabToggle.addEventListener('click', () => { setFab(!fab.classList.contains('open')); reachGoal('chat_open'); });
-document.addEventListener('click', event => { if (!fab.contains(event.target)) setFab(false); });
 document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  setFab(false, { returnFocus: fab.contains(document.activeElement) });
-  if (!menu.hidden) closeMenu();
+  if (event.key === 'Escape' && !menu.hidden && !notice.open) closeMenu();
 });
 
 // Start: mode from the link, then the visitor's last choice, then "home".

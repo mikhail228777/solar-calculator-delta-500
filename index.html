@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=33" type="module"></script>
+  <script src="./landing.js?v=34" type="module"></script>
   <script src="./scenery.js?v=3" type="module"></script>
   <script src="./panel3d.js?v=8" type="module"></script>
   <script type="application/ld+json">
@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="./cinema.css?v=4">
   <link rel="stylesheet" href="./journey.css?v=3">
   <link rel="stylesheet" href="./roof-study.css?v=2">
-  <link rel="stylesheet" href="./estate.css?v=4">
+  <link rel="stylesheet" href="./estate.css?v=5">
   <script type="module" src="./roof-study.js?v=3"></script>
   <script type="module" src="./journey.js?v=5"></script>
   <script type="module" src="./station.js?v=2"></script>
@@ -1054,6 +1054,13 @@
     </section>
   </main>
 
+  <dialog id="chat-notice" aria-labelledby="chat-title" aria-describedby="chat-description">
+    <form method="dialog"><button type="submit" aria-label="Закрыть" autofocus>×</button></form>
+    <h2 id="chat-title"></h2>
+    <p id="chat-description">Чат с компанией пока недоступен. Вы можете рассчитать стоимость станции без номера телефона и сохранить результат в PDF.</p>
+    <a class="btn btn-gold" href="./raschet.html">Перейти к расчёту</a>
+  </dialog>
+
   <dialog id="film" aria-labelledby="film-title" aria-describedby="film-summary">
     <div class="film-head">
       <h2 id="film-title">Как работает станция</h2>
@@ -1087,7 +1094,7 @@
   </div>
 
   <aside class="chat-fab" id="chat-fab" aria-label="Мессенджеры">
-    <a class="write-us" href="#contact">Связаться с нами</a>
+    <span class="write-us">Мессенджеры</span>
     <ul class="chat-list" id="chat-list" aria-label="Написать нам">
       <li><a class="chat-item" data-contact="whatsapp" data-goal="wa_fab" aria-label="Написать в WhatsApp"><span class="tile wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="chat-label">WhatsApp</span></a></li>
       <li><a class="chat-item" data-contact="max" data-goal="max_fab" aria-label="Написать в MAX"><span class="tile mx"><img src="./media/max.png" alt="" width="44" height="44"></span><span class="chat-label">MAX</span></a></li>
