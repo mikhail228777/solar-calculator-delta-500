@@ -1,22 +1,47 @@
 /* One plate for the two exposures, the sky mask and the projected glass. */
-.hero {--cycle:3.8s;--paper-sky:#f8f6ec}
+.hero {--cycle:3.8s;--paper-sky:#fff8eb}
 .hero.manual-light{--cycle:1.55s}
 [data-mode=home] .hero {height:clamp(708px,max(56vw,97svh),68vw)}
 [data-mode=home] .hero-media{background:var(--paper-sky);transition:background-color var(--cycle)}
 [data-mode=home].night-view .hero-media{background:#061430}
 [data-mode=home] .hero-media:before{display:none}
-[data-mode=home] .estate-frame{position:absolute;top:15%;width:max(100%,170cqh);aspect-ratio:2;left:min(0px,calc((100% - 170cqh) * .55))}
+[data-mode=home] .estate-frame{position:absolute;top:9%;width:max(100%,182cqh);aspect-ratio:2;left:min(0px,calc((100% - 182cqh) * .55))}
 [data-mode=home] .hero-media img,.estate-frame .solar-art{inset:0;width:100%;height:100%;object-position:center}
-[data-mode=home] .hero-media img{mask-image:linear-gradient(transparent,#000 22%);animation:none}
+[data-mode=home] .hero-media img{mask-image:linear-gradient(transparent 6%,#000 26%);animation:none}
 [data-mode=home] .hero-media .evening{transition:opacity var(--cycle) ease-in-out}
 [data-mode=home] .hero-media:after{background:linear-gradient(transparent 65%,#0d130d60)}
 .estate-frame .solar-art{overflow:visible}
-.hero #h-hero{font-weight:750;font-size:9.78vw;line-height:1;letter-spacing:-.043em;top:max(95px,7vw);padding:.025em .07em .08em 0;transition:color 0s linear calc(var(--cycle)*.305);color:#15281f;background:none}
-body[data-mode=home] #h-hero{clip-path:none}
-body.night-view #h-hero{color:#f9f4e4}
+/* Restore the sky lettering in front of the sky but behind the roof.
+   Each word gets the full fade on a two-line mobile heading. */
+@property --ink-top{syntax:"<color>";inherits:false;initial-value:#141c16}
+@property --ink-mid{syntax:"<color>";inherits:false;initial-value:#3c4038}
+@property --ink-foot{syntax:"<color>";inherits:false;initial-value:#adab9f}
+@property --ink-bottom{syntax:"<color>";inherits:false;initial-value:#e0dbd1}
+.sky-title{position:absolute;inset:0;pointer-events:none}
+[data-mode=home] .sky-title{clip-path:var(--ridge,none)}
+.hero #h-hero{
+  font-weight:800;font-size:min(10.24vw,18.3cqh);line-height:1;letter-spacing:-.055em;
+  top:max(94px,7vw);padding:.025em .055em .08em 0;
+  clip-path:none;
+  --ink-top:#141c16;--ink-mid:#3c4038;--ink-foot:#adab9f;--ink-bottom:#e0dbd1;
+  transition-property:--ink-top,--ink-mid,--ink-foot,--ink-bottom;
+  transition-duration:calc(var(--cycle)*.05);transition-delay:calc(var(--cycle)*.27);
+  background-image:linear-gradient(180deg,var(--ink-top) 14%,var(--ink-mid) 45%,var(--ink-foot) 73%,var(--ink-bottom) 86%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body.night-view #h-hero{--ink-top:#fff;--ink-mid:#eef6ff;--ink-foot:#abc8ec;--ink-bottom:#85a7cf}
+.hero #h-hero span{background:none;color:inherit}
+@media(min-width:768px){
+  [data-mode=home] .hero-media{height:100%}
+  [data-mode=home] .hero #h-hero{top:max(92px,calc(28.8cqh - .80em))}
+}
+@media(prefers-reduced-motion:no-preference){
+  .sky-title #h-hero{animation:sky-arrival .86s cubic-bezier(.16,.76,.26,1) both}
+  @keyframes sky-arrival{from{opacity:0;transform:translateY(.32em)}to{opacity:1;transform:none}}
+}
 .header:not(.solid){transition:color 0s linear calc(var(--cycle,0s)*.305)}
 .header:not(.solid) :is(.nav a,.mode-switch button[aria-checked=false]){transition:none;color:inherit}
-body:not(.night-view) .header:not(.solid),body:not(.night-view) .hero #h-hero{transition-delay:calc(var(--cycle,0s)*.29)}
+body:not(.night-view) .header:not(.solid){transition-delay:calc(var(--cycle,0s)*.29)}
 body[data-mode=business] .header:not(.solid),body[data-mode=business] #h-hero{transition:none}
 body:has(.hero.changing) .header:not(.solid){--cycle:3.8s}
 body:has(.hero.manual-light) .header:not(.solid){--cycle:1.55s}
@@ -43,7 +68,7 @@ body:has(.hero.manual-light) .header:not(.solid){--cycle:1.55s}
 .orb-moon{transform:translate(153px,680px);transition:opacity calc(var(--cycle)*.4), transform calc(var(--cycle)*.65) ease-in}
 .orb-sun{transform:translate(0,292px);transition:transform calc(var(--cycle)*.63) ease-out calc(var(--cycle)*.37),opacity calc(var(--cycle)*.36) calc(var(--cycle)*.35)}
 .night-view .orb-sun{transform:translate(108px,650px);opacity:0;transition:transform calc(var(--cycle)*.62) ease-in,opacity calc(var(--cycle)*.15) calc(var(--cycle)*.5)}
-.night-view .orb-moon{transform:translate(38px,236px);opacity:1;transition:opacity calc(var(--cycle)*.35) calc(var(--cycle)*.48), transform calc(var(--cycle)*.57) ease-out calc(var(--cycle)*.43)}
+.night-view .orb-moon{transform:translate(38px,272px);opacity:1;transition:opacity calc(var(--cycle)*.35) calc(var(--cycle)*.48), transform calc(var(--cycle)*.57) ease-out calc(var(--cycle)*.43)}
 .night-view .stars{opacity:.87;transition-delay:calc(var(--cycle,0s)*.29)}
 .afterglow{opacity:0}
 @keyframes last-light{0%,100%{opacity:0}40%{opacity:.66}60%{opacity:.35}}
@@ -59,6 +84,7 @@ body:has(.hero.manual-light) .header:not(.solid){--cycle:1.55s}
  [data-mode=home] .hero{--photo:clamp(390px,calc(100svh - 215px),740px);--under:211px;height:calc(var(--photo) + var(--under))}
  [data-mode=home] .estate-frame{height:max(72%,50vw);width:auto;top:auto;bottom:0;left:var(--frame-left,0px)}
  .hero #h-hero{font-size:min(18.6vw,calc(var(--photo)*.14));top:78px;line-height:.91;white-space:normal}
+ .hero #h-hero{background-size:100% .91em;background-position:0 .025em;background-repeat:repeat-y}
  .hero #h-hero span{display:block}
  .hero .estate-controls{left:4vw;bottom:calc(100% + 33px);transform:none;gap:6px;flex-direction:column-reverse;align-items:start}
  .hero .compare-roof{min-height:42px;font-size:12px;padding:0 10px;gap:5px;min-width:119px}
@@ -87,3 +113,7 @@ body:has(.hero.manual-light) .header:not(.solid){--cycle:1.55s}
 }
 [data-mode=home] .hero-media .hero-poster{transition:opacity calc(var(--cycle)*.43) ease-in}
 [data-mode=home].night-view .hero-media .hero-poster{opacity:0;transition-delay:calc(var(--cycle)*.57)}
+
+@media(forced-colors:active){
+ .hero #h-hero,.hero #h-hero span{background:none;color:CanvasText}
+}

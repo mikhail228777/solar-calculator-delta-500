@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=32" type="module"></script>
+  <script src="./landing.js?v=33" type="module"></script>
   <script src="./scenery.js?v=3" type="module"></script>
   <script src="./panel3d.js?v=8" type="module"></script>
   <script type="application/ld+json">
@@ -125,9 +125,9 @@
   <link rel="stylesheet" href="./cinema.css?v=4">
   <link rel="stylesheet" href="./journey.css?v=3">
   <link rel="stylesheet" href="./roof-study.css?v=2">
-  <link rel="stylesheet" href="./estate.css?v=3">
+  <link rel="stylesheet" href="./estate.css?v=4">
   <script type="module" src="./roof-study.js?v=3"></script>
-  <script type="module" src="./journey.js?v=4"></script>
+  <script type="module" src="./journey.js?v=5"></script>
   <script type="module" src="./station.js?v=2"></script>
 </head>
 <body data-mode="home">
@@ -211,8 +211,8 @@
     <section class="hero" aria-labelledby="h-hero">
       <div class="hero-media" aria-hidden="true">
         <div class="estate-frame">
-          <img class="hero-poster" fetchpriority="high" src="./media/estate-day.webp" alt="" width="1774" height="887">
-          <img class="evening" data-show="home" src="./media/estate-night.webp" fetchpriority="low" alt="" width="1774" height="887">
+          <img class="hero-poster" fetchpriority="high" src="./media/villa-day.webp" alt="" width="2880" height="1440">
+          <img class="evening" data-show="home" src="./media/villa-night.webp" fetchpriority="low" alt="" width="2880" height="1440">
           <svg class="solar-art" data-show="home" viewBox="0 0 1774 887">
             <defs>
               <clipPath id="open-sky"><path d="M0 -450H1774V510H1720V455L1641 312 1270 193 934 209 454 353 445 361 498 389V577L440 530 384 600H0Z"/></clipPath>
@@ -259,7 +259,9 @@
           </svg>
         </div>
       </div>
-      <h1 id="h-hero">Зелёный <span>тариф</span></h1>
+      <div class="sky-title">
+        <h1 id="h-hero">Зелёный <span>тариф</span></h1>
+      </div>
       <a class="roof-point" href="#equipment"><span class="beacon"></span><span class="point-label"><span>Панель в 3D</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
       <div class="scene-foot">
         <div class="station-intro">

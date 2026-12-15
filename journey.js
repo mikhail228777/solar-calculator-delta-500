@@ -5,9 +5,16 @@ const hero = document.querySelector('.hero');
 const motionOff = matchMedia('(prefers-reduced-motion: reduce)');
 const limit = n => Math.min(1, Math.max(0, n));
 const frame = hero.querySelector('.estate-frame');
+const titleMask = hero.querySelector('.sky-title');
+// The mask stays pinned to the roof while the H1 moves independently.
+const roofEdge = [[1774,510],[1720,455],[1642,312],[1271,193],[934,209],[454,353],[445,361],[0,361]];
 function frameArtwork() {
   // Pin the start of the 3D flight to the centre of the same ten SVG modules.
   frame.style.setProperty('--frame-left',(hero.offsetWidth*.5 - frame.offsetWidth*.588)+'px');
+  const ridge = roofEdge.map(([x,y]) =>
+    (frame.offsetLeft + frame.offsetWidth*x/1774) + 'px ' +
+    (frame.offsetTop + frame.offsetHeight*y/887) + 'px');
+  titleMask.style.setProperty('--ridge', 'polygon(0 0,100% 0,' + ridge.join(',') + ')');
   const skyX = (hero.offsetWidth * .135 - frame.offsetLeft) * 1774 / Math.max(frame.offsetWidth,1);
   frame.querySelector('.sky-track').setAttribute('transform', 'translate(' + skyX + ' 0)');
   hero.style.setProperty('--pin-x', (frame.offsetLeft + frame.offsetWidth * 1094 / 1774) + 'px');
@@ -23,11 +30,9 @@ function updateHero() {
   hero.querySelector('.roof-point').style.pointerEvents = offset > .12 ? 'none' : '';
   const px = motionOff.matches ? .5 : pointerX;
   const py = motionOff.matches ? .5 : pointerY;
-  const travel = offset * 68;
+  const travel = offset * Math.min(115,hero.offsetHeight*.145);
   hero.style.setProperty('--head-y', (travel + (py-.5)*5) + 'px');
   hero.style.setProperty('--head-x', ((px-.5)*10) + 'px');
-  hero.style.setProperty('--leaf-x', ((px-.5)*-34) + 'px');
-  hero.style.setProperty('--leaf-y', (-travel + (py-.5)*-22) + 'px');
   hero.style.setProperty('--glint', (120 + px*745 + offset*420) + 'px');
   hero.style.setProperty('--trace', limit(offset*3.5));
   hero.style.setProperty('--fade-point', 1-limit(offset*8));

@@ -163,7 +163,7 @@ document.querySelector('.roof-point').addEventListener('click', () => {
   document.querySelector('.system-parts details:' + part + '-child').open = true;
 });
 function loadHeroMedia() {
-  const src = mode === 'home' ? 'estate-day' : tallQuery.matches ? 'biz-tall' : 'biz-wide';
+  const src = mode === 'home' ? 'villa-day' : tallQuery.matches ? 'biz-tall' : 'biz-wide';
   document.querySelector('#hero-form input').placeholder = tallQuery.matches && mode === 'business'
     ? 'Адрес' : mode === 'business' ? 'Адрес объекта' : 'Адрес дома';
   const url = './media/' + src + '.webp';
