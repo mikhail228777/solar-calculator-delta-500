@@ -184,3 +184,26 @@ button.chat-item,#chat-notice button{background:transparent}
  .bottom-bar{right:168px}
  .bottom-bar .btn{font-size:clamp(12px,3.8vw,16px);letter-spacing:-.02em;padding-inline:4px}
 }
+
+/* The right-hand edge of the tariff comparison must stay inside the card. */
+@media(max-width:480px) {
+  .invest-grid {grid-template-columns:minmax(0,1fr)}
+  .chart-card {padding:18px}
+  .chart-card .bars {gap:12px}
+  .chart-card .rate-cta {padding-inline:8px;font-size:15px;white-space:normal;text-align:center}
+  [data-mode=business] .hero .scene-tag {right:auto;left:calc(100% - 92vw);bottom:0}
+}
+
+/* Reserve space for the messenger dock on compact displays. */
+@media(max-width:767px) and (max-height:605px) {
+  [data-mode=home] .hero .scene-tag {right:auto;left:calc(100% - 92vw)}
+  [data-mode=home] .hero {--photo:clamp(332px,calc(100svh - 166px - var(--dock)),372px)}
+  [data-mode=business] .hero {--photo:clamp(332px,calc(100svh - 166px - var(--dock)),365px)}
+}
+@media(min-width:768px) and (max-width:1099px) {
+  .hero .scene-foot {bottom:clamp(30px,calc(100cqh - 100svh + var(--dock) + 12px),100px)}
+}
+
+/* A modal menu keeps keyboard focus and the browser's back gesture inside. */
+html:has(#menu[open]) {overflow:hidden}
+dialog.menu {margin:0;border:0;width:100%;height:100%;max-width:none;max-height:none;overflow-y:auto}

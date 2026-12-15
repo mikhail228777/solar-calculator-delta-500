@@ -69,8 +69,24 @@ const setHeader = () => header.classList.toggle('solid', window.scrollY > 6);
 // Mobile menu.
 const menu = document.getElementById('menu');
 const burger = document.querySelector('.burger');
-const closeMenu = () => { menu.hidden = true; burger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
-burger.addEventListener('click', () => { menu.hidden = false; burger.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; menu.querySelector('a').focus(); });
+function closeMenu() {
+  menu.close();
+  menu.hidden = true;
+  burger.setAttribute('aria-expanded', 'false');
+}
+burger.addEventListener('click', () => {
+  menu.hidden = false;
+  burger.setAttribute('aria-expanded', 'true');
+  menu.showModal();
+  menu.querySelector('nav a').focus();
+});
+menu.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeMenu();
+});
+matchMedia('(min-width:1100px)').addEventListener('change', event => {
+  if (event.matches && menu.open) closeMenu();
+});
 menu.querySelector('.menu-close').addEventListener('click', closeMenu);
 menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
@@ -219,14 +235,15 @@ function setMode(next, { user = false } = {}) {
     store.set(next);
     reachGoal(`mode_${next}`);
     if (changed && motion) {
-      document.querySelectorAll(`.hero [data-show="${next}"], main > section[data-show="${next}"]`).forEach(element => {
-        element.classList.remove('mode-fade');
-        void element.offsetWidth;
-        element.classList.add('mode-fade');
-      });
+      // Hidden sections restart their CSS animation when shown again.
+      document.querySelectorAll(`.hero [data-show="${next}"], main > section[data-show="${next}"]`)
+        .forEach(element => element.classList.add('mode-fade'));
     }
-    syncQuizSegment();
-    if (changed && current > 1) showStep(1, false);
+    if (changed) {
+      cancelStep();
+      syncQuizSegment();
+      if (current > 1) showStep(1, false);
+    }
     requestAnimationFrame(onScroll);
   }
 }
@@ -337,15 +354,18 @@ function showStep(number, focus = true) {
   document.getElementById('quiz-plan')?.setAttribute('data-rows', String(number - 1));
   back.hidden = number === 1;
   const target = steps[number - 1].querySelector('input, .option');
-  if (target && focus && number > 1) target.focus({ preventScroll: true });
+  if (target && focus) target.focus({ preventScroll: true });
 }
 
-let stepping = false; // a step change is on its way: further taps wait for the next question
+let stepping;
+function cancelStep() {
+  clearTimeout(stepping);
+  stepping = undefined;
+}
 document.getElementById('quiz-card').addEventListener('click', event => {
   const option = event.target.closest('.option');
   if (!option || stepping) return;
   if (Number(option.closest('.quiz-step')?.dataset.step) !== current) return;
-  stepping = true;
   option.closest('.options').querySelectorAll('.option').forEach(item => item.setAttribute('aria-pressed', String(item === option)));
   const { name, value } = option.dataset;
   if (name === 'segment') {
@@ -360,9 +380,12 @@ document.getElementById('quiz-card').addEventListener('click', event => {
     answers.billb = answers.segment === 'business' ? Number(value) : null;
   }
   if (name === 'extra') answers.extra = value;
-  setTimeout(() => { showStep(Math.min(current + 1, steps.length)); stepping = false; }, 220);
+  stepping = setTimeout(() => { stepping = undefined; showStep(Math.min(current + 1, steps.length)); }, motion ? 220 : 0);
 });
-back.addEventListener('click', () => showStep(Math.max(1, current - 1)));
+back.addEventListener('click', () => {
+  cancelStep();
+  showStep(Math.max(1, current - 1));
+});
 document.getElementById('quiz-form').addEventListener('submit', event => {
   document.getElementById('quiz-plan')?.setAttribute('data-rows', '4');
   event.preventDefault();
@@ -542,9 +565,6 @@ notice.addEventListener('click', event => {
   if (event.target !== notice) return;
   const r = notice.getBoundingClientRect();
   if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) notice.close();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !menu.hidden && !notice.open) closeMenu();
 });
 
 // Start: mode from the link, then the visitor's last choice, then "home".

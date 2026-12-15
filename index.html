@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=36" type="module"></script>
+  <script src="./landing.js?v=37" type="module"></script>
   <script src="./scenery.js?v=3" type="module"></script>
   <script src="./panel3d.js?v=9" type="module"></script>
   <script type="application/ld+json">
@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="./cinema.css?v=4">
   <link rel="stylesheet" href="./journey.css?v=4">
   <link rel="stylesheet" href="./roof-study.css?v=2">
-  <link rel="stylesheet" href="./estate.css?v=6">
+  <link rel="stylesheet" href="./estate.css?v=7">
   <script type="module" src="./roof-study.js?v=3"></script>
   <script type="module" src="./journey.js?v=6"></script>
   <link rel="stylesheet" href="./media/reserve/scenes.css">
@@ -184,12 +184,12 @@
         <a class="tile mx" data-contact="max" aria-label="Написать в MAX" data-goal="max_header"><img src="./media/max.png" alt="" width="40" height="40"></a>
         <a class="tile tg" data-contact="telegram" aria-label="Написать в Telegram" data-goal="tg_header"><svg aria-hidden="true"><use href="#i-telegram"/></svg></a>
         <a class="btn btn-gold header-cta" href="#quiz" data-goal="cta_header">Рассчитать <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
   </header>
 
-  <div class="menu" id="menu" hidden>
+  <dialog class="menu" id="menu" aria-label="Меню сайта" hidden>
     <button class="menu-close" type="button" aria-label="Закрыть меню"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     <nav aria-label="Меню">
       <a href="#system">Как работает</a>
@@ -208,7 +208,7 @@
       <a class="tile tg" data-contact="telegram" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-telegram"/></svg></a>
     </div>
     <a class="btn btn-gold" href="#quiz">Рассчитать выгоду</a>
-  </div>
+  </dialog>
 
   <main id="main">
     <!-- Первый экран. Изображения служат иллюстрациями, цифры — пример для Ростова. -->
