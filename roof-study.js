@@ -1,4 +1,4 @@
-import {scenes, projection, line, renderPanels} from './pv-array.js?v=1';
+import {scenes, projection, line, renderPanels} from './pv-array.js?v=2';
 
 // Every guide and every hotspot on the array follows the same projection
 // as its corresponding module. Only the house and the cable exit are fixed.

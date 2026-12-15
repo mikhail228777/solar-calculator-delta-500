@@ -825,8 +825,28 @@ async function calculate({ scroll = true } = {}) {
 }
 
 $('calculate').addEventListener('click', () => calculate());
+const quizContext = new URLSearchParams(location.hash.slice(1)).get('context');
+const survey = {
+  home: new Map([['often','Свет отключают часто.'],['sometimes','Свет иногда отключают.'],['rare','Перебоев со светом почти нет.'],['unknown','Дом ещё строится.']]),
+  business: new Map([['day','Работаем днём по будням.'],['week','Работаем днём без выходных.'],['round','Работаем круглосуточно.'],['season','Работаем сезонно.']])
+};
 $('lead-button').addEventListener('click', () => {
-  $('lead-note').textContent = 'Демо-режим. Заявка не отправлена. Сохраните расчёт в PDF или скопируйте ссылку.';
+  const home = state.mode === 'home';
+  const lines = [
+    'Здравствуйте! Прошу проверить предварительный расчёт станции для ' + (home ? 'дома.' : 'предприятия.'),
+    $('roof-caption').textContent,
+    ...(comparison ? ['Цена без батарей в расчёте — ' + fmt(comparison.main.cost) + ' ₽.'] : []),
+    ...(survey[state.mode].has(quizContext) ? [survey[state.mode].get(quizContext)] : []),
+    'Прошу уточнить выработку с учётом затенения и дневного расхода, прислать смету с моделями оборудования, монтажом, сроками и гарантиями.',
+    home ? 'Если понадобится резерв, прошу указать его стоимость отдельно.' : 'Прошу учесть график смен и условия подключения.'
+  ];
+  const url = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\n')], {type:'text/plain;charset=utf-8'}));
+  const file = document.createElement('a');
+  file.href = url;
+  file.download = 'Запрос инженеру.txt';
+  file.click();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+  $('lead-note').textContent = 'Запрос подготовлен. Сайт ничего не отправляет. Проверьте текст перед отправкой инженеру.';
 });
 
 function renderResult({ result, layout, count, capacity, needed, recommended, homeLimit, consumption, consumptionText, tariff, price, cost, lat, sideLoss }) {
@@ -1323,7 +1343,14 @@ if ('IntersectionObserver' in window) {
 
 // ---------- Start ----------
 async function start() {
+  const manualEntry = new URLSearchParams(location.hash.slice(1)).get('input') === 'dims';
   const restored = restore();
+  if (manualEntry && !restored.ready) {
+    document.querySelector('[name="roof-input"][value="dims"]').click();
+    $('step-type').scrollIntoView({block:'start',behavior:'instant'});
+    $('h-type').tabIndex = -1;
+    $('h-type').focus({preventScroll:true});
+  }
   syncRoofControls();
   syncModeControls();
   updateAreaEstimate();

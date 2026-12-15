@@ -99,7 +99,6 @@ function flight(canvas) {
   let cx=centerX, cy=centerY, scale=1, opacity=1, launch=0, land=0;
   if (!reduce.matches && box.top>edge) {
     const start = origin.getBoundingClientRect();
-    const isNight = document.body.classList.contains('night-view');
     const narrow = innerWidth<768;
     const t = clamp((hero.offsetHeight-box.top)/Math.max(1,hero.offsetHeight-edge));
     const lift = smooth(t);
@@ -107,8 +106,7 @@ function flight(canvas) {
     launch = 1-lift;
     opacity = smooth(clamp(t*10));
     cx = lerp(start.left+start.width/2,centerX,lift) + arc*innerWidth*(narrow ? .18 : .01);
-    const ridge = isNight ? (narrow ? hero.querySelector('.hero-media').clientHeight*.6 : hero.offsetHeight*.47)
-      : start.top+start.height/2+scrollY;
+    const ridge = start.top + start.height/2 + scrollY;
     // Anchor the model to the moving roof for the first few pixels of lift.
     cy = lerp(ridge,dock,lift) + arc*innerHeight*(narrow ? .04 : .06)
       - Math.min(115, scrollY)*Math.pow(1-t,3);

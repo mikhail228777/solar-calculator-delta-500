@@ -42,3 +42,16 @@ test('Both photos keep the full 5 × 2 installation inside the hip roof', () => 
     }
   }
 });
+
+test('Hero uses the same ten modules on one face, clear of the hip and eaves', () => {
+  const {corners,cols,rows,depth} = scenes.cover;
+  assert.deepEqual([cols,rows], [5,2]);
+  const face = [[454,353],[934,209],[1270,193],[1641,312]];
+  for (const point of corners) {
+    face.forEach((start,i) => {
+      const end = face[(i+1)%face.length];
+      const length = Math.hypot(end[0]-start[0],end[1]-start[1]);
+      assert.ok(cross(start,end,point)/length > depth*2);
+    });
+  }
+});

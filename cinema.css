@@ -150,3 +150,20 @@ html:has(#film[open]) {overflow:hidden}
   .reserve-target,.reserve-target label {font-size:13px;gap:5px}
   .reserve-target strong {font-size:16px}
 }
+
+/* Estimate by bill or consumption. */
+#header [data-contact][hidden],[data-contact][hidden],#chat-fab[hidden],.write-us[hidden],.lead-form[hidden],.estimate-exit[hidden]{display:none!important}
+.hero-why a,.dims-link,.faq-list p a{text-underline-offset:4px;text-decoration:underline;font-weight:600}
+.hero-why a{color:#1b503d;display:inline-block;padding:5px 0}
+.hero-why{margin-top:5px}
+.usage-units{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 15px}
+.usage-units button{padding:10px 14px;border:1px solid #14261d40;border-radius:22px;font:550 14px/1.25 var(--font);cursor:pointer;color:var(--ink);background:transparent;min-height:44px}
+.usage-units [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.dims-link{display:block;color:inherit;text-align:center;padding:15px 0;font-size:15px}
+.receipt .carry{color:#d4dfd6;font-size:14px;line-height:1.4;margin:0;text-align:center}
+.estimate-exit{align-self:center;background:#fffdf6;color:#10231b;border-radius:23px;padding:clamp(22px,3vw,44px)}
+.estimate-exit h3{font-size:clamp(25px,2.4vw,36px);line-height:1.1;letter-spacing:-.04em}
+.estimate-exit p{margin:18px 0 28px;line-height:1.46}
+.estimate-exit .btn{width:100%;padding-inline:10px}
+[data-mode=business] [data-mode-offer=business]{order:-1}
+@media(max-width:767px){.hero .hero-why{margin-top:4px}.usage-units button{padding-inline:11px;font-size:13px}}

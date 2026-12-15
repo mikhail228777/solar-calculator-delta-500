@@ -40,10 +40,9 @@ function setMeter(input, value) {
 
 const consumption = byId('usage-example');
 const examples = {
-  home: { min: 100, max: 1500, step: 50, value: 500 },
-  business: { min: 1000, max: 30000, step: 500, value: 9500 }
+  home: { units: 'bill', value: 3500, ranges: {bill:[500,21000,100], kwh:[70,3000,10]} },
+  business: { units: 'bill', value: 50000, ranges: {bill:[10000,375000,500], kwh:[800,30000,100]} }
 };
-let current;
 export function showSavings(mode, kw, site, irradiation) {
   const profile = examples[mode];
   const p = PRICES[mode];
@@ -51,15 +50,31 @@ export function showSavings(mode, kw, site, irradiation) {
   const options = [...document.querySelectorAll('.size-options button')];
   profile.selected ??= kw;
   const home = mode === 'home';
-  if (current !== mode) {
-    const { min, max, step, value } = profile;
-    Object.assign(consumption, { min, max, step, value });
+  const display = n => profile.units === 'bill' ? rubles(n) : number(n) + ' кВт·ч';
+  const units = [...document.querySelectorAll('[data-units]')];
+  function setup() {
+    const [min,max,step] = profile.ranges[profile.units];
+    Object.assign(consumption, { min, max, step, value:profile.value });
     const scale = consumption.nextElementSibling;
-    scale.firstElementChild.textContent = number(profile.min) + ' кВт·ч';
-    scale.lastElementChild.textContent = number(profile.max) + ' кВт·ч';
-    current = mode;
+    scale.firstElementChild.textContent = display(min);
+    scale.lastElementChild.textContent = display(max);
+    byId('usage-title').textContent = profile.units === 'bill' ? 'Платёж в месяц' : 'Расход в месяц';
+    units.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.units===profile.units)));
   }
-  byId('example-intro').textContent = 'Сравните три станции при одном и том же расходе. Для примера берём тариф ' + number(p.tariff) + ' ₽ за кВт·ч.';
+  units.forEach(b => b.onclick = () => {
+    const next = b.dataset.units;
+    if (profile.units === next) return;
+    profile.source ??= {units:profile.units, value:profile.value};
+    profile.value = next === profile.source.units ? profile.source.value : next === 'bill' ? profile.value * p.tariff : profile.value / p.tariff;
+    profile.units = next;
+    setup();
+    update();
+  });
+  setup();
+  byId('example-intro').textContent = (home
+    ? 'Сравните три мощности. Батареи считаем отдельно.'
+    : 'Пример для предприятия с дневной нагрузкой.') +
+    ' Тариф в примере — ' + number(p.tariff) + ' ₽ за кВт·ч.';
   byId('example-method').textContent = (irradiation ?
     'Используем данные NASA POWER для южного ската с наклоном ' + site.tilt + '° и потерями 14%. ' :
     'Упрощённая оценка по выработке ' + number(PRICES.specificYield) + ' кВт·ч в год на 1 кВт мощности. ') +
@@ -84,15 +99,14 @@ export function showSavings(mode, kw, site, irradiation) {
     const cost = kw * p.price;
     byId('example-size').textContent = kw + ' кВт';
     options.forEach((button, i) => button.setAttribute('aria-pressed', String(kw === sizes[i])));
-    const monthly = consumption.valueAsNumber;
-    profile.value = monthly;
+    const monthly = profile.units === 'bill' ? profile.value / p.tariff : profile.value;
     const before = monthly * p.tariff;
     const selfUse = p.selfUse / 100;
     const maxShare = PRICES.maxCoverage / 100;
     const saving = irradiation ? calculateSolar(irradiation, {
       ...site, panels: kw / PANEL.kilowatts, consumption: monthly, tariff: p.tariff, cost, selfUse, maxShare
     }).saving : Math.min(PRICES.specificYield * kw * selfUse, monthly * 12 * maxShare) * p.tariff;
-    const label = number(monthly) + ' кВт·ч';
+    const label = display(profile.value);
     byId('usage-value').textContent = label;
     setMeter(consumption, label);
     byId('saved-year').textContent = '≈ ' + rubles(saving);
@@ -103,7 +117,13 @@ export function showSavings(mode, kw, site, irradiation) {
     const years = Math.round(cost / saving * 10) / 10;
     const unit = { one: 'год', few: 'года', many: 'лет', other: 'года' }[new Intl.PluralRules('ru').select(years)];
     byId('break-even').textContent = '≈ ' + number(years) + ' ' + unit;
-    byId('example-link').hash = 'mode=' + mode + (home ? '&kwh=' : '&kwhb=') + monthly;
+    const params = new URLSearchParams({mode});
+    const origin = profile.source || profile;
+    params.set(origin.units + (home ? '' : 'b'), String(origin.value));
+    byId('example-link').hash = params.toString();
+    byId('end-estimate').hash = params.toString();
+    params.set('input','dims');
+    byId('example-dims').hash = params.toString();
   }
   options.forEach((button, i) => {
     button.textContent = sizes[i] + ' кВт';
@@ -112,7 +132,7 @@ export function showSavings(mode, kw, site, irradiation) {
       update();
     };
   });
-  consumption.oninput = update;
+  consumption.oninput = () => { profile.value = consumption.valueAsNumber; profile.source = null; update(); };
   update();
 }
 

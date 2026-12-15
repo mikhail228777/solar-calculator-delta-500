@@ -2,24 +2,19 @@ import {snapshot} from './house-profile.js?v=1';
 
 // The technical drawing shares the exact crop of the architectural photograph.
 const hero = document.querySelector('.hero');
-const plate = hero.querySelector('.hero-poster');
-const overlay = hero.querySelector('.solar-art');
 const motionOff = matchMedia('(prefers-reduced-motion: reduce)');
-const compact = matchMedia('(max-width:767px)');
 const limit = n => Math.min(1, Math.max(0, n));
+const frame = hero.querySelector('.estate-frame');
 function frameArtwork() {
-  const width = Math.max(plate.clientWidth, plate.clientHeight * 2);
-  const height = width / 2;
-  const left = (plate.clientWidth - width) * (compact.matches ? .52 : .5);
-  const top = plate.offsetTop + (plate.clientHeight - height) * (compact.matches ? .5 : .2);
-  Object.assign(overlay.style, {width: width+'px', height: height+'px', left: left+'px', top: top+'px'});
-  // Mask just the part of the title hidden behind the roof ridge.
-  const title = document.getElementById('h-hero');
-  const corner = (x,y) => (left+x*width)+'px calc('+(top+y*height-title.offsetTop)+'px - var(--head-y,0px))';
-  title.style.setProperty('--ridge', 'polygon(0 0,100% 0,100% 100%,' +
-    (left+.888*width)+'px 100%,' + corner(.888,.262) + ',' + corner(.289,.49) + ',0 100%)');
+  // Pin the start of the 3D flight to the centre of the same ten SVG modules.
+  frame.style.setProperty('--frame-left',(hero.offsetWidth*.5 - frame.offsetWidth*.588)+'px');
+  const skyX = (hero.offsetWidth * .135 - frame.offsetLeft) * 1774 / Math.max(frame.offsetWidth,1);
+  frame.querySelector('.sky-track').setAttribute('transform', 'translate(' + skyX + ' 0)');
+  hero.style.setProperty('--pin-x', (frame.offsetLeft + frame.offsetWidth * 1094 / 1774) + 'px');
+  hero.style.setProperty('--pin-y', (frame.offsetTop + frame.offsetHeight * 267 / 887) + 'px');
 }
-new ResizeObserver(frameArtwork).observe(plate);
+new ResizeObserver(frameArtwork).observe(frame);
+window.addEventListener('resize', frameArtwork);
 frameArtwork();
 let pointerX = .42, pointerY = .5, pending = false;
 function updateHero() {

@@ -1,10 +1,10 @@
-import { showSavings } from './cinema.js?v=4';
+import { showSavings } from './cinema.js?v=6';
 import { calculateSolar, PANEL } from './solar.js?v=4';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
 // Landing page v2: contacts, home/business mode, hero media, quiz, lead form, slow reveals.
 
-// Company contacts. Fill these in when the client sends them; while empty, the page shows a placeholder number.
+// Company contacts. Fill these in when the client sends them; unconfigured links are hidden.
 const CONTACTS = {
   phone: '',      // e.g. '+79289881964'
   phoneText: '',  // e.g. '+7 (928) 988-19-64'
@@ -25,7 +25,7 @@ document.querySelectorAll('[data-goal]').forEach(element => {
 const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (motion) document.documentElement.classList.add('motion');
 
-// Contacts: real links when filled in, otherwise inert placeholders that scroll to the contact form.
+// Contacts: real links when filled in, hide unconfigured channels.
 const contactHref = {
   phone: CONTACTS.phone && `tel:${CONTACTS.phone}`,
   whatsapp: CONTACTS.whatsapp && `https://wa.me/${CONTACTS.whatsapp}`,
@@ -38,7 +38,7 @@ document.querySelectorAll('[data-contact]').forEach(link => {
     link.href = href;
     if (link.dataset.contact !== 'phone') { link.target = '_blank'; link.rel = 'noopener'; }
   } else {
-    link.href = '#contact';
+    link.hidden = true;
   }
   const text = link.querySelector('[data-contact-text]');
   if (text && CONTACTS.phoneText) text.textContent = CONTACTS.phoneText;
@@ -99,17 +99,71 @@ function showLight() {
   document.querySelector('.roof-point').href = night ? '#system' : '#equipment';
   document.querySelector('.point-label span').textContent = night ? 'Аккумулятор' : 'Панель в 3D';
 }
-lightButtons.forEach(b => b.addEventListener('click', () => {
-  light = b.dataset.light;
+// One sunset while the scene is visible. A manual selection always takes priority.
+const stage = document.querySelector('.hero');
+const sky = stage.querySelector('.stars');
+for (let i=1;i<=116;i++) {
+  const star = document.createElementNS(sky.namespaceURI,'circle');
+  star.setAttribute('cx', (i*191.93)%1774);
+  star.setAttribute('cy', (i*i*197.9)%650-240);
+  star.setAttribute('r', .55 + (i*1.14)%1.25);
+  star.setAttribute('opacity', .4 + (i*2.37)%.55);
+  sky.append(star);
+}
+const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+let automatic = !quiet.matches;
+let sunsetTimer;
+let inView = false;
+function stopSunset() {
+  automatic = false;
+  clearTimeout(sunsetTimer);
+}
+function changeLight(next, manual) {
+  stopSunset();
+  if (next === light) return;
+  stage.classList.toggle('manual-light', manual);
+  stage.classList.remove('changing');
+  void stage.offsetWidth;
+  stage.classList.add('changing');
+  light = next;
   showLight();
+}
+function scheduleSunset() {
+  clearTimeout(sunsetTimer);
+  if (!automatic || quiet.matches || !inView || document.hidden || mode !== 'home') return;
+  sunsetTimer = setTimeout(() => {
+    const nightPlate = stage.querySelector('.evening');
+    if (nightPlate.naturalWidth && !document.querySelector('dialog[open]')) changeLight('night',false);
+  }, 4200);
+}
+new IntersectionObserver(([entry]) => {
+  inView = entry.intersectionRatio >= .55;
+  scheduleSunset();
+}, {threshold:[.55]}).observe(stage);
+document.addEventListener('visibilitychange', scheduleSunset);
+quiet.addEventListener('change', stopSunset);
+stage.querySelector('.evening').addEventListener('load', scheduleSunset);
+stage.addEventListener('focusin', stopSunset);
+stage.addEventListener('pointerdown', stopSunset);
+lightButtons.forEach(b => b.addEventListener('click', () => {
+  changeLight(b.dataset.light, true);
   reachGoal('scene_' + light);
 }));
+const preview = stage.querySelector('.compare-roof');
+function setPanels(visible) {
+  stage.classList.toggle('bare', !visible);
+  preview.querySelector('span').textContent = visible ? 'Без панелей' : 'С панелями';
+}
+preview.addEventListener('click', () => {
+  setPanels(stage.classList.contains('bare'));
+  reachGoal('roof_preview');
+});
 document.querySelector('.roof-point').addEventListener('click', () => {
   const part = mode === 'home' && light === 'night' ? 'last' : 'first';
   document.querySelector('.system-parts details:' + part + '-child').open = true;
 });
 function loadHeroMedia() {
-  const src = mode === 'home' ? 'solar-day' : tallQuery.matches ? 'biz-tall' : 'biz-wide';
+  const src = mode === 'home' ? 'estate-day' : tallQuery.matches ? 'biz-tall' : 'biz-wide';
   document.querySelector('#hero-form input').placeholder = tallQuery.matches && mode === 'business'
     ? 'Адрес' : mode === 'business' ? 'Адрес объекта' : 'Адрес дома';
   const url = './media/' + src + '.webp';
@@ -130,6 +184,13 @@ function setMode(next, { user = false } = {}) {
   const changed = next !== mode;
   mode = next;
   document.body.dataset.mode = next;
+  if (changed) {
+    setPanels(true);
+    stage.classList.remove('changing');
+  }
+  scheduleSunset();
+  document.getElementById('end-estimate').hash = 'mode=' + next;
+  document.querySelectorAll('.footer a[href^="./raschet.html"]').forEach(a => a.hash = 'mode=' + next);
   document.querySelectorAll('[data-mode-set]').forEach(button => {
     const active = button.dataset.modeSet === next;
     button.setAttribute('aria-checked', String(active));
@@ -168,7 +229,9 @@ function openCalculator(address) {
   params.set('mode', answers.segment);
   if (answers.segment === 'home' && answers.kwh) params.set('kwh', String(answers.kwh));
   if (answers.segment === 'business' && answers.billb) params.set('billb', String(answers.billb));
+  if (answers.extra) params.set('context', answers.extra);
   try { sessionStorage.setItem('zt-quiz', JSON.stringify(answers)); } catch { /* storage is optional */ }
+  if (!address.trim()) params.set('input','dims');
   const query = address.trim() ? `?q=${encodeURIComponent(address.trim())}` : '';
   window.location.href = `./raschet.html${query}#${params}`;
 }
@@ -268,6 +331,7 @@ document.getElementById('quiz-card').addEventListener('click', event => {
   option.closest('.options').querySelectorAll('.option').forEach(item => item.setAttribute('aria-pressed', String(item === option)));
   const { name, value } = option.dataset;
   if (name === 'segment') {
+    if (answers.segment !== value) answers.extra = answers.kwh = answers.billb = null;
     answers.segment = value;
     renderQuiz();
     if (value !== mode) setMode(value, { user: true });
@@ -292,6 +356,12 @@ document.getElementById('quiz-form').addEventListener('submit', event => {
 const LEAD_ENDPOINT = '';
 const lead = document.getElementById('lead');
 const leadDone = document.getElementById('lead-done');
+if (!LEAD_ENDPOINT) {
+  lead.hidden = true;
+  document.querySelector('.estimate-exit').hidden = false;
+  document.querySelector('.write-us').hidden = true;
+  if (!contactHref.telegram && !contactHref.whatsapp && !contactHref.max) document.getElementById('chat-fab').hidden = true;
+}
 const phoneError = document.getElementById('phone-error');
 const consentError = document.getElementById('consent-error');
 const phoneOk = () => lead.elements.phone.value.replace(/\D/g, '').length >= 10;
