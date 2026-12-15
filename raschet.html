@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Расчёт выгоды по вашей крыше — Зелёный тариф</title>
   <meta name="description" content="Найдите дом на спутниковом снимке, отметьте скат крыши и узнайте, сколько панелей поместится, сколько энергии они дадут и сколько вы сэкономите.">
+  <meta name="referrer" content="strict-origin">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0E3B20">
   <link rel="icon" type="image/png" href="./media/icon-64.png">
@@ -12,10 +13,10 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./roof.css?v=9">
-  <link rel="stylesheet" href="./raschet-theme.css?v=16">
+  <link rel="stylesheet" href="./raschet-theme.css?v=17">
   <meta name="color-scheme" content="light">
   <script src="./raschet-motion.js?v=4" type="module"></script>
-  <script src="./roof.js?v=20" type="module"></script>
+  <script src="./roof.js?v=21" type="module"></script>
   <link rel="stylesheet" href="./editorial.css?v=3">
   <link rel="stylesheet" href="./motion.css?v=1">
 </head>
@@ -81,10 +82,11 @@
       <form class="search" id="search-form" role="search">
         <label class="search-field">
           <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-          <input id="address" type="search" placeholder="Город, улица, дом" autocomplete="off" enterkeyhint="search" aria-label="Адрес" maxlength="160">
+          <input id="address" type="search" placeholder="Город, улица, дом" autocomplete="off" enterkeyhint="search" aria-label="Адрес" aria-describedby="search-help" maxlength="160">
         </label>
         <button type="submit" class="btn primary" id="find">Найти</button>
       </form>
+      <p class="small" id="search-help">Для поиска по улице и дому кнопка «Найти» передаст адрес сервису Photon. Можно пропустить поиск и ввести размеры в шаге 3.</p>
       <button type="button" class="btn ghost wide" id="locate"><svg class="ic" aria-hidden="true"><use href="#i-locate"/></svg>Моё местоположение</button>
       <p class="status" id="search-status" role="status" hidden></p>
       <ul class="found" id="found" aria-label="Найденные адреса" hidden></ul>
@@ -291,6 +293,15 @@
     </section>
   </main>
 
+  <dialog id="share-dialog" aria-labelledby="share-title" aria-describedby="share-explain">
+    <h2 id="share-title">Что передать по ссылке?</h2>
+    <p id="share-explain">Полный расчёт содержит точные координаты углов крыши. По ним можно найти объект. Текст адреса в ссылку не попадёт.</p>
+    <p>Без координат сохранятся расход, тариф и настройки панели. Получателю нужно будет заново указать место и размеры ската, выбрать количество панелей и повторить сравнение.</p>
+    <button class="btn primary" type="button" id="share-private">Без координат</button>
+    <button class="btn ghost" type="button" id="share-full">С координатами крыши</button>
+    <button class="btn ghost" type="button" id="share-cancel" autofocus>Отмена</button>
+    <label id="share-manual" hidden>Скопируйте выбранную ссылку<input type="text" readonly></label>
+  </dialog>
   <footer class="foot">
     <div class="wrap">
       <p>Предварительная оценка. Точный расчёт делает инженер после осмотра крыши.</p>

@@ -1229,6 +1229,7 @@ function writeHash() {
   if ($('variants').open && state.alternative && state.shown) {
     params.set('alt', state.alternative);
   }
+  if ($('step-roof').classList.contains('manual')) params.set('input', 'dims');
   params.set('roof', state.roof);
   if (state.roof === 'hip') params.set('shape', state.hipShape);
   if (state.roof !== 'flat') params.set('tilt', state.tilt);
@@ -1237,27 +1238,49 @@ function writeHash() {
   for (const [key, name] of [['bill', 'bill'], ['kwh', 'kwh'], ['kwhBusiness', 'kwhb'], ['billBusiness', 'billb'], ['houseArea', 'area'], ['tariff', 'tariff'], ['price', 'price'], ['selfUse', 'self'], ['panels', 'n']]) {
     if (state[key]) params.set(name, state[key]);
   }
-  history.replaceState(null, '', `#${params}`);
+  history.replaceState(null, '', location.pathname + '#' + params);
+  return params;
 }
 
-async function share() {
-  writeHash();
-  const button = $('share');
-  const url = location.href;
+const shareDialog = $('share-dialog');
+const manualLink = $('share-manual').querySelector('input');
+function share() {
+  $('share-manual').hidden = true;
+  manualLink.value = '';
+  shareDialog.showModal();
+}
+$('share-cancel').addEventListener('click', () => shareDialog.close());
+$('share-private').addEventListener('click', () => sendLink(false));
+$('share-full').addEventListener('click', () => sendLink(true));
+
+async function sendLink(includeRoof) {
+  // Start with the validated state, never forward the incoming query or arbitrary hash fields.
+  const params = writeHash();
+  if (!includeRoof) {
+    for (const key of ['r', 'n', 'alt', 'input']) params.delete(key);
+  }
+  const link = new URL(location.pathname, location.origin);
+  link.hash = params.toString();
+  const url = link.href;
   try {
     if (navigator.share) {
-      await navigator.share({ title: 'Мой расчёт выгоды солнечной станции', url });
-      return;
+      await navigator.share({ title: 'Расчёт солнечной станции', url });
+    } else {
+      await navigator.clipboard.writeText(url);
+      $('share').lastChild.textContent = 'Ссылка скопирована';
     }
-    await navigator.clipboard.writeText(url);
-    button.lastChild.textContent = 'Ссылка скопирована';
+    shareDialog.close();
   } catch (error) {
-    if (error?.name !== 'AbortError') button.lastChild.textContent = 'Скопируйте адрес страницы';
+    if (error?.name === 'AbortError') return;
+    $('share-manual').hidden = false;
+    manualLink.value = url;
+    manualLink.focus();
+    manualLink.select();
   }
 }
 
 function setRadio(name, value) {
-  const input = document.querySelector(`input[name="${name}"][value="${value}"]`);
+  const input = [...document.getElementsByName(name)].find(item => item.value === value);
   if (input) input.checked = true;
   return Boolean(input);
 }
@@ -1344,10 +1367,14 @@ if ('IntersectionObserver' in window) {
 
 // ---------- Start ----------
 async function start() {
+  const query = new URLSearchParams(location.search).get('q')?.trim().slice(0, 160);
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
   const manualEntry = new URLSearchParams(location.hash.slice(1)).get('input') === 'dims';
   const restored = restore();
-  if (manualEntry && !restored.ready) {
+  if (manualEntry) {
     document.querySelector('[name="roof-input"][value="dims"]').click();
+  }
+  if (manualEntry && !restored.ready) {
     $('step-type').scrollIntoView({block:'start',behavior:'instant'});
     $('h-type').tabIndex = -1;
     $('h-type').focus({preventScroll:true});
@@ -1374,12 +1401,12 @@ async function start() {
     $('variants').open = Boolean(restored.alt);
     calculate({ scroll: false });
   }
-  // An address typed on the landing page arrives as ?q= and starts the search right away.
-  const query = new URLSearchParams(location.search).get('q');
   if (query && !restored.ready) {
-    $('address').value = query.slice(0, 160);
+    $('address').value = query;
     $('step-place').scrollIntoView({ block: 'start' });
-    $('search-form').requestSubmit();
+    // Only the bundled city list can be used without a deliberate search action.
+    if (localCity(query)) $('search-form').requestSubmit();
+    else status('Проверьте адрес и нажмите «Найти» или укажите размеры без поиска.');
   }
 }
 

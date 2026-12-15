@@ -292,3 +292,10 @@ html.motion .hero .sp-arc-1 { animation-delay: .15s; } html.motion .hero .sp-arc
 #compare-range {width:100%;height:44px;margin:2px 0 0;accent-color:var(--brand);cursor:pointer}
 /* Keep the capture origin fixed when html2canvas clones a wide desktop into its print viewport. */
 .html2pdf__container {left:0!important;right:auto!important;margin:0!important}
+
+#share-dialog {width:min(440px,94vw);max-width:94vw;padding:clamp(16px,4vw,28px);border:0;border-radius:22px;background:var(--surface);color:var(--ink)}
+#share-dialog::backdrop {background:#0b2117a6}
+#share-dialog h2 {font-size:clamp(21px,5vw,26px);line-height:1.15;margin:0}
+#share-dialog p {font-size:15px;line-height:1.45;color:var(--ink-2)}
+#share-dialog .btn,#share-manual input {width:100%;margin-top:8px;white-space:normal}
+#share-manual input {padding:10px;border:1px solid var(--ink-2);border-radius:8px}

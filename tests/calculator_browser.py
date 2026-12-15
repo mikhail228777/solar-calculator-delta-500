@@ -65,6 +65,55 @@ class Calculator(unittest.TestCase):
             page.click('#lead-button')
         return download.value.path().read_text(encoding='utf-8-sig')
 
+    def test_share_choices(self):
+        p = self.page
+        remote_searches = []
+        p.on('request', lambda r: remote_searches.append(True) if 'photon.komoot.io' in r.url else None)
+        p.add_init_script("""window.sent = [];
+          Object.defineProperty(navigator, 'share', {value: async data => sent.push(data.url)});""")
+        p.goto(self.base + 'raschet.html?q=synthetic-place#kwh=300&mode=home&unknown=private')
+        p.wait_for_function('document.querySelector("#address").value.length > 0')
+        self.dimensions(p)
+        p.click('#calculate')
+        p.click('#variants summary')
+        p.wait_for_function("location.hash.includes('alt=')")
+        p.click('#share')
+        p.wait_for_selector('#share-dialog[open]')
+        p.keyboard.press('Escape')
+        p.click('#share')
+        p.click('#share-cancel')
+        self.assertEqual(p.evaluate('sent.length'), 0)
+        for option in ('private', 'full'):
+            p.click('#share')
+            p.click('#share-' + option)
+            url = urlsplit(p.evaluate('sent.at(-1)'))
+            self.assertFalse(url.query)
+            params = parse_qs(url.fragment)
+            self.assertNotIn('unknown', params)
+            self.assertEqual(params['kwh'], ['300'])
+            self.assertEqual('r' in params, option == 'full')
+            self.assertEqual('alt' in params, option == 'full')
+        self.assertFalse(remote_searches)
+        self.assertFalse(urlsplit(p.url).query)
+
+    def test_clipboard_and_manual_copy(self):
+        p = self.page
+        p.context.grant_permissions(['clipboard-read', 'clipboard-write'], origin=self.base[:-1])
+        p.goto(self.base + 'raschet.html#mode=home&kwh=300&input=dims')
+        self.dimensions(p)
+        p.click('#calculate')
+        p.click('#share')
+        p.click('#share-private')
+        p.wait_for_selector('#share-dialog', state='hidden')
+        private = p.evaluate('navigator.clipboard.readText()')
+        self.assertNotIn('r', parse_qs(urlsplit(private).fragment))
+        p.evaluate("Object.defineProperty(navigator,'clipboard',{value:null})")
+        p.click('#share')
+        p.click('#share-private')
+        self.assertEqual(p.input_value('#share-manual input'), private)
+        p.click('#share-full')
+        self.assertIn('r', parse_qs(urlsplit(p.input_value('#share-manual input')).fragment))
+
     def test_survey_round_trip(self):
         p = self.page
         p.goto(self.base + '?mode=business')
