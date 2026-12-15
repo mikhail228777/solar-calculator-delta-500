@@ -124,6 +124,8 @@
   <link rel="stylesheet" href="./delta.css?v=2">
   <link rel="stylesheet" href="./cinema.css?v=2">
   <link rel="stylesheet" href="./journey.css?v=2">
+  <link rel="stylesheet" href="./roof-study.css?v=1">
+  <script type="module" src="./roof-study.js?v=1"></script>
   <script type="module" src="./journey.js?v=2"></script>
   <script type="module" src="./station.js?v=2"></script>
 </head>
@@ -188,6 +190,7 @@
       <a href="#system">Как работает</a>
       <a href="#equipment">Подбор панелей</a>
       <a href="#savings">Экономия</a>
+      <a data-show="home" href="#roof-study">Крыша в деталях</a>
       <a href="#prices">Цены</a>
       <a href="#objects">Объекты</a>
       <a href="#about">О компании</a>
@@ -559,37 +562,80 @@
     </section>
 
     <!-- 6. Красиво и надёжно -->
-    <section class="beauty" data-show="home" aria-labelledby="h-beauty">
+    <section class="beauty" id="roof-study" data-show="home" aria-labelledby="h-beauty">
+      <div class="wrap roof-heading">
+        <h2 id="h-beauty">Крыша в деталях</h2>
+        <div class="roof-view" role="group" aria-label="Вид крыши" hidden>
+          <button type="button" data-roof-view="plan" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+            Схема монтажа
+          </button>
+          <button type="button" data-roof-view="compare" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 5H3v14h5m8-14h5v14h-5M6 12h1m10 0h1"/></svg>
+            До и после
+          </button>
+        </div>
+      </div>
       <figure class="before-after" style="--pos: 50%">
         <picture>
-          <source media="(max-width: 767px)" srcset="./media/home-tall.webp">
-          <img class="ba-after" src="./media/home-wide.webp" alt="Тот же дом со станцией: ровный прямоугольник панелей на скате" width="1920" height="1086" loading="lazy">
+          <source media="(max-width: 659px)" srcset="./media/home-tall.webp">
+          <img class="ba-after" src="./media/home-wide.webp" alt="Тот же дом со станцией: ряды панелей на скате" width="1920" height="1086" loading="lazy">
         </picture>
         <picture>
-          <source media="(max-width: 767px)" srcset="./media/home-bare-tall.webp">
+          <source media="(max-width: 659px)" srcset="./media/home-bare-tall.webp">
           <img class="ba-before" src="./media/home-bare-wide.webp" alt="Дом без станции" width="1920" height="1086" loading="lazy">
         </picture>
         <span class="ba-line" aria-hidden="true"><span class="ba-handle"></span></span>
         <span class="ba-label ba-label-before" aria-hidden="true">Без станции</span>
         <span class="ba-label ba-label-after" aria-hidden="true">Со станцией</span>
-        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Сравнить дом без станции и со станцией: двигайте ползунок">
+        <input class="ba-range" aria-valuetext="Без станции 50%, со станцией 50%" aria-describedby="roof-hint" type="range" min="0" max="100" value="50" aria-label="Сравнить дом без станции и со станцией: двигайте ползунок">
+        <div class="roof-inspect" hidden>
+          <div class="roof-grid" aria-hidden="true"></div>
+          <div class="roof-drawing" aria-hidden="true"></div>
+          <button class="roof-lens" type="button" aria-haspopup="dialog" aria-label="Увеличить деталь">
+            <img src="./media/roof-detail-0.webp" loading="lazy" alt="" width="1024" height="1024">
+            <img src="./media/roof-detail-1.webp" loading="lazy" alt="" width="1024" height="1024">
+            <img src="./media/roof-detail-2.webp" loading="lazy" alt="" width="1024" height="1024">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6 6M10 20H4v-6m0 6 6-6"/></svg>
+          </button>
+          <div class="roof-copy" aria-live="polite" aria-atomic="true">
+            <div>
+              <h3>Ровные ряды</h3>
+              <p>Выравниваем панели по карнизу. Оставляем место у края ската и проход к дымоходу для обслуживания.</p>
+            </div>
+            <div hidden>
+              <h3>Опора под рамой</h3>
+              <p>Для фальцевой кровли можно подобрать зажим без сверления. Тип крепежа и нагрузку проверяем до монтажа.</p>
+            </div>
+            <div hidden>
+              <h3>Скрытая проводка</h3>
+              <p>Кабели крепим под панелями. На схеме показан пример маршрута. Перед запуском проверяем изоляцию и защиту.</p>
+            </div>
+          </div>
+          <div class="roof-layers" role="group" aria-label="Показать деталь монтажа">
+            <button type="button" aria-pressed="true"><span>01</span>Раскладка</button>
+            <button type="button" aria-pressed="false"><span>02</span>Крепления</button>
+            <button type="button" aria-pressed="false"><span>03</span>Кабель</button>
+          </div>
+        </div>
         <span class="demo-tag">Визуализация</span>
       </figure>
-      <div class="wrap beauty-grid">
-        <div>
-          <h2 id="h-beauty">Как будет выглядеть крыша</h2>
-          <p class="lead">Проведите по фото, чтобы сравнить дом до и после установки. Раскладку для вашей крыши покажем до монтажа.</p>
+      <div class="wrap roof-bottom">
+        <p id="roof-hint">Потяните разделитель, чтобы сравнить дом до и после монтажа.</p>
+        <a href="./raschet.html#mode=home">Рассчитать для своей крыши <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <dialog class="roof-zoom" aria-labelledby="zoom-title">
+        <img alt="" width="1024" height="1024">
+        <span class="demo-tag">Визуализация</span>
+        <button type="button" class="roof-close" aria-label="Закрыть" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <div class="zoom-controls">
+          <button type="button" aria-label="Предыдущая деталь"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <h3 id="zoom-title" aria-live="polite"></h3>
+          <button type="button" aria-label="Следующая деталь"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         </div>
-        <ul class="assure">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><div><h3>Вид дома</h3><p>Выравниваем ряды по линии карниза, прячем крепления и кабели под панелями.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><div><h3>Крыша</h3><p>Выбираем крепёж под покрытие и заранее согласуем места прохода кабелей и способ герметизации.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Пожарная безопасность</h3><p>Перед запуском проверяем соединения, изоляцию кабелей и работу защиты.</p></div></li>
-        </ul>
-      </div>
-      <div class="wrap closeups">
-        <figure class="closeup"><img src="./media/detail-edge.webp" alt="Край ряда панелей над черепицей: рамка, стекло и крепление" width="1100" height="619" loading="lazy"><figcaption>Панели лежат в плоскости кровли, крепления спрятаны под рамой</figcaption><span class="demo-tag">Визуализация</span></figure>
-        <figure class="closeup"><img src="./media/detail-modules.webp" alt="Четыре одинаковые панели с ровными швами" width="1100" height="825" loading="lazy"><figcaption>Одинаковый зазор между соседними панелями</figcaption><span class="demo-tag">Визуализация</span></figure>
-      </div>
+      </dialog>
     </section>
 
     <section class="monitor" id="monitor" data-phase="day" data-show="home" aria-labelledby="h-monitor">

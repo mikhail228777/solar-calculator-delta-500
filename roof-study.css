@@ -1,0 +1,118 @@
+/* Each crop is shown in its original aspect ratio to keep the drawing
+   registered to the panel corners as the viewport changes. */
+#roof-study {padding:clamp(42px,5vw,86px) 0}
+.roof-heading,.roof-bottom {display:flex;align-items:center;justify-content:space-between;gap:24px}
+.roof-heading {margin-bottom:clamp(22px,2.4vw,36px)}
+#h-beauty {font:600 clamp(36px,4.6vw,72px)/1.02 var(--font);letter-spacing:-.055em;margin:0}
+.roof-view,.roof-layers {display:flex;border-radius:48px;gap:2px;padding:5px}
+.roof-view {background:#e8e5da}
+.roof-view button,.roof-layers button,.roof-zoom button,.roof-lens {
+  display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;color:inherit;
+  font:570 15px/1.2 var(--font);letter-spacing:-.02em;background:none;border-radius:36px;
+  min-height:46px;padding:0 20px;gap:9px;white-space:nowrap;
+}
+.roof-view svg,.roof-zoom svg,.roof-lens svg {width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.roof-view button[aria-pressed=true] {background:#15231d;color:#fffdf1}
+.roof-view button[aria-pressed=false]:hover {background:#fffaf0}
+#roof-study .before-after {
+  width:min(92%,1400px);aspect-ratio:1920/1086;height:auto;margin:0 auto;border-radius:clamp(18px,2vw,34px);
+  color:#fffaf0;isolation:isolate;container-type:inline-size;
+}
+.before-after[data-mode=plan] :is(.ba-line,.ba-range,.ba-label,.ba-before) {display:none}
+.roof-inspect,.roof-grid,.roof-drawing,.roof-drawing>svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.roof-inspect {background:linear-gradient(90deg,rgba(8,21,34,.88),rgba(8,21,34,.67) 26%,rgba(8,21,34,.04) 56%),linear-gradient(transparent 62%,#091424a8)}
+.roof-grid {background-image:linear-gradient(#cce6ff24 1px,transparent 1px),linear-gradient(90deg,#cce6ff24 1px,transparent 1px);background-size:3.75cqw 3.75cqw;mask-image:linear-gradient(125deg,#000 5%,transparent 62%)}
+.roof-drawing {color:#ffd05c}
+.roof-drawing * {vector-effect:non-scaling-stroke}
+.roof-outline {stroke:#e2eeff;opacity:.65;stroke-dasharray:4 5;stroke-width:1}
+.roof-highlight {stroke:currentColor;stroke-width:1.55}
+.selected-array {fill:#ffc23335}
+.ticks {stroke-width:1}
+.rails {stroke-width:2.6;stroke-dasharray:5 3}
+.wire-bed {stroke:#081826;stroke-width:5.5}
+.conduit {stroke-width:2.6;stroke-dasharray:10 5}
+.roof-connector,.roof-reticle {stroke:currentColor;stroke-width:1.35}
+.roof-connector path {vector-effect:none;stroke-width:2.2}
+@media(max-width:659px){.roof-connector path {stroke-width:3.5}}
+.roof-connector {filter:drop-shadow(0 1px 2px #091932)}
+.roof-lens {
+  position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  box-shadow:0 0 0 2px #ffcf52,0 6px 32px #0006;pointer-events:auto;background:#111b20;padding:0
+}
+.roof-lens:after {content:"";position:absolute;left:var(--pin-x);top:var(--pin-y);width:44px;height:44px;border-radius:50%;transform:translate(-50%,-50%)}
+.before-after .roof-lens img {width:100%;height:100%;border-radius:50%;opacity:0;object-position:center}
+.before-after .roof-lens img.selected {opacity:1}
+.roof-lens svg {box-sizing:border-box;position:absolute;right:3%;bottom:3%;width:clamp(32px,3.8cqw,52px);height:auto;padding:5%;border-radius:50%;color:#0e1a15;background:var(--sun);stroke-width:2}
+.roof-copy {position:absolute;top:51%;left:5.5%;width:34%;text-shadow:0 2px 8px #08162866}
+.roof-copy h3 {font:590 clamp(25px,3.15cqw,48px)/1.06 var(--font);letter-spacing:-.045em;color:inherit;margin:0 0 1.15cqw}
+.roof-copy p {font:420 clamp(15px,1.42cqw,21px)/1.43 var(--font);text-wrap:pretty;max-width:34ch}
+.roof-layers {position:absolute;right:4.5%;bottom:7.7%;pointer-events:auto;background:#0d1925ed;border:1px solid #fff4;backdrop-filter:blur(16px)}
+.roof-layers button {min-height:clamp(42px,4cqw,56px);font-size:clamp(14px,1.24cqw,17px)}
+.roof-layers span {font-size:.77em;color:#ffda75;font-variant-numeric:tabular-nums}
+.roof-layers [aria-pressed=true] {background:var(--sun);color:#152018}
+.roof-layers [aria-pressed=true] span {color:inherit}
+.roof-layers [aria-pressed=false]:hover {background:#ffffff21}
+#roof-study .demo-tag {pointer-events:none;border-radius:24px;line-height:1.4;font-weight:450;background:#0b1927c9;backdrop-filter:blur(10px)}
+.before-after[data-mode=plan] .demo-tag {inset:auto auto 8.6% 5.5%;font-size:clamp(11px,1.05cqw,14px)}
+.roof-bottom {margin-top:22px}
+.roof-bottom p {color:#50594f;font-size:16px;line-height:1.4}
+.roof-bottom a {min-height:44px;display:inline-flex;align-items:center;gap:10px;font:580 16px/1.3 var(--font);white-space:nowrap;text-decoration:underline;text-underline-offset:5px}
+.roof-bottom .icon {rotate:-45deg;width:20px;height:20px}
+.roof-zoom {background:#0e1b21;border:0;border-radius:24px;padding:0;width:min(92vw,74svh,780px);color:#fffaf1;overflow:hidden;margin:auto}
+.roof-zoom::backdrop {background:#041110de;backdrop-filter:blur(8px)}
+html:has(.roof-zoom[open]) {overflow:hidden}
+.roof-zoom img {width:100%;height:auto;display:block}
+.roof-zoom button {padding:0;width:46px;flex-shrink:0;background:#0c1a21cc;border:1px solid #fff5}
+.roof-zoom button:hover {background:#384544}
+.roof-zoom button:focus-visible {outline-color:var(--sun)}
+.roof-close {position:absolute;right:14px;top:14px}
+.zoom-controls {padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#zoom-title {font:550 clamp(16px,2.2vw,22px)/1.2 var(--font);color:inherit;text-align:center;letter-spacing:-.03em}
+@media(min-width:660px) and (max-width:1099px){
+  .roof-heading {gap:12px}
+  .roof-view button {font-size:14px;padding:0 12px;gap:6px;min-height:42px}
+  .roof-layers button {padding:0 12px}
+  .roof-copy {left:4%;top:49%;width:39%}
+  .roof-copy p {font-size:clamp(14px,1.65cqw,17px);line-height:1.34}
+  .roof-layers {right:3%;bottom:5%}
+  .before-after[data-mode=plan] .demo-tag {inset:4% 3% auto auto}
+}
+@media(max-width:850px){
+  .roof-heading,.roof-bottom {flex-wrap:wrap}
+  .roof-bottom {gap:6px}
+  .roof-layers span {display:none}
+}
+@media(max-width:659px){
+  #roof-study .before-after {aspect-ratio:1080/1910;width:min(100%,510px);border-radius:0}
+  .roof-heading,.roof-bottom {max-width:534px}
+  .roof-heading {gap:19px}
+  #h-beauty {font-size:clamp(32px,8.8vw,46px)}
+  .roof-view {width:100%;padding:4px}
+  .roof-view button {font-size:clamp(13px,3.55vw,16px);min-height:44px;padding:0 5px;flex:1 0 auto;gap:6px}
+  .roof-view svg {width:18px}
+  .roof-inspect {background:linear-gradient(#091725a6,#1128440a 40%,transparent 49%,#081621de 65%,#081621f7 93%)}
+  .roof-grid {background-size:7.4cqw 7.4cqw;mask-image:linear-gradient(#000 12%,transparent 48%)}
+  .before-after[data-mode=plan] .demo-tag {inset:5.8% 6% auto auto;font-size:12px}
+  .roof-copy {left:6%;top:65.5%;width:88%}
+  .roof-copy h3 {font-size:7.55cqw;margin-bottom:2.2cqw}
+  .roof-copy p {font-size:clamp(14px,4cqw,18px);line-height:1.35;max-width:100%}
+  .roof-layers {left:4%;right:4%;bottom:4%;padding:3px;gap:0;justify-content:space-between}
+  .roof-layers button {flex:1 0 auto;min-height:44px;padding:0 6px;font-size:clamp(13px,3.62cqw,16px)}
+  .roof-lens svg {width:10cqw}
+  .before-after .ba-label {font-size:13px}
+  .roof-bottom {margin-top:15px}
+  .roof-bottom p {font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .before-after .roof-lens img {transition:opacity .32s ease-out}
+  .roof-lens svg,.roof-layers button,.roof-view button {transition:background .22s,transform .28s}
+  .roof-lens:hover svg {transform:scale(1.13)}
+  .in-frame .roof-connector path {animation:roof-link .62s cubic-bezier(.44,.15,.25,1) both}
+  .in-frame .roof-connector circle {animation:roof-reveal .28s .47s backwards}
+  .in-frame .roof-highlight {animation:roof-reveal .52s .48s backwards}
+  .in-frame .conduit {animation:roof-flow 1.8s .5s linear 2}
+  .in-frame .roof-copy>div:not([hidden]) {animation:roof-reveal .39s ease-out both}
+  @keyframes roof-reveal {from{opacity:0;translate:0 5px}}
+  @keyframes roof-link {from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+  @keyframes roof-flow {to{stroke-dashoffset:-60}}
+}
