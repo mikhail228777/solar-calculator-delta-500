@@ -45,9 +45,9 @@
 .delta-controls [aria-pressed=true]{background:var(--gold-light);color:#171b11}
 .delta-controls [aria-pressed=false]:hover{background:#ffffff1a}
 .delta :focus-visible{outline-color:#fff}
-@media(max-width:1099px){.delta{--head:68px;--dock:64px;--scene:max(560px,100svh - var(--head) - var(--dock));scroll-margin-top:-16px}}
+@media(max-width:1099px){.delta{--head:68px;--scene:max(560px,100svh - var(--head) - var(--dock));scroll-margin-top:-16px}}
 @media(max-width:767px){
- .delta{--head:58px;--scene:max(626px,100svh - 122px);scroll-margin-top:-26px}
+ .delta{--head:58px;--scene:max(626px,100svh - var(--head) - var(--dock));scroll-margin-top:-26px}
  .delta-layout{width:90%;grid-template-columns:100%;grid-template-rows:8% 42% 34% 9% 7%}
  .delta-top{grid-column:1;font-size:12px}
  .delta-stage{grid-column:1}
@@ -67,7 +67,7 @@
  .delta-controls button{flex:1;padding:0 7px;font-size:14px}
  .delta-foot{grid-column:1;grid-row:5;font-size:13px}
 }
-@media(max-width:360px){.delta{--scene:max(660px,100svh - 122px)}.delta-copy p{font-size:14px}}
+@media(max-width:360px){.delta{--scene:max(660px,100svh - var(--head) - var(--dock))}.delta-copy p{font-size:14px}}
 @media(prefers-reduced-motion:no-preference){
  .delta-copy:not([hidden]){animation:appear-product .45s cubic-bezier(.16,.76,.26,1) backwards}
  @keyframes appear-product{from{opacity:0;transform:translateY(12px)}}
@@ -77,7 +77,7 @@
 }
 @media print{.delta.scroll-show{height:auto}.delta-sticky{position:relative;top:0}}
 @media(max-width:767px) and (max-height:750px){
- .delta{--scene:max(490px,100svh - 122px)}
+ .delta{--scene:max(490px,100svh - var(--head) - var(--dock))}
  .delta-layout{grid-template-rows:9% 40% 40% 11%}
  .delta-stage{grid-row:2}
  .delta-copy h3,.delta-copy:last-child h3{margin:4px 0 7px;font-size:clamp(23px,7.6vw,32px)}
