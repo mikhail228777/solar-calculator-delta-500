@@ -58,6 +58,7 @@ const byId = id => document.getElementById(id);
 const hour = byId('solar-hour');
 const cut = byId('cut-power');
 const sensors = [...monitor.querySelectorAll('[data-sensor]')];
+const channels = [...monitor.querySelectorAll('[data-channel]')];
 const times = [...monitor.querySelectorAll('[data-hour]')];
 const units = n => (n/10).toFixed(1).replace('.', ',') + ' кВт';
 let sensor = 'pv';
@@ -74,6 +75,9 @@ function display() {
   for (const circuit of monitor.querySelectorAll('.circuit')) {
     for (const pulse of circuit.getAnimations()) pulse.currentTime = 0;
   }
+  for (const channel of channels) {
+    channel.setAttribute('aria-pressed', String(channel.dataset.channel === sensor));
+  }
   for (const point of sensors) {
     const key = point.dataset.sensor;
     const label = {pv:'Крыша',load:'Дом',bat:'Батарея'}[key];
@@ -83,9 +87,18 @@ function display() {
   for (const option of times) option.setAttribute('aria-pressed', String(Number(option.dataset.hour) === h));
   byId('hour-text').textContent = byId('phone-time').textContent = time;
   hour.setAttribute('aria-valuetext',time);
+  const chart = byId('chart-hour');
+  chart.value = h;
+  chart.setAttribute('aria-valuetext',time);
+  const fraction = limit((h-6)/14);
+  const night = monitor.dataset.phase === 'night';
+  const altitude = night ? 100 : 161 - 65*Math.sin(Math.PI*fraction);
+  const horizontal = night ? 284 : 230 + 87*fraction;
+  byId('app-sun').setAttribute('transform', 'translate('+horizontal+' '+altitude+')');
+  byId('system-state').textContent = cut.checked ? 'Резервная линия' : 'Сеть подключена';
   const mode = stats.charging ? 'Заряд' : 'Разряд';
   byId('battery-label').textContent = mode;
-  byId('screen-label').textContent = {pv:'Солнечные панели',load:'Потребление дома',bat:mode+' батареи'}[sensor];
+  byId('screen-label').textContent = {pv:'Солнечные панели',load:'Потребление дома',bat:mode+' батареи',grid:'Потребление из сети'}[sensor];
   byId('screen-value').textContent = units(stats[sensor]);
   byId('gen-kw').textContent = units(stats.pv);
   byId('home-kw').textContent = units(stats.load);
@@ -107,8 +120,15 @@ function display() {
   byId('curve-mark').lastElementChild.setAttribute('cy',coords[h][1]);
 }
 times.forEach(b => b.addEventListener('click', () => {hour.value = b.dataset.hour; display();}));
-sensors.forEach(b => b.addEventListener('click', () => {sensor = b.dataset.sensor; display();}));
+[...sensors, ...channels].forEach(b => b.addEventListener('click', () => {
+  sensor = b.dataset.sensor || b.dataset.channel;
+  display();
+}));
 hour.addEventListener('input', display);
 cut.addEventListener('change', display);
+byId('chart-hour').addEventListener('input', event => {
+  hour.value = event.target.value;
+  display();
+});
 display();
 new IntersectionObserver(([entry]) => monitor.classList.toggle('awake', entry.isIntersecting)).observe(monitor);
