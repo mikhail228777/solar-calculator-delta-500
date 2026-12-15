@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=34" type="module"></script>
+  <script src="./landing.js?v=35" type="module"></script>
   <script src="./scenery.js?v=3" type="module"></script>
   <script src="./panel3d.js?v=8" type="module"></script>
   <script type="application/ld+json">
@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="./cinema.css?v=4">
   <link rel="stylesheet" href="./journey.css?v=3">
   <link rel="stylesheet" href="./roof-study.css?v=2">
-  <link rel="stylesheet" href="./estate.css?v=5">
+  <link rel="stylesheet" href="./estate.css?v=6">
   <script type="module" src="./roof-study.js?v=3"></script>
   <script type="module" src="./journey.js?v=5"></script>
   <script type="module" src="./station.js?v=2"></script>
@@ -249,7 +249,10 @@
             </g>
             <g class="installed">
               <g data-pv="cover"></g>
-              <g clip-path="url(#roof-face)"><rect class="specular" x="604" y="185" width="262" height="166" fill="url(#sun-streak)"/></g>
+              <g clip-path="url(#roof-face)">
+                <rect class="specular" x="604" y="185" width="262" height="166" fill="url(#sun-streak)"/>
+                <rect class="glass-light" x="676" y="212" width="190" height="115" fill="url(#sun-streak)"/>
+              </g>
               <g class="blueprint" stroke="#ffe096" stroke-width="1.7" fill="none" stroke-linecap="round">
                 <path d="M869 339L1307 320 1297 206M869 331v16m438-35v16m-18-122h16" pathLength="1"/>
                 <path d="M1307 320L1536 313 1547 516" pathLength="1"/>
@@ -294,7 +297,7 @@
               <div id="output-plot" aria-hidden="true"></div>
               <small id="output-size"></small>
             </div>
-            <div class="energy-night" hidden>
+            <div class="energy-night" aria-hidden="true">
               <p><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>С аккумулятором</p>
               <strong>≈ 4</strong> часа
               <div class="storage-meter" aria-hidden="true"></div>

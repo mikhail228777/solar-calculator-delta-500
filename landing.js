@@ -111,8 +111,8 @@ function showDayExample() {
 function showLight() {
   const night = mode === 'home' && light === 'night';
   document.body.classList.toggle('night-view', night);
-  document.querySelector('.energy-night').hidden = !night;
-  document.querySelector('.energy-day').hidden = night;
+  document.querySelector('.energy-night').setAttribute('aria-hidden', String(!night));
+  document.querySelector('.energy-day').setAttribute('aria-hidden', String(night));
   lightButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.light === light)));
   document.querySelector('.roof-point').href = night ? '#system' : '#equipment';
   document.querySelector('.point-label span').textContent = night ? 'Аккумулятор' : 'Панель в 3D';

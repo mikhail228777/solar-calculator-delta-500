@@ -118,6 +118,37 @@ body:has(.hero.manual-light) .header:not(.solid){--cycle:1.55s}
  .hero #h-hero,.hero #h-hero span{background:none;color:CanvasText}
 }
 
+/* The same card stays anchored through dusk, even when the captions differ in height. */
+.hero .energy-tile{display:grid}
+.hero :is(.energy-day,.energy-night){grid-area:1/1;align-self:center;animation:none}
+.hero .energy-tile [aria-hidden=true]:is(.energy-day,.energy-night){visibility:hidden;opacity:0}
+.glass-light{opacity:0}
+.hero .storage-meter{background:none;position:relative;animation:none}
+.storage-meter::before{
+ content:"";position:absolute;inset:5px 2px 5px 5px;
+ background:repeating-linear-gradient(90deg,var(--sun) 0 calc(10% - 3px),transparent calc(10% - 3px) 10%);
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero.changing :is(.energy-day,.energy-night){
+   transition:opacity .22s ease-out,visibility .22s;
+   transition-delay:calc(var(--cycle)*.42);
+ }
+ .hero.changing .energy-tile [aria-hidden=true]:is(.energy-day,.energy-night){
+   transition-delay:max(0s,calc(var(--cycle)*.42 - .17s));
+ }
+ .night-view .hero.changing .storage-meter::before{
+   animation:cell-fill .85s steps(10,end) calc(var(--cycle)*.42) backwards;
+ }
+ .hero.changing .glass-light{animation:glass-pass calc(var(--cycle)*.52) ease-in-out both}
+ body:not(.night-view) .hero.changing .glass-light{animation-direction:reverse;animation-delay:calc(var(--cycle)*.48)}
+ @keyframes cell-fill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes glass-pass{
+   0%{transform:translateX(0);opacity:0}
+   46%{opacity:.34}
+   100%{transform:translateX(640px);opacity:0}
+ }
+}
+
 /* Keep the phone's messenger row clear of the address and estimate controls. */
 @media(max-width:1099px){
  html{--dock:calc(64px + env(safe-area-inset-bottom));scroll-padding-bottom:var(--dock)}
