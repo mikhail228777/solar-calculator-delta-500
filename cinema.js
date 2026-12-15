@@ -67,6 +67,20 @@ export function showSavings(mode, kw, site, irradiation) {
     '% расхода ' + (irradiation ? 'за каждый месяц.' : 'за год.');
   function update() {
     const kw = profile.selected;
+    const count = kw / PANEL.kilowatts;
+    const array = byId('array-plan');
+    if (array.childElementCount !== count) {
+      const rows = home ? 2 : count / 20;
+      const cols = count / rows;
+      array.style.setProperty('--cols', cols);
+      array.style.setProperty('--rows', rows);
+      array.replaceChildren(...Array.from({ length: count }, (_, i) => {
+        const panel = document.createElement('i');
+        panel.style.setProperty('--delay', (i % cols + Math.floor(i / cols)) * 18 + 'ms');
+        return panel;
+      }));
+      byId('array-count').textContent = count + ' × ' + PANEL.watts + ' Вт = ' + kw + ' кВт';
+    }
     const cost = kw * p.price;
     byId('example-size').textContent = kw + ' кВт';
     options.forEach((button, i) => button.setAttribute('aria-pressed', String(kw === sizes[i])));

@@ -1,4 +1,4 @@
-import { showSavings } from './cinema.js?v=3';
+import { showSavings } from './cinema.js?v=4';
 import { calculateSolar, PANEL } from './solar.js?v=4';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
@@ -44,9 +44,9 @@ document.querySelectorAll('[data-contact]').forEach(link => {
   if (text && CONTACTS.phoneText) text.textContent = CONTACTS.phoneText;
 });
 
-// Header: transparent over the hero, solid after the first 80 px.
+// Header: transparent over the hero, solid as soon as the title moves under it.
 const header = document.getElementById('header');
-const setHeader = () => header.classList.toggle('solid', window.scrollY > 80);
+const setHeader = () => header.classList.toggle('solid', window.scrollY > 6);
 
 // Mobile menu.
 const menu = document.getElementById('menu');

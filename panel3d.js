@@ -79,6 +79,66 @@ for (const el of [stage.parentElement, price]) {
 }
 measure();
 
+// The same model lifts off the roof, opens on the bench and returns to a
+// module slot in the estimator. Positions depend on actual layout, not wheel speed.
+const hero = document.querySelector('.hero');
+const origin = document.querySelector('.beacon');
+const intro = document.querySelector('.station-intro');
+const array = document.getElementById('array-plan');
+const lerp = (a,b,t) => a+(b-a)*t;
+const smooth = t => t*t*(3-2*t);
+function flight(canvas) {
+  const box = tour.getBoundingClientRect();
+  const slot = stage.getBoundingClientRect();
+  const centerX = slot.left+slot.width/2;
+  const centerY = slot.top+slot.height/2;
+  const rect = block.getBoundingClientRect();
+  const edge = sticky ? parseFloat(getComputedStyle(block).top) : Math.max(0,(innerHeight-rect.height)/2);
+  const dock = edge+centerY-rect.top;
+  let clip = 'none';
+  let cx=centerX, cy=centerY, scale=1, opacity=1, launch=0, land=0;
+  if (!reduce.matches && box.top>edge) {
+    const start = origin.getBoundingClientRect();
+    const isNight = document.body.classList.contains('night-view');
+    const narrow = innerWidth<768;
+    const t = clamp((hero.offsetHeight-box.top)/Math.max(1,hero.offsetHeight-edge));
+    const lift = smooth(t);
+    const arc = Math.sin(Math.PI*t);
+    launch = 1-lift;
+    opacity = smooth(clamp(t*10));
+    cx = lerp(start.left+start.width/2,centerX,lift) + arc*innerWidth*(narrow ? .18 : .01);
+    const ridge = isNight ? (narrow ? hero.querySelector('.hero-media').clientHeight*.6 : hero.offsetHeight*.47)
+      : start.top+start.height/2+scrollY;
+    // Anchor the model to the moving roof for the first few pixels of lift.
+    cy = lerp(ridge,dock,lift) + arc*innerHeight*(narrow ? .04 : .06)
+      - Math.min(115, scrollY)*Math.pow(1-t,3);
+    scale = lerp(narrow ? .21 : .145,1,lift);
+    // Keep the address form readable as the small-screen layout passes behind.
+    if (narrow) {
+      // The module briefly travels behind the white form, then reappears below it.
+      const bounds = intro.getBoundingClientRect();
+      const cutTop = Math.max(0, Math.min(slot.height, slot.height/2+(bounds.top-cy)/scale));
+      const cutBottom = Math.max(0, Math.min(slot.height, slot.height/2+(box.top-cy)/scale));
+      clip = 'polygon(0 0,100% 0,100% '+cutTop+'px,0 '+cutTop+'px,0 '+cutBottom+'px,100% '+cutBottom+'px,100% 100%,0 100%)';
+    }
+  } else if (!reduce.matches && box.bottom<edge+rect.height && array.lastElementChild) {
+    const end = array.lastElementChild.getBoundingClientRect();
+    const tx = end.left+end.width/2, ty = end.top+end.height/2;
+    const delta = edge+rect.height-box.bottom;
+    const duration = Math.max(1,ty+delta-innerHeight*.33);
+    const t = clamp(delta/duration);
+    land = smooth(t);
+    cx = lerp(centerX,tx,land) + Math.sin(Math.PI*t)*innerWidth*(innerWidth<768?.24:.04);
+    cy = lerp(dock,ty,land);
+    scale = lerp(1,1.30*end.height/slot.height,land);
+    opacity = 1-smooth(clamp((t-.86)/.14));
+  }
+  canvas.style.clipPath = clip;
+  canvas.style.transform = 'translate3d('+(cx-slot.width/2)+'px,'+(cy-slot.height/2)+'px,0) scale('+scale+')';
+  canvas.style.opacity = opacity;
+  return {launch,land,opacity};
+}
+
 async function init() {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
@@ -192,6 +252,12 @@ async function init() {
       camera.updateProjectionMatrix();
     }
     const card = host === price;
+    if (!card) {
+      canvas.style.width = w+'px';
+      canvas.style.height = h+'px';
+    }
+    const {launch,land,opacity} = card ? {launch:0,land:0,opacity:1} : flight(canvas);
+    if (!opacity) {last = 0;return;}
     const ease = !last || reduce.matches ? 1 : 1 - Math.exp(-Math.max(1,time-last)/82);
     last = time;
     const px = reduce.matches ? 0 : cursorX;
@@ -207,7 +273,9 @@ async function init() {
     const roll=card ? -.08 : mix(-.24,.17,-.15);
     const yaw=card ? -.50 + turn*.89 : mix(-.54,-1.02,-3.53);
     const pitch=card ? -.11 : mix(.14,-.24,.10);
-    panel.rotation.set(pitch+y*.25,yaw+x*.38,roll,'ZXY');
+    const aligned = lerp(yaw, -Math.PI*2, land);
+    panel.rotation.set(lerp(pitch,-1.01,launch)+y*.25,lerp(aligned,-.45,launch)+x*.38,
+      lerp(lerp(roll,-.10,land),-.97,launch),'ZXY');
     const heightFit=card ? 2.44 : mix(2.53,2.85,2.52);
     const widthFit=card ? 1.65 : mix(1.67,2.39,1.75);
     camera.position.z=Math.max(heightFit,widthFit/camera.aspect)/(2*Math.tan(13*Math.PI/180));
@@ -228,15 +296,22 @@ async function init() {
     if (host === stage) still.src = './media/3d/delta-' + active + '.webp';
     if (host) host.classList.remove('has-3d');
     host = next;
-    if (!host) return;
+    if (!host) {canvas.remove();return;}
     last = 0;
     canvas.className = host === price ? 'panel-3d' : 'delta-model';
-    host.append(canvas);
+    canvas.removeAttribute('style');
+    if (host === stage) {
+      // A fixed layer escapes clipping by the sticky stage during both journeys.
+      document.body.append(canvas);
+    } else host.append(canvas);
+    width = height = 0;
     draw();
-  },{rootMargin:'180px 0px'});
+  },{rootMargin:'1000px 0px 1050px 0px'});
   const resize = new ResizeObserver(draw);
   for (const el of [stage,price]) { switchHost.observe(el); resize.observe(el); }
   document.addEventListener('visibilitychange',draw);
+  new MutationObserver(schedule).observe(array, {childList:true});
+  document.fonts.ready.then(measure);
   canvas.addEventListener('webglcontextlost', () => {
     switchHost.disconnect();
     host?.classList.remove('has-3d');
@@ -251,6 +326,7 @@ if ('IntersectionObserver' in window) {
     loader.disconnect();
     init().catch(error => console.warn('3D preview unavailable', error));
   }, {rootMargin:'850px 0px'});
+  if (!reduce.matches) loader.observe(hero);
   loader.observe(tour);
   loader.observe(price);
 }

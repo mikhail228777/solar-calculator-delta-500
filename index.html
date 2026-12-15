@@ -20,9 +20,9 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=28" type="module"></script>
+  <script src="./landing.js?v=29" type="module"></script>
   <script src="./scenery.js?v=3" type="module"></script>
-  <script src="./panel3d.js?v=5" type="module"></script>
+  <script src="./panel3d.js?v=6" type="module"></script>
   <script type="application/ld+json">
 [
  {
@@ -123,6 +123,8 @@
   <link rel="stylesheet" href="./motion.css?v=1">
   <link rel="stylesheet" href="./delta.css?v=2">
   <link rel="stylesheet" href="./cinema.css?v=2">
+  <link rel="stylesheet" href="./journey.css?v=1">
+  <script type="module" src="./journey.js?v=1"></script>
   <script type="module" src="./station.js?v=2"></script>
 </head>
 <body data-mode="home">
@@ -208,6 +210,31 @@
         <img class="evening" src="./media/solar-night.webp" fetchpriority="low" alt="" width="1774" height="887">
       </div>
       <h1 id="h-hero">Энергия <span>солнца</span></h1>
+      <div class="landscape" aria-hidden="true" data-show="home">
+        <svg class="solar-art" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <clipPath id="roof-face"><path d="M111 324L290 246L879 134L710 262Z"/></clipPath>
+            <linearGradient id="sun-streak" x1="0" x2="1" y1="0" y2=".32">
+              <stop stop-color="#ffb65c" stop-opacity="0"/><stop offset=".48" stop-color="#ffe4ae" stop-opacity=".45"/>
+              <stop offset=".56" stop-color="#fff5c9" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="sun-glow">
+              <stop stop-color="#fff" stop-opacity="1"/><stop offset=".08" stop-color="#fff2b0" stop-opacity=".93"/>
+              <stop offset=".32" stop-color="#ffb243" stop-opacity=".44"/><stop offset="1" stop-color="#ff991b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g class="daylight">
+            <circle cx="105" cy="270" r="95" fill="url(#sun-glow)"/>
+            <g clip-path="url(#roof-face)"><rect class="specular" x="-142" y="126" width="275" height="220" fill="url(#sun-streak)"/></g>
+          </g>
+          <g class="blueprint" stroke="#ffd679" stroke-width="1" fill="none" stroke-linecap="round">
+            <path d="M115 336L715 273L894 137M110 330l10 12m586-73l16 9m167-146l10 11" pathLength="1"/>
+            <path d="M715 273V380L649 398" pathLength="1"/>
+            <circle cx="649" cy="398" r="4" fill="#ffca3b"/>
+          </g>
+        </svg>
+        <img class="willow" src="./media/willow.webp" alt="" width="800" height="600">
+      </div>
       <a class="roof-point" href="#equipment"><span class="beacon"></span><span class="point-label"><span>Панель в 3D</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
       <div class="scene-foot">
         <div class="station-intro">
@@ -246,7 +273,55 @@
       </div>
     </section>
 
+    <section class="delta" id="equipment" aria-labelledby="delta-title" data-view="0">
+      <div class="delta-sticky">
+        <div class="delta-layout">
+          <h2 class="visually-hidden" id="delta-title">Как подбираем оборудование для станции</h2>
+          <div class="delta-top">
+            <span><svg width="19" height="19" viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Подбор панелей</span>
+            <a href="#savings">К расчёту <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="delta-stage" aria-hidden="true">
+            <div class="orbit"><i></i><i></i><i></i><i></i></div>
+            <div class="delta-canvas">
+              <img class="delta-still" loading="lazy" src="./media/3d/delta-0.webp" width="1050" height="1050" alt="">
+            </div>
+          </div>
+          <div class="delta-info">
+            <div class="delta-copy">
+              <span class="delta-eyebrow">01 &nbsp; / &nbsp; Раскладка</span>
+              <h3>Размер <em>панели</em></h3>
+              <p>Проверяем, куда падает тень от деревьев и труб. Подбираем размер панелей, чтобы использовать солнечную часть ската и оставить доступ для обслуживания.</p>
+            </div>
+            <div class="delta-copy" hidden>
+              <span class="delta-eyebrow">02 &nbsp; / &nbsp; Конструкция</span>
+              <h3>Что под <em>стеклом</em></h3>
+              <p>Внутри панели свет превращается в электричество. Здесь ячейки защищены двумя стёклами. Проверяем вес модуля и допустимую нагрузку на кровлю.</p>
+            </div>
+            <div class="delta-copy" hidden>
+              <span class="delta-eyebrow">03 &nbsp; / &nbsp; Подключение</span>
+              <h3>Путь <em>тока</em></h3>
+              <p>Кабели на обратной стороне соединяют панели в цепочки. Подбираем инвертор с учётом их напряжения и мощности. Для резерва предусматриваем отдельный выход.</p>
+            </div>
+          </div>
+          <div class="delta-controls" role="group" aria-label="Ракурс панели">
+            <button type="button" aria-pressed="true">Подбор</button>
+            <button type="button" aria-pressed="false">Слои</button>
+            <button type="button" aria-pressed="false">Кабели</button>
+          </div>
+          <div class="delta-foot">
+            <span>Пример модуля</span>
+            <a href="#quiz">Подобрать станцию <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="compare" id="savings" aria-labelledby="h-compare">
+      <div class="wrap array-row">
+        <div class="array-note"><span>Пример раскладки</span><strong id="array-count"></strong></div>
+        <div id="array-plan" aria-hidden="true"></div>
+      </div>
       <div class="wrap example-grid">
         <div>
           <p class="eyebrow">Пример · Ростов-на-Дону</p>
@@ -408,50 +483,6 @@
       </div>
     </section>
 
-    <section class="delta" id="equipment" aria-labelledby="delta-title" data-view="0">
-      <div class="delta-sticky">
-        <div class="delta-layout">
-          <h2 class="visually-hidden" id="delta-title">Как подбираем оборудование для станции</h2>
-          <div class="delta-top">
-            <span><svg width="19" height="19" viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Подбор панелей</span>
-            <a href="#prices">Цены <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-          <div class="delta-stage" aria-hidden="true">
-            <div class="orbit"><i></i><i></i><i></i><i></i></div>
-            <div class="delta-canvas">
-              <img class="delta-still" loading="lazy" src="./media/3d/delta-0.webp" width="1050" height="1050" alt="">
-            </div>
-          </div>
-          <div class="delta-info">
-            <div class="delta-copy">
-              <span class="delta-eyebrow">01 &nbsp; / &nbsp; Раскладка</span>
-              <h3>Размер <em>панели</em></h3>
-              <p>Проверяем, куда падает тень от деревьев и труб. Подбираем размер панелей, чтобы использовать солнечную часть ската и оставить доступ для обслуживания.</p>
-            </div>
-            <div class="delta-copy" hidden>
-              <span class="delta-eyebrow">02 &nbsp; / &nbsp; Конструкция</span>
-              <h3>Что под <em>стеклом</em></h3>
-              <p>Внутри панели свет превращается в электричество. Здесь ячейки защищены двумя стёклами. Проверяем вес модуля и допустимую нагрузку на кровлю.</p>
-            </div>
-            <div class="delta-copy" hidden>
-              <span class="delta-eyebrow">03 &nbsp; / &nbsp; Подключение</span>
-              <h3>Путь <em>тока</em></h3>
-              <p>Кабели на обратной стороне соединяют панели в цепочки. Подбираем инвертор с учётом их напряжения и мощности. Для резерва предусматриваем отдельный выход.</p>
-            </div>
-          </div>
-          <div class="delta-controls" role="group" aria-label="Ракурс панели">
-            <button type="button" aria-pressed="true">Подбор</button>
-            <button type="button" aria-pressed="false">Слои</button>
-            <button type="button" aria-pressed="false">Кабели</button>
-          </div>
-          <div class="delta-foot">
-            <span>Пример модуля</span>
-            <a href="#quiz">Подобрать станцию <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="invest" data-show="business" aria-labelledby="h-invest">
       <div class="wrap invest-grid">
         <div>
@@ -558,6 +589,62 @@
       <div class="wrap closeups">
         <figure class="closeup"><img src="./media/detail-edge.webp" alt="Край ряда панелей над черепицей: рамка, стекло и крепление" width="1100" height="619" loading="lazy"><figcaption>Панели лежат в плоскости кровли, крепления спрятаны под рамой</figcaption><span class="demo-tag">Визуализация</span></figure>
         <figure class="closeup"><img src="./media/detail-modules.webp" alt="Четыре одинаковые панели с ровными швами" width="1100" height="825" loading="lazy"><figcaption>Одинаковый зазор между соседними панелями</figcaption><span class="demo-tag">Визуализация</span></figure>
+      </div>
+    </section>
+
+    <section class="monitor" id="monitor" data-phase="day" data-show="home" aria-labelledby="h-monitor">
+      <div class="wrap">
+        <div class="monitor-copy">
+          <p class="eyebrow">Пример мониторинга · Станция 5 кВт</p>
+          <h2 id="h-monitor">День из жизни дома</h2>
+          <p>Выберите время и нажмите на точку на доме. На экране телефона появится график мощности за сутки.</p>
+        </div>
+        <div class="model-home">
+          <img src="./media/monitor-house.webp" width="1152" height="864" alt="Визуализация дома с солнечной крышей, инвертором и батареей" loading="lazy">
+          <svg viewBox="0 0 800 600" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <radialGradient id="warm-window"><stop stop-color="#ffb434" stop-opacity=".85"/><stop offset="1" stop-color="#ffad28" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse class="warm-light" cx="389" cy="339" rx="162" ry="78" fill="url(#warm-window)"/>
+            <g stroke="#ffdb72" stroke-width="3">
+              <path class="circuit from-sky" d="M398 239L543 263L610 319V346" pathLength="1"/>
+              <path class="circuit at-store" d="M610 346L636 336V358" pathLength="1"/>
+              <path class="circuit to-home" d="M610 346L522 380L404 357" pathLength="1"/>
+              <path class="circuit from-grid" d="M763 394L691 374L610 346" pathLength="1"/>
+            </g>
+          </svg>
+          <button type="button" class="sensor" data-sensor="pv" aria-pressed="true"><span>Крыша</span></button>
+          <button type="button" class="sensor" data-sensor="load" aria-pressed="false"><span>Дом</span></button>
+          <button type="button" class="sensor" data-sensor="bat" aria-pressed="false"><span>Батарея</span></button>
+        </div>
+        <div class="monitor-controls">
+          <label for="solar-hour">Время суток <strong id="hour-text">13:00</strong></label>
+          <input type="range" min="0" max="23" step="1" id="solar-hour" value="13">
+          <div class="quick-time" role="group" aria-label="Выбрать время суток">
+            <button type="button" data-hour="7">Утро</button><button type="button" data-hour="13">День</button><button type="button" data-hour="19">Вечер</button><button type="button" data-hour="22">Ночь</button>
+          </div>
+          <label class="cut-power"><input type="checkbox" role="switch" id="cut-power"><span></span>Отключить сеть</label>
+        </div>
+        <div class="smartphone">
+          <div class="phone-head"><span>Мой дом</span><strong id="phone-time">13:00</strong></div>
+          <p id="screen-label">Солнечные панели</p>
+          <output id="screen-value" for="solar-hour cut-power"></output>
+          <svg class="power-chart" viewBox="0 0 240 86" aria-hidden="true">
+            <defs><linearGradient id="curve-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffc330" stop-opacity=".68"/><stop offset="1" stop-color="#ffc330" stop-opacity=".04"/></linearGradient></defs>
+            <path d="M4 20H236M4 48H236M4 76H236" stroke="#1b2b1f26" stroke-dasharray="2 4"/>
+            <path id="curve-area" fill="url(#curve-fill)"/>
+            <path id="curve-line" stroke="#905a00" stroke-width="2" fill="none"/>
+            <g id="curve-mark"><path d="M0 5V78" stroke="#162b21" stroke-dasharray="2 3"/><circle r="4" fill="#162b21"/></g>
+          </svg>
+          <dl>
+            <div><dt>Панели</dt><dd id="gen-kw"></dd></div>
+            <div><dt>Дом</dt><dd id="home-kw"></dd></div>
+            <div><dt id="battery-label">Заряд</dt><dd id="bat-kw"></dd></div>
+            <div><dt>Из сети</dt><dd id="grid-kw"></dd></div>
+          </dl>
+          <p id="energy-tip" role="status"></p>
+        </div>
+        <p class="monitor-disclaimer">Пример работы гибридной станции с запасом энергии в батарее. Каждый час — отдельный пример. При отключении сети остаются только резервные приборы. <a href="#h-battery">На сколько хватит заряда?</a></p>
       </div>
     </section>
 
