@@ -24,11 +24,11 @@ function loadLeaflet() {
   });
 }
 
-export async function createLeafletView(container, { center, zoom }) {
+export async function createLeafletView(container, { center, zoom, onTiles }) {
   await loadLeaflet();
   const { L } = window;
   const map = L.map(container, {
-    center: [center.lat, center.lng], zoom, maxZoom: 21, doubleClickZoom: false, scrollWheelZoom: false, worldCopyJump: true
+    center: [center.lat, center.lng], zoom, maxZoom: 21, touchZoom: true, doubleClickZoom: false, scrollWheelZoom: false, worldCopyJump: true
   });
   map.attributionControl.setPrefix(false);
   const imagery = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -40,6 +40,18 @@ export async function createLeafletView(container, { center, zoom }) {
   const scheme = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxNativeZoom: 19, maxZoom: 21, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   });
+  // A working map library does not guarantee that the image service is reachable.
+  for (const layer of [imagery, scheme]) {
+    const loaded = new Set();
+    layer.on('tileload', ({tile}) => {
+      loaded.add(tile);
+      if (map.hasLayer(layer)) onTiles?.(true);
+    });
+    layer.on('tileunload', ({tile}) => loaded.delete(tile));
+    layer.on('load', () => {
+      if (map.hasLayer(layer)) onTiles?.(loaded.size > 0);
+    });
+  }
   const satellite = L.layerGroup([imagery, places]).addTo(map);
   L.control.layers({ 'Спутник': satellite, 'Схема': scheme }, null, { position: 'topright' }).addTo(map);
   map.on('click', () => map.scrollWheelZoom.enable());
@@ -59,6 +71,7 @@ export async function createLeafletView(container, { center, zoom }) {
   return {
     provider: 'esri',
     destroy: () => map.remove(),
+    resize: () => map.invalidateSize({pan:false}),
     onClick: callback => map.on('click', event => callback(point(event.latlng))),
     onMove: callback => map.on('mousemove', event => callback(point(event.latlng))),
     onZoom: callback => map.on('zoomend', callback),

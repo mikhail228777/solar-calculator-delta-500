@@ -28,10 +28,10 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./roof.css?v=9">
-  <link rel="stylesheet" href="./raschet-theme.css?v=20">
+  <link rel="stylesheet" href="./raschet-theme.css?v=21">
   <meta name="color-scheme" content="light">
   <script src="./raschet-motion.js?v=4" type="module"></script>
-  <script src="./roof.js?v=27" type="module"></script>
+  <script src="./roof.js?v=28" type="module"></script>
   <link rel="stylesheet" href="./editorial.css?v=3">
   <link rel="stylesheet" href="./motion.css?v=1">
 </head>
@@ -68,191 +68,185 @@
         <svg width="33" height="30" viewBox="0 0 50 44" aria-hidden="true"><path fill="#ffbe24" d="M11 21a15 15 0 1 1 30 0Z"/><path stroke="#ffbe24" stroke-width="2.6" d="M26 0v4M15 3l2 4M7 11l4 2M37 3l-2 4M45 11l-4 2"/><path fill="currentColor" d="M11 19h11l-4 9H7zm13 0h11l-4 9H20zm13 0h11l-4 9H33zM6 30h11l-5 10H1zm13 0h11l-5 10H14zm13 0h11l-5 10H27z"/></svg>
         Зелёный тариф
       </a>
+      <div class="seg clients" role="radiogroup" aria-label="Для кого расчёт">
+        <label><input type="radio" name="mode" value="home" checked><span><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Дом</span></label>
+        <label><input type="radio" name="mode" value="business"><span><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>Бизнес</span></label>
+      </div>
       <a class="top-link" href="./">К сайту</a>
     </div>
   </header>
 
-  <section class="hero compact" aria-label="О расчёте">
-    <div class="wrap">
-      <h1>Сколько вы сэкономите со станцией</h1>
-      <p class="lead-in">Отметьте крышу на снимке или введите размеры. Покажем раскладку, цену и экономию по вашему расходу.</p>
-    </div>
-  </section>
-
-  <nav class="progress" aria-label="Шаги расчёта">
-    <ol class="wrap">
-      <li><a href="#step-place" data-step="place"><span class="dot">1</span><span class="name">Дом</span></a></li>
-      <li><a href="#step-type" data-step="type"><span class="dot">2</span><span class="name">Крыша</span></a></li>
-      <li><a href="#step-roof" data-step="roof"><span class="dot">3</span><span class="name">Скат</span></a></li>
-      <li><a href="#step-use" data-step="use"><span class="dot">4</span><span class="name">Расход</span></a></li>
-    </ol>
-  </nav>
-
   <main class="wrap" id="calc">
-    <section class="step" id="step-place" aria-labelledby="h-place">
-      <header class="step-head">
-        <span class="num" aria-hidden="true">1</span>
-        <div><h2 id="h-place">Найдите свой дом</h2><p>Для расчёта по размерам можно пропустить этот шаг.</p></div>
-      </header>
+    <section id="step-roof" aria-labelledby="h-place">
+      <div class="calc-intro">
+        <div>
+          <h1 id="h-place">Найдите свой дом на карте</h1>
+          <p id="calc-purpose">Отметьте участок крыши. По его площади оценим выработку панелей за год, а по расходу дома — экономию в рублях.</p>
+        </div>
+        <div class="seg roof-input" role="radiogroup" aria-label="Как измерить крышу">
+          <label><input type="radio" name="roof-input" value="map" checked><span><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>На карте</span></label>
+          <label><input type="radio" name="roof-input" value="dims"><span>По размерам</span></label>
+        </div>
+      </div>
+      <div class="workspace">
+      <div class="step measure" id="step-place">
+      <p class="error" id="roof-error" role="alert" hidden></p>
+      <p class="small manual-lead" id="manual-lead" hidden>Укажите размеры одного ската в метрах на виде сверху.</p>
+      <img class="calc-dims" src="./media/calc-dims.webp" alt="Длина и глубина ската на виде сверху" width="600" height="450" loading="lazy">
+      <div class="dims">
+        <label class="dim"><span id="l-len-a">Линия А — низ ската</span><span class="unit"><input id="len-a" inputmode="decimal" placeholder="10" maxlength="6" aria-labelledby="l-len-a"><i>м</i></span></label>
+        <span class="times" aria-hidden="true">×</span>
+        <label class="dim"><span id="l-len-b">Линия Б — до верха</span><span class="unit"><input id="len-b" inputmode="decimal" placeholder="5" maxlength="6" aria-labelledby="l-len-b"><i>м</i></span></label>
+      </div>
       <form class="search" id="search-form" role="search">
         <label class="search-field">
           <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
           <input id="address" type="search" placeholder="Город, улица, дом" autocomplete="off" enterkeyhint="search" aria-label="Адрес" aria-describedby="search-help" maxlength="160">
         </label>
         <button type="submit" class="btn primary" id="find">Найти</button>
+        <button type="button" class="btn ghost" id="locate" aria-label="Показать здания рядом со мной" title="Показать здания рядом со мной"><svg class="ic" aria-hidden="true"><use href="#i-locate"/></svg></button>
       </form>
-      <p class="small" id="search-help">Для поиска по улице и дому кнопка «Найти» передаст адрес сервису Photon. Можно пропустить поиск и ввести размеры в шаге 3.</p>
-      <button type="button" class="btn ghost wide" id="locate"><svg class="ic" aria-hidden="true"><use href="#i-locate"/></svg>Моё местоположение</button>
+      <p class="small" id="search-help">Для поиска улицы передадим адрес в Photon.</p>
       <p class="status" id="search-status" role="status" hidden></p>
       <ul class="found" id="found" aria-label="Найденные адреса" hidden></ul>
-    </section>
-
-    <section class="step" id="step-type" aria-labelledby="h-type">
-      <header class="step-head">
-        <span class="num" aria-hidden="true">2</span>
-        <div><h2 id="h-type">Какая у вас крыша?</h2><p>От формы зависит, как встанут панели.</p></div>
-      </header>
-      <div class="roof-cards" role="radiogroup" aria-label="Тип крыши">
-        <label class="roof-card">
-          <input type="radio" name="roof" value="gable" checked>
-          <span class="card-body">
-            <img class="roof-art roof-img" src="./media/roof-gable.webp" alt="" width="360" height="360">
-            <b>Дву&shy;скатная</b><small>Скат — прямоугольник</small>
-          </span>
-        </label>
-        <label class="roof-card">
-          <input type="radio" name="roof" value="hip">
-          <span class="card-body">
-            <img class="roof-art roof-img" src="./media/roof-hip.webp" alt="" width="360" height="360">
-            <b>Четырёх&shy;скатная</b><small>Скаты — треугольники и трапеции</small>
-          </span>
-        </label>
-        <label class="roof-card">
-          <input type="radio" name="roof" value="flat">
-          <span class="card-body">
-            <img class="roof-art roof-img" src="./media/roof-flat.webp" alt="" width="360" height="360">
-            <b>Плоская</b><small>Ряды под углом</small>
-          </span>
-        </label>
-      </div>
-      <div id="hip-opts" hidden>
-        <p class="label" id="l-shape">Какой формы скат, где будут панели?</p>
-        <div class="options two" role="radiogroup" aria-labelledby="l-shape">
-          <label><input type="radio" name="hip-shape" value="tri" checked><span><svg class="shape" viewBox="0 0 40 24" aria-hidden="true"><path d="M3 22h34L20 3z"/></svg>Треугольник<small>короткая сторона дома</small></span></label>
-          <label><input type="radio" name="hip-shape" value="trap"><span><svg class="shape" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 22h36l-9-19H11z"/></svg>Трапеция<small>длинная сторона дома</small></span></label>
+      <p class="hint" id="draw-hint" aria-live="polite">Приблизьте карту к крыше.</p>
+      <div class="map-box">
+        <div id="map" class="map" role="region" aria-describedby="draw-hint" aria-label="Спутниковая карта: нажимайте на углы ската"></div>
+        <div id="map-loading" role="status">Загружаем спутниковый снимок…</div>
+        <div class="map-tools">
+          <button type="button" class="tool" id="undo" disabled><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg>Отменить</button>
+          <button type="button" class="tool" id="restart" disabled><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg>Заново</button>
         </div>
       </div>
-      <div id="pitched-opts">
-        <p class="label" id="l-tilt">Уклон крыши</p>
-        <div class="options three" role="radiogroup" aria-labelledby="l-tilt">
-          <label><input type="radio" name="tilt" value="20"><span><svg class="slope" viewBox="0 0 40 20" aria-hidden="true"><path d="M2 18h36L2 9z"/></svg>Пологий<small>≈20°</small></span></label>
-          <label><input type="radio" name="tilt" value="30" checked><span><svg class="slope" viewBox="0 0 40 20" aria-hidden="true"><path d="M2 18h36L2 5z"/></svg>Обычный<small>≈30°</small></span></label>
-          <label><input type="radio" name="tilt" value="45"><span><svg class="slope" viewBox="0 0 40 20" aria-hidden="true"><path d="M2 18h20L2 1z"/></svg>Крутой<small>≈45°</small></span></label>
-        </div>
-        <p class="small">Сверху скат выглядит короче, чем есть: настоящую площадь посчитаем по уклону.</p>
-      </div>
-      <p class="note" id="flat-note" hidden></p>
-    </section>
-
-    <section class="step" id="step-roof" aria-labelledby="h-roof">
-      <header class="step-head">
-        <span class="num" aria-hidden="true">3</span>
-        <div><h2 id="h-roof">Отметьте скат с панелями</h2><p id="roof-lead">Сначала два нижних угла ската у свеса крыши, потом верх ската.</p></div>
-      </header>
-      <div class="seg roof-input" role="radiogroup" aria-label="Как отметить скат">
-        <label><input type="radio" name="roof-input" value="map" checked><span>На снимке</span></label>
-        <label><input type="radio" name="roof-input" value="dims"><span>По размерам</span></label>
-      </div>
-      <p class="small manual-lead" id="manual-lead" hidden>Введите длину нижнего края ската (линия А) и его глубину до конька (линия Б) — в метрах, как на виде сверху. Снимок не нужен.</p>
-      <details class="mark-example" id="mark-example" open>
-        <summary>Как отметить скат</summary>
+      <p class="small" id="map-note" hidden>Яндекс Карты недоступны. Используем карту Esri.</p>
+      <details class="mark-example" id="mark-example">
+        <summary>Как отметить точки на крыше</summary>
         <div class="mark-body">
           <svg id="mark-svg" viewBox="0 0 240 150" role="img" aria-labelledby="mark-text"></svg>
           <figure class="editorial-shot shot-triangle"><img src="./media/editorial/triangle.webp" alt="Пример спутникового вида: треугольный скат выделен зелёным" width="440" height="330" loading="lazy" decoding="async"><figcaption>Демо</figcaption></figure>
           <p id="mark-text">Точки 1 и 2 — нижние углы ската у свеса крыши. Точка 3 — верх ската, у конька.</p>
         </div>
       </details>
-      <p class="hint" id="draw-hint" aria-live="polite">Приблизьте карту к своему дому.</p>
-      <div class="map-box">
-        <div id="map" class="map" role="application" aria-label="Спутниковая карта: нажимайте на углы ската"></div>
-        <div class="map-tools">
-          <button type="button" class="tool" id="undo" disabled><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg>Отменить точку</button>
-          <button type="button" class="tool" id="restart" disabled><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg>Заново</button>
-        </div>
       </div>
-      <p class="small" id="map-note" hidden>Яндекс Карты сейчас не загрузились, поэтому временно показаны снимки Esri.</p>
-      <img class="calc-dims" src="./media/calc-dims.webp" alt="" width="600" height="450" loading="lazy">
-      <div class="dims">
-        <label class="dim"><span id="l-len-a">Линия А — низ ската</span><span class="unit"><input id="len-a" inputmode="decimal" placeholder="10" maxlength="6" aria-labelledby="l-len-a"><i>м</i></span></label>
-        <span class="times" aria-hidden="true">×</span>
-        <label class="dim"><span id="l-len-b">Линия Б — до верха</span><span class="unit"><input id="len-b" inputmode="decimal" placeholder="5" maxlength="6" aria-labelledby="l-len-b"><i>м</i></span></label>
-      </div>
-      <div class="areas">
-        <div><span>На снимке</span><output id="area-out">—</output></div>
-        <div id="true-area-box"><span>Скат с учётом уклона</span><output id="true-area-out">—</output></div>
-      </div>
-      <p class="facing" id="facing-out" hidden></p>
-      <p class="fit" id="fit-out" hidden></p>
-      <details class="module-settings assume">
-        <summary>Панель для расчёта <span id="module-description"></span></summary>
-        <p class="small">Для первой оценки подойдёт пример. Если у вас есть смета, укажите данные одной панели из её паспорта. Цена за кВт меняется отдельно в настройках результата.</p>
-        <form id="module-form">
-          <div class="grid3">
-            <label>Мощность, Вт<input id="module-watts" type="number" inputmode="numeric" min="50" max="1200" required></label>
-            <label>Длина, мм<input id="module-length" type="number" inputmode="numeric" min="500" max="4000" required></label>
-            <label>Ширина, мм<input id="module-width" type="number" inputmode="numeric" min="500" max="4000" required></label>
+
+      <div class="settings">
+        <section class="step" id="step-type" aria-labelledby="h-type">
+          <header class="step-head">
+            <span class="num" aria-hidden="true">1</span>
+            <div><h2 id="h-type">Ваша крыша</h2><p id="roof-lead">Отметьте два нижних угла и верхнюю точку.</p></div>
+          </header>
+          <div class="roof-cards" role="radiogroup" aria-label="Тип крыши">
+            <label class="roof-card">
+              <input type="radio" name="roof" value="gable" checked>
+              <span class="card-body">
+                <img class="roof-art roof-img" src="./media/roof-gable.webp" alt="" width="360" height="360">
+                <b>Два ската</b><small>Скат — прямоугольник</small>
+              </span>
+            </label>
+            <label class="roof-card">
+              <input type="radio" name="roof" value="hip">
+              <span class="card-body">
+                <img class="roof-art roof-img" src="./media/roof-hip.webp" alt="" width="360" height="360">
+                <b>Четыре ската</b><small>Скаты — треугольники и трапеции</small>
+              </span>
+            </label>
+            <label class="roof-card">
+              <input type="radio" name="roof" value="flat">
+              <span class="card-body">
+                <img class="roof-art roof-img" src="./media/roof-flat.webp" alt="" width="360" height="360">
+                <b>Плоская</b><small>Ряды под углом</small>
+              </span>
+            </label>
           </div>
-          <div class="module-actions">
-            <button type="submit" class="btn primary">Применить</button>
-            <button type="button" class="link-btn" id="module-reset">Вернуть пример</button>
+          <div id="hip-opts" hidden>
+            <p class="label" id="l-shape">Какой формы скат, где будут панели?</p>
+            <div class="options two" role="radiogroup" aria-labelledby="l-shape">
+              <label><input type="radio" name="hip-shape" value="tri" checked><span><svg class="shape" viewBox="0 0 40 24" aria-hidden="true"><path d="M3 22h34L20 3z"/></svg>Треугольник<small>короткая сторона дома</small></span></label>
+              <label><input type="radio" name="hip-shape" value="trap"><span><svg class="shape" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 22h36l-9-19H11z"/></svg>Трапеция<small>длинная сторона дома</small></span></label>
+            </div>
           </div>
-          <p role="status" id="module-status" class="small"></p>
-        </form>
-      </details>
-      <p class="small">Дома нет на снимке? Введите размеры вручную: линия А — низ ската, линия Б — его глубина на виде сверху.</p>
-    </section>
+          <details id="pitched-opts" class="adjust">
+            <summary>Уклон крыши <b id="tilt-label">30°</b></summary>
+            <p class="label" id="l-tilt">Уклон крыши</p>
+            <div class="options three" role="radiogroup" aria-labelledby="l-tilt">
+              <label><input type="radio" name="tilt" value="20"><span><svg class="slope" viewBox="0 0 40 20" aria-hidden="true"><path d="M2 18h36L2 9z"/></svg>Пологий<small>≈20°</small></span></label>
+              <label><input type="radio" name="tilt" value="30" checked><span><svg class="slope" viewBox="0 0 40 20" aria-hidden="true"><path d="M2 18h36L2 5z"/></svg>Обычный<small>≈30°</small></span></label>
+              <label><input type="radio" name="tilt" value="45"><span><svg class="slope" viewBox="0 0 40 20" aria-hidden="true"><path d="M2 18h20L2 1z"/></svg>Крутой<small>≈45°</small></span></label>
+            </div>
+            <p class="small">Сверху скат выглядит короче, чем есть: настоящую площадь посчитаем по уклону.</p>
+          </details>
+          <details class="adjust" id="flat-settings" hidden>
+            <summary>Как ставим ряды панелей</summary>
+            <p class="note" id="flat-note"></p>
+          </details>
+          <div id="roof-summary" hidden>
+            <div class="areas">
+              <div><span>Вид сверху</span><output id="area-out">—</output></div>
+              <div id="true-area-box"><span>Скат с учётом уклона</span><output id="true-area-out">—</output></div>
+            </div>
+            <p class="facing" id="facing-out" hidden></p>
+            <p class="fit" id="fit-out" hidden></p>
+          </div>
+          <details class="module-settings assume">
+            <summary>Панель <span id="module-description"></span></summary>
+            <p class="small">Для первой оценки подойдёт пример. Если у вас есть смета, укажите данные одной панели из её паспорта. Цена за кВт меняется отдельно в настройках результата.</p>
+            <form id="module-form">
+              <div class="grid3">
+                <label>Мощность, Вт<input id="module-watts" type="number" inputmode="numeric" min="50" max="1200" required></label>
+                <label>Длина, мм<input id="module-length" type="number" inputmode="numeric" min="500" max="4000" required></label>
+                <label>Ширина, мм<input id="module-width" type="number" inputmode="numeric" min="500" max="4000" required></label>
+              </div>
+              <div class="module-actions">
+                <button type="submit" class="btn primary">Применить</button>
+                <button type="button" class="link-btn" id="module-reset">Вернуть пример</button>
+              </div>
+              <p role="status" id="module-status" class="small"></p>
+            </form>
+          </details>
+        </section>
 
-    <section class="step" id="step-use" aria-labelledby="h-use">
-      <header class="step-head">
-        <span class="num" aria-hidden="true">4</span>
-        <div><h2 id="h-use">Сколько вы тратите на свет?</h2><p>Хватит цифры из квитанции.</p></div>
-      </header>
-      <div class="seg" role="radiogroup" aria-label="Кто вы">
-        <label><input type="radio" name="mode" value="home" checked><span><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Частный дом</span></label>
-        <label><input type="radio" name="mode" value="business"><span><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>Бизнес</span></label>
+        <section class="step" id="step-use" aria-labelledby="h-use">
+          <header class="step-head">
+            <span class="num" aria-hidden="true">2</span>
+            <div><h2 id="h-use">Расход за месяц</h2><p id="usage-help">Выберите, что указано в квитанции.</p></div>
+          </header>
+          <div id="home-usage">
+            <div class="seg units" role="radiogroup" aria-label="Данные для оценки расхода">
+              <label><input type="radio" name="unit-home" value="kwh-home" checked><span>кВт·ч</span></label>
+              <label><input type="radio" name="unit-home" value="bill"><span>Рубли</span></label>
+              <label><input type="radio" name="unit-home" value="house-area"><span>Площадь дома</span></label>
+            </div>
+            <div id="entry-kwh-home">
+              <span class="unit big-input"><input id="kwh-home" aria-label="Расход дома в месяц, кВт·ч" inputmode="numeric" placeholder="Например, 300" maxlength="7"><i>кВт·ч</i></span>
+            <p class="small" id="kwh-hint" aria-live="polite"></p>
+            <div class="chips" id="home-chips" aria-label="Быстрый выбор потребления"></div>
+            </div>
+            <div id="entry-bill" hidden>
+              <span class="unit big-input"><input id="bill" aria-label="Платёж за месяц, ₽" inputmode="numeric" placeholder="Например, 3 000" maxlength="9"><i>₽</i></span>
+            </div>
+            <div id="entry-house-area" hidden>
+              <span class="unit big-input"><input id="house-area" aria-label="Площадь дома, м²" inputmode="decimal" placeholder="Например, 120" maxlength="6"><i>м²</i></span>
+              <p class="small" id="area-estimate">Посчитаем по среднему: 150 кВт·ч в месяц на базовые приборы и ещё 2 кВт·ч на каждый квадратный метр.</p>
+            </div>
+          </div>
+          <div id="business-usage">
+            <div class="seg units" role="radiogroup" aria-label="Данные для оценки расхода">
+              <label><input type="radio" name="unit-business" value="bill-b" checked><span>Рубли</span></label>
+              <label><input type="radio" name="unit-business" value="kwh"><span>кВт·ч</span></label>
+            </div>
+            <div id="entry-bill-b">
+              <span class="unit big-input"><input id="bill-b" aria-label="Счёт предприятия за месяц, ₽" inputmode="numeric" placeholder="Например, 100 000" maxlength="10"><i>₽</i></span>
+            <div class="chips" id="business-chips" aria-label="Быстрый выбор суммы"></div>
+            </div>
+            <div id="entry-kwh" hidden>
+              <span class="unit big-input"><input id="kwh" aria-label="Расход предприятия в месяц, кВт·ч" inputmode="numeric" placeholder="Например, 10 000" maxlength="9"><i>кВт·ч</i></span>
+            </div>
+          </div>
+          <p class="error" id="calc-error" role="alert" hidden></p>
+          <button type="button" class="btn primary big" id="calculate">Рассчитать экономию<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </section>
       </div>
-
-      <div id="home-usage">
-        <label class="field" for="kwh-home">Сколько кВт·ч в месяц (из квитанции или по счётчику)</label>
-        <span class="unit big-input"><input id="kwh-home" inputmode="numeric" placeholder="Например, 300" maxlength="7"><i>кВт·ч</i></span>
-        <p class="small" id="kwh-hint" aria-live="polite"></p>
-        <div class="chips" id="home-chips" aria-label="Быстрый выбор потребления"></div>
-        <details class="by-area" id="by-rub">
-          <summary>Знаю только сумму в рублях</summary>
-          <label class="field" for="bill">Платёж за свет в месяц</label>
-          <span class="unit big-input"><input id="bill" inputmode="numeric" placeholder="Например, 3 000" maxlength="9"><i>₽</i></span>
-        </details>
-        <details class="by-area" id="by-area">
-          <summary>Не знаю — оценить по площади дома</summary>
-          <label class="field" for="house-area">Площадь дома</label>
-          <span class="unit big-input"><input id="house-area" inputmode="decimal" placeholder="Например, 120" maxlength="6"><i>м²</i></span>
-          <p class="small" id="area-estimate">Посчитаем по среднему: 150 кВт·ч в месяц на базовые приборы и ещё 2 кВт·ч на каждый квадратный метр.</p>
-        </details>
       </div>
-
-      <div id="business-usage" hidden>
-        <label class="field" for="bill-b">Сумма счёта за электричество в месяц</label>
-        <span class="unit big-input"><input id="bill-b" inputmode="numeric" placeholder="Например, 100 000" maxlength="10"><i>₽</i></span>
-        <div class="chips" id="business-chips" aria-label="Быстрый выбор суммы"></div>
-        <details class="by-area" id="by-kwh">
-          <summary>Знаю потребление в кВт·ч — так точнее</summary>
-          <label class="field" for="kwh">Потребление в месяц (из счёта)</label>
-          <span class="unit big-input"><input id="kwh" inputmode="numeric" placeholder="Например, 10 000" maxlength="9"><i>кВт·ч</i></span>
-        </details>
-      </div>
-
-      <p class="error" id="calc-error" role="alert" hidden></p>
-      <button type="button" class="btn primary big" id="calculate">Рассчитать выгоду<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </section>
 
     <section class="result" id="result" aria-labelledby="h-result" hidden>

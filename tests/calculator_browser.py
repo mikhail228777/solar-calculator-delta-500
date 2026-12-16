@@ -67,6 +67,92 @@ class Calculator(unittest.TestCase):
             page.click('#lead-button')
         return download.value.path().read_text(encoding='utf-8-sig')
 
+    def test_map_first_and_address_handoff(self):
+        p = self.page
+        requests = []
+        p.on('request', lambda request: requests.append(request.url))
+        p.goto(self.base + '?mode=business')
+        p.fill('#hero-form input', 'synthetic-street-123')
+        p.click('#hero-form button')
+        p.wait_for_selector('#map.leaflet-container')
+        self.assertIn('здание', p.inner_text('#h-place'))
+        self.assertIn('предприятия', p.inner_text('#calc-purpose'))
+        self.assertEqual(p.input_value('#address'), 'synthetic-street-123')
+        self.assertIsNone(p.evaluate("sessionStorage.getItem('zt-address')"))
+        self.assertFalse(any('photon.' in url or 'synthetic-street' in url for url in requests))
+        self.assertNotIn('pickup', p.url)
+        p.get_by_text('Снимки не загрузились.', exact=False).last.wait_for()
+        p.click('[name=roof-input][value=dims]+span')
+        self.assertTrue(p.is_visible('#len-a'))
+        self.assertFalse(p.is_visible('#map'))
+
+    def test_pinch_zoom_and_roof(self):
+        for width, height in [(390, 844), (1366, 768)]:
+            p = self.new_page(width)
+            p.set_viewport_size(dict(width=width, height=height))
+            # Serve synthetic image tiles only. Leaflet handles all gestures and geometry.
+            p.route('https://server.arcgisonline.com/**', lambda route: route.fulfill(
+                content_type='image/svg+xml',
+                body='<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"/>'))
+            p.goto(self.base + 'raschet.html')
+            p.wait_for_selector('#map.leaflet-container')
+            p.wait_for_selector('#map-loading', state='hidden')
+            box = p.locator('#map').bounding_box()
+            self.assertLess(box['y'], height * .55)
+            x, y = [round(box[pos] + box[dim] / 2) for pos, dim in [('x', 'width'), ('y', 'height')]]
+            if width == 390:
+                client = p.context.new_cdp_session(p)
+                client.send('Emulation.setTouchEmulationEnabled', dict(enabled=True, maxTouchPoints=2))
+                for radius in range(20, 92, 6):
+                    client.send('Input.dispatchTouchEvent', dict(
+                        type='touchStart' if radius == 20 else 'touchMove',
+                        touchPoints=[dict(x=x+d, y=y, id=i) for i, d in enumerate((-radius, radius))]))
+                    p.wait_for_timeout(24)
+                client.send('Input.dispatchTouchEvent', dict(type='touchEnd', touchPoints=[]))
+                p.wait_for_selector('.leaflet-tile-loaded[src*="/tile/14/"]')
+                self.assertEqual(p.evaluate('window.visualViewport.scale'), 1)
+            else:
+                p.mouse.click(x, y)
+                p.wait_for_selector('.leaflet-tile-loaded[src*="/tile/16/"]')
+            p.wait_for_function("!document.querySelector('.leaflet-zoom-anim,.leaflet-touching')")
+            p.mouse.click(x, y)
+            p.locator('#draw-hint').filter(has_text='1 из 3').wait_for()
+            p.wait_for_function("!document.querySelector('.leaflet-zoom-anim,.leaflet-touching')")
+            for dx, dy in [(-40, 30), (40, 30), (40, -20)]:
+                p.mouse.click(x + dx, y + dy)
+            p.wait_for_selector('#roof-summary')
+            self.assertIn('м²', p.inner_text('#area-out'))
+            self.assertTrue(p.is_visible('#fit-out'))
+            p.click('#undo')
+            self.assertTrue(p.is_hidden('#roof-summary'))
+            self.assertIn('3 из 3', p.inner_text('#draw-hint'))
+            p.click('#restart')
+            self.assertIn('1 из 3', p.inner_text('#draw-hint'))
+
+    def test_only_active_consumption_is_used(self):
+        p = self.page
+        p.goto(self.base + 'raschet.html#mode=home&input=dims&kwh=300')
+        self.dimensions(p)
+        p.click('#calculate')
+        p.wait_for_selector('#result')
+        p.click('[name=unit-home][value=bill]+span')
+        self.assertTrue(p.is_hidden('#result'))
+        self.assertNotIn('kwh=', p.url)
+        p.fill('#bill', '4200')
+        p.click('#calculate')
+        p.wait_for_selector('#result')
+        self.assertIn('bill=4200', p.url)
+        self.assertNotIn('kwh=', p.url)
+        p.reload()
+        p.wait_for_selector('#result')
+        self.assertTrue(p.is_visible('#bill'))
+        p.fill('#len-a', '501')
+        p.press('#len-a', 'Tab')
+        self.assertTrue(p.is_hidden('#result'))
+        self.assertNotIn('r=', p.url)
+        p.click('#calculate')
+        self.assertIn('500', p.inner_text('#roof-error'))
+
     def test_share_choices(self):
         p = self.page
         remote_searches = []

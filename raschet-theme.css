@@ -154,11 +154,7 @@ html.motion .hero .lead-in { animation: fadeUp var(--motion-data) var(--ease) 80
 :where(a, button, input, summary, label, select):focus-visible { outline: 3px solid #7E5C10; outline-offset: 3px; }
 :where(.top, .hero, .result-hero, .cta) :focus-visible { outline-color: #FAFBF8; }
 .roof-card input:checked + .card-body, .options input:checked + span { box-shadow: inset 0 0 0 2px #14532D; border-color: #14532D; background: #FAFBF8; }
-.map { min-height: 360px; }
-@media (min-width: 768px) { .map { min-height: 460px; } }
-@media (min-width: 1200px) { .map { min-height: 560px; } }
-
-/* Marking example above the map: one small drawing, folds away after the first tap. */
+/* Example below the map, folded away after the first tap. */
 .mark-example { margin: 0 0 12px; border-radius: 14px; background: #FAFBF8; box-shadow: inset 0 0 0 1px var(--line); }
 .mark-example summary { min-height: 44px; display: flex; align-items: center; padding: 0 16px; font-weight: 600; cursor: pointer; }
 .mark-body { display: grid; gap: 12px; padding: 0 16px 16px; align-items: center; }
@@ -192,41 +188,8 @@ html.motion .hero .lead-in { animation: fadeUp var(--motion-data) var(--ease) 80
 
 /* Line illustrations in the calculator (from the design set). */
 .roof-img { width: 88px; height: 88px; object-fit: contain; margin: 0 auto 6px; display: block; }
-.calc-steps { display: block; width: 100%; max-width: 520px; margin-top: 20px; border-radius: 14px; }
-.calc-dims { display: block; width: 160px; margin: 12px 0 4px; }
-.calc-steps, .calc-dims { height: auto; }
-
-/* Roof step: «На снимке / По размерам». In size mode the map steps aside and the fields come first. */
-.roof-input { margin: 0 0 14px; max-width: 420px; }
-.roof-input span { min-height: 44px; }
-.step.manual .mark-example, .step.manual #draw-hint, .step.manual .map-box, .step.manual #map-note { display: none; }
-.manual-lead { margin: 0 0 12px; }
-.step.manual .calc-dims { width: 200px; }
-
-/* Step navigation on small phones: short names stay, 44 px targets. */
-.progress a { min-height: 44px; }
-@media (max-width: 380px) { .progress .name { display: inline; font-size: 12px; } .progress a { flex-direction: column; gap: 2px; } }
-.step.manual > header p { display: none; }
-
-/* Header drawing: the sun's arcs over Rostov on 22 June, March and December (shared with the landing page). */
-.hero.compact { position: relative; overflow: hidden; isolation: isolate; }
-.hero.compact > .wrap { position: relative; z-index: 1; }
-.hero .sun-path { position: absolute; z-index: 0; right: max(16px, calc((100vw - 1100px) / 2 - 60px)); bottom: 0; width: min(440px, 36vw); height: auto; pointer-events: none; overflow: visible; }
-.sp-horizon { stroke: #D8A93B; stroke-opacity: .25; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.sp-arc { fill: none; stroke: #D8A93B; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.sp-arc-0 { stroke-opacity: .45; } .sp-arc-1 { stroke-opacity: .3; } .sp-arc-2 { stroke-opacity: .2; }
-.sp-label { font: 500 15px var(--font, system-ui); fill: #D8A93B; fill-opacity: .6; text-anchor: middle; }
-.sp-tick { fill: #D8A93B; fill-opacity: .35; }
-.sp-trail { fill: none; stroke: #D8A93B; stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.sp-halo { fill: #D8A93B; fill-opacity: .18; }
-.sp-core { fill: #D8A93B; }
-@media (max-width: 760px) {
-  .hero .sun-path { width: 120vw; right: -50vw; bottom: auto; top: 10px; opacity: .45; }
-  .sp-label { display: none; }
-}
-html.motion .hero .sp-arc { stroke-dasharray: 1; animation: spDraw 1.8s var(--ease, ease-out) both; }
-html.motion .hero .sp-arc-1 { animation-delay: .15s; } html.motion .hero .sp-arc-2 { animation-delay: .3s; }
-@keyframes spDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.calc-dims { display:block; height:auto; }
+.roof-input { max-width: 420px; }
 
 /* Roof type cards: bigger drawings on a clean card, a gold tick on the chosen one. */
 .roof-img { width: 112px; height: 112px; margin-bottom: 4px; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
@@ -374,3 +337,125 @@ html.motion .hero .sp-arc-1 { animation-delay: .15s; } html.motion .hero .sp-arc
 .pdf-sheet .pdf-overview .pdf-spec {padding:12px 16px}
 .pdf-sheet .pdf-overview .kpi {padding:12px 0}
 .pdf-sheet .pdf-overview .kpi b {overflow-wrap:anywhere}
+
+/* Map and roof settings share one workspace. Result and PDF keep their own grid. */
+@media screen {
+  body {background:#f6f6ef}
+  .top {background:#0b3025;z-index:1100}
+  .top-inner,#calc {max-width:1260px;padding-inline:clamp(12px,3vw,40px)}
+  .top-inner {min-height:68px}
+  .top .logo {font:720 21px/1 var(--font);letter-spacing:-.05em}
+  .top-link {color:#ebf9ee}
+  .top .clients {background:#204739;border:0;border-radius:28px;padding:3px}
+  .clients span {color:#f3fff5;padding:0 16px;min-height:42px}
+  .clients input:checked+span {background:#fffaf0;color:#093e2d;border-radius:22px;box-shadow:none}
+  .calc-intro {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0 22px}
+  .calc-intro h1 {font:680 clamp(28px,3.2vw,45px)/1.07 var(--font);letter-spacing:-.048em;color:#103d2e;margin:0}
+  .calc-intro p {font-size:clamp(15px,1.3vw,17px);line-height:1.45;color:#42564d;margin:9px 0 0;max-width:76ch}
+  .calc-intro .roof-input {margin:0;flex:0 0 315px}
+  #step-roof .seg {border:none;background:#e8ede7;padding:4px}
+  #step-roof .seg span {font-size:15px;min-height:43px;font-weight:600;white-space:nowrap}
+  #step-roof .seg input:checked+span {background:#106144;color:white;box-shadow:0 1px 3px #0f35232a}
+  #step-roof .seg input:checked+span .ic {color:inherit}
+  .workspace {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(392px,1fr);gap:20px;align-items:start}
+  .workspace .step {background:#fffefa;padding:18px;border:1px solid #dfe4da;box-shadow:0 6px 24px #162c1e07;margin:0}
+  .settings {display:grid;gap:15px;min-width:0;grid-template-columns:minmax(0,1fr)}
+  .step-head {gap:11px;margin-bottom:12px}
+  .step-head h2 {font:650 23px/1.1 var(--font);letter-spacing:-.036em;margin:0 0 4px}
+  .step-head p,.workspace .small {font-size:14px;line-height:1.35;color:#495d52}
+  .step-head .num {background:#deefe1;color:#0b5037;border-radius:50%;width:30px;height:30px;font-size:15px}
+  .workspace .btn.primary {background:#ffca39;color:#151c14}
+  .workspace .btn.primary:hover {background:#fdbd11}
+  .search-field input {background:white}
+  #locate {width:50px;min-height:48px;padding:0;background:#f1f5ee;color:#145539}
+  #locate:hover {background:#dceee0}
+  #search-help,#map-note {margin:7px 0 0;font-size:13px}
+  #roof-error {margin:0 0 12px}
+  #draw-hint {scroll-margin-top:80px;margin:13px 0 0;padding:11px 15px;border-radius:14px 14px 0 0;background:#133e31;color:white;font-size:14px;font-weight:500;line-height:1.45}
+  #draw-hint::before {background:#ffd13d;width:8px;height:8px;box-shadow:0 0 0 3px #ffd13d29}
+  .map-box {isolation:isolate;margin:0;border-radius:0 0 14px 14px;overflow:hidden}
+  #map {background:#e2e8de;height:clamp(330px,49svh,575px);min-height:0;border-radius:0}
+  #map-loading {position:absolute;z-index:850;background:#e2e8deec;inset:0;display:grid;place-items:center;text-align:center;padding:32px;color:#0b4029;pointer-events:none}
+  .map-tools {z-index:1050;gap:6px;bottom:40px}
+  .map-tools .tool {min-height:44px}
+  .mark-example {margin:8px 0 0;background:none;box-shadow:none;font-size:14px;color:#175136}
+  .mark-example summary {padding:0 3px}
+  .mark-example summary::after {content:'+';font-size:21px;margin-left:auto}
+  .mark-example[open] summary::after {content:'−'}
+  #step-roof:not(.manual) :is(.dims,.calc-dims),.manual :is(#find,#locate,.map-box,#draw-hint,#map-note,.mark-example,#roof-lead) {display:none}
+  .manual .measure {display:flex;flex-direction:column}
+  .manual .manual-lead {margin:0;font-size:16px}
+  .manual .calc-dims {margin:14px auto;width:min(64%,300px);border-radius:16px}
+  .manual .dims {margin:0 0 22px}
+  .dims .dim,.dim .unit {min-width:0}
+  .workspace .roof-card .card-body {background:#fcfdf9;padding:8px 3px;grid-template-rows:auto 1fr;border:1px solid #d7dfd5;border-radius:14px}
+  .workspace .roof-card input:checked+.card-body {box-shadow:inset 0 0 0 1px #146a4a;background:#edf7ef;border-color:#146a4a}
+  .workspace .roof-card input:checked+.card-body::after {width:18px;height:18px;top:6px;right:6px;background-size:12px;background-color:#ffca39}
+  .workspace .roof-img {width:68px;height:57px;margin:0 auto 3px}
+  .workspace .card-body b {font-weight:600;font-size:14px}
+  .workspace .card-body small {display:none}
+  .workspace .module-settings,.adjust {padding:0;margin:0;border:none;border-radius:0;border-top:1px solid #dde4db}
+  .workspace .roof-cards {margin-bottom:13px}
+  .workspace .adjust summary,.workspace .module-settings summary {cursor:pointer;font-size:14px;line-height:1.4;padding:11px 0;font-weight:550;color:#204e3a;min-height:44px}
+  #module-description,#tilt-label {display:inline;margin-left:5px;font-weight:400;color:#456052}
+  .workspace .options span {padding:10px 4px;font-size:14px}
+  .workspace .adjust .label {display:none}
+  .workspace .adjust p {margin:8px 0 12px}
+  .workspace .module-settings .grid3 {grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .workspace .module-settings .grid3 label {min-width:0}
+  #roof-summary {margin-bottom:12px}
+  #roof-summary .areas {margin-top:0}
+  #roof-summary .areas>div {background:#edf4ee}
+  .facing {font-size:14px;flex-wrap:wrap;gap:4px}
+  .fit {font-size:15px}
+  .workspace .units {margin:0 0 12px}
+  #home-usage .units {grid-template-columns:1fr 1fr 1.65fr}
+  .workspace .chips {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .workspace .chips button {font-size:13px;font-weight:550;padding:0 1px;line-height:1.25;min-height:44px}
+  .workspace .big-input {display:block}
+  .workspace .big-input input {background:#fff;min-height:50px;font-size:19px;padding-right:75px}
+  #kwh-hint:empty {display:none}
+  #calculate {width:100%;margin-top:16px;font-size:17px;min-height:52px}
+  @media(max-width:940px) {
+    .top-inner,#calc {max-width:790px}
+    .workspace {grid-template-columns:minmax(0,1fr);gap:14px}
+    .calc-intro {display:block;padding:18px 0 12px}
+    .calc-intro .roof-input {margin-top:14px;max-width:none}
+  }
+  @media(max-width:599px) {
+    .top-inner {min-height:60px;gap:6px}
+    .top .logo {font-size:16px;gap:6px}
+    .top .logo svg {width:27px}
+    .clients span {font-size:14px;min-height:42px;padding:0 10px;gap:5px}
+    .top-link {display:none}
+    .calc-intro h1 {font-size:clamp(23px,6.65vw,32px)}
+    .calc-intro p {font-size:14px;line-height:1.38;margin-top:7px}
+    .workspace .step {padding:14px;border-radius:19px}
+    .workspace #step-place {padding:11px}
+    .search {gap:5px}
+    #address {padding:0 9px;min-height:46px;font-size:16px}
+    .search-field .ic {display:none}
+    #find {min-height:46px;padding:0 11px;font-size:14px}
+    #locate {width:44px;min-height:46px}
+    #search-help,#map-note {font-size:12px}
+    #draw-hint {padding:9px 12px;margin-top:10px;font-size:13px}
+    #map {height:clamp(264px,44svh,440px)}
+    .mark-example {margin:0}
+    .map-tools .tool {font-size:13px;padding:0 10px}
+    #step-roof .units span {font-size:14px}
+    .workspace .roof-cards {gap:5px}
+    .workspace .card-body b {font-size:13px}
+    .workspace .chips {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dim {font-size:13px;line-height:1.25}
+    .dims {gap:6px}
+    .dim input {padding:0 28px 0 8px}
+    .dim .unit i {right:10px}
+  }
+  @media(max-width:379px) {
+    .clients .ic {display:none}
+    .top .logo {font-size:14px}
+    .workspace .card-body b {font-size:12px}
+    #step-roof .seg span {font-size:13px}
+    .search-field input::placeholder {font-size:13px}
+  }
+}

@@ -2,7 +2,6 @@ import { mountForecast } from './forecast-view.js?v=1';
 import { SHIFTS, solarWeights, balance, applyBalance } from './energy-balance.js?v=1';
 import { quote } from './scenarios.js?v=1';
 import { calculateSolar, PANEL, panelSpec } from './solar.js?v=4';
-import { sunPath, CX, RX, BASE, ARCS } from './sunpath.js?v=1';
 import { loadClimate, localCity, searchAddresses } from './providers.js';
 import {
   layoutPanels, manualShape, planArea, resizeShape, shapeCenter, shapeCorners, shapeDepth, shapeFromPoints,
@@ -24,7 +23,7 @@ const NIGHT_SHARE = 0.5;
 const forecast = mountForecast(writeHash);
 const HOME_GRID_KW = 50; // estimate threshold, not a connection entitlement
 const BUSINESS_GRID_KW = 150; // and for businesses
-const DRAW_MIN_ZOOM = 16;
+const DRAW_MIN_ZOOM = 18;
 const MAX_DRAWN_PANELS = 3000;
 const START = { lat: 47.2357, lng: 39.7015 };
 const MONTH_SHORT = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
@@ -102,17 +101,49 @@ function setHint(text) {
 function updateHint() {
   const kind = shapeKind();
   const n = state.points.length;
-  if (state.shape) setHint('Готово! Белые точки можно перетащить, чтобы точнее совпасть с краями ската.');
-  else if (n === 0) setHint(!view || view.getZoom() < DRAW_MIN_ZOOM ? 'Приблизьте карту к своему дому.' : 'Нажмите на нижний угол ската — у свеса крыши. Это начало линии А.');
-  else if (n === 1) setHint('Нажмите на второй нижний угол ската — получится линия А, низ ската.');
-  else if (kind === 'rect') setHint('Теперь нажмите на конёк — верхний край ската. Это линия Б.');
-  else if (kind === 'tri') setHint('Нажмите на верхнюю точку треугольного ската — там, где сходятся рёбра крыши.');
-  else if (n === 2) setHint('Нажмите на один конец конька — верхнего края трапеции.');
-  else setHint('Нажмите на второй конец конька.');
+  const target = state.mode === 'home' ? 'дом' : 'здание';
+  const flat = state.roof === 'flat';
+  if (!view) return setHint(document.documentElement.dataset.map === 'none'
+    ? 'Можно ввести размеры крыши без карты.' : 'Загружаем карту. Можно указать размеры вручную.');
+  if (view.getZoom() < DRAW_MIN_ZOOM) {
+    return setHint(matchMedia('(pointer:coarse)').matches
+      ? `Чтобы приблизить крышу, разведите два пальца или нажмите на ${target}.`
+      : `Нажмите на ${target} или на «+», чтобы приблизить крышу.`);
+  }
+  if (state.shape) return setHint('Контур готов. Перетащите точки, если нужно уточнить края.');
+  const next = [
+    flat ? 'Нажмите на первый угол участка крыши.' : 'Нажмите на нижний угол ската у края крыши.',
+    flat ? 'Отметьте второй угол на той же стороне.' : 'Отметьте второй нижний угол ската.',
+    flat ? 'Отметьте противоположную сторону.' : kind === 'tri' ? 'Отметьте вершину треугольника.'
+      : kind === 'trap' ? 'Отметьте один конец конька.' : 'Отметьте верхний край ската у конька.',
+    'Отметьте второй конец конька.'
+  ];
+  setHint(`${n+1} из ${neededPoints()} · ${next[n]}`);
+}
+
+function syncIntro() {
+  const home = state.mode === 'home';
+  const manual = $('step-roof').classList.contains('manual');
+  $('h-place').textContent = manual ? 'Укажите размеры крыши'
+    : home ? 'Найдите свой дом на карте' : 'Найдите здание на карте';
+  const scope = manual ? 'По размерам крыши' : 'Отметьте участок крыши. По его площади';
+  $('calc-purpose').textContent = `${scope} оценим выработку панелей за год, а по расходу ${home ? 'дома' : 'предприятия'} — экономию в рублях.`;
+  $('roof-edit').textContent = manual ? 'Изменить размеры' : 'Изменить скат на карте';
+  $('h-type').textContent = home ? 'Крыша дома' : 'Крыша здания';
+  $('address').placeholder = manual ? 'Адрес для PDF (необязательно)' : home ? 'Город, улица, дом' : 'Адрес предприятия';
+  $('search-help').textContent = manual ? 'Адрес попадёт в PDF. Для расчёта без карты используем центр Ростова-на-Дону или ранее выбранную точку.'
+    : 'Для поиска улицы передадим адрес в Photon.';
+  $('find').disabled = manual;
+  $('address').enterKeyHint = manual ? 'done' : 'search';
+  updateHint();
 }
 
 function updateLead() {
   const kind = shapeKind();
+  $('tilt-label').textContent = state.tilt + '°';
+  $('manual-lead').textContent = state.roof === 'flat'
+    ? 'Укажите длину и ширину свободного участка в метрах.'
+    : 'Укажите размеры одного ската в метрах на виде сверху. Уклон учтём отдельно.';
   $('roof-lead').textContent = state.roof === 'flat'
     ? 'Отметьте участок крыши: два угла по одной стороне, потом противоположную сторону.'
     : kind === 'rect'
@@ -138,7 +169,7 @@ const MARK_SHAPES = {
   flat: { roof: '30,120 210,120 210,30 30,30', points: [[30, 120], [210, 120], [210, 30]], top: [[210, 120], [210, 30]],
     text: 'Точки 1 и 2 — углы участка по одной стороне. Точка 3 — противоположная сторона.' }
 };
-let markShown = null;
+
 function drawMarkExample() {
   const key = state.roof === 'flat' ? 'flat' : shapeKind();
   const shape = MARK_SHAPES[key];
@@ -149,11 +180,6 @@ function drawMarkExample() {
     + `<text class="mk-label" x="120" y="142" text-anchor="middle">низ ската (свес)</text>${dots}`;
   $('mark-text').textContent = shape.text;
 }
-function syncMarkExample() {
-  const fresh = !state.shape && state.points.length === 0;
-  if (fresh !== markShown) { $('mark-example').open = fresh; markShown = fresh; }
-}
-
 // ---------- Roof preview in the result ----------
 // The visitor's own slope, drawn from the same outline and layout as the map: eave at the bottom.
 // Panels of the chosen station are solid; moving the count slider lights them up or dims them at once.
@@ -189,17 +215,31 @@ document.querySelectorAll('input[name="roof-input"]').forEach(input => input.add
   if (!input.checked) return;
   $('step-roof').classList.toggle('manual', manual);
   $('manual-lead').hidden = !manual;
-  if (manual) $('len-a').focus({ preventScroll: true });
-  else ensureMap();
+  activeSearch?.abort();
+  $('roof-error').hidden = true;
+  $('found').hidden = true;
+  status('');
+  syncIntro();
+  if (!manual) {
+    if (view) {
+      view.resize();
+      if (state.shape) view.fitPoints(shapeCorners(state.shape));
+    } else ensureMap();
+  }
+  if (state.shown) writeHash();
 }));
 
 $('roof-edit').addEventListener('click', () => {
-  $('step-roof').scrollIntoView({ block: 'start' });
+  if ($('step-roof').classList.contains('manual')) {
+    $('len-a').focus();
+    return;
+  }
+  $('draw-hint').scrollIntoView({ block: 'start' });
   view?.fitPoints(shapeCorners(state.shape));
 });
 
 function updateTools() {
-  syncMarkExample();
+  if (state.points.length) $('mark-example').open = false;
   const empty = !state.shape && state.points.length === 0;
   $('undo').disabled = empty;
   $('restart').disabled = empty;
@@ -284,11 +324,12 @@ function onMapMove(position) {
 }
 
 function onMapClick(position) {
-  if (state.shape) return;
+  if (!$('map-loading').hidden) return;
   if (view.getZoom() < DRAW_MIN_ZOOM) {
-    setHint('Сначала приблизьте карту к дому — так углы встанут точнее.');
+    view.setView(position, Math.min(closeZoom(), view.getZoom() + 4));
     return;
   }
+  if (state.shape) return;
   state.points.push(position);
   if (state.points.length === neededPoints()) {
     const shape = shapeFromPoints(shapeKind(), state.points);
@@ -309,6 +350,7 @@ function onMapClick(position) {
 
 $('undo').addEventListener('click', () => {
   if (state.shape) {
+    $('len-a').value = $('len-b').value = '';
     state.points = handlePositions().slice(0, neededPoints() - 1);
     state.shape = null;
   } else {
@@ -322,7 +364,10 @@ $('undo').addEventListener('click', () => {
   roofChanged();
 });
 
-$('restart').addEventListener('click', () => {
+$('restart').addEventListener('click', () => resetRoof());
+
+function resetRoof(keepInputs = false) {
+  if (!keepInputs) $('len-a').value = $('len-b').value = '';
   state.points = [];
   state.shape = null;
   clearPreview();
@@ -331,7 +376,7 @@ $('restart').addEventListener('click', () => {
   updateHint();
   updateTools();
   roofChanged();
-});
+}
 
 // ---------- Typed dimensions ----------
 function updateDims() {
@@ -345,13 +390,17 @@ function updateDims() {
     $('area-out').textContent = '—';
     $('true-area-out').textContent = '—';
   }
+  $('roof-summary').hidden = !state.shape;
   $('true-area-box').hidden = state.roof === 'flat';
 }
 
 function typedDims() {
   const a = parseNumber($('len-a').value);
   const b = parseNumber($('len-b').value);
-  if (!a || !b || a > 500 || b > 500) return;
+  if (!a || !b || a > 500 || b > 500) {
+    if (state.shape || state.points.length) resetRoof(true);
+    return;
+  }
   if (state.shape) {
     state.shape = resizeShape(state.shape, a, b);
   } else {
@@ -406,12 +455,7 @@ function applyModule(panel) {
   syncModule();
   $('module-status').textContent = 'Применено · ' + moduleLabel();
   const refresh = state.shown || $('calculate').disabled;
-  clearTimeout(recalcTimer);
-  ++calcToken;
-  $('calculate').disabled = false;
-  $('calculate').firstChild.textContent = 'Рассчитать';
-  state.shown = false;
-  $('result').hidden = true;
+  clearResult();
   $('calc-error').hidden = true;
   roofChanged();
   writeHash();
@@ -482,19 +526,34 @@ function drawPanels() {
 }
 
 let recalcTimer = 0;
+function clearResult() {
+  clearTimeout(recalcTimer);
+  ++calcToken;
+  $('calculate').disabled = false;
+  $('calculate').firstChild.textContent = 'Рассчитать экономию';
+  state.shown = false;
+  $('result').hidden = true;
+}
+
 function scheduleCalc(delay = 250) {
-  if (!state.shown) return;
+  if (!state.shown && !$('calculate').disabled) return;
+  if (!state.shape || !hasUsage() || !state.layout?.count || blocked()) {
+    clearResult();
+    writeHash();
+    return;
+  }
+  ++calcToken;
   clearTimeout(recalcTimer);
   recalcTimer = setTimeout(() => calculate({ scroll: false }), delay);
 }
 
 function roofChanged() {
+  $('roof-error').hidden = true;
   state.alternative = null;
   state.panels = null;
   state.chosen = null;
   updateDims();
   updateLayout();
-  updateProgress();
   scheduleCalc();
 }
 
@@ -512,18 +571,19 @@ function status(text, bad = false) {
 const closeZoom = () => (window.innerWidth < 600 ? 20 : 19);
 
 function goTo(point, zoom) {
+  if (state.shape || state.points.length) resetRoof();
   state.here = point;
   hereZoom = zoom;
-  updateProgress();
   view?.setView(point, zoom);
   view?.here(point);
   updateHint();
   updateLayout();
-  $('step-type').scrollIntoView({ block: 'start' });
+  $('draw-hint').scrollIntoView({block: 'start'});
 }
 
 function selectPlace(place) {
   $('found').hidden = true;
+  $('address').value = place.label;
   const zoom = place.kind === 'building' ? closeZoom() : place.kind === 'city' ? 13 : 17;
   status(place.kind === 'building' ? `Показываем: ${place.label}` : `Показываем: ${place.label}. Найдите свой дом на снимке.`);
   goTo({ lat: place.lat, lng: place.lon }, zoom);
@@ -531,6 +591,7 @@ function selectPlace(place) {
 
 $('search-form').addEventListener('submit', async event => {
   event.preventDefault();
+  if ($('step-roof').classList.contains('manual')) return;
   const query = $('address').value.trim();
   if (query.length < 3) {
     status('Введите город, улицу и номер дома.', true);
@@ -569,7 +630,7 @@ $('search-form').addEventListener('submit', async event => {
   } catch (error) {
     if (!signal.aborted) status('Поиск не ответил. Попробуйте ещё раз или найдите дом на карте вручную.', true);
   } finally {
-    if (activeSearch?.signal === signal) $('find').disabled = false;
+    if (activeSearch?.signal === signal) $('find').disabled = $('step-roof').classList.contains('manual');
   }
 });
 
@@ -580,6 +641,8 @@ $('locate').addEventListener('click', () => {
   }
   status('Определяем местоположение…');
   navigator.geolocation.getCurrentPosition(position => {
+    if ($('step-roof').classList.contains('manual')) return;
+    $('address').value = '';
     status('Синяя точка — вы. Найдите рядом свою крышу.');
     goTo({ lat: position.coords.latitude, lng: position.coords.longitude }, closeZoom());
   }, error => {
@@ -593,12 +656,13 @@ $('locate').addEventListener('click', () => {
 function syncRoofControls() {
   $('pitched-opts').hidden = state.roof === 'flat';
   $('hip-opts').hidden = state.roof !== 'hip';
-  $('flat-note').hidden = state.roof !== 'flat';
+  $('flat-settings').hidden = state.roof !== 'flat';
   updateLead();
 }
 
 // A new shape keeps the marked eave and asks for the upper point(s) again.
 function shapeKindChanged(previousKind) {
+  updateHint();
   if (shapeKind() === previousKind) return roofChanged();
   // The same manual dimensions are valid for another shape even if the
   // visitor never edits the inputs again. Keep the eave and orientation.
@@ -614,6 +678,10 @@ function shapeKindChanged(previousKind) {
     return roofChanged();
   }
   const eave = handlePositions().slice(0, 2);
+  if (state.shape) {
+    $('len-a').value = $('len-b').value = '';
+    $('draw-hint').scrollIntoView({ block: 'start' });
+  }
   state.shape = null;
   state.points = eave;
   clearPreview();
@@ -637,6 +705,7 @@ document.querySelectorAll('input[name="hip-shape"]').forEach(input => input.addE
 }));
 document.querySelectorAll('input[name="tilt"]').forEach(input => input.addEventListener('change', () => {
   state.tilt = Number(input.value);
+  updateLead();
   roofChanged();
 }));
 
@@ -676,7 +745,7 @@ function updateKwhHint() {
   const tariff = settings().tariff;
   hint.textContent = state.kwh
     ? `≈ ${money(state.kwh * tariff)} ₽ в месяц по тарифу ${fmt(tariff, 2)} ₽ за кВт·ч`
-    : `Если знаете только рубли — разделите сумму на тариф (${fmt(tariff, 2)} ₽) или откройте пункт ниже.`;
+    : 'Если знаете сумму счёта, выберите «Рубли».';
 }
 
 function updateAreaEstimate() {
@@ -696,6 +765,8 @@ function syncModeControls() {
   $('home-usage').hidden = !home;
   $('business-usage').hidden = home;
   $('a-self-label').textContent = home ? 'Сколько выработки дом тратит сам, %' : 'Сколько выработки предприятие тратит само, %';
+  syncIntro();
+  syncUsage();
   renderChips();
   $('a-tariff').value = fmt(settings().tariff, 2);
   $('a-price').value = fmt(settings().price);
@@ -703,14 +774,28 @@ function syncModeControls() {
   updateKwhHint();
 }
 
-const hasUsage = () => (state.mode === 'home' ? Boolean(state.kwh || state.bill || state.houseArea) : Boolean(state.kwhBusiness || state.billBusiness));
+const usageKeys = {
+  'kwh-home': 'kwh', bill: 'bill', 'house-area': 'houseArea', 'bill-b': 'billBusiness', kwh: 'kwhBusiness'
+};
+const selectedUnit = () => document.querySelector(`[name="unit-${state.mode}"]:checked`).value;
+const hasUsage = () => Boolean(state[usageKeys[selectedUnit()]]);
+function syncUsage() {
+  const field = selectedUnit();
+  for (const id of Object.keys(usageKeys)) $('entry-' + id).hidden = id !== field;
+  $('h-use').textContent = field === 'house-area' ? 'Площадь дома' : field.startsWith('bill') ? 'Счёт за месяц' : 'Расход за месяц';
+  $('usage-help').textContent = field === 'house-area' ? 'Оценим расход по площади всех этажей.'
+    : 'Выберите удобный способ ввода.';
+}
+document.querySelectorAll('.units input').forEach(input => input.addEventListener('change', () => {
+  syncUsage();
+  consumptionChanged();
+}));
 
 function consumptionChanged() {
   $('calc-error').hidden = true;
   state.panels = null;
   updateAreaEstimate();
   updateKwhHint();
-  updateProgress();
   scheduleCalc();
 }
 
@@ -724,7 +809,7 @@ document.querySelectorAll('input[name="mode"]').forEach(input => input.addEventL
   consumptionChanged();
 }));
 
-for (const [id, key] of [['bill', 'bill'], ['kwh-home', 'kwh'], ['kwh', 'kwhBusiness'], ['bill-b', 'billBusiness'], ['house-area', 'houseArea']]) {
+for (const [id, key] of Object.entries(usageKeys)) {
   $(id).addEventListener('input', () => {
     state[key] = parseNumber($(id).value);
     consumptionChanged();
@@ -750,40 +835,44 @@ assumptionChanged('selfUse', 'a-self');
 
 // ---------- Calculation ----------
 function fail(message, stepId) {
-  $('result').hidden = true;
-  state.shown = false;
-  const error = $('calc-error');
+  clearResult();
+  const error = $(stepId === 'step-roof' ? 'roof-error' : 'calc-error');
   error.textContent = message;
   error.hidden = false;
   if (stepId) $(stepId).scrollIntoView({ block: 'start' });
 }
 
 function consumptionFrom(tariff) {
+  if (!hasUsage()) return null;
+  const unit = selectedUnit();
   if (state.mode === 'home') {
-    if (state.kwh) return { value: state.kwh, text: `по квитанции — ${energy(state.kwh)} кВт·ч в месяц` };
-    if (state.bill) return { value: state.bill / tariff, text: `по платежу ${money(state.bill)} ₽ и тарифу ${fmt(tariff, 2)} ₽ — ${energy(state.bill / tariff)} кВт·ч в месяц` };
+    if (unit === 'kwh-home') return { value: state.kwh, text: `по квитанции — ${energy(state.kwh)} кВт·ч в месяц` };
+    if (unit === 'bill') return { value: state.bill / tariff, text: `по платежу ${money(state.bill)} ₽ и тарифу ${fmt(tariff, 2)} ₽ — ${energy(state.bill / tariff)} кВт·ч в месяц` };
     if (state.houseArea) {
       const value = BASE_KWH + KWH_PER_M2 * state.houseArea;
       return { value, text: `по площади дома: ${BASE_KWH} + ${KWH_PER_M2} × ${fmt(state.houseArea)} м² = ${energy(value)} кВт·ч в месяц` };
     }
     return null;
   }
-  if (state.kwhBusiness) return { value: state.kwhBusiness, text: `из счёта — ${energy(state.kwhBusiness)} кВт·ч в месяц` };
+  if (unit === 'kwh') return { value: state.kwhBusiness, text: `из счёта — ${energy(state.kwhBusiness)} кВт·ч в месяц` };
   if (state.billBusiness) return { value: state.billBusiness / tariff, text: `по сумме счёта ${money(state.billBusiness)} ₽ и тарифу ${fmt(tariff, 2)} ₽ — ${energy(state.billBusiness / tariff)} кВт·ч в месяц` };
   return null;
 }
 
 let calcToken = 0;
 async function calculate({ scroll = true } = {}) {
-  $('calc-error').hidden = true;
-  if (!state.shape) return fail('Отметьте скат на карте или введите его размеры (шаг 3).', 'step-roof');
+  clearTimeout(recalcTimer);
+  $('calc-error').hidden = $('roof-error').hidden = true;
+  if (!state.shape) return fail($('step-roof').classList.contains('manual')
+    ? 'Укажите оба размера в метрах. Каждая сторона должна быть больше нуля и не длиннее 500 м.'
+    : 'Отметьте крышу на карте или укажите её размеры.', 'step-roof');
   if (blocked()) return fail('Отмечен северный скат — на него панели не ставят. Отметьте южный, восточный или западный скат.', 'step-roof');
   if (!state.layout?.count) return fail('На отмеченном скате не помещается ни одной панели. Отметьте скат побольше.', 'step-roof');
 
   const { tariff, price, selfUse } = settings();
   const usage = consumptionFrom(tariff);
   if (!usage) {
-    return fail(state.mode === 'home' ? 'Укажите платёж за свет или площадь дома.' : 'Укажите потребление в кВт·ч или сумму счёта.', 'step-use');
+    return fail(selectedUnit() === 'house-area' ? 'Укажите площадь дома.' : 'Введите расход или сумму счёта за месяц.', 'step-use');
   }
   const consumption = usage.value;
 
@@ -992,8 +1081,8 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   lastChart = { monthly: result.monthly, consumption };
   drawChart();
   $('show-map').addEventListener('click', () => {
-    $('step-roof').scrollIntoView({ block: 'start' });
     document.querySelector('[name="roof-input"][value="map"]').click();
+    $('draw-hint').scrollIntoView({ block: 'start' });
     view?.fitPoints(shapeCorners(state.shape));
   });
   $('pdf').addEventListener('click', downloadPdf);
@@ -1314,10 +1403,9 @@ function writeHash() {
   if (state.mode === 'business' && SHIFTS.has(state.shift)) params.set('shift', state.shift);
   if (survey[state.mode].has(quizContext)) params.set('context', quizContext);
   // Exclude the other segment's consumption even if it is still filled in on screen.
-  const usage = state.mode === 'home'
-    ? [['bill', 'bill'], ['kwh', 'kwh'], ['houseArea', 'area']]
-    : [['kwhBusiness', 'kwhb'], ['billBusiness', 'billb']];
-  for (const [key, name] of [...usage, ['tariff', 'tariff'], ['price', 'price'], ['selfUse', 'self'], ['panels', 'n']]) {
+  const usage = usageKeys[selectedUnit()];
+  const param = { kwh: 'kwh', bill: 'bill', houseArea: 'area', kwhBusiness: 'kwhb', billBusiness: 'billb' }[usage];
+  for (const [key, name] of [[usage, param], ['tariff', 'tariff'], ['price', 'price'], ['selfUse', 'self'], ['panels', 'n']]) {
     if (state[key] !== null) params.set(name, state[key]);
   }
   forecast.save(params);
@@ -1382,9 +1470,8 @@ function restore() {
     state[key] = parseNumber(params.get(name) ?? '');
     if (state[key]) $(input).value = fmt(state[key]);
   }
-  if (state.bill && !state.kwh) $('by-rub').open = true;
-  if (state.houseArea && !state.bill && !state.kwh) $('by-area').open = true;
-  if (state.kwhBusiness) $('by-kwh').open = true;
+  setRadio('unit-home', state.kwh ? 'kwh-home' : state.bill ? 'bill' : state.houseArea ? 'house-area' : 'kwh-home');
+  setRadio('unit-business', state.kwhBusiness ? 'kwh' : 'bill-b');
   state.tariff = parseNumber(params.get('tariff') ?? '');
   state.price = parseNumber(params.get('price') ?? '');
   state.selfUse = readShare(params.get('self'));
@@ -1416,14 +1503,22 @@ async function ensureMap() {
   if (loadingMap || view) return;
   loadingMap = true;
   try {
-    const { createMapView } = await import('./map-view.js?v=4');
-    view = await createMapView($('map'), { center: state.here ?? START, zoom: hereZoom });
+    const { createMapView } = await import('./map-view.js?v=5');
+    view = await createMapView($('map'), {
+      center: state.here ?? START, zoom: hereZoom,
+      onTiles(available) {
+        $('map-loading').hidden = available;
+        if (!available) $('map-loading').textContent = 'Снимки не загрузились. Проверьте соединение или выберите «По размерам».';
+      }
+    });
+    if (view.provider !== 'esri') $('map-loading').hidden = true;
     attachView();
     if (state.shape) view.fitPoints(shapeCorners(state.shape));
     else if (state.here) view.setView(state.here, hereZoom);
   } catch {
     document.documentElement.dataset.map = 'none';
-    $('map').textContent = 'Карта не загрузилась. Введите размеры ската вручную.';
+    updateHint();
+    $('map-loading').textContent = 'Карта недоступна. Выберите «По размерам» и укажите длину и ширину.';
   } finally {
     loadingMap = false;
   }
@@ -1441,33 +1536,6 @@ function attachView() {
   redraw();
   drawPanels();
   updateHint();
-}
-
-// ---------- Step progress ----------
-const progressLinks = [...document.querySelectorAll('.progress a')];
-function updateProgress() {
-  const done = {
-    place: Boolean(state.here || state.shape),
-    type: Boolean(state.here || state.shape),
-    roof: Boolean(state.layout?.count && !blocked()),
-    use: hasUsage()
-  };
-  progressLinks.forEach((link, index) => {
-    const finished = done[link.dataset.step];
-    link.classList.toggle('done', finished);
-    link.querySelector('.dot').innerHTML = finished ? icon('check') : String(index + 1);
-  });
-}
-
-if ('IntersectionObserver' in window) {
-  const watcher = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const step = entry.target.id.replace('step-', '');
-      progressLinks.forEach(link => link.classList.toggle('active', link.dataset.step === step));
-    }
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('.step').forEach(step => watcher.observe(step));
 }
 
 // ---------- Start ----------
@@ -1489,11 +1557,6 @@ function start() {
   if (manualEntry) {
     document.querySelector('[name="roof-input"][value="dims"]').click();
   }
-  if (manualEntry && !restored.ready) {
-    $('step-type').scrollIntoView({block:'start',behavior:'instant'});
-    $('h-type').tabIndex = -1;
-    $('h-type').focus({preventScroll:true});
-  }
   syncRoofControls();
   syncModeControls();
   updateAreaEstimate();
@@ -1511,7 +1574,6 @@ function start() {
   }
   if (query && !restored.ready) {
     $('address').value = query;
-    $('step-place').scrollIntoView({ block: 'start' });
     // Only the bundled city list can be used without a deliberate search action.
     if (localCity(query)) $('search-form').requestSubmit();
     else status('Проверьте адрес и нажмите «Найти» или укажите размеры без поиска.');
@@ -1519,16 +1581,3 @@ function start() {
 }
 
 start();
-
-// The calculator's header carries the same drawing as the landing page: the sun's paths over Rostov,
-// with the sun standing at a spring afternoon. Decorative and static.
-{
-  const hero = document.querySelector('.hero.compact');
-  if (hero) {
-    const svg = sunPath();
-    const t = Math.PI * 0.62;
-    svg.querySelector('.sp-sun').setAttribute('transform', `translate(${(CX - RX * Math.cos(t)).toFixed(1)} ${(BASE - ARCS[0].h * Math.sin(t)).toFixed(1)})`);
-    svg.querySelector('.sp-trail').style.strokeDasharray = '.62 1';
-    hero.prepend(svg);
-  }
-}
