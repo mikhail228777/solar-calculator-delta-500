@@ -438,7 +438,7 @@ html.motion .hero .lead-in { animation: fadeUp var(--motion-data) var(--ease) 80
     #find {min-height:46px;padding:0 11px;font-size:14px}
     #locate {width:44px;min-height:46px}
     #search-help,#map-note {font-size:12px}
-    #draw-hint {padding:9px 12px;margin-top:10px;font-size:13px}
+    #draw-hint {min-height:56px;padding:9px 12px;margin-top:10px;font-size:13px}
     #map {height:clamp(264px,44svh,440px)}
     .mark-example {margin:0}
     .map-tools .tool {font-size:13px;padding:0 10px}

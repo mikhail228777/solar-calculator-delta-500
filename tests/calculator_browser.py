@@ -123,6 +123,8 @@ class Calculator(unittest.TestCase):
             p.wait_for_selector('#roof-summary')
             self.assertIn('м²', p.inner_text('#area-out'))
             self.assertTrue(p.is_visible('#fit-out'))
+            self.assertIn(p.inner_text('#true-area-out'), p.inner_text('#draw-hint'))
+            self.assertIn('кВт', p.inner_text('#draw-hint'))
             p.click('#undo')
             self.assertTrue(p.is_hidden('#roof-summary'))
             self.assertIn('3 из 3', p.inner_text('#draw-hint'))

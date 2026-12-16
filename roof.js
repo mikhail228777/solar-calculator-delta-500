@@ -95,7 +95,7 @@ const blocked = () => Boolean(state.layout && state.layout.roof === 'pitched' &&
 let view = null;
 
 function setHint(text) {
-  $('draw-hint').textContent = text;
+  if ($('draw-hint').textContent !== text) $('draw-hint').textContent = text;
 }
 
 function updateHint() {
@@ -110,7 +110,13 @@ function updateHint() {
       ? `Чтобы приблизить крышу, разведите два пальца или нажмите на ${target}.`
       : `Нажмите на ${target} или на «+», чтобы приблизить крышу.`);
   }
-  if (state.shape) return setHint('Контур готов. Перетащите точки, если нужно уточнить края.');
+  if (state.shape && state.layout) {
+    const { count, trueArea } = state.layout;
+    const area = (flat ? 'Участок' : 'Скат') + ' ' + fmt(trueArea) + ' м²';
+    if (blocked()) return setHint(`${area} · северная сторона. Выберите другой скат.`);
+    if (!count) return setHint(`${area} · панель не помещается. Уточните границы.`);
+    return setHint(`${area} · до ${fmt(count * state.panel.kilowatts, 3)} кВт. Точки можно двигать.`);
+  }
   const next = [
     flat ? 'Нажмите на первый угол участка крыши.' : 'Нажмите на нижний угол ската у края крыши.',
     flat ? 'Отметьте второй угол на той же стороне.' : 'Отметьте второй нижний угол ската.',
@@ -144,7 +150,8 @@ function updateLead() {
   $('manual-lead').textContent = state.roof === 'flat'
     ? 'Укажите длину и ширину свободного участка в метрах.'
     : 'Укажите размеры одного ската в метрах на виде сверху. Уклон учтём отдельно.';
-  $('roof-lead').textContent = state.roof === 'flat'
+  const ready = state.roof === 'flat' ? 'Проверьте границы свободного участка.' : 'Проверьте тип крыши и уклон ската.';
+  $('roof-lead').textContent = state.shape ? ready : state.roof === 'flat'
     ? 'Отметьте участок крыши: два угла по одной стороне, потом противоположную сторону.'
     : kind === 'rect'
       ? 'Сначала два нижних угла ската у свеса крыши, потом конёк.'
@@ -343,9 +350,9 @@ function onMapClick(position) {
   }
   syncHandles();
   redraw();
-  updateHint();
   updateTools();
   if (state.shape) roofChanged();
+  else updateHint();
 }
 
 $('undo').addEventListener('click', () => {
@@ -359,7 +366,6 @@ $('undo').addEventListener('click', () => {
   clearPreview();
   syncHandles();
   redraw();
-  updateHint();
   updateTools();
   roofChanged();
 });
@@ -373,7 +379,6 @@ function resetRoof(keepInputs = false) {
   clearPreview();
   syncHandles();
   redraw();
-  updateHint();
   updateTools();
   roofChanged();
 }
@@ -410,7 +415,6 @@ function typedDims() {
   state.points = handlePositions();
   syncHandles();
   redraw();
-  updateHint();
   updateTools();
   roofChanged();
 }
@@ -554,6 +558,8 @@ function roofChanged() {
   state.chosen = null;
   updateDims();
   updateLayout();
+  updateLead();
+  updateHint();
   scheduleCalc();
 }
 
@@ -657,12 +663,10 @@ function syncRoofControls() {
   $('pitched-opts').hidden = state.roof === 'flat';
   $('hip-opts').hidden = state.roof !== 'hip';
   $('flat-settings').hidden = state.roof !== 'flat';
-  updateLead();
 }
 
 // A new shape keeps the marked eave and asks for the upper point(s) again.
 function shapeKindChanged(previousKind) {
-  updateHint();
   if (shapeKind() === previousKind) return roofChanged();
   // The same manual dimensions are valid for another shape even if the
   // visitor never edits the inputs again. Keep the eave and orientation.
@@ -673,7 +677,6 @@ function shapeKindChanged(previousKind) {
     clearPreview();
     syncHandles();
     redraw();
-    updateHint();
     updateTools();
     return roofChanged();
   }
@@ -687,7 +690,6 @@ function shapeKindChanged(previousKind) {
   clearPreview();
   syncHandles();
   redraw();
-  updateHint();
   updateTools();
   roofChanged();
 }
@@ -705,7 +707,6 @@ document.querySelectorAll('input[name="hip-shape"]').forEach(input => input.addE
 }));
 document.querySelectorAll('input[name="tilt"]').forEach(input => input.addEventListener('change', () => {
   state.tilt = Number(input.value);
-  updateLead();
   roofChanged();
 }));
 
@@ -1560,10 +1561,7 @@ function start() {
   syncRoofControls();
   syncModeControls();
   updateAreaEstimate();
-  updateDims();
-  updateLayout();
   updateTools();
-  updateHint();
   if (!manualEntry) ensureMap();
   roofChanged();
   if (restored.ready) {
