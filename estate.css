@@ -13,23 +13,23 @@
 .estate-frame .solar-art{overflow:visible}
 /* Restore the sky lettering in front of the sky but behind the roof.
    Each word gets the full fade on a two-line mobile heading. */
-@property --ink-top{syntax:"<color>";inherits:false;initial-value:#141c16}
-@property --ink-mid{syntax:"<color>";inherits:false;initial-value:#3c4038}
-@property --ink-foot{syntax:"<color>";inherits:false;initial-value:#adab9f}
-@property --ink-bottom{syntax:"<color>";inherits:false;initial-value:#e0dbd1}
+@property --ink-top{syntax:"<color>";inherits:false;initial-value:#053b2b}
+@property --ink-mid{syntax:"<color>";inherits:false;initial-value:#066240}
+@property --ink-foot{syntax:"<color>";inherits:false;initial-value:#087749}
+@property --ink-bottom{syntax:"<color>";inherits:false;initial-value:#168553}
 .sky-title{position:absolute;inset:0;pointer-events:none}
 [data-mode=home] .sky-title{clip-path:var(--ridge,none)}
 .hero #h-hero{
   font-weight:800;font-size:min(10.24vw,18.3cqh);line-height:1;letter-spacing:-.055em;
   top:max(94px,7vw);padding:.025em .055em .08em 0;
   clip-path:none;
-  --ink-top:#141c16;--ink-mid:#3c4038;--ink-foot:#adab9f;--ink-bottom:#e0dbd1;
+  --ink-top:#053b2b;--ink-mid:#066240;--ink-foot:#087749;--ink-bottom:#168553;
   transition-property:--ink-top,--ink-mid,--ink-foot,--ink-bottom;
   transition-duration:calc(var(--cycle)*.05);transition-delay:calc(var(--cycle)*.27);
   background-image:linear-gradient(180deg,var(--ink-top) 14%,var(--ink-mid) 45%,var(--ink-foot) 73%,var(--ink-bottom) 86%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-body.night-view #h-hero{--ink-top:#fff;--ink-mid:#eef6ff;--ink-foot:#abc8ec;--ink-bottom:#85a7cf}
+body.night-view #h-hero{--ink-top:#e4ffeb;--ink-mid:#aff7c0;--ink-foot:#76df9b;--ink-bottom:#4fcf91}
 .hero #h-hero span{background:none;color:inherit}
 @media(min-width:768px){
   [data-mode=home] .hero-media{height:100%}
@@ -207,3 +207,21 @@ button.chat-item,#chat-notice button{background:transparent}
 /* A modal menu keeps keyboard focus and the browser's back gesture inside. */
 html:has(#menu[open]) {overflow:hidden}
 dialog.menu {margin:0;border:0;width:100%;height:100%;max-width:none;max-height:none;overflow-y:auto}
+
+/* Keep the offer within the first screen on wide laptop displays. */
+@media(min-width:1100px) {
+  body[data-mode] .hero {height:clamp(580px,100svh,max(708px,68vw))}
+  .hero .scene-offer {font-size:clamp(27px,2.25vw,33px)}
+}
+@media(min-width:1100px) and (max-height:690px) {
+  .hero .scene-foot {bottom:20px}
+  .hero .station-intro {padding:14px 19px 12px}
+  .hero .scene-offer {font-size:26px;margin:6px 0 10px}
+  .hero .energy-tile {padding:14px 18px}
+  .hero .energy-day,.hero .energy-night {min-height:0}
+  .hero #output-plot,.hero .storage-meter {height:34px}
+  .hero .estate-controls {bottom:0;left:55%;transform:translateX(-50%)}
+}
+@media(max-width:767px) {
+  .hero .scene-offer {font-size:clamp(21px,6.45vw,30px)}
+}

@@ -257,23 +257,25 @@ document.querySelector('.mode-switch').addEventListener('keydown', event => {
 });
 tallQuery.addEventListener('change', loadHeroMedia);
 
-// Hand-off to the calculator: the address in ?q=, the mode and usage in the hash it understands.
+// Keep a street address out of request URLs. The calculator consumes it once in the same tab.
 const answers = { segment: 'home', kwh: null, billb: null, extra: null };
-function openCalculator(address) {
+function openCalculator(address, emptyInput = 'dims') {
   const params = new URLSearchParams();
   params.set('mode', answers.segment);
   if (answers.segment === 'home' && answers.kwh) params.set('kwh', String(answers.kwh));
   if (answers.segment === 'business' && answers.billb) params.set('billb', String(answers.billb));
   if (answers.extra) params.set('context', answers.extra);
   try { sessionStorage.setItem('zt-quiz', JSON.stringify(answers)); } catch { /* storage is optional */ }
-  if (!address.trim()) params.set('input','dims');
-  const query = address.trim() ? `?q=${encodeURIComponent(address.trim())}` : '';
-  window.location.href = `./raschet.html${query}#${params}`;
+  if (address.trim()) {
+    params.set('pickup', '1');
+    try { sessionStorage.setItem('zt-address', address.trim()); } catch { /* Ask again on the map. */ }
+  } else if (emptyInput === 'dims') params.set('input', 'dims');
+  window.location.href = `./raschet.html#${params}`;
 }
 document.getElementById('hero-form').addEventListener('submit', event => {
   event.preventDefault();
   answers.segment = mode;
-  openCalculator(event.currentTarget.elements.q.value);
+  openCalculator(event.currentTarget.elements.q.value, 'map');
 });
 
 // Quiz: one question per screen, four steps, then the calculator with the map.

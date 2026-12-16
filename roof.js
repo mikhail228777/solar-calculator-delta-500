@@ -1472,9 +1472,19 @@ if ('IntersectionObserver' in window) {
 
 // ---------- Start ----------
 function start() {
-  const query = new URLSearchParams(location.search).get('q')?.trim().slice(0, 160);
-  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
-  const manualEntry = new URLSearchParams(location.hash.slice(1)).get('input') === 'dims';
+  const params = new URLSearchParams(location.hash.slice(1));
+  let query = new URLSearchParams(location.search).get('q')?.trim().slice(0, 160);
+  const pickup = params.has('pickup');
+  if (pickup) {
+    params.delete('pickup');
+    try {
+      query = sessionStorage.getItem('zt-address')?.slice(0, 160);
+      sessionStorage.removeItem('zt-address');
+    } catch { /* Manual search still works without storage. */ }
+    if (!query) status('Введите адрес ещё раз или найдите здание на карте.');
+  }
+  if (location.search || pickup) history.replaceState(null, '', location.pathname + '#' + params);
+  const manualEntry = params.get('input') === 'dims';
   const restored = restore();
   if (manualEntry) {
     document.querySelector('[name="roof-input"][value="dims"]').click();

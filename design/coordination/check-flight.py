@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 url = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:3039/'
 errors = []
+vector = "--vector" in sys.argv
 
 
 def click(page, selector):
@@ -42,7 +43,7 @@ def aligned(sample, key, tolerance=1):
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
-                                 args=['--enable-unsafe-swiftshader'])
+                                 args=['--disable-webgl' if vector else '--enable-unsafe-swiftshader'])
     page = browser.new_page(viewport=dict(width=390, height=844))
     page.set_default_timeout(20000)
     page.route('https://**', lambda route: route.abort())
@@ -51,7 +52,7 @@ with sync_playwright() as pw:
     page.evaluate('document.fonts.ready')
     click(page, '[data-light=day]')
     page.wait_for_selector('.lift-source', state='attached')
-    for w, h in [(390,844), (767,1024), (768,1024), (1366,768), (390,844)]:
+    for w, h in [(390,844), (767,1024), (768,1024), (1280,600), (1366,768), (390,844)]:
         page.set_viewport_size(dict(width=w, height=h))
         page.wait_for_function("document.querySelector('.delta').classList.contains('scroll-show')")
         start = move(page, 0)
@@ -73,7 +74,10 @@ with sync_playwright() as pw:
         aligned(move(page,.43), 'slot')
         click(page,'header [data-mode-set=home]')
         move(page, 0)
-        assert page.locator('canvas').count() == 1
+        if vector:
+            assert page.locator('.delta-model[data-vector] .pv-stack svg').count() == 5
+        else:
+            assert page.locator('canvas').count() == 1
         print(w, 'roof, return, bare, business OK')
     # Changing between home and business rebuilds the slots with a staggered entrance.
     page.evaluate("Promise.all(document.querySelector('#array-plan').getAnimations({subtree:true}).map(a=>a.finished))")
@@ -107,9 +111,10 @@ with sync_playwright() as pw:
     page.locator('#equipment').evaluate("e=>e.scrollIntoView({behavior:'instant'})")
     click(page,'.delta-controls button:nth-child(2)')
     page.wait_for_selector('.delta[data-view="1"]')
-    page.evaluate("""document.querySelector('canvas.delta-model').getContext('webgl2')
-                     .getExtension('WEBGL_lose_context').loseContext()""")
-    page.wait_for_selector('canvas.delta-model', state='detached')
+    if not vector:
+        page.evaluate("""document.querySelector('canvas.delta-model').getContext('webgl2')
+                         .getExtension('WEBGL_lose_context').loseContext()""")
+        page.wait_for_selector('canvas.delta-model', state='detached')
     for view in (1,2,0):
         click(page, f'.delta-controls button:nth-child({view+1})')
         page.wait_for_function("""n => {
@@ -117,6 +122,8 @@ with sync_playwright() as pw:
           return img.src.endsWith('delta-'+n+'.webp') && img.naturalWidth>0;
         }""", arg=view)
         assert page.locator('.delta-still').is_visible()
-    print('Reduced motion, lost WebGL context, all three stills OK')
+    page.emulate_media(reduced_motion='no-preference')
+    page.wait_for_selector('.delta-model[data-vector] .pv-stack')
+    print('Reduced motion, three stills and vector rendering OK')
     assert not errors, errors
     browser.close()

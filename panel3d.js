@@ -173,7 +173,7 @@ function flight(canvas) {
   return {launch,land,opacity};
 }
 
-async function init() {
+async function webGLPanel() {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   const gl = canvas.getContext('webgl2', { alpha:true, antialias:true, powerPreference:'low-power' });
@@ -276,20 +276,80 @@ async function init() {
     else m.metalness = Math.min(m.metalness,.35);
   });
 
+  if (gl.isContextLost()) return;
+  return {
+    canvas,
+    resize(w, h) {
+      renderer.setPixelRatio(Math.min(1.7,devicePixelRatio,1150/Math.max(w,h)));
+      renderer.setSize(w,h,false);
+      camera.aspect = w/h;
+      camera.updateProjectionMatrix();
+    },
+    render(rx, ry, rz, spread, fit, launch) {
+      layers.forEach((layer,i) => { layer.position.z=separation[i]*spread; });
+      panel.rotation.set(rx,ry,rz,'ZXY');
+      camera.position.z=fit/(2*Math.tan(13*Math.PI/180));
+      liftUniform.value = launch;
+      renderer.render(scene,camera);
+    }
+  };
+}
+
+// A five-layer vector panel uses the same camera stops and roof coordinates
+// on machines without WebGL 2. A viewBox unit is one centimetre.
+function vectorPanel() {
+  const canvas = document.createElement('div');
+  canvas.setAttribute('aria-hidden','true');
+  canvas.dataset.vector = '';
+  const materials = [
+    '<rect x="1" y="1" width="111" height="194" fill="none" stroke="#89928f" stroke-width="2.5"/><rect x="3" y="3" width="107" height="190" fill="none" stroke="#242b33" stroke-width="2"/>',
+    '<rect width="113" height="196" fill="url(#pv-gloss)" stroke="#d3f0ee" stroke-opacity=".62"/>',
+    '<defs><pattern id="pv-silicon" width="18" height="15.75" patternUnits="userSpaceOnUse"><rect width="18" height="15.75" fill="#627081"/><rect x=".22" y=".22" width="17.56" height="15.31" rx="1" fill="#131d29"/><path d="M4 0v16M9 0v16M14 0v16" stroke="#aab9cf" stroke-width=".08"/></pattern></defs><rect width="113" height="196" fill="#12171d"/><rect width="108" height="189" transform="translate(2.5 3.5)" fill="url(#pv-silicon)"/>',
+    '<rect width="113" height="196" fill="#2c343b" stroke="#909796" stroke-width="2"/><rect x="2" y="2" width="109" height="192" fill="url(#pv-gloss)"/>',
+    '<path d="M40 95C-20 142 44 175 51 142M73 95C132 142 70 175 62 142" stroke="#0a1016" stroke-width="2.7" fill="none"/><path d="M51 144v-9M62 144v-9" stroke="#8c948d" stroke-width="3"/><rect x="34" y="86" width="45" height="14" rx="2" fill="#0c141b" stroke="#676c6b"/><rect x="47" y="88" width="19" height="9" fill="#c6c7b9"/>'
+  ];
+  const gloss = '<defs><linearGradient id="pv-gloss" x2=".45" y2="1"><stop stop-color="#98cae4" stop-opacity=".12"/><stop offset=".38" stop-color="#eefaff" stop-opacity=".36"/><stop offset=".49" stop-color="#d8efff" stop-opacity=".03"/><stop offset="1" stop-color="#6f90a6" stop-opacity=".18"/></linearGradient></defs>';
+  canvas.innerHTML = '<div class="pv-stack">'+materials.map((part,i) =>
+    `<svg viewBox="0 0 113 196">${i===1 ? gloss : ''}${part}</svg>`).join('')+'</div>';
+  const stack = canvas.firstElementChild;
+  let height;
+  const depth = [.77,.385,0,-.385,-.67];
+  return {
+    canvas,
+    resize(w,h) { height = h; },
+    render(rx, ry, rz, spread, fit) {
+      const px = height/fit;
+      stack.style.height = (moduleHeight*px)+'px';
+      stack.style.transform = `perspective(${height*2.16}px) rotateZ(${-rz}rad) rotateX(${-rx}rad) rotateY(${ry}rad)`;
+      depth.forEach((offset,i) => {
+        stack.children[i].style.transform = `translateZ(${(offset*spread + (2-i)*.008)*px}px)`;
+      });
+    }
+  };
+}
+
+function animatePanel(surface) {
+  const {canvas} = surface;
+  const vector = canvas.hasAttribute('data-vector');
   let host = null, frame = 0, width = 0, height = 0, last = 0;
   let x = 0, y = 0, position = 0, turn = 0;
   const orbit = tour.querySelector('.orbit');
   function paint(time) {
     frame = 0;
     if (!host || document.hidden) return;
+    if (vector && reduce.matches) {
+      canvas.hidden = true;
+      host.classList.remove('has-3d');
+      still.src = './media/3d/delta-' + active + '.webp';
+      clearGuides();
+      return;
+    }
+    canvas.hidden = false;
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     if (w !== width || h !== height) {
       width = w; height = h;
-      renderer.setPixelRatio(Math.min(1.7,devicePixelRatio,1150/Math.max(w,h)));
-      renderer.setSize(w,h,false);
-      camera.aspect = w/h;
-      camera.updateProjectionMatrix();
+      surface.resize(w,h);
     }
     const card = host === price;
     if (!card) {
@@ -309,21 +369,18 @@ async function init() {
     const a=clamp(position), b=clamp(position-1);
     const mix=(first,middle,end) => first+(middle-first)*a+(end-middle)*b;
     const spread=clamp((a-.08)/.92)*(1-clamp(b*1.95));
-    layers.forEach((layer,i) => { layer.position.z=separation[i]*spread; });
     const roll=card ? -.08 : mix(-.24,.17,-.15);
     const yaw=card ? -.50 + turn*.89 : mix(-.54,-1.02,-3.53);
     const pitch=card ? -.11 : mix(.14,-.24,.10);
     // End both trips flush with the projected glass, independent of the pointer.
     const aligned = lerp(yaw, -Math.PI*2, land);
     const free = 1-launch-land;
-    panel.rotation.set(lerp(pitch,-.13,launch)*(1-land)+y*.25*free,lerp(aligned,-.08,launch)+x*.38*free,
-      lerp(roll*(1-land),-Math.PI/2+.04,launch),'ZXY');
     const heightFit=card ? 2.44 : mix(2.53,2.85,2.52);
     const widthFit=card ? 1.65 : mix(1.67,2.39,1.75);
-    camera.position.z=Math.max(heightFit,widthFit/camera.aspect)/(2*Math.tan(13*Math.PI/180));
     if (!card) orbit.style.setProperty('--spin',(position*115+x*10)+'deg');
-    liftUniform.value = launch;
-    renderer.render(scene,camera);
+    surface.render(lerp(pitch,-.13,launch)*(1-land)+y*.25*free,
+      lerp(aligned,-.08,launch)+x*.38*free,lerp(roll*(1-land),-Math.PI/2+.04,launch),
+      spread,Math.max(heightFit,widthFit*h/w),launch);
     host.classList.add('has-3d');
     if (Math.abs(px-x)+Math.abs(py-y)+Math.abs(target-position)+Math.abs(swivel-turn)>.001) draw();
   }
@@ -364,18 +421,24 @@ async function init() {
   canvas.addEventListener('webglcontextlost', () => {
     switchHost.disconnect();
     flightChanges.disconnect();
+    resize.disconnect();
+    document.removeEventListener('visibilitychange',draw);
+    cancelAnimationFrame(frame);
     clearGuides();
     host?.classList.remove('has-3d');
     still.src = './media/3d/delta-' + active + '.webp';
     host=null;
     canvas.remove();
-  });
+    animatePanel(vectorPanel());
+  }, {once:true});
 }
 if ('IntersectionObserver' in window) {
   const loader = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
     loader.disconnect();
-    init().catch(error => console.warn('3D preview unavailable', error));
+    webGLPanel()
+      .catch(error => console.warn('Using the vector panel', error))
+      .then(surface => animatePanel(surface || vectorPanel()));
   }, {rootMargin:'850px 0px'});
   if (!reduce.matches) loader.observe(hero);
   loader.observe(tour);

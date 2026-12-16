@@ -103,7 +103,7 @@ def journey(page,mode):
         page.locator('[data-light=day]').click()
     page.locator('#hero-form button').click()
     page.wait_for_url('**/raschet.html#**')
-    assert page.locator('[name=roof-input][value=dims]').is_checked()
+    assert page.locator('[name=roof-input][value=map]').is_checked()
     assert 'mode='+mode in page.url
     page.goto(url+'?mode='+mode)
     center(page.locator('#quiz-card'))
