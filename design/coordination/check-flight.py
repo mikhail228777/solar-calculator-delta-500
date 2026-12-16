@@ -16,7 +16,7 @@ def click(page, selector):
 
 
 def move(page, fraction):
-    # Wait for the scroll listener, the pose calculation, then the WebGL paint.
+    # Inspect settled states separately from the rapid-scroll checks.
     return page.evaluate("""async fraction => {
       const q = s=>document.querySelector(s);
       const scene = q('.delta-sticky');
@@ -39,6 +39,38 @@ def move(page, fraction):
 def aligned(sample, key, tolerance=1):
     for a, b in zip(sample['canvas'], sample[key]):
         assert abs(a-b) < tolerance, sample
+
+
+def fast_scroll(page):
+    # Sample the first painted frame, including a reversal just as the glass
+    # reaches its slot. Waiting for the scene to settle hides one-frame lag.
+    samples = page.evaluate("""async () => {
+      const q = s => document.querySelector(s);
+      const rect = s => q(s).getBoundingClientRect();
+      const stage = rect('.delta-sticky');
+      const top = parseFloat(getComputedStyle(q('.delta-sticky')).top);
+      const from = rect('.delta').top + scrollY - top;
+      const exit = from + rect('.delta').height - stage.height;
+      const slot = '#array-plan i:last-child';
+      const finish = rect(slot).top + scrollY + rect(slot).height/2 - innerHeight*.33;
+      const dock = exit + (finish - exit)*.93;
+      const samples = [];
+      for (const [y, target] of [[from+10,'.delta-canvas'], [dock,slot], [finish+3,slot],
+                                 [dock,slot], [from+10,'.delta-canvas'], [0,'.lift-source']]) {
+        scrollTo({top:y,behavior:'instant'});
+        await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve,0)));
+        const t = rect(target), c = rect('.delta-model');
+        const panel = q('.delta-model .pv-stack');
+        samples.push({target, canvas:[c.x+c.width/2,c.y+c.height/2], expected:[t.x+t.width/2,t.y+t.height/2],
+          heightError: panel && y === dock ? Math.abs(panel.getBoundingClientRect().height-t.height) : 0,
+          opacity: Number(q('.delta-model').style.opacity)});
+      }
+      return samples;
+    }""")
+    for sample in samples:
+        aligned(sample, 'expected', 1)
+        assert sample['heightError'] < 1, sample
+    assert [s['opacity'] for s in samples] == [1, 1, 0, 1, 1, 0], samples
 
 
 with sync_playwright() as pw:
@@ -83,9 +115,10 @@ with sync_playwright() as pw:
     page.evaluate("Promise.all(document.querySelector('#array-plan').getAnimations({subtree:true}).map(a=>a.finished))")
     # At the end of the tour, the centre of the model reaches the final slot.
     # Scroll to the same point in both directions. No animation clock is needed.
-    for w,h in [(390,844), (1366,768)]:
+    for w,h in [(390,844), (768,1024), (1280,600), (1366,768)]:
         page.set_viewport_size(dict(width=w, height=h))
         move(page, 0)
+        fast_scroll(page)
         finish = page.evaluate("""() => {
           const last = document.querySelector('#array-plan i:last-child').getBoundingClientRect();
           const head = parseFloat(getComputedStyle(document.querySelector('.delta-sticky')).top);

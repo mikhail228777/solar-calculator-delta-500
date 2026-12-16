@@ -37,10 +37,16 @@
 .array-note span {font-size:14px;color:#565c50}
 .array-note strong {font-size:clamp(17px,2.1vw,32px);letter-spacing:-.04em;font-weight:580}
 #array-plan {display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:2px;width:min(calc(54px * var(--cols) / var(--rows)),46%);transform:skewX(-13deg);margin-right:4%}
-#array-plan i {display:block;aspect-ratio:1134/1961;background:linear-gradient(125deg,#27282b,#0a0b0c 68%,#17181a);box-shadow:0 2px 0 #303135;outline:1px solid #050608;position:relative}
-#array-plan i:after {content:"";position:absolute;inset:0;background:linear-gradient(#e5e5e515 1px, transparent 1px) 0 0/100% 8.3333%,linear-gradient(90deg,#e5e5e515 1px,transparent 1px) 0 0/16.6667% 100%}
+#array-plan i {display:block;aspect-ratio:1134/1961;position:relative}
+#array-plan i:after {
+  content:"";position:absolute;inset:0;box-shadow:0 2px 0 #303135;outline:1px solid #050608;
+  background:linear-gradient(#e5e5e515 1px, transparent 1px) 0 0/100% 8.3333%,
+    linear-gradient(90deg,#e5e5e515 1px,transparent 1px) 0 0/16.6667% 100%,
+    linear-gradient(125deg,#27282b,#0a0b0c 68%,#17181a);
+}
 @media(prefers-reduced-motion:no-preference){
-  #array-plan i {animation:seat-panel .45s var(--delay) both}
+  #array-plan i:last-child:after {opacity:var(--slot-opacity,1)}
+  #array-plan i:not(:last-child) {animation:seat-panel .45s var(--delay) both}
   @keyframes seat-panel {from{translate:8px -12px;opacity:0}}
 }
 @media(max-width:650px){
