@@ -1,17 +1,18 @@
-import { calculateSolar } from './solar.js?v=3';
+import { quote } from './scenarios.js?v=1';
+import { calculateSolar, PANEL, panelSpec } from './solar.js?v=4';
 import { sunPath, CX, RX, BASE, ARCS } from './sunpath.js?v=1';
 import { loadClimate, localCity, searchAddresses } from './providers.js';
 import {
   layoutPanels, manualShape, planArea, resizeShape, shapeCenter, shapeCorners, shapeDepth, shapeFromPoints,
-  shapeHandles, toLocal, winterNoonElevation, designSunElevation, FLAT_TILT, PANEL_KW, PANEL_LONG, SHAPE_POINTS, EDGE
-} from './geometry.js?v=4';
+  shapeHandles, toLocal, winterNoonElevation, designSunElevation, FLAT_TILT, SHAPE_POINTS, EDGE
+} from './geometry.js?v=5';
 import { createMapView } from './map-view.js?v=4';
 import { PRICES } from './prices.js?v=2';
 
 // Prices, tariffs and limits live in prices.js so the company can change them without touching the code.
 const MODES = { home: PRICES.home, business: PRICES.business };
 const SYSTEM_LOSS = 0.14;
-const MAX_COVERAGE = PRICES.maxCoverage / 100; // evening hours and the inverter always take some energy from the grid
+const MAX_COVERAGE = PRICES.maxCoverage / 100; // model assumption for monthly self-consumption
 const BASE_KWH = 150;
 const KWH_PER_M2 = 2;
 const BATTERY_KWH = 5;
@@ -20,7 +21,7 @@ const DISCHARGE_EFFICIENCY = 0.9;
 const BACKUP_LOAD_KW = 1;
 const NIGHT_SHARE = 0.5;
 const DEGRADATION = 0.005;
-const HOME_GRID_KW = 50; // microgeneration limit for households since 26.09.2026
+const HOME_GRID_KW = 50; // estimate threshold, not a connection entitlement
 const BUSINESS_GRID_KW = 150; // and for businesses
 const DRAW_MIN_ZOOM = 16;
 const MAX_DRAWN_PANELS = 3000;
@@ -61,6 +62,7 @@ function parseNumber(text) {
 }
 
 const state = {
+  panel: PANEL,
   points: [],
   shape: null,
   layout: null,
@@ -78,6 +80,7 @@ const state = {
   selfUse: null,
   panels: null,
   chosen: null,
+  alternative: null,
   here: null,
   shown: false
 };
@@ -175,7 +178,7 @@ function drawRoofPreview(count, capacity) {
 }
 function updateRoofPreview(count, capacity) {
   $('roof-svg').querySelectorAll('.rp-panel').forEach(panel => panel.classList.toggle('on', Number(panel.dataset.i) < count));
-  $('roof-caption').textContent = `${fmt(count)} ${plural(count, ['панель', 'панели', 'панелей'])} · ${fmt(count * PANEL_KW, 1)} кВт · на скат помещается до ${fmt(capacity)}`;
+  $('roof-caption').textContent = `${fmt(count)} ${plural(count, ['панель', 'панели', 'панелей'])} · ${fmt(count * state.panel.kilowatts, 3)} кВт · на скат помещается до ${fmt(capacity)}`;
 }
 // Two ways to describe the slope: tap it on the satellite image, or type its two sizes.
 document.querySelectorAll('input[name="roof-input"]').forEach(input => input.addEventListener('change', () => {
@@ -187,7 +190,7 @@ document.querySelectorAll('input[name="roof-input"]').forEach(input => input.add
 }));
 
 $('roof-edit').addEventListener('click', () => {
-  $('step-roof').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('step-roof').scrollIntoView({ block: 'start' });
   view?.fitPoints(shapeCorners(state.shape));
 });
 
@@ -373,12 +376,58 @@ function sunSeason(lat, sun) {
   return [day(spring), day(365 - spring - 20)];
 }
 
+const moduleFields = ['module-watts', 'module-length', 'module-width'].map($);
+function readModule(values) {
+  if (values.length !== 3 || !values.every((v, i) => Number.isInteger(v) &&
+      v >= Number(moduleFields[i].min) && v <= Number(moduleFields[i].max))) return null;
+  const panel = panelSpec(...values);
+  return panel.watts / panel.squareMeters <= 350 ? panel : null;
+}
+
+function moduleLabel() {
+  const { watts, lengthMm, widthMm } = state.panel;
+  return watts + ' Вт · ' + lengthMm + ' × ' + widthMm + ' мм';
+}
+function syncModule() {
+  const { watts, lengthMm, widthMm } = state.panel;
+  moduleFields.forEach((field, i) => { field.value = [watts, lengthMm, widthMm][i]; });
+  $('module-description').textContent = moduleLabel();
+}
+function applyModule(panel) {
+  if (!panel) {
+    $('module-status').textContent = 'Проверьте мощность и размеры. Для такой площади указана слишком высокая мощность. В расчёте остались прежние данные.';
+    return;
+  }
+  state.panel = panel;
+  syncModule();
+  $('module-status').textContent = 'Применено · ' + moduleLabel();
+  const refresh = state.shown || $('calculate').disabled;
+  clearTimeout(recalcTimer);
+  ++calcToken;
+  $('calculate').disabled = false;
+  $('calculate').firstChild.textContent = 'Рассчитать';
+  state.shown = false;
+  $('result').hidden = true;
+  $('calc-error').hidden = true;
+  roofChanged();
+  writeHash();
+  if (refresh && state.layout?.count && !blocked()) calculate({scroll: false});
+}
+$('module-form').addEventListener('submit', event => {
+  event.preventDefault();
+  applyModule(readModule(moduleFields.map(input => input.valueAsNumber)));
+});
+$('module-form').addEventListener('input', () => {
+  $('module-status').textContent = 'Нажмите «Применить», чтобы обновить расчёт.';
+});
+$('module-reset').addEventListener('click', () => applyModule(PANEL));
+
 function flatNote(lat) {
   const winter = winterNoonElevation(lat);
   const sun = designSunElevation(lat, PRICES.flatDesignSun);
-  const gap = PANEL_LONG * Math.sin(FLAT_TILT * Math.PI / 180) / Math.tan(sun * Math.PI / 180);
+  const gap = state.layout?.roof === 'flat' ? state.layout.rowGap : state.panel.long * Math.sin(FLAT_TILT * Math.PI / 180) / Math.tan(sun * Math.PI / 180);
   const season = sunSeason(lat, sun);
-  let text = `Ряды панелей смотрят на юг под углом ${FLAT_TILT}° — так зимой снег скатывается сам. `
+  let text = `Для примера ставим панели с наклоном ${FLAT_TILT}°. `
     + `Расстояние между рядами — около ${fmt(gap, 1)} м: считаем его по солнцу на высоте ${fmt(sun, 0)}°.`;
   if (season && sun > winter + 0.5) {
     text += ` Так ряды не затеняют друг друга в полдень примерно с ${season[0]} по ${season[1]}. В самые короткие дни солнце поднимается `
@@ -389,17 +438,18 @@ function flatNote(lat) {
 
 function updateLayout() {
   const lat = state.shape ? shapeCenter(state.shape).lat : (view ? view.getCenter().lat : START.lat);
-  $('flat-note').textContent = flatNote(lat);
   const fit = $('fit-out');
   const facing = $('facing-out');
   if (!state.shape) {
     state.layout = null;
+    $('flat-note').textContent = flatNote(lat);
     fit.hidden = true;
     facing.hidden = true;
     drawPanels();
     return;
   }
-  state.layout = layoutPanels(state.shape, { roof: state.roof === 'flat' ? 'flat' : 'pitched', tilt: state.tilt, lat, designSun: PRICES.flatDesignSun });
+  state.layout = layoutPanels(state.shape, { roof: state.roof === 'flat' ? 'flat' : 'pitched', tilt: state.tilt, lat, designSun: PRICES.flatDesignSun, panel: state.panel });
+  $('flat-note').textContent = flatNote(lat);
   const { count, azimuth, trueArea } = state.layout;
   $('true-area-out').textContent = `${fmt(trueArea)} м²`;
   facing.hidden = state.roof === 'flat';
@@ -409,9 +459,9 @@ function updateLayout() {
   if (blocked()) {
     fit.textContent = 'Это северный скат — на него панели не ставят. Отметьте южный, восточный или западный скат: первые две точки — его нижний край.';
   } else if (!count) {
-    fit.textContent = `Панель размером 2 × 1,1 м не помещается с отступом ${fmt(EDGE, 1)} м от краёв. Отметьте скат побольше.`;
+    fit.textContent = `Панель ${moduleLabel()} не помещается с отступом ${fmt(EDGE, 1)} м от краёв. Отметьте скат побольше.`;
   } else {
-    fit.innerHTML = `Поместится до <b>${fmt(count)} ${plural(count, ['панели', 'панелей', 'панелей'])}</b> — до ${fmt(count * PANEL_KW, 1)} кВт.`;
+    fit.innerHTML = `Поместится до <b>${fmt(count)} ${plural(count, ['панели', 'панелей', 'панелей'])}</b> — до ${fmt(count * state.panel.kilowatts, 3)} кВт.`;
   }
   drawPanels();
 }
@@ -435,6 +485,7 @@ function scheduleCalc(delay = 250) {
 }
 
 function roofChanged() {
+  state.alternative = null;
   state.panels = null;
   state.chosen = null;
   updateDims();
@@ -463,7 +514,7 @@ function goTo(point, zoom) {
   view?.here(point);
   updateHint();
   updateLayout();
-  $('step-type').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('step-type').scrollIntoView({ block: 'start' });
 }
 
 function selectPlace(place) {
@@ -544,6 +595,19 @@ function syncRoofControls() {
 // A new shape keeps the marked eave and asks for the upper point(s) again.
 function shapeKindChanged(previousKind) {
   if (shapeKind() === previousKind) return roofChanged();
+  // The same manual dimensions are valid for another shape even if the
+  // visitor never edits the inputs again. Keep the eave and orientation.
+  if (state.shape && document.querySelector('[name="roof-input"][value="dims"]').checked) {
+    const { a, origin, u, v } = state.shape;
+    state.shape = { ...manualShape(shapeKind(), origin, a, shapeDepth(state.shape)), origin, u, v };
+    state.points = handlePositions();
+    clearPreview();
+    syncHandles();
+    redraw();
+    updateHint();
+    updateTools();
+    return roofChanged();
+  }
   const eave = handlePositions().slice(0, 2);
   state.shape = null;
   state.points = eave;
@@ -677,7 +741,7 @@ function fail(message, stepId) {
   const error = $('calc-error');
   error.textContent = message;
   error.hidden = false;
-  if (stepId) $(stepId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (stepId) $(stepId).scrollIntoView({ block: 'start' });
 }
 
 function consumptionFrom(tariff) {
@@ -731,19 +795,20 @@ async function calculate({ scroll = true } = {}) {
   const layout = state.layout;
   const options = {
     lat: center.lat, tilt: layout.tilt, azimuth: layout.azimuth, tariff, selfUse, consumption,
-    loss: SYSTEM_LOSS, maxShare: MAX_COVERAGE
+    panel: state.panel, loss: SYSTEM_LOSS, maxShare: MAX_COVERAGE
   };
   // Size the station so that a year's output roughly equals a year's consumption, within the slope.
   const perPanel = calculateSolar(climate.irradiation, { ...options, panels: 1 }).annual;
   const southPanel = calculateSolar(climate.irradiation, { ...options, azimuth: 180, panels: 1 }).annual;
   const capacity = layout.count;
   const needed = Math.max(1, Math.ceil(consumption * 12 / perPanel));
-  const homeLimit = Math.floor(HOME_GRID_KW / PANEL_KW);
+  const homeLimit = Math.floor(HOME_GRID_KW / state.panel.kilowatts);
   const limit = state.mode === 'home' ? Math.min(capacity, homeLimit) : capacity;
   const recommended = Math.min(needed, limit);
   const count = state.panels ? Math.min(state.panels, capacity) : recommended;
-  const cost = count * PANEL_KW * price;
-  const result = calculateSolar(climate.irradiation, { ...options, panels: count, cost });
+  const result = quote(climate.irradiation, options, price, count);
+  const cost = result.cost;
+  comparison = { main: result, capacity, estimate: n => quote(climate.irradiation, options, price, n) };
   state.chosen = count;
   drawPanels();
   const firstShow = $('result').hidden;
@@ -754,13 +819,34 @@ async function calculate({ scroll = true } = {}) {
     consumptionText: usage.text, tariff, price, cost, lat: center.lat, sideLoss: 1 - perPanel / southPanel
   });
   state.shown = true;
+  renderComparison();
   writeHash();
-  if (scroll) $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (scroll) $('result').scrollIntoView({ block: 'start' });
 }
 
 $('calculate').addEventListener('click', () => calculate());
+const quizContext = new URLSearchParams(location.hash.slice(1)).get('context');
+const survey = {
+  home: new Map([['often','Свет отключают часто.'],['sometimes','Свет иногда отключают.'],['rare','Перебоев со светом почти нет.'],['unknown','Дом ещё строится.']]),
+  business: new Map([['day','Работаем днём по будням.'],['week','Работаем днём без выходных.'],['round','Работаем круглосуточно.'],['season','Работаем сезонно.']])
+};
 $('lead-button').addEventListener('click', () => {
-  $('lead-note').textContent = 'Это демо-версия: форму заявки подключим, когда будут контакты для отправки (Telegram или почта).';
+  const home = state.mode === 'home';
+  const lines = [
+    'Здравствуйте! Прошу проверить предварительный расчёт станции для ' + (home ? 'дома.' : 'предприятия.'),
+    $('roof-caption').textContent,
+    ...(comparison ? ['Цена без батарей в расчёте — ' + fmt(comparison.main.cost) + ' ₽.'] : []),
+    ...(survey[state.mode].has(quizContext) ? [survey[state.mode].get(quizContext)] : []),
+    'Прошу уточнить выработку с учётом затенения и дневного расхода, прислать смету с моделями оборудования, монтажом, сроками и гарантиями.',
+    home ? 'Если понадобится резерв, прошу указать его стоимость отдельно.' : 'Прошу учесть график смен и условия подключения.'
+  ];
+  const url = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\n')], {type:'text/plain;charset=utf-8'}));
+  const file = document.createElement('a');
+  file.href = url;
+  file.download = 'Запрос инженеру.txt';
+  file.click();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+  $('lead-note').textContent = 'Запрос подготовлен. Сайт ничего не отправляет. Проверьте текст перед отправкой инженеру.';
 });
 
 function renderResult({ result, layout, count, capacity, needed, recommended, homeLimit, consumption, consumptionText, tariff, price, cost, lat, sideLoss }) {
@@ -775,7 +861,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   let note;
   if (count === recommended) {
     if (recommended < needed && home && recommended === homeLimit) {
-      note = `Для частного дома — до ${homeLimit} панелей (${HOME_GRID_KW} кВт): с такой станции излишки можно продавать в сеть.`;
+      note = `В модели для дома ограничиваем подбор мощностью ${HOME_GRID_KW} кВт. Это до ${homeLimit} панелей. Условия подключения нужно уточнить у сетевой компании.`;
     } else if (recommended < needed) {
       note = 'Больше на этот скат не помещается. Можно отметить ещё один скат — например, восточный или западный.';
     } else {
@@ -784,7 +870,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   } else {
     note = `Под ваше потребление рекомендуем ${fmt(recommended)}. На скате помещается до ${fmt(capacity)}.`;
   }
-  if (!home && power > BUSINESS_GRID_KW) note += ` Продавать излишки в сеть бизнес может со станции до ${BUSINESS_GRID_KW} кВт.`;
+  if (!home && power > BUSINESS_GRID_KW) note += ` Для такой мощности отдельно уточните условия подключения в сетевой компании.`;
   $('count-note').textContent = note;
 
   const yearUse = consumption * 12;
@@ -794,7 +880,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   const winter = result.daily[11];
   const decade = Array.from({ length: 10 }, (_, year) => result.saving * (1 - DEGRADATION) ** year).reduce((a, b) => a + b, 0);
   const dailyUse = consumption * 12 / 365;
-  const batteries = Math.min(6, Math.max(1, Math.ceil(dailyUse * NIGHT_SHARE / (BATTERY_KWH * BATTERY_USABLE))));
+  const batteries = Math.max(1, Math.ceil(dailyUse * NIGHT_SHARE / (BATTERY_KWH * BATTERY_USABLE * DISCHARGE_EFFICIENCY)));
   const backupHours = Math.floor(BATTERY_KWH * BATTERY_USABLE * DISCHARGE_EFFICIENCY / BACKUP_LOAD_KW);
   const monthSaving = result.saving / 12;
   const selfShare = result.annual ? Math.round(result.used / result.annual * 100) : 0;
@@ -804,16 +890,16 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
     : `панели лежат по скату: уклон ${layout.tilt}°, скат смотрит на ${direction(layout.azimuth)} (${layout.azimuth}°); площадь ската ${fmt(layout.trueArea)} м² вместо ${fmt(layout.planArea)} м² на снимке`;
 
   $('result-hero').innerHTML = `
-    <p class="saving-label">Вы сэкономите</p>
+    <p class="saving-label">Расчётная экономия</p>
     <p class="saving">≈ ${money(monthSaving)} ₽<small> в месяц</small></p>
     <p class="saving-sub">≈ ${money(result.saving)} ₽ в год</p>
     <div class="coverage" role="img" aria-label="Панели закроют ${coverage}% счёта за свет"><i style="width:${coverage}%"></i><b style="left:${MAX_COVERAGE * 100}%"></b></div>
-    <div class="coverage-label"><span>Панели закроют ${coverage}% счёта</span><span>предел ≈ ${MAX_COVERAGE * 100}%</span></div>
-    <span class="station">${icon('panel')}${fmt(count)} ${panelsWord} · ${fmt(power, 1)} кВт</span>`;
+    <div class="coverage-label"><span>Панели закроют ${coverage}% счёта</span><span>в модели до ${MAX_COVERAGE * 100}%</span></div>
+    <span class="station">${icon('panel')}${fmt(count)} ${panelsWord} · ${fmt(power, 3)} кВт</span>`;
 
   const sideNote = layout.roof === 'pitched' && sidePercent >= 3
     ? `<div class="card side"><h3>${icon('compass')}Скат на ${direction(layout.azimuth)}</h3>
-        <p>Выработка на ${sidePercent}% ниже, чем у южного ската. Это нормально: ${layout.azimuth < 180 ? 'утром' : 'вечером'} дом как раз тратит больше, и энергия идёт в дело.</p></div>`
+        <p>Выработка на ${sidePercent}% ниже, чем у южного ската. Сравните этот вариант с графиком расхода ${layout.azimuth < 180 ? 'утром' : 'вечером'}.</p></div>`
     : '';
 
   $('result-body').innerHTML = `
@@ -822,7 +908,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
         <small>летом ≈ ${fmt(summer, summer < 10 ? 1 : 0)} кВт·ч в день, зимой ≈ ${fmt(winter, 1)}</small></div>
       <div class="kpi"><i class="kpi-icon">${icon('clock')}</i><span>Окупаемость</span><b>${result.payback ? `≈ ${years(result.payback)}` : '—'}</b>
         <small>без учёта продажи излишков</small></div>
-      <div class="kpi"><i class="kpi-icon">${icon('wallet')}</i><span>Стоимость станции</span><b>${money(cost)} ₽</b>
+      <div class="kpi"><i class="kpi-icon">${icon('wallet')}</i><span>Цена без батарей</span><b>${money(cost)} ₽</b>
         <small>${money(price)} ₽ за 1 кВт под ключ</small></div>
       <div class="kpi"><i class="kpi-icon">${icon('home')}</i><span>Ваш расход</span><b>${energy(consumption)} кВт·ч</b>
         <small>в месяц · ≈ ${fmt(consumption / 730, 2)} кВт·ч каждый час</small></div>
@@ -841,14 +927,14 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
       <h3>${icon('zap')}Куда уходит энергия</h3>
       <div class="split" role="img" aria-label="Тратите сами ${selfShare}%, излишки ${100 - selfShare}%"><i class="self" style="width:${selfShare}%"></i><i class="extra" style="flex:1"></i></div>
       <div class="legend"><span><i class="sw-self"></i>Тратите сами — ${energy(result.used)} кВт·ч</span><span><i class="sw-extra"></i>Излишки — ${energy(surplus)} кВт·ч</span></div>
-      <p>${surplus > 1 ? `Излишки можно продать в сеть${home ? ' или запасти в аккумуляторе' : ''}. В экономию они не включены.` : 'Излишков почти нет — вся энергия уходит на свои нужды.'}
-      Совсем без сети не обойтись: инвертор и вечерние часы всё равно берут часть энергии из неё, поэтому больше ${MAX_COVERAGE * 100}% счёта станция не закрывает.</p>
+      <p>${surplus > 1 ? `Продажа излишков требует согласования и договора. Доход от неё не учтён.` : 'Излишков почти нет — вся энергия уходит на свои нужды.'}
+      В модели солнечная энергия покрывает до ${MAX_COVERAGE * 100}% месячного расхода. Реальная доля зависит от того, когда вы пользуетесь электричеством.</p>
     </div>
     ${home ? `<div class="card">
       <h3>${icon('battery')}Аккумуляторы</h3>
-      <div class="batteries" aria-hidden="true">${icon('battery').repeat(batteries)}</div>
-      <p>Чтобы вечером и ночью тоже жить от солнца, нужно примерно <b>${batteries} ${plural(batteries, ['аккумулятор', 'аккумулятора', 'аккумуляторов'])} по ${BATTERY_KWH} кВт·ч</b>.
-      Если отключат свет, один аккумулятор продержит основные приборы — холодильник, свет, котёл, насос (≈ ${fmt(BACKUP_LOAD_KW, 1)} кВт) — около <b>${backupHours} ${plural(backupHours, ['часа', 'часов', 'часов'])}</b>.</p>
+      <div class="batteries" aria-hidden="true">${icon('battery').repeat(Math.min(6, batteries))}</div>
+      <p>Для запаса на половину суточного расхода при глубине разряда и КПД по 90% нужно примерно <b>${batteries} ${plural(batteries, ['аккумулятор', 'аккумулятора', 'аккумуляторов'])} по ${BATTERY_KWH} кВт·ч</b>.
+      Батареи и резервный выход гибридного инвертора считаются отдельно. При постоянной нагрузке ${fmt(BACKUP_LOAD_KW, 1)} кВт одной заряженной батареи хватит примерно на <b>${backupHours} ${plural(backupHours, ['час', 'часа', 'часов'])}</b>.</p>
     </div>` : `<div class="card">
       <h3>${icon('wallet')}За 10 лет</h3>
       <p>Экономия за 10 лет — около <b>${money(decade)} ₽</b> по сегодняшнему тарифу, с учётом износа панелей 0,5% в год. Если тариф будет расти, экономия будет больше.</p>
@@ -861,21 +947,80 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
 
   $('assume-list').innerHTML = `
     <li>Солнце: многолетние данные NASA POWER (2001–2020) для точки ${fmt(lat, 2)}° с. ш.</li>
-    <li>Панель Delta PV TOP 500 Вт, 1961 × 1134 мм: ${placement}; отступ от краёв ${fmt(EDGE, 1)} м.</li>
+    <li>Параметры для расчёта — ${moduleLabel()}. Раскладка — ${placement}. Отступ от краёв ${fmt(EDGE, 1)} м.</li>
     <li>Потери в инверторе, проводах, от нагрева и пыли — ${Math.round(SYSTEM_LOSS * 100)}%.</li>
     <li>Потребление ${consumptionText}.</li>
     <li>${home ? 'Дом' : 'Предприятие'} сам${home ? '' : 'о'} тратит ${fmt(settings().selfUse * 100)}% выработки, но не больше ${MAX_COVERAGE * 100}% своего потребления; остальное — излишки.</li>
-    <li>Тариф ${fmt(tariff, 2)} ₽ за кВт·ч — средний, перед запуском подставим тарифы региона. Цена ${money(price)} ₽ за кВт под ключ.</li>`;
+    <li>Тариф ${fmt(tariff, 2)} ₽ за кВт·ч взят для расчёта. Сверьте его со своим счётом. Цена ${money(price)} ₽ за кВт под ключ.</li>`;
 
   lastChart = { monthly: result.monthly, consumption };
   drawChart();
   $('show-map').addEventListener('click', () => {
-    $('step-roof').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('step-roof').scrollIntoView({ block: 'start' });
     view?.fitPoints(shapeCorners(state.shape));
   });
   $('pdf').addEventListener('click', downloadPdf);
   $('share').addEventListener('click', share);
 }
+
+// The main slider drives the roof. The second slider uses the same climate snapshot.
+let comparison;
+function renderComparison() {
+  const container = $('variants');
+  const { main, capacity, estimate } = comparison;
+  container.hidden = capacity < 2;
+  if (container.hidden) container.open = false;
+  if (!container.open) {
+    state.alternative = null;
+    return;
+  }
+  const input = $('compare-range');
+  const suggestion = main.panels === 1 ? 2 : Math.max(1, Math.round(main.panels * .7));
+  state.alternative = Math.min(capacity, state.alternative || suggestion);
+  input.max = capacity;
+  input.value = state.alternative;
+  $('compare-count').textContent = fmt(state.alternative);
+  const other = estimate(state.alternative);
+  const rub = value => fmt(Math.round(value)) + ' ₽';
+  const lines = [
+    ['Панели, шт.', q => fmt(q.panels)],
+    ['Мощность', q => fmt(q.power, 3) + ' кВт'],
+    ['Цена станции', q => rub(q.cost)],
+    ['Выработка за год', q => fmt(Math.round(q.annual)) + ' кВт·ч'],
+    ['Экономия за год', q => rub(q.saving)],
+    ['Окупаемость', q => q.payback ? years(q.payback) : '—']
+  ];
+  $('compare-rows').innerHTML = lines.map(([title, show]) =>
+    `<tr><th scope="row">${title}</th><td>${show(main)}</td><td>${show(other)}</td></tr>`).join('');
+  const [smaller, larger] = main.panels < other.panels ? [main, other] : [other, main];
+  const extra = Math.round(larger.saving) - Math.round(smaller.saving);
+  const gap = Math.round(larger.cost) - Math.round(smaller.cost);
+  const same = main.panels === other.panels;
+  $('compare-swap').disabled = same;
+  container.querySelector('.quote-delta').textContent = same
+    ? 'Число панелей одинаковое. Сдвиньте ползунок, чтобы сравнить варианты.'
+    : `Станция на ${fmt(larger.power, 3)} кВт стоит на ${rub(gap)} дороже. ` +
+      (extra > 0 ? `За первый год она сэкономит ещё около ${rub(extra)}.`
+                 : 'При таком расходе дополнительная выработка почти не уменьшит счёт.');
+}
+$('variants').addEventListener('toggle', () => {
+  if (!state.shown || !comparison) return;
+  renderComparison();
+  writeHash();
+});
+$('compare-range').addEventListener('input', event => {
+  state.alternative = event.target.valueAsNumber;
+  renderComparison();
+  writeHash();
+});
+$('compare-swap').addEventListener('click', async () => {
+  if (!state.alternative || !state.shown) return;
+  [state.panels, state.alternative] = [state.alternative, state.chosen];
+  clearTimeout(recalcTimer);
+  await calculate({scroll: true});
+  $('h-result').setAttribute('tabindex', '-1');
+  $('h-result').focus({preventScroll: true});
+});
 
 // ---------- Chart ----------
 let lastChart = null;
@@ -886,11 +1031,10 @@ function niceStep(max) {
   return [1, 2, 2.5, 5, 10].map(k => k * power).find(step => step >= raw);
 }
 
-function drawChart() {
-  const box = $('chart');
+function drawChart(box = $('chart'), exportWidth = null) {
   if (!box || !lastChart) return;
   const { monthly, consumption } = lastChart;
-  const width = Math.max(280, box.clientWidth || 600);
+  const width = exportWidth ?? Math.max(280, box.clientWidth || 600);
   const height = 210;
   const left = 46;
   const right = 6;
@@ -922,6 +1066,7 @@ function drawChart() {
   svg += '</svg><div class="tip" hidden></div>';
   box.innerHTML = svg;
 
+  if (exportWidth) return;
   const tip = box.querySelector('.tip');
   const bars = box.querySelectorAll('.bar');
   const show = index => {
@@ -986,23 +1131,80 @@ async function downloadPdf() {
     const result = $('result').cloneNode(true);
     result.removeAttribute('id');
     result.hidden = false;
+    // The optional third page compares the selected installation with the alternative.
+    const first = document.createElement('div');
+    first.className = 'pdf-overview';
+    first.append(...sheet.childNodes);
+    const second = document.createElement('div');
+    second.className = 'pdf-breakdown';
+    result.querySelectorAll('.actions, .cta, .table-view, button, .grid3, .batteries, .kpi-icon, .ic').forEach(element => element.remove());
     result.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
-    result.querySelectorAll('.actions, .cta, .table-view, input[type="range"], .grid3').forEach(element => element.remove());
-    result.querySelectorAll('details').forEach(element => { element.open = true; });
-    sheet.append(result);
+    const variants = result.querySelector('.variants');
+    variants.remove();
+    const overview = result.querySelector('.result-top');
+    const card = result.querySelector('.chart');
+    drawChart(card, 680);
+    first.append(overview, result.querySelector('.kpis'));
+    const spec = document.createElement('p');
+    spec.className = 'pdf-spec';
+    spec.textContent = 'Пример раскладки · ' + moduleLabel() + ' на панель. Модель и комплектацию согласуем после осмотра.';
+    first.append(spec);
+    const assumption = result.querySelector('.assume');
+    const params = document.createElement('div');
+    params.className = 'card assume';
+    params.innerHTML = '<h3>Как считали</h3>';
+    params.append(assumption.querySelector('ul'));
+    assumption.remove();
+    second.append(...result.querySelectorAll('.card:not(.count-box)'), params);
     const foot = document.createElement('p');
     foot.className = 'pdf-foot';
-    foot.textContent = `Предварительный расчёт по спутниковому снимку и многолетним данным о солнце. Цены — на ${PRICES.updated}. Точную стоимость инженер назовёт после осмотра.`;
-    sheet.append(foot);
+    foot.textContent = `Расчёт предварительный. Цены на ${PRICES.updated}. Точную стоимость инженер назовёт после осмотра.`;
+    second.append(foot);
+    sheet.append(first, second);
+    if (variants.open && state.alternative) {
+      second.style.minHeight = '1039px';
+      const third = document.createElement('div');
+      third.className = 'pdf-comparison';
+      third.innerHTML = '<header class="pdf-head"><b>Сравнение станций</b><span>Один скат · одинаковый расход и тариф</span></header>';
+      const preview = overview.querySelector('.roof-preview').cloneNode(true);
+      preview.querySelectorAll('.rp-panel').forEach((panel, i) => panel.classList.toggle('on', i < state.alternative));
+      preview.querySelector('figcaption').textContent = 'Вариант 2 · ' + fmt(state.alternative) + ' ' + plural(state.alternative, ['панель', 'панели', 'панелей']);
+      third.append(preview, variants.querySelector('.quote-data'));
+      const note = document.createElement('p');
+      note.className = 'pdf-spec';
+      note.textContent = 'В колонке «На схеме» указана станция с первой страницы. В обоих вариантах использованы одинаковые панели. Резервное питание рассчитывается отдельно.';
+      third.append(note);
+      sheet.append(third);
+    }
     stage.append(sheet);
     document.body.append(stage);
+    await document.fonts.ready;
+    // Serialize the SVG with its own styles. html2canvas otherwise clips the roof
+    // to the phone viewport and loses the strokes of the suggested modules.
+    for (const svg of sheet.querySelectorAll('svg')) {
+      const roof = svg.closest('.roof-preview');
+      const width = 680, height = roof ? 300 : 210;
+      for (const item of svg.querySelectorAll('polygon,line,rect,path,text')) {
+        const styles = getComputedStyle(item);
+        for (const prop of ['fill','stroke','stroke-width','stroke-dasharray','font-size','font-family']) {
+          item.style.setProperty(prop, styles.getPropertyValue(prop));
+        }
+      }
+      svg.setAttribute('width', width * 2);
+      svg.setAttribute('height', height * 2);
+      svg.style.width = svg.style.height = '';
+      const image = new Image(width, height);
+      image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+      await image.decode();
+      svg.replaceWith(image);
+    }
     await window.html2pdf().set({
       margin: [10, 10, 12, 10],
       filename: 'raschet-solnechnoy-stancii.pdf',
       image: { type: 'jpeg', quality: 0.94 },
       html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, windowWidth: 716 },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      pagebreak: { mode: ['css', 'legacy'], avoid: ['.card', '.result-hero', '.pdf-head'] }
+      pagebreak: { mode: [] }
     }).from(sheet).save();
   } catch (error) {
     console.warn('PDF не собрался, открываем печать.', error);
@@ -1019,6 +1221,13 @@ function writeHash() {
   const params = new URLSearchParams();
   if (state.shape) {
     params.set('r', handlePositions().map(point => `${point.lat.toFixed(7)},${point.lng.toFixed(7)}`).join(';'));
+  }
+  if (state.panel !== PANEL) {
+    const { watts, lengthMm, widthMm } = state.panel;
+    params.set('module', [watts, lengthMm, widthMm].join(','));
+  }
+  if ($('variants').open && state.alternative && state.shown) {
+    params.set('alt', state.alternative);
   }
   params.set('roof', state.roof);
   if (state.roof === 'hip') params.set('shape', state.hipShape);
@@ -1054,6 +1263,8 @@ function setRadio(name, value) {
 
 function restore() {
   const params = new URLSearchParams(location.hash.slice(1));
+  state.panel = readModule((params.get('module') || '').split(',').map(Number)) ?? PANEL;
+  syncModule();
   const roof = params.get('roof') === 'pitched' ? 'gable' : params.get('roof');
   if (setRadio('roof', roof)) state.roof = roof;
   if (setRadio('hip-shape', params.get('shape'))) state.hipShape = params.get('shape');
@@ -1077,7 +1288,8 @@ function restore() {
     state.shape = shapeFromPoints(shapeKind(), points.slice(0, neededPoints()));
     if (state.shape) state.points = handlePositions();
   }
-  return { ready: Boolean(state.shape && hasUsage()), panels };
+  const alt = Number(params.get('alt'));
+  return { ready: Boolean(state.shape && hasUsage()), panels, alt: Number.isSafeInteger(alt) && alt > 0 ? alt : null };
 }
 
 $('count-range').addEventListener('input', () => {
@@ -1131,7 +1343,14 @@ if ('IntersectionObserver' in window) {
 
 // ---------- Start ----------
 async function start() {
+  const manualEntry = new URLSearchParams(location.hash.slice(1)).get('input') === 'dims';
   const restored = restore();
+  if (manualEntry && !restored.ready) {
+    document.querySelector('[name="roof-input"][value="dims"]').click();
+    $('step-type').scrollIntoView({block:'start',behavior:'instant'});
+    $('h-type').tabIndex = -1;
+    $('h-type').focus({preventScroll:true});
+  }
   syncRoofControls();
   syncModeControls();
   updateAreaEstimate();
@@ -1150,6 +1369,8 @@ async function start() {
   roofChanged();
   if (restored.ready) {
     state.panels = restored.panels && Math.round(restored.panels);
+    state.alternative = restored.alt;
+    $('variants').open = Boolean(restored.alt);
     calculate({ scroll: false });
   }
   // An address typed on the landing page arrives as ?q= and starts the search right away.

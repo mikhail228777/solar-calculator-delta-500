@@ -441,3 +441,12 @@ input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
   .assume .grid3 { display: none; }
   .reveal { animation: none; }
 }
+
+.module-settings {margin:16px 0;padding:16px;border:1px solid #dcd7ca;border-radius:16px}
+.module-settings summary {line-height:1.45}
+#module-description {display:block;margin-top:3px;color:var(--ink-2);font-weight:500;font-size:14px}
+.module-settings[open] summary {margin-bottom:12px}
+.module-settings .grid3 input {min-width:0;width:100%;font-size:16px;padding:12px 10px}
+.module-actions {display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:14px}
+.module-actions .link-btn {min-height:44px}
+#module-status:empty {display:none}

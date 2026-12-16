@@ -1,7 +1,10 @@
+import { showSavings } from './cinema.js?v=7';
+import { calculateSolar, PANEL } from './solar.js?v=4';
+import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
 // Landing page v2: contacts, home/business mode, hero media, quiz, lead form, slow reveals.
 
-// Company contacts. Fill these in when the client sends them; while empty, the page shows a placeholder number.
+// Company contacts. Only use confirmed destinations. Each chat can be enabled independently.
 const CONTACTS = {
   phone: '',      // e.g. '+79289881964'
   phoneText: '',  // e.g. '+7 (928) 988-19-64'
@@ -22,7 +25,9 @@ document.querySelectorAll('[data-goal]').forEach(element => {
 const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (motion) document.documentElement.classList.add('motion');
 
-// Contacts: real links when filled in, otherwise inert placeholders that scroll to the contact form.
+// A missing chat opens a local notice. Only real outgoing links track contact goals.
+const notice = document.getElementById('chat-notice');
+const channelNames = { whatsapp: 'WhatsApp', max: 'MAX', telegram: 'Telegram' };
 const contactHref = {
   phone: CONTACTS.phone && `tel:${CONTACTS.phone}`,
   whatsapp: CONTACTS.whatsapp && `https://wa.me/${CONTACTS.whatsapp}`,
@@ -34,22 +39,54 @@ document.querySelectorAll('[data-contact]').forEach(link => {
   if (href) {
     link.href = href;
     if (link.dataset.contact !== 'phone') { link.target = '_blank'; link.rel = 'noopener'; }
+  } else if (channelNames[link.dataset.contact]) {
+    const button = document.createElement('button');
+    const channel = link.dataset.contact;
+    button.type = 'button';
+    button.className = link.className;
+    button.dataset.contact = channel;
+    button.setAttribute('aria-label', link.getAttribute('aria-label') || link.textContent);
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', notice.id);
+    button.append(...link.childNodes);
+    button.addEventListener('click', () => {
+      notice.querySelector('h2').textContent = channelNames[channel];
+      notice.querySelector('a').href = document.getElementById('end-estimate').href;
+      notice.showModal();
+    });
+    link.replaceWith(button);
   } else {
-    link.href = '#contact';
+    link.hidden = true;
   }
   const text = link.querySelector('[data-contact-text]');
   if (text && CONTACTS.phoneText) text.textContent = CONTACTS.phoneText;
 });
 
-// Header: transparent over the hero, solid after the first 80 px.
+// Header: transparent over the hero, solid as soon as the title moves under it.
 const header = document.getElementById('header');
-const setHeader = () => header.classList.toggle('solid', window.scrollY > 80);
+const setHeader = () => header.classList.toggle('solid', window.scrollY > 6);
 
 // Mobile menu.
 const menu = document.getElementById('menu');
 const burger = document.querySelector('.burger');
-const closeMenu = () => { menu.hidden = true; burger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
-burger.addEventListener('click', () => { menu.hidden = false; burger.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; menu.querySelector('a').focus(); });
+function closeMenu() {
+  menu.close();
+  menu.hidden = true;
+  burger.setAttribute('aria-expanded', 'false');
+}
+burger.addEventListener('click', () => {
+  menu.hidden = false;
+  burger.setAttribute('aria-expanded', 'true');
+  menu.showModal();
+  menu.querySelector('nav a').focus();
+});
+menu.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeMenu();
+});
+matchMedia('(min-width:1100px)').addEventListener('change', event => {
+  if (event.matches && menu.open) closeMenu();
+});
 menu.querySelector('.menu-close').addEventListener('click', closeMenu);
 menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
@@ -60,27 +97,120 @@ const store = {
   set: value => { try { localStorage.setItem('zt-mode', value); } catch { /* storage is optional */ } }
 };
 const poster = document.querySelector('.hero-poster');
-const video = document.querySelector('.hero-video');
+const lightButtons = document.querySelectorAll('[data-light]');
 const tallQuery = window.matchMedia('(max-width: 767px)');
 let mode = 'home';
+let light = 'day';
 
-function heroSource(element) {
-  return element.dataset[`${mode}${tallQuery.matches ? 'Tall' : 'Wide'}`];
+// One illustrative system per segment. Monthly bars use the same local climatology
+// and panel model as the full calculator. No network request to the map provider.
+let irradiation;
+function showDayExample() {
+  const kw = mode === 'home' ? 5 : 50;
+  const plot = document.querySelector('#output-plot');
+  const site = { lat: 47.2357, tilt: mode === 'home' ? 30 : 45, azimuth: 180, loss: .14 };
+  showSavings(mode, kw, site, irradiation);
+  const annual = irradiation && calculateSolar(irradiation, { ...site, panels: kw / PANEL.kilowatts });
+  const yieldKwh = annual ? annual.annual : kw * PRICES.specificYield;
+  document.querySelector('#output-kwh').textContent = '≈ ' + format(Math.round(yieldKwh / 10) * 10);
+  document.querySelector('#output-size').textContent = 'Пример · Станция ' + kw + ' кВт';
+  plot.hidden = !annual;
+  if (!annual) return;
+  const max = Math.max(...annual.monthly);
+  plot.replaceChildren(...annual.monthly.map((value, month) => {
+    const bar = document.createElement('i');
+    bar.style.setProperty('--month', month);
+    bar.style.height = (100 * value / max) + '%';
+    return bar;
+  }));
 }
+function showLight() {
+  const night = mode === 'home' && light === 'night';
+  document.body.classList.toggle('night-view', night);
+  document.querySelector('.energy-night').setAttribute('aria-hidden', String(!night));
+  document.querySelector('.energy-day').setAttribute('aria-hidden', String(night));
+  lightButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.light === light)));
+  document.querySelector('.roof-point').href = night ? '#system' : '#equipment';
+  document.querySelector('.point-label span').textContent = night ? 'Аккумулятор' : 'Панель в 3D';
+}
+// One sunset while the scene is visible. A manual selection always takes priority.
+const stage = document.querySelector('.hero');
+const sky = stage.querySelector('.stars');
+for (let i=1;i<=116;i++) {
+  const star = document.createElementNS(sky.namespaceURI,'circle');
+  star.setAttribute('cx', (i*191.93)%1774);
+  star.setAttribute('cy', (i*i*197.9)%650-240);
+  star.setAttribute('r', .55 + (i*1.14)%1.25);
+  star.setAttribute('opacity', .4 + (i*2.37)%.55);
+  sky.append(star);
+}
+const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+let automatic = !quiet.matches;
+let sunsetTimer;
+let inView = false;
+function stopSunset() {
+  automatic = false;
+  clearTimeout(sunsetTimer);
+}
+function changeLight(next, manual) {
+  stopSunset();
+  if (next === light) return;
+  stage.classList.toggle('manual-light', manual);
+  stage.classList.remove('changing');
+  void stage.offsetWidth;
+  stage.classList.add('changing');
+  light = next;
+  showLight();
+}
+function scheduleSunset() {
+  clearTimeout(sunsetTimer);
+  if (!automatic || quiet.matches || !inView || document.hidden || mode !== 'home') return;
+  sunsetTimer = setTimeout(() => {
+    const nightPlate = stage.querySelector('.evening');
+    if (nightPlate.naturalWidth && !document.querySelector('dialog[open]')) changeLight('night',false);
+  }, 4200);
+}
+new IntersectionObserver(([entry]) => {
+  inView = entry.intersectionRatio >= .55;
+  scheduleSunset();
+}, {threshold:[.55]}).observe(stage);
+document.addEventListener('visibilitychange', scheduleSunset);
+quiet.addEventListener('change', stopSunset);
+stage.querySelector('.evening').addEventListener('load', scheduleSunset);
+stage.addEventListener('focusin', stopSunset);
+stage.addEventListener('pointerdown', stopSunset);
+lightButtons.forEach(b => b.addEventListener('click', () => {
+  changeLight(b.dataset.light, true);
+  reachGoal('scene_' + light);
+}));
+const preview = stage.querySelector('.compare-roof');
+function setPanels(visible) {
+  stage.classList.toggle('bare', !visible);
+  preview.querySelector('span').textContent = visible ? 'Без панелей' : 'С панелями';
+}
+preview.addEventListener('click', () => {
+  setPanels(stage.classList.contains('bare'));
+  reachGoal('roof_preview');
+});
+document.querySelector('.roof-point').addEventListener('click', () => {
+  const part = mode === 'home' && light === 'night' ? 'last' : 'first';
+  document.querySelector('.system-parts details:' + part + '-child').open = true;
+});
 function loadHeroMedia() {
-  const nextPoster = heroSource(poster);
-  if (nextPoster && !poster.src.endsWith(nextPoster.replace('./', '/'))) poster.src = nextPoster;
-  if (!video || !motion) return;
-  const nextVideo = heroSource(video);
-  if (!nextVideo || video.dataset.current === nextVideo) return;
-  video.dataset.current = nextVideo;
-  video.classList.remove('playing');
-  video.src = nextVideo;
-  video.play().catch(() => {});
-}
-if (video) {
-  video.addEventListener('playing', () => video.classList.add('playing'));
-  video.addEventListener('error', () => video.classList.remove('playing'));
+  const src = mode === 'home' ? 'villa-day' : tallQuery.matches ? 'biz-tall' : 'biz-wide';
+  document.querySelector('#hero-form input').placeholder = tallQuery.matches && mode === 'business'
+    ? 'Адрес' : mode === 'business' ? 'Адрес объекта' : 'Адрес дома';
+  const url = './media/' + src + '.webp';
+  if (poster.getAttribute('src') !== url) {
+    poster.onload = () => {
+      if (motion && poster.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        poster.animate([{ opacity: .48 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
+      }
+    };
+    poster.setAttribute('src', url);
+  }
+  showLight();
+  showDayExample();
 }
 
 function setMode(next, { user = false } = {}) {
@@ -88,25 +218,43 @@ function setMode(next, { user = false } = {}) {
   const changed = next !== mode;
   mode = next;
   document.body.dataset.mode = next;
-  document.querySelectorAll('[data-mode-set]').forEach(button => button.setAttribute('aria-checked', String(button.dataset.modeSet === next)));
-  const input = document.querySelector('#hero-form input');
-  input.placeholder = next === 'business' ? 'Адрес предприятия' : 'Адрес дома';
+  if (changed) {
+    setPanels(true);
+    stage.classList.remove('changing');
+  }
+  scheduleSunset();
+  document.getElementById('end-estimate').hash = 'mode=' + next;
+  document.querySelectorAll('.footer a[href^="./raschet.html"]').forEach(a => a.hash = 'mode=' + next);
+  document.querySelectorAll('[data-mode-set]').forEach(button => {
+    const active = button.dataset.modeSet === next;
+    button.setAttribute('aria-checked', String(active));
+    button.tabIndex = active ? 0 : -1;
+  });
   loadHeroMedia();
   if (user) {
     store.set(next);
     reachGoal(`mode_${next}`);
     if (changed && motion) {
-      document.querySelectorAll(`.hero [data-show="${next}"], main > section[data-show="${next}"]`).forEach(element => {
-        element.classList.remove('mode-fade');
-        void element.offsetWidth;
-        element.classList.add('mode-fade');
-      });
+      // Hidden sections restart their CSS animation when shown again.
+      document.querySelectorAll(`.hero [data-show="${next}"], main > section[data-show="${next}"]`)
+        .forEach(element => element.classList.add('mode-fade'));
     }
-    syncQuizSegment();
+    if (changed) {
+      cancelStep();
+      syncQuizSegment();
+      if (current > 1) showStep(1, false);
+    }
     requestAnimationFrame(onScroll);
   }
 }
 document.querySelectorAll('[data-mode-set]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.modeSet, { user: true })));
+document.querySelector('.mode-switch').addEventListener('keydown', event => {
+  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+  event.preventDefault();
+  const other = event.currentTarget.querySelector('[aria-checked="false"]');
+  other.click();
+  other.focus();
+});
 tallQuery.addEventListener('change', loadHeroMedia);
 
 // Hand-off to the calculator: the address in ?q=, the mode and usage in the hash it understands.
@@ -116,7 +264,9 @@ function openCalculator(address) {
   params.set('mode', answers.segment);
   if (answers.segment === 'home' && answers.kwh) params.set('kwh', String(answers.kwh));
   if (answers.segment === 'business' && answers.billb) params.set('billb', String(answers.billb));
+  if (answers.extra) params.set('context', answers.extra);
   try { sessionStorage.setItem('zt-quiz', JSON.stringify(answers)); } catch { /* storage is optional */ }
+  if (!address.trim()) params.set('input','dims');
   const query = address.trim() ? `?q=${encodeURIComponent(address.trim())}` : '';
   window.location.href = `./raschet.html${query}#${params}`;
 }
@@ -128,7 +278,7 @@ document.getElementById('hero-form').addEventListener('submit', event => {
 
 // Quiz: one question per screen, four steps, then the calculator with the map.
 // Home: usage in kWh, as on the meter, with the rubles shown as a hint. Business: the monthly bill in rubles.
-const HOME_TARIFF = 7; // ₽ per kWh, only for the hint under the options
+const HOME_TARIFF = PRICES.home.tariff; // ₽ per kWh, only for the hint under the options
 const format = value => Math.round(value).toLocaleString('ru-RU').replace(/ |\s/g, ' ');
 const QUIZ = {
   home: {
@@ -190,6 +340,7 @@ function syncQuizSegment() {
 }
 
 function showStep(number, focus = true) {
+  document.getElementById('quiz-card').style.setProperty('--direction', number < current ? '-16px' : '16px');
   current = number;
   steps.forEach(step => {
     const active = Number(step.dataset.step) === number;
@@ -203,18 +354,22 @@ function showStep(number, focus = true) {
   document.getElementById('quiz-plan')?.setAttribute('data-rows', String(number - 1));
   back.hidden = number === 1;
   const target = steps[number - 1].querySelector('input, .option');
-  if (target && focus && number > 1) target.focus({ preventScroll: true });
+  if (target && focus) target.focus({ preventScroll: true });
 }
 
-let stepping = false; // a step change is on its way: further taps wait for the next question
+let stepping;
+function cancelStep() {
+  clearTimeout(stepping);
+  stepping = undefined;
+}
 document.getElementById('quiz-card').addEventListener('click', event => {
   const option = event.target.closest('.option');
   if (!option || stepping) return;
   if (Number(option.closest('.quiz-step')?.dataset.step) !== current) return;
-  stepping = true;
   option.closest('.options').querySelectorAll('.option').forEach(item => item.setAttribute('aria-pressed', String(item === option)));
   const { name, value } = option.dataset;
   if (name === 'segment') {
+    if (answers.segment !== value) answers.extra = answers.kwh = answers.billb = null;
     answers.segment = value;
     renderQuiz();
     if (value !== mode) setMode(value, { user: true });
@@ -225,9 +380,12 @@ document.getElementById('quiz-card').addEventListener('click', event => {
     answers.billb = answers.segment === 'business' ? Number(value) : null;
   }
   if (name === 'extra') answers.extra = value;
-  setTimeout(() => { showStep(Math.min(current + 1, steps.length)); stepping = false; }, 220);
+  stepping = setTimeout(() => { stepping = undefined; showStep(Math.min(current + 1, steps.length)); }, motion ? 220 : 0);
 });
-back.addEventListener('click', () => showStep(Math.max(1, current - 1)));
+back.addEventListener('click', () => {
+  cancelStep();
+  showStep(Math.max(1, current - 1));
+});
 document.getElementById('quiz-form').addEventListener('submit', event => {
   document.getElementById('quiz-plan')?.setAttribute('data-rows', '4');
   event.preventDefault();
@@ -239,6 +397,10 @@ document.getElementById('quiz-form').addEventListener('submit', event => {
 const LEAD_ENDPOINT = '';
 const lead = document.getElementById('lead');
 const leadDone = document.getElementById('lead-done');
+if (!LEAD_ENDPOINT) {
+  lead.hidden = true;
+  document.querySelector('.estimate-exit').hidden = false;
+}
 const phoneError = document.getElementById('phone-error');
 const consentError = document.getElementById('consent-error');
 const phoneOk = () => lead.elements.phone.value.replace(/\D/g, '').length >= 10;
@@ -274,10 +436,10 @@ lead.addEventListener('submit', async event => {
       return;
     }
   }
-  reachGoal('lead_sent');
+  if (sent) reachGoal('lead_sent');
   if (!LEAD_ENDPOINT) {
     leadDone.querySelector('h3').textContent = 'Форма работает в демо-режиме';
-    document.getElementById('lead-done-text').textContent = 'Заявка пока никуда не отправляется. Подключим, когда заказчик скажет, куда её присылать.';
+    document.getElementById('lead-done-text').textContent = 'Заявка не отправлена. Вы можете сохранить предварительный расчёт в PDF.';
   }
   lead.hidden = true;
   leadDone.hidden = false;
@@ -322,13 +484,6 @@ const GRID_NOW = PRICES.business.tariff;
 const OWN = Math.round(PRICES.business.price / (PRICES.specificYield * PRICES.lifeYears * (1 - PRICES.degradation / 100 * (PRICES.lifeYears - 1) / 2)) * 10) / 10;
 const chart = document.querySelector('.chart-card');
 const price = value => (value >= 20 ? String(Math.round(value)) : value.toFixed(1).replace('.0', '').replace('.', ','));
-function timesText(value) {
-  const whole = value >= 10 || Number.isInteger(Math.round(value * 10) / 10);
-  if (!whole) return `${value.toFixed(1).replace('.', ',')}\u00a0раза`;
-  const n = Math.round(value);
-  const few = n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);
-  return `${n}\u00a0${few ? 'раза' : 'раз'}`;
-}
 function drawTariff() {
   if (!chart) return;
   const rate = PRICES.tariffGrowth / 100;
@@ -343,9 +498,7 @@ function drawTariff() {
   const percent = `${PRICES.tariffGrowth}%`;
   document.querySelectorAll('[data-rate-text]').forEach(node => { node.textContent = percent; });
   const later = at(10);
-  const times = later / OWN;
-  document.getElementById('rate-note').textContent = `Через 10 лет киловатт-час из сети — ${price(later)} ₽, своя энергия — ${price(OWN)} ₽: `
-    + `в ${timesText(times)} дешевле.`;
+  document.getElementById('rate-note').textContent = `При таком росте через 10 лет киловатт-час из сети будет стоить около ${price(later)} ₽. Средняя стоимость выработки на крыше за ${PRICES.lifeYears} лет — ${price(OWN)} ₽ за кВт·ч.`;
 }
 drawTariff();
 
@@ -353,7 +506,19 @@ drawTariff();
 document.querySelectorAll('.before-after').forEach(figure => {
   const range = figure.querySelector('.ba-range');
   const set = value => figure.style.setProperty('--pos', `${value}%`);
-  range.addEventListener('input', () => { figure.classList.remove('hint'); set(range.value); });
+  range.addEventListener('input', () => set(range.value));
+  if (!motion || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .3) return;
+    observer.disconnect();
+    figure.classList.add('hint');
+  }, { threshold: .3 });
+  observer.observe(figure);
+  const stopHint = () => {
+    observer.disconnect();
+    figure.classList.remove('hint');
+  };
+  for (const event of ['pointerdown', 'keydown', 'focus', 'input']) range.addEventListener(event, stopHint);
 });
 
 // Data reveal: charts and numbers start once they reach the screen; anything already scrolled past shows at once.
@@ -366,7 +531,7 @@ const watch = (element, delay = 0) => {
 };
 // Only data moves on scroll: the tariff bars, the reserve scale and the numbers. Text and photos are simply there.
 if (motion) {
-  document.querySelectorAll('.chart-card, .bat, [data-count]').forEach(element => watch(element));
+  document.querySelectorAll('.chart-card, .bat, [data-count], .footer').forEach(element => watch(element));
   document.querySelectorAll('[data-count]').forEach(element => { element.textContent = `0${element.dataset.suffix || ''}`; });
 }
 function revealCheck() {
@@ -383,51 +548,29 @@ function revealCheck() {
   }
 }
 
-// Scroll: header, bottom bar, reveals and a slow parallax on the hero media.
-const heroMedia = document.querySelector('.hero-media');
-// Parallax only on wide screens: on phones it costs frames and adds nothing.
-const parallax = motion && window.matchMedia('(min-width: 900px)').matches;
+// Scroll: header, bottom bar and reveals.
 let ticking = false;
 function onScroll() {
   ticking = false;
   setHeader();
   updateBar();
-  if (parallax && scrollY < innerHeight * 1.2) heroMedia.style.setProperty('--shift', `${(scrollY * 0.22).toFixed(1)}px`);
   revealCheck();
 }
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 window.addEventListener('resize', () => requestAnimationFrame(onScroll));
 window.addEventListener('load', onScroll);
 
-// Floating chat: opens the three messengers, closes on a second tap, Escape or a click outside.
-const fab = document.getElementById('chat-fab');
-const fabToggle = fab.querySelector('.chat-toggle') || document.createElement('button');
-const headerChat = document.querySelector('.header-chat');
-const setFab = (open, { returnFocus = false } = {}) => {
-  const wasOpen = fab.classList.contains('open');
-  fab.classList.toggle('open', open);
-  fabToggle.setAttribute('aria-expanded', String(open));
-  headerChat?.setAttribute('aria-expanded', String(open));
-  if (open) fab.classList.remove('over-hero', 'near-form');
-  if (wasOpen && !open && returnFocus) fabToggle.focus();
-};
-headerChat?.addEventListener('click', event => {
-  event.stopPropagation();
-  setFab(!fab.classList.contains('open'));
-  if (fab.classList.contains('open')) fab.querySelector('.chat-item')?.focus();
-  reachGoal('chat_open');
-});
-fabToggle.addEventListener('click', () => { setFab(!fab.classList.contains('open')); reachGoal('chat_open'); });
-document.addEventListener('click', event => { if (!fab.contains(event.target)) setFab(false); });
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  setFab(false, { returnFocus: fab.contains(document.activeElement) });
-  if (!menu.hidden) closeMenu();
+// The messenger row is always visible. Closing the notice keeps the menu open.
+notice.addEventListener('click', event => {
+  if (event.target !== notice) return;
+  const r = notice.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) notice.close();
 });
 
 // Start: mode from the link, then the visitor's last choice, then "home".
 const linkMode = new URLSearchParams(location.search).get('mode');
-setMode(linkMode || store.get() || 'home');
+setMode([linkMode, store.get()].find(v => ['home', 'business'].includes(v)) || 'home');
+loadClimate({lat: 47.2357, lon: 39.7015}).then(data => { irradiation = data.irradiation; showDayExample(); }).catch(() => { /* Keep the regional estimate. */ });
 answers.segment = mode;
 renderQuiz();
 showStep(1, false);

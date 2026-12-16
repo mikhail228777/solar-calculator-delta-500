@@ -1,5 +1,5 @@
 import { mountCalculator } from './calculator-template.js';
-import { calculateBackup, calculateSolar, BACKUP_EFFICIENCY, MONTHS, PANEL, SYSTEM_LOSS } from './solar.js?v=2';
+import { calculateBackup, calculateSolar, BACKUP_EFFICIENCY, MONTHS, PANEL, SYSTEM_LOSS } from './solar.js?v=4';
 import { loadClimate, localCity, searchAddresses } from './providers.js';
 
 const element = id => document.getElementById(id);
@@ -503,7 +503,7 @@ function renderResult(climate, inputs, demo) {
   const roofNote = inputs.roofArea === null ? '' : ' Раскладку уточняют по форме и размерам ската.';
   element('result-note').textContent = `Источник · ${climate.source}. Тень от зданий и деревьев требует проверки на месте.${roofNote}`;
   element('result-method').textContent = [
-    `Один модуль Delta PV TOP даёт 500 Вт номинальной мощности. Площадь модулей ${format(data.panelArea, 1)} м² без креплений и проходов.`,
+    `В примере мощность панели — 500 Вт. Площадь модулей ${format(data.panelArea, 1)} м² без креплений и проходов.`,
     inputs.roofArea === null ? '' : `Площадь одного модуля ${format(PANEL.squareMeters, 3)} м². В свободной зоне ${format(inputs.roofArea, 2)} м² по площади помещается до ${format(inputs.roofCapacity)} шт.`,
     `В расчёте наклон ${inputs.tilt}°, направление — ${inputs.direction}, потери системы ${format(SYSTEM_LOSS * 100)}%.`,
     data.saving === null ? '' : `В расчёте ${format(inputs.selfUse * 100, 1)}% выработки идёт на свои нужды в пределах среднего потребления за месяц. Это около ${format(data.used)} кВт·ч в год. Экономия на счёте около ${format(data.grossSaving)} ₽ в год.`,
