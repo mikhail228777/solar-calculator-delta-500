@@ -10,7 +10,7 @@ checklist.pdf methodology.pdf LICENSE-Leaflet.txt
 estate.css type.css roof-study.css journey.css cinema.css delta.css sunlight.css
 motion.css landing.css editorial.css roof.css raschet-theme.css leaflet.css style.css
 pv-array.js roof-study.js journey.js house-profile.js scenarios.js cinema.js
-station.js landing.js scenery.js sunpath.js panel3d.js prices.js roof.js solar.js
+station.js landing.js scenery.js sunpath.js panel3d.js prices.js roof.js energy-balance.js forecast.js forecast-view.js solar.js
 geometry.js providers.js map-view.js map-yandex.js map-leaflet.js config.js
 raschet-motion.js leaflet.js app.js calculator-template.js
 """.split()

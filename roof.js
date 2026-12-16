@@ -1,3 +1,5 @@
+import { mountForecast } from './forecast-view.js?v=1';
+import { SHIFTS, solarWeights, balance, applyBalance } from './energy-balance.js?v=1';
 import { quote } from './scenarios.js?v=1';
 import { calculateSolar, PANEL, panelSpec } from './solar.js?v=4';
 import { sunPath, CX, RX, BASE, ARCS } from './sunpath.js?v=1';
@@ -5,8 +7,7 @@ import { loadClimate, localCity, searchAddresses } from './providers.js';
 import {
   layoutPanels, manualShape, planArea, resizeShape, shapeCenter, shapeCorners, shapeDepth, shapeFromPoints,
   shapeHandles, toLocal, winterNoonElevation, designSunElevation, FLAT_TILT, SHAPE_POINTS, EDGE
-} from './geometry.js?v=5';
-import { createMapView } from './map-view.js?v=4';
+} from './geometry.js?v=6';
 import { PRICES } from './prices.js?v=2';
 
 // Prices, tariffs and limits live in prices.js so the company can change them without touching the code.
@@ -20,7 +21,7 @@ const BATTERY_USABLE = 0.9;
 const DISCHARGE_EFFICIENCY = 0.9;
 const BACKUP_LOAD_KW = 1;
 const NIGHT_SHARE = 0.5;
-const DEGRADATION = 0.005;
+const forecast = mountForecast(writeHash);
 const HOME_GRID_KW = 50; // estimate threshold, not a connection entitlement
 const BUSINESS_GRID_KW = 150; // and for businesses
 const DRAW_MIN_ZOOM = 16;
@@ -33,8 +34,8 @@ const DIRECTIONS = ['север', 'северо-восток', 'восток', '
 
 const $ = id => document.getElementById(id);
 const fmt = (value, digits = 0) => value.toLocaleString('ru-RU', { maximumFractionDigits: digits });
-const money = value => fmt(Math.round(value / (Math.abs(value) >= 10000 ? 100 : 10)) * (Math.abs(value) >= 10000 ? 100 : 10));
-const energy = value => fmt(value >= 1000 ? Math.round(value / 10) * 10 : Math.round(value));
+const money = value => fmt(Math.round(value));
+const energy = value => fmt(Math.round(value));
 const icon = (name, cls = 'ic') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const escapeHtml = text => text.replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
 const direction = azimuth => DIRECTIONS[Math.round(((azimuth % 360) + 360) % 360 / 45) % 8];
@@ -70,6 +71,7 @@ const state = {
   hipShape: 'tri',
   tilt: 30,
   mode: 'home',
+  shift: '',
   bill: null,
   kwh: null,
   kwhBusiness: null,
@@ -178,7 +180,8 @@ function drawRoofPreview(count, capacity) {
 }
 function updateRoofPreview(count, capacity) {
   $('roof-svg').querySelectorAll('.rp-panel').forEach(panel => panel.classList.toggle('on', Number(panel.dataset.i) < count));
-  $('roof-caption').textContent = `${fmt(count)} ${plural(count, ['панель', 'панели', 'панелей'])} · ${fmt(count * state.panel.kilowatts, 3)} кВт · на скат помещается до ${fmt(capacity)}`;
+  $('roof-caption').textContent = `${fmt(count)} ${plural(count, ['панель', 'панели', 'панелей'])} · ${fmt(count * state.panel.kilowatts, 3)} кВт · на скат помещается до ${fmt(capacity)}`
+    + (capacity > MAX_DRAWN_PANELS ? ` · показаны первые ${fmt(MAX_DRAWN_PANELS)} мест` : '');
 }
 // Two ways to describe the slope: tap it on the satellite image, or type its two sizes.
 document.querySelectorAll('input[name="roof-input"]').forEach(input => input.addEventListener('change', () => {
@@ -187,6 +190,7 @@ document.querySelectorAll('input[name="roof-input"]').forEach(input => input.add
   $('step-roof').classList.toggle('manual', manual);
   $('manual-lead').hidden = !manual;
   if (manual) $('len-a').focus({ preventScroll: true });
+  else ensureMap();
 }));
 
 $('roof-edit').addEventListener('click', () => {
@@ -351,7 +355,7 @@ function typedDims() {
   if (state.shape) {
     state.shape = resizeShape(state.shape, a, b);
   } else {
-    state.shape = manualShape(shapeKind(), view ? view.getCenter() : START, a, b);
+    state.shape = manualShape(shapeKind(), view?.getCenter() ?? state.here ?? START, a, b);
     view?.fitPoints(shapeCorners(state.shape));
   }
   state.points = handlePositions();
@@ -448,7 +452,7 @@ function updateLayout() {
     drawPanels();
     return;
   }
-  state.layout = layoutPanels(state.shape, { roof: state.roof === 'flat' ? 'flat' : 'pitched', tilt: state.tilt, lat, designSun: PRICES.flatDesignSun, panel: state.panel });
+  state.layout = layoutPanels(state.shape, { roof: state.roof === 'flat' ? 'flat' : 'pitched', tilt: state.tilt, lat, designSun: PRICES.flatDesignSun, panel: state.panel, drawLimit: MAX_DRAWN_PANELS });
   $('flat-note').textContent = flatNote(lat);
   const { count, azimuth, trueArea } = state.layout;
   $('true-area-out').textContent = `${fmt(trueArea)} м²`;
@@ -509,6 +513,7 @@ const closeZoom = () => (window.innerWidth < 600 ? 20 : 19);
 
 function goTo(point, zoom) {
   state.here = point;
+  hereZoom = zoom;
   updateProgress();
   view?.setView(point, zoom);
   view?.here(point);
@@ -711,6 +716,7 @@ function consumptionChanged() {
 
 document.querySelectorAll('input[name="mode"]').forEach(input => input.addEventListener('change', () => {
   state.mode = input.value;
+  state.shift = '';
   state.tariff = null;
   state.price = null;
   state.selfUse = null;
@@ -725,9 +731,15 @@ for (const [id, key] of [['bill', 'bill'], ['kwh-home', 'kwh'], ['kwh', 'kwhBusi
   });
 }
 
+function readShare(value) {
+  const clean = value?.trim().replace(',', '.');
+  if (!clean || !Number.isFinite(Number(clean))) return null;
+  return Math.min(100, Math.max(0, Number(clean)));
+}
+
 function assumptionChanged(key, id) {
   $(id).addEventListener('change', () => {
-    state[key] = parseNumber($(id).value);
+    state[key] = key === 'selfUse' ? readShare($(id).value) : parseNumber($(id).value);
     syncModeControls();
     consumptionChanged();
   });
@@ -738,6 +750,8 @@ assumptionChanged('selfUse', 'a-self');
 
 // ---------- Calculation ----------
 function fail(message, stepId) {
+  $('result').hidden = true;
+  state.shown = false;
   const error = $('calc-error');
   error.textContent = message;
   error.hidden = false;
@@ -795,7 +809,8 @@ async function calculate({ scroll = true } = {}) {
   const layout = state.layout;
   const options = {
     lat: center.lat, tilt: layout.tilt, azimuth: layout.azimuth, tariff, selfUse, consumption,
-    panel: state.panel, loss: SYSTEM_LOSS, maxShare: MAX_COVERAGE
+    panel: state.panel, loss: SYSTEM_LOSS, maxShare: MAX_COVERAGE,
+    shift: state.shift, weights: state.mode === 'business' ? solarWeights(center.lat) : null
   };
   // Size the station so that a year's output roughly equals a year's consumption, within the slope.
   const perPanel = calculateSolar(climate.irradiation, { ...options, panels: 1 }).annual;
@@ -806,9 +821,12 @@ async function calculate({ scroll = true } = {}) {
   const limit = state.mode === 'home' ? Math.min(capacity, homeLimit) : capacity;
   const recommended = Math.min(needed, limit);
   const count = state.panels ? Math.min(state.panels, capacity) : recommended;
-  const result = quote(climate.irradiation, options, price, count);
+  const estimate = n => applyBalance(quote(climate.irradiation, options, price, n), options);
+  const result = estimate(count);
   const cost = result.cost;
-  comparison = { main: result, capacity, estimate: n => quote(climate.irradiation, options, price, n) };
+  comparison = { main: result, capacity, estimate, options };
+  renderShifts(result, options);
+  forecast.update(result, options);
   state.chosen = count;
   drawPanels();
   const firstShow = $('result').hidden;
@@ -836,6 +854,7 @@ $('lead-button').addEventListener('click', () => {
     'Здравствуйте! Прошу проверить предварительный расчёт станции для ' + (home ? 'дома.' : 'предприятия.'),
     $('roof-caption').textContent,
     ...(comparison ? ['Цена без батарей в расчёте — ' + fmt(comparison.main.cost) + ' ₽.'] : []),
+    ...(state.shift ? ['Пример в расчёте — ' + SHIFTS.get(state.shift) + '.'] : []),
     ...(survey[state.mode].has(quizContext) ? [survey[state.mode].get(quizContext)] : []),
     'Прошу уточнить выработку с учётом затенения и дневного расхода, прислать смету с моделями оборудования, монтажом, сроками и гарантиями.',
     home ? 'Если понадобится резерв, прошу указать его стоимость отдельно.' : 'Прошу учесть график смен и условия подключения.'
@@ -848,6 +867,26 @@ $('lead-button').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 3000);
   $('lead-note').textContent = 'Запрос подготовлен. Сайт ничего не отправляет. Проверьте текст перед отправкой инженеру.';
 });
+
+for (const [key, name] of SHIFTS) $('shift').add(new Option(name, key));
+$('shift').addEventListener('change', () => {
+  state.shift = $('shift').value;
+  clearTimeout(recalcTimer);
+  calculate({ scroll: false });
+});
+
+function renderShifts(result, options) {
+  $('shift-card').hidden = state.mode !== 'business';
+  if (state.mode !== 'business') return;
+  $('shift').value = options.shift;
+  $('shift-bars').innerHTML = [...SHIFTS].map(([shift, name]) => {
+    const { grid } = balance(result.monthly, { ...options, shift });
+    const width = 100 * grid / (12 * options.consumption);
+    return `<div class="shift-row${shift === options.shift ? ' selected' : ''}">
+      <span>${name}</span><b>${energy(grid)}</b><i style="width:${width}%"></i></div>`;
+  }).join('');
+  $('shift-total').textContent = `За год из сети — ${energy(result.grid)} кВт·ч. Экономия — ${money(result.saving)} ₽.`;
+}
 
 function renderResult({ result, layout, count, capacity, needed, recommended, homeLimit, consumption, consumptionText, tariff, price, cost, lat, sideLoss }) {
   const home = state.mode === 'home';
@@ -878,7 +917,6 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
   const surplus = Math.max(0, result.annual - result.used);
   const summer = result.daily[6];
   const winter = result.daily[11];
-  const decade = Array.from({ length: 10 }, (_, year) => result.saving * (1 - DEGRADATION) ** year).reduce((a, b) => a + b, 0);
   const dailyUse = consumption * 12 / 365;
   const batteries = Math.max(1, Math.ceil(dailyUse * NIGHT_SHARE / (BATTERY_KWH * BATTERY_USABLE * DISCHARGE_EFFICIENCY)));
   const backupHours = Math.floor(BATTERY_KWH * BATTERY_USABLE * DISCHARGE_EFFICIENCY / BACKUP_LOAD_KW);
@@ -906,8 +944,8 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
     <div class="kpis">
       <div class="kpi"><i class="kpi-icon">${icon('zap')}</i><span>Выработка за год</span><b>${energy(result.annual)} кВт·ч</b>
         <small>летом ≈ ${fmt(summer, summer < 10 ? 1 : 0)} кВт·ч в день, зимой ≈ ${fmt(winter, 1)}</small></div>
-      <div class="kpi"><i class="kpi-icon">${icon('clock')}</i><span>Окупаемость</span><b>${result.payback ? `≈ ${years(result.payback)}` : '—'}</b>
-        <small>без учёта продажи излишков</small></div>
+      <div class="kpi"><i class="kpi-icon">${icon('clock')}</i><span>Простая окупаемость</span><b>${result.payback ? `≈ ${years(result.payback)}` : '—'}</b>
+        <small>по первому году без обслуживания</small></div>
       <div class="kpi"><i class="kpi-icon">${icon('wallet')}</i><span>Цена без батарей</span><b>${money(cost)} ₽</b>
         <small>${money(price)} ₽ за 1 кВт под ключ</small></div>
       <div class="kpi"><i class="kpi-icon">${icon('home')}</i><span>Ваш расход</span><b>${energy(consumption)} кВт·ч</b>
@@ -927,6 +965,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
       <h3>${icon('zap')}Куда уходит энергия</h3>
       <div class="split" role="img" aria-label="Тратите сами ${selfShare}%, излишки ${100 - selfShare}%"><i class="self" style="width:${selfShare}%"></i><i class="extra" style="flex:1"></i></div>
       <div class="legend"><span><i class="sw-self"></i>Тратите сами — ${energy(result.used)} кВт·ч</span><span><i class="sw-extra"></i>Излишки — ${energy(surplus)} кВт·ч</span></div>
+      <p>Покупка из сети за год — <b>${energy(result.grid)} кВт·ч</b>.</p>
       <p>${surplus > 1 ? `Продажа излишков требует согласования и договора. Доход от неё не учтён.` : 'Излишков почти нет — вся энергия уходит на свои нужды.'}
       В модели солнечная энергия покрывает до ${MAX_COVERAGE * 100}% месячного расхода. Реальная доля зависит от того, когда вы пользуетесь электричеством.</p>
     </div>
@@ -935,10 +974,7 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
       <div class="batteries" aria-hidden="true">${icon('battery').repeat(Math.min(6, batteries))}</div>
       <p>Для запаса на половину суточного расхода при глубине разряда и КПД по 90% нужно примерно <b>${batteries} ${plural(batteries, ['аккумулятор', 'аккумулятора', 'аккумуляторов'])} по ${BATTERY_KWH} кВт·ч</b>.
       Батареи и резервный выход гибридного инвертора считаются отдельно. При постоянной нагрузке ${fmt(BACKUP_LOAD_KW, 1)} кВт одной заряженной батареи хватит примерно на <b>${backupHours} ${plural(backupHours, ['час', 'часа', 'часов'])}</b>.</p>
-    </div>` : `<div class="card">
-      <h3>${icon('wallet')}За 10 лет</h3>
-      <p>Экономия за 10 лет — около <b>${money(decade)} ₽</b> по сегодняшнему тарифу, с учётом износа панелей 0,5% в год. Если тариф будет расти, экономия будет больше.</p>
-    </div>`}
+    </div>` : ''}
     <div class="actions">
       <button type="button" class="btn ghost" id="show-map">${icon('map')}Панели на карте</button>
       <button type="button" class="btn ghost" id="pdf">${icon('file')}Скачать PDF</button>
@@ -950,13 +986,14 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
     <li>Параметры для расчёта — ${moduleLabel()}. Раскладка — ${placement}. Отступ от краёв ${fmt(EDGE, 1)} м.</li>
     <li>Потери в инверторе, проводах, от нагрева и пыли — ${Math.round(SYSTEM_LOSS * 100)}%.</li>
     <li>Потребление ${consumptionText}.</li>
-    <li>${home ? 'Дом' : 'Предприятие'} сам${home ? '' : 'о'} тратит ${fmt(settings().selfUse * 100)}% выработки, но не больше ${MAX_COVERAGE * 100}% своего потребления; остальное — излишки.</li>
+    <li>На свои нужды идёт до ${fmt(settings().selfUse * 100)}% выработки и до ${MAX_COVERAGE * 100}% расхода.${state.shift ? ' Пример смены — ' + SHIFTS.get(state.shift) + '. Учитываем совпадение нагрузки с выработкой по солнечным часам.' : ''}</li>
     <li>Тариф ${fmt(tariff, 2)} ₽ за кВт·ч взят для расчёта. Сверьте его со своим счётом. Цена ${money(price)} ₽ за кВт под ключ.</li>`;
 
   lastChart = { monthly: result.monthly, consumption };
   drawChart();
   $('show-map').addEventListener('click', () => {
     $('step-roof').scrollIntoView({ block: 'start' });
+    document.querySelector('[name="roof-input"][value="map"]').click();
     view?.fitPoints(shapeCorners(state.shape));
   });
   $('pdf').addEventListener('click', downloadPdf);
@@ -1112,70 +1149,110 @@ function loadScript(src) {
   });
 }
 
+function buildReport() {
+  const today = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  const sheet = document.createElement('div');
+  sheet.className = 'pdf-sheet';
+  const page = (style, title) => {
+    const box = document.createElement('section');
+    box.className = 'pdf-page ' + style;
+    box.innerHTML = `<header class="pdf-head"><b>${title}</b><span>Зелёный тариф · ${today}</span></header>`;
+    sheet.append(box);
+    return box;
+  };
+  const copy = (selector, style) => {
+    const node = document.querySelector(selector).cloneNode(true);
+    node.querySelectorAll('button, .ic, .kpi-icon, .batteries, .table-view, .tip').forEach(el => el.remove());
+    node.removeAttribute('id');
+    node.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    if (style) node.classList.add(style);
+    return node;
+  };
+  const first = page('pdf-overview', state.mode === 'home' ? 'Станция для дома' : 'Станция для предприятия');
+  const address = $('address').value.trim();
+  if (address) {
+    const line = document.createElement('p');
+    line.className = 'pdf-address';
+    // html2canvas treats unbroken words as one run, even across a CSS wrap.
+    for (const part of address.match(/.{1,36}/gu)) {
+      line.append(document.createTextNode(part), document.createElement('wbr'));
+    }
+    first.append(line);
+  }
+  first.append(copy('.result-top'), copy('.kpis'));
+  const spec = document.createElement('p');
+  spec.className = 'pdf-spec';
+  spec.textContent = 'Пример раскладки · ' + moduleLabel() + ' на панель. Модель и комплектацию согласуем после осмотра.';
+  first.append(spec);
+
+  const second = page('pdf-breakdown', 'Энергия и допущения');
+  for (const card of $('result-body').querySelectorAll('.card')) {
+    const section = card.cloneNode(true);
+    section.querySelectorAll('.ic, .batteries, .table-view').forEach(el => el.remove());
+    const chart = section.querySelector('.chart');
+    if (chart) {
+      chart.removeAttribute('id');
+      drawChart(chart, 680);
+    }
+    second.append(section);
+  }
+  const params = document.createElement('div');
+  params.className = 'card assume';
+  params.innerHTML = '<h3>Как считали</h3>';
+  params.append(copy('#assume-list'));
+  second.append(params);
+
+  if ($('variants').open && state.alternative) {
+    const third = page('pdf-comparison', 'Сравнение станций');
+    const preview = copy('.roof-preview');
+    preview.querySelectorAll('.rp-panel').forEach((panel, i) => panel.classList.toggle('on', i < state.alternative));
+    preview.querySelector('figcaption').textContent = 'Вариант 2 · ' + fmt(state.alternative) + ' '
+      + plural(state.alternative, ['панель', 'панели', 'панелей']);
+    const note = document.createElement('p');
+    note.className = 'pdf-spec';
+    note.textContent = 'В колонке «На схеме» указана станция с первой страницы. В обоих вариантах одинаковые панели, скат, расход и тариф. Окупаемость простая, без резерва и обслуживания.';
+    third.append(preview, copy('.quote-data'), note);
+  }
+  const last = page('pdf-forecast', 'Прогноз на 25 лет');
+  const selected = copy('.forecast-label', 'pdf-selected');
+  selected.removeAttribute('for');
+  last.append(copy('#forecast-method'), copy('#forecast-break'), copy('#forecast-plot', 'pdf-plot'),
+    copy('#forecast-note'), selected, copy('#forecast-totals', 'pdf-totals'),
+    copy('#forecast .quote-table'), copy('#forecast-limit', 'pdf-spec'));
+  Array.from(sheet.children).forEach((box, i) => {
+    const foot = document.createElement('footer');
+    foot.className = 'pdf-foot';
+    foot.innerHTML = `<span>Предварительная оценка · цены на ${PRICES.updated} · требуется проверка инженера</span>
+      <b>${i + 1} / ${sheet.children.length}</b>`;
+    box.append(foot);
+  });
+  return sheet;
+}
+
+// Use the same summary for the print command and the export fallback.
+let printSheet;
+window.addEventListener('beforeprint', () => {
+  if ($('result').hidden || printSheet) return;
+  printSheet = buildReport();
+  printSheet.classList.add('print-report');
+  document.body.append(printSheet);
+});
+window.addEventListener('afterprint', () => {
+  printSheet?.remove();
+  printSheet = null;
+});
+
 async function downloadPdf() {
   const button = $('pdf');
   const label = button.lastChild;
   const text = label.textContent;
   label.textContent = 'Готовим PDF…';
   button.disabled = true;
-  const sheet = document.createElement('div');
   const stage = document.createElement('div');
   stage.className = 'pdf-stage';
   try {
+    const sheet = buildReport();
     if (!window.html2pdf) await loadScript(PDF_LIBRARY);
-    const today = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
-    const address = $('address').value.trim();
-    sheet.className = 'pdf-sheet';
-    sheet.innerHTML = `<header class="pdf-head"><b>Зелёный тариф</b><span>Расчёт солнечной станции · ${today}</span></header>`
-      + (address ? `<p class="pdf-address">Адрес: ${escapeHtml(address)}</p>` : '');
-    const result = $('result').cloneNode(true);
-    result.removeAttribute('id');
-    result.hidden = false;
-    // The optional third page compares the selected installation with the alternative.
-    const first = document.createElement('div');
-    first.className = 'pdf-overview';
-    first.append(...sheet.childNodes);
-    const second = document.createElement('div');
-    second.className = 'pdf-breakdown';
-    result.querySelectorAll('.actions, .cta, .table-view, button, .grid3, .batteries, .kpi-icon, .ic').forEach(element => element.remove());
-    result.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
-    const variants = result.querySelector('.variants');
-    variants.remove();
-    const overview = result.querySelector('.result-top');
-    const card = result.querySelector('.chart');
-    drawChart(card, 680);
-    first.append(overview, result.querySelector('.kpis'));
-    const spec = document.createElement('p');
-    spec.className = 'pdf-spec';
-    spec.textContent = 'Пример раскладки · ' + moduleLabel() + ' на панель. Модель и комплектацию согласуем после осмотра.';
-    first.append(spec);
-    const assumption = result.querySelector('.assume');
-    const params = document.createElement('div');
-    params.className = 'card assume';
-    params.innerHTML = '<h3>Как считали</h3>';
-    params.append(assumption.querySelector('ul'));
-    assumption.remove();
-    second.append(...result.querySelectorAll('.card:not(.count-box)'), params);
-    const foot = document.createElement('p');
-    foot.className = 'pdf-foot';
-    foot.textContent = `Расчёт предварительный. Цены на ${PRICES.updated}. Точную стоимость инженер назовёт после осмотра.`;
-    second.append(foot);
-    sheet.append(first, second);
-    if (variants.open && state.alternative) {
-      second.style.minHeight = '1039px';
-      const third = document.createElement('div');
-      third.className = 'pdf-comparison';
-      third.innerHTML = '<header class="pdf-head"><b>Сравнение станций</b><span>Один скат · одинаковый расход и тариф</span></header>';
-      const preview = overview.querySelector('.roof-preview').cloneNode(true);
-      preview.querySelectorAll('.rp-panel').forEach((panel, i) => panel.classList.toggle('on', i < state.alternative));
-      preview.querySelector('figcaption').textContent = 'Вариант 2 · ' + fmt(state.alternative) + ' ' + plural(state.alternative, ['панель', 'панели', 'панелей']);
-      third.append(preview, variants.querySelector('.quote-data'));
-      const note = document.createElement('p');
-      note.className = 'pdf-spec';
-      note.textContent = 'В колонке «На схеме» указана станция с первой страницы. В обоих вариантах использованы одинаковые панели. Резервное питание рассчитывается отдельно.';
-      third.append(note);
-      sheet.append(third);
-    }
     stage.append(sheet);
     document.body.append(stage);
     await document.fonts.ready;
@@ -1183,7 +1260,7 @@ async function downloadPdf() {
     // to the phone viewport and loses the strokes of the suggested modules.
     for (const svg of sheet.querySelectorAll('svg')) {
       const roof = svg.closest('.roof-preview');
-      const width = 680, height = roof ? 300 : 210;
+      const width = 680, height = roof ? 220 : svg.closest('.pdf-plot') ? 245 : 210;
       for (const item of svg.querySelectorAll('polygon,line,rect,path,text')) {
         const styles = getComputedStyle(item);
         for (const prop of ['fill','stroke','stroke-width','stroke-dasharray','font-size','font-family']) {
@@ -1229,34 +1306,64 @@ function writeHash() {
   if ($('variants').open && state.alternative && state.shown) {
     params.set('alt', state.alternative);
   }
+  if ($('step-roof').classList.contains('manual')) params.set('input', 'dims');
   params.set('roof', state.roof);
   if (state.roof === 'hip') params.set('shape', state.hipShape);
   if (state.roof !== 'flat') params.set('tilt', state.tilt);
   params.set('mode', state.mode);
-  for (const [key, name] of [['bill', 'bill'], ['kwh', 'kwh'], ['kwhBusiness', 'kwhb'], ['billBusiness', 'billb'], ['houseArea', 'area'], ['tariff', 'tariff'], ['price', 'price'], ['selfUse', 'self'], ['panels', 'n']]) {
-    if (state[key]) params.set(name, state[key]);
+  if (state.mode === 'business' && SHIFTS.has(state.shift)) params.set('shift', state.shift);
+  if (survey[state.mode].has(quizContext)) params.set('context', quizContext);
+  // Exclude the other segment's consumption even if it is still filled in on screen.
+  const usage = state.mode === 'home'
+    ? [['bill', 'bill'], ['kwh', 'kwh'], ['houseArea', 'area']]
+    : [['kwhBusiness', 'kwhb'], ['billBusiness', 'billb']];
+  for (const [key, name] of [...usage, ['tariff', 'tariff'], ['price', 'price'], ['selfUse', 'self'], ['panels', 'n']]) {
+    if (state[key] !== null) params.set(name, state[key]);
   }
-  history.replaceState(null, '', `#${params}`);
+  forecast.save(params);
+  history.replaceState(null, '', location.pathname + '#' + params);
+  return params;
 }
 
-async function share() {
-  writeHash();
-  const button = $('share');
-  const url = location.href;
+const shareDialog = $('share-dialog');
+const manualLink = $('share-manual').querySelector('input');
+function share() {
+  $('share-manual').hidden = true;
+  manualLink.value = '';
+  shareDialog.showModal();
+}
+$('share-cancel').addEventListener('click', () => shareDialog.close());
+$('share-private').addEventListener('click', () => sendLink(false));
+$('share-full').addEventListener('click', () => sendLink(true));
+
+async function sendLink(includeRoof) {
+  // Start with the validated state, never forward the incoming query or arbitrary hash fields.
+  const params = writeHash();
+  if (!includeRoof) {
+    for (const key of ['r', 'n', 'alt', 'input']) params.delete(key);
+  }
+  const link = new URL(location.pathname, location.origin);
+  link.hash = params.toString();
+  const url = link.href;
   try {
     if (navigator.share) {
-      await navigator.share({ title: 'Мой расчёт выгоды солнечной станции', url });
-      return;
+      await navigator.share({ title: 'Расчёт солнечной станции', url });
+    } else {
+      await navigator.clipboard.writeText(url);
+      $('share').lastChild.textContent = 'Ссылка скопирована';
     }
-    await navigator.clipboard.writeText(url);
-    button.lastChild.textContent = 'Ссылка скопирована';
+    shareDialog.close();
   } catch (error) {
-    if (error?.name !== 'AbortError') button.lastChild.textContent = 'Скопируйте адрес страницы';
+    if (error?.name === 'AbortError') return;
+    $('share-manual').hidden = false;
+    manualLink.value = url;
+    manualLink.focus();
+    manualLink.select();
   }
 }
 
 function setRadio(name, value) {
-  const input = document.querySelector(`input[name="${name}"][value="${value}"]`);
+  const input = [...document.getElementsByName(name)].find(item => item.value === value);
   if (input) input.checked = true;
   return Boolean(input);
 }
@@ -1270,6 +1377,7 @@ function restore() {
   if (setRadio('hip-shape', params.get('shape'))) state.hipShape = params.get('shape');
   if (setRadio('tilt', params.get('tilt'))) state.tilt = Number(params.get('tilt'));
   if (setRadio('mode', params.get('mode'))) state.mode = params.get('mode');
+  if (state.mode === 'business' && SHIFTS.has(params.get('shift'))) state.shift = params.get('shift');
   for (const [key, name, input] of [['bill', 'bill', 'bill'], ['kwh', 'kwh', 'kwh-home'], ['kwhBusiness', 'kwhb', 'kwh'], ['billBusiness', 'billb', 'bill-b'], ['houseArea', 'area', 'house-area']]) {
     state[key] = parseNumber(params.get(name) ?? '');
     if (state[key]) $(input).value = fmt(state[key]);
@@ -1279,8 +1387,8 @@ function restore() {
   if (state.kwhBusiness) $('by-kwh').open = true;
   state.tariff = parseNumber(params.get('tariff') ?? '');
   state.price = parseNumber(params.get('price') ?? '');
-  state.selfUse = parseNumber(params.get('self') ?? '');
-  const panels = parseNumber(params.get('n') ?? '');
+  state.selfUse = readShare(params.get('self'));
+  const panels = Number(params.get('n'));
   const points = (params.get('r') ?? '').split(';').map(pair => pair.split(',').map(Number))
     .filter(([lat, lng]) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180)
     .map(([lat, lng]) => ({ lat, lng }));
@@ -1289,7 +1397,7 @@ function restore() {
     if (state.shape) state.points = handlePositions();
   }
   const alt = Number(params.get('alt'));
-  return { ready: Boolean(state.shape && hasUsage()), panels, alt: Number.isSafeInteger(alt) && alt > 0 ? alt : null };
+  return { ready: Boolean(state.shape && hasUsage()), panels: Number.isSafeInteger(panels) && panels > 0 ? panels : null, alt: Number.isSafeInteger(alt) && alt > 0 ? alt : null };
 }
 
 $('count-range').addEventListener('input', () => {
@@ -1300,6 +1408,27 @@ $('count-range').addEventListener('input', () => {
 });
 
 // ---------- Map events ----------
+let hereZoom = 12;
+let loadingMap = false;
+
+// Keep manual entry and shared estimates independent of map script latency.
+async function ensureMap() {
+  if (loadingMap || view) return;
+  loadingMap = true;
+  try {
+    const { createMapView } = await import('./map-view.js?v=4');
+    view = await createMapView($('map'), { center: state.here ?? START, zoom: hereZoom });
+    attachView();
+    if (state.shape) view.fitPoints(shapeCorners(state.shape));
+    else if (state.here) view.setView(state.here, hereZoom);
+  } catch {
+    document.documentElement.dataset.map = 'none';
+    $('map').textContent = 'Карта не загрузилась. Введите размеры ската вручную.';
+  } finally {
+    loadingMap = false;
+  }
+}
+
 function attachView() {
   document.documentElement.dataset.map = view?.provider ?? 'none';
   $('map-note').hidden = view?.provider !== 'esri';
@@ -1342,11 +1471,15 @@ if ('IntersectionObserver' in window) {
 }
 
 // ---------- Start ----------
-async function start() {
+function start() {
+  const query = new URLSearchParams(location.search).get('q')?.trim().slice(0, 160);
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
   const manualEntry = new URLSearchParams(location.hash.slice(1)).get('input') === 'dims';
   const restored = restore();
-  if (manualEntry && !restored.ready) {
+  if (manualEntry) {
     document.querySelector('[name="roof-input"][value="dims"]').click();
+  }
+  if (manualEntry && !restored.ready) {
     $('step-type').scrollIntoView({block:'start',behavior:'instant'});
     $('h-type').tabIndex = -1;
     $('h-type').focus({preventScroll:true});
@@ -1358,27 +1491,20 @@ async function start() {
   updateLayout();
   updateTools();
   updateHint();
-  try {
-    view = await createMapView($('map'), { center: START, zoom: 12 });
-  } catch (error) {
-    console.error(error);
-    $('map').textContent = 'Карта не загрузилась. Введите размеры ската вручную.';
-  }
-  attachView();
-  if (view && state.shape) view.fitPoints(shapeCorners(state.shape));
+  if (!manualEntry) ensureMap();
   roofChanged();
   if (restored.ready) {
     state.panels = restored.panels && Math.round(restored.panels);
-    state.alternative = restored.alt;
+    state.alternative = restored.alt && Math.min(restored.alt, state.layout?.count || 0);
     $('variants').open = Boolean(restored.alt);
     calculate({ scroll: false });
   }
-  // An address typed on the landing page arrives as ?q= and starts the search right away.
-  const query = new URLSearchParams(location.search).get('q');
   if (query && !restored.ready) {
-    $('address').value = query.slice(0, 160);
+    $('address').value = query;
     $('step-place').scrollIntoView({ block: 'start' });
-    $('search-form').requestSubmit();
+    // Only the bundled city list can be used without a deliberate search action.
+    if (localCity(query)) $('search-form').requestSubmit();
+    else status('Проверьте адрес и нажмите «Найти» или укажите размеры без поиска.');
   }
 }
 

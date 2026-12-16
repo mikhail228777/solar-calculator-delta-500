@@ -40,3 +40,17 @@ test('Equal installed power produces equal annual output with different module c
   assert.equal(a.payback, b.payback);
   assert.notEqual(a.panelArea, b.panelArea);
 });
+
+test('Limiting preview polygons keeps capacity, orientation and row order intact', () => {
+  for (const [kind, type] of [['rect', 'pitched'], ['tri', 'pitched'], ['trap', 'pitched'], ['rect', 'flat']]) {
+    const shape = manualShape(kind, location, 48, 21);
+    const options = { ...site, roof: type };
+    const full = layoutPanels(shape, options);
+    const limited = layoutPanels(shape, { ...options, drawLimit: 5 });
+    assert.ok(full.count > 5);
+    assert.deepEqual(limited, { ...full, panels: full.panels.slice(0, 5) });
+    const large = layoutPanels(manualShape(kind, location, 500, 500), { ...options, drawLimit: 3000 });
+    assert.equal(large.panels.length, 3000);
+    assert.ok(large.count > 3000);
+  }
+});
