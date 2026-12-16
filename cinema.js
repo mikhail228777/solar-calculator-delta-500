@@ -79,8 +79,8 @@ export function showSavings(mode, kw, site, irradiation) {
     update();
   });
   setup();
-  byId('example-intro').textContent = (home
-    ? 'Сравните три мощности. Батареи считаем отдельно.'
+  byId('example-intro').textContent = 'Выберите мощность и передвиньте ползунок, чтобы сравнить счета. ' + (home
+    ? 'Батареи считаем отдельно.'
     : 'Пример для предприятия с дневной нагрузкой.') +
     ' Тариф в примере — ' + number(p.tariff) + ' ₽ за кВт·ч.';
   byId('example-method').textContent = (irradiation ?

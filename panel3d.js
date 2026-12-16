@@ -1,3 +1,4 @@
+import { heroScroll } from './hero-scroll.js?v=1';
 // A single WebGL context travels between the product tour and the price list.
 // SVG follows the same flight path when WebGL is unavailable.
 const tour = document.querySelector('.delta');
@@ -134,7 +135,8 @@ function flight(canvas, fit, height) {
     }
     if (sourcePanel) {
       const start = sourcePanel.getBoundingClientRect();
-      const t = clamp(scrollY/Math.max(1,scrollY+box.top-edge));
+      const {travel} = heroScroll(scrollY, innerHeight);
+      const t = clamp(travel/Math.max(1,travel+box.top-edge));
       const lift = fade(t,.025,1);
       const arc = Math.sin(Math.PI*lift);
       const fromX = start.left+start.width/2;
@@ -144,7 +146,7 @@ function flight(canvas, fit, height) {
       opacity = fade(t,.015,.083);
       liftGlow = opacity*(1-fade(t,.12,.34));
       cx = lerp(fromX,centerX,lift) - arc*innerWidth*(narrow ? .06 : .008);
-      cy = lerp(fromY+scrollY*fade(t,.025,.18),dock,lift) + arc*innerHeight*(narrow ? .105 : .05);
+      cy = lerp(fromY+travel*fade(t,.025,.18),dock,lift) + arc*innerHeight*(narrow ? .105 : .05);
       scale = lerp(initial,1,fade(t,.055,1));
       if (narrow) {
         mask = behindSheet(slot.height,cy,scale,intro.getBoundingClientRect().top,topRail.getBoundingClientRect().bottom);
@@ -380,6 +382,9 @@ function animatePanel(surface) {
     const widthFit=card ? 1.65 : mix(1.67,2.39,1.75);
     const fit = Math.max(heightFit,widthFit*h/w);
     const {launch,land,opacity} = card ? {launch:0,land:0,opacity:1} : flight(canvas,fit,h);
+    // While the model is on the roof or in its slot, the viewer must be empty.
+    // Otherwise its still peeks into view and vanishes on the first flight frame.
+    host.classList.add('has-3d');
     if (!opacity) {last = 0;return;}
     // End both trips flush with the projected glass, independent of the pointer.
     const aligned = lerp(yaw, -Math.PI*2, land);
@@ -388,7 +393,6 @@ function animatePanel(surface) {
     surface.render(lerp(pitch,-.13,launch)*(1-land)+y*.25*free,
       lerp(aligned,-.08,launch)+x*.38*free,lerp(roll*(1-land),-Math.PI/2+.04,launch),
       spread,fit,launch);
-    host.classList.add('has-3d');
     if (Math.abs(px-x)+Math.abs(py-y)+Math.abs(target-position)+Math.abs(swivel-turn)>.001) schedule();
   }
   draw = paint;

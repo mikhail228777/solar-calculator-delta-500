@@ -1,3 +1,4 @@
+import { heroScroll } from './hero-scroll.js?v=1';
 import {snapshot} from './house-profile.js?v=1';
 
 // The technical drawing shares the exact crop of the architectural photograph.
@@ -27,7 +28,9 @@ let pointerX = .42, pointerY = .5, pending = false;
 function updateHero() {
   pending = false;
   const offset = motionOff.matches ? 0 : limit(scrollY / hero.offsetHeight);
-  hero.querySelector('.roof-point').style.pointerEvents = offset > .12 ? 'none' : '';
+  const { travel: lift } = heroScroll(scrollY, innerHeight);
+  const label = motionOff.matches ? 1 : 1 - limit(lift / 44);
+  hero.querySelector('.roof-point').style.pointerEvents = label === 0 ? 'none' : '';
   const px = motionOff.matches ? .5 : pointerX;
   const py = motionOff.matches ? .5 : pointerY;
   const travel = offset * Math.min(115,hero.offsetHeight*.145);
@@ -35,7 +38,7 @@ function updateHero() {
   hero.style.setProperty('--head-x', ((px-.5)*10) + 'px');
   hero.style.setProperty('--glint', (120 + px*745 + offset*420) + 'px');
   hero.style.setProperty('--trace', limit(offset*3.5));
-  hero.style.setProperty('--fade-point', 1-limit(offset*8));
+  hero.style.setProperty('--fade-point', label);
 }
 function scheduleHero() {
   if (!pending) { pending = true; requestAnimationFrame(updateHero); }
@@ -51,6 +54,7 @@ window.addEventListener('scroll', () => {
   if (scrollY < hero.offsetHeight + innerHeight) scheduleHero();
 }, {passive:true});
 motionOff.addEventListener('change', scheduleHero);
+window.addEventListener('resize', scheduleHero);
 updateHero();
 
 const monitor = document.getElementById('monitor');

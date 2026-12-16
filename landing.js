@@ -1,4 +1,5 @@
-import { showSavings } from './cinema.js?v=7';
+import { heroScroll } from './hero-scroll.js?v=1';
+import { showSavings } from './cinema.js?v=8';
 import { calculateSolar, PANEL } from './solar.js?v=4';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
@@ -133,7 +134,7 @@ function showLight() {
   document.querySelector('.roof-point').href = night ? '#system' : '#equipment';
   document.querySelector('.point-label span').textContent = night ? 'Аккумулятор' : 'Панель в 3D';
 }
-// One sunset while the scene is visible. A manual selection always takes priority.
+// The first scroll previews the battery at night. Either button takes manual control.
 const stage = document.querySelector('.hero');
 const sky = stage.querySelector('.stars');
 for (let i=1;i<=116;i++) {
@@ -145,48 +146,50 @@ for (let i=1;i<=116;i++) {
   sky.append(star);
 }
 const quiet = matchMedia('(prefers-reduced-motion: reduce)');
-let automatic = !quiet.matches;
-let sunsetTimer;
-let inView = false;
-function stopSunset() {
-  automatic = false;
-  clearTimeout(sunsetTimer);
+const nightPlate = stage.querySelector('.evening');
+let manualLight = false;
+let dusk = -1;
+function followDaylight() {
+  if (mode !== 'home' || manualLight || quiet.matches || !nightPlate.naturalWidth) return;
+  // A short reversible transition while the switch and roof are both visible.
+  const { dusk: t } = heroScroll(scrollY, innerHeight);
+  if (t === dusk) return;
+  dusk = t;
+  stage.classList.add('scroll-light');
+  stage.style.setProperty('--dusk', dusk);
+  const next = t >= .5 ? 'night' : 'day';
+  if (next !== light) {
+    light = next;
+    showLight();
+  }
 }
-function changeLight(next, manual) {
-  stopSunset();
-  if (next === light) return;
-  stage.classList.toggle('manual-light', manual);
-  stage.classList.remove('changing');
-  void stage.offsetWidth;
-  stage.classList.add('changing');
-  light = next;
+function resetDaylight() {
+  stage.classList.remove('scroll-light','changing');
+  stage.style.removeProperty('--dusk');
+  dusk = -1;
+  if (!manualLight) light = 'day';
+}
+quiet.addEventListener('change', () => {
+  resetDaylight();
   showLight();
-}
-function scheduleSunset() {
-  clearTimeout(sunsetTimer);
-  if (!automatic || quiet.matches || !inView || document.hidden || mode !== 'home') return;
-  sunsetTimer = setTimeout(() => {
-    const nightPlate = stage.querySelector('.evening');
-    if (nightPlate.naturalWidth && !document.querySelector('dialog[open]')) changeLight('night',false);
-  }, 4200);
-}
-new IntersectionObserver(([entry]) => {
-  inView = entry.intersectionRatio >= .55;
-  scheduleSunset();
-}, {threshold:[.55]}).observe(stage);
-document.addEventListener('visibilitychange', scheduleSunset);
-quiet.addEventListener('change', stopSunset);
-stage.querySelector('.evening').addEventListener('load', scheduleSunset);
-stage.addEventListener('focusin', stopSunset);
-stage.addEventListener('pointerdown', stopSunset);
+  followDaylight();
+});
+nightPlate.addEventListener('load', followDaylight);
 lightButtons.forEach(b => b.addEventListener('click', () => {
-  changeLight(b.dataset.light, true);
+  manualLight = true;
+  resetDaylight();
+  if (light !== b.dataset.light) {
+    void stage.offsetWidth;
+    stage.classList.add('changing');
+  }
+  light = b.dataset.light;
+  showLight();
   reachGoal('scene_' + light);
 }));
 const preview = stage.querySelector('.compare-roof');
 function setPanels(visible) {
   stage.classList.toggle('bare', !visible);
-  preview.querySelector('span').textContent = visible ? 'Без панелей' : 'С панелями';
+  preview.querySelector('span').textContent = visible ? 'Убрать панели' : 'Вернуть панели';
 }
 preview.addEventListener('click', () => {
   setPanels(stage.classList.contains('bare'));
@@ -220,9 +223,9 @@ function setMode(next, { user = false } = {}) {
   document.body.dataset.mode = next;
   if (changed) {
     setPanels(true);
-    stage.classList.remove('changing');
+    resetDaylight();
   }
-  scheduleSunset();
+  followDaylight();
   document.getElementById('end-estimate').hash = 'mode=' + next;
   document.querySelectorAll('.footer a[href^="./raschet.html"]').forEach(a => a.hash = 'mode=' + next);
   document.querySelectorAll('[data-mode-set]').forEach(button => {
@@ -554,6 +557,7 @@ function revealCheck() {
 let ticking = false;
 function onScroll() {
   ticking = false;
+  followDaylight();
   setHeader();
   updateBar();
   revealCheck();

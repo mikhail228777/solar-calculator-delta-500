@@ -90,7 +90,12 @@ with sync_playwright() as pw:
         start = move(page, 0)
         assert start['width'] == w and start['opacity'] == 0, start
         aligned(start, 'from')
-        assert move(page, .1)['glow'] > .95
+        # End the daylight preview before lifting the panel, also on tall screens.
+        hold = page.evaluate('''() => Math.min(innerHeight * .16, 120) /
+            (document.querySelector('.delta').getBoundingClientRect().top -
+             parseFloat(getComputedStyle(document.querySelector('.delta-sticky')).top))''')
+        assert move(page, hold*.85)['opacity'] == 0
+        assert move(page, hold + (1 - hold)*.1)['glow'] > .95
         up = move(page, .43)
         aligned(move(page, 1), 'slot')
         down = move(page, .43)
