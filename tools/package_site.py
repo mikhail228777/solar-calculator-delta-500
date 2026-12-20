@@ -16,6 +16,8 @@ raschet-motion.js leaflet.js app.js calculator-template.js
 """.split()
 unused = {
     'home-wide.webp', 'home-tall.webp', 'panel.glb', 'delta-module.png',
+    'founder.webp', 'roof-detail-1.webp', 'roof-detail-2.webp', 'glass.webp', 'cells.webp',
+    'install.webp', 'install.mp4', 'reserve.mp4', 'home.mp4', 'biz.mp4', 'module.js', 'module.webp',
     'willow.webp', 'solar-night.webp', 'solar-day.webp', 'estate-day.webp', 'estate-night.webp'
 }
 files = [root / name for name in pages]

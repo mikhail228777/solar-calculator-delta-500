@@ -1,5 +1,5 @@
 import { heroScroll } from './hero-scroll.js?v=1';
-import { showSavings, monthlyBars } from './cinema.js?v=10';
+import { showSavings, monthlyBars } from './cinema.js?v=11';
 import { calculateSolar, PANEL } from './solar.js?v=4';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
@@ -436,7 +436,9 @@ lead.addEventListener('submit', async event => {
   let sent = false;
   if (LEAD_ENDPOINT) {
     try {
-      const reply = await fetch(LEAD_ENDPOINT, { method: 'POST', body: new FormData(lead) });
+      const fields = new FormData(lead);
+      fields.set('mode', mode);
+      const reply = await fetch(LEAD_ENDPOINT, { method: 'POST', body: fields });
       sent = reply.ok;
     } catch { sent = false; }
     if (!sent) {
@@ -484,6 +486,16 @@ function countUp(node, target, suffix = '', duration = 1400) {
     if (t < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+}
+
+// The examples and both price tables share the calculator's rates.
+document.getElementById('price-date').textContent = PRICES.updated;
+for (const card of document.querySelectorAll('[data-mode-offer]')) {
+  const { price } = PRICES[card.dataset.modeOffer];
+  card.querySelector('.offer-price span').textContent = format(price);
+  for (const row of card.querySelectorAll('tbody tr')) {
+    row.cells[1].textContent = format(price * parseInt(row.cells[0].textContent, 10)) + ' ₽';
+  }
 }
 
 // Business chart: grid price grows at the company's fixed rate (prices.js, tariffGrowth); own energy stays flat.

@@ -3,43 +3,8 @@ import { PRICES } from './prices.js?v=2';
 import { calculateSolar, PANEL } from './solar.js?v=4';
 
 const byId = id => document.getElementById(id);
-const dialog = byId('film');
-const video = dialog.querySelector('video');
-const close = dialog.querySelector('button');
 const number = n => n.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
 const rubles = n => number(Math.round(n)) + ' ₽';
-
-for (const trigger of document.querySelectorAll('.watch')) {
-  trigger.addEventListener('click', () => {
-    const home = document.body.dataset.mode === 'home';
-    byId('film-title').textContent = home ? 'Станция для дома' : 'Станция для бизнеса';
-    byId('film-summary').textContent = 'Визуализация · Станцию подбирают по форме крыши, затенению и дневному расходу энергии. ' +
-      (home ? 'При отключении сети резерв обеспечивают гибридный инвертор и аккумулятор.' :
-        'Днём цех использует энергию с крыши и покупает меньше электричества из сети.');
-    if (trigger.dataset.film === 'install') {
-      byId('film-title').textContent = 'Монтаж панели';
-      byId('film-summary').textContent = 'Визуализация · Монтажники выравнивают панель на направляющих перед фиксацией.';
-      video.poster = './media/details/install.webp';
-      video.src = './media/films/install.mp4';
-    } else {
-      video.removeAttribute('poster');
-      video.src = home ? './media/films/home.mp4' : './media/films/biz.mp4';
-    }
-    dialog.showModal();
-    video.play().catch(() => { /* Keep native controls available if playback requires a second tap. */ });
-  });
-}
-close.addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', e => {
-  if (e.target !== dialog) return;
-  const r = dialog.getBoundingClientRect();
-  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
-});
-dialog.addEventListener('close', () => {
-  video.pause();
-  video.removeAttribute('src');
-  video.load();
-});
 
 function setMeter(input, value) {
   input.style.setProperty('--position', (input.value - input.min) / (input.max - input.min) * 100 + '%');

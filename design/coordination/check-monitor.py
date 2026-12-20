@@ -84,17 +84,14 @@ with sync_playwright() as pw:
         center(p, '.macro-study')
         p.locator('.macro-study button').first.click()
         p.keyboard.press('ArrowLeft')
-        assert p.locator('#macro-title').inner_text() == 'Крепления'
+        assert p.locator('#macro-title').inner_text() == 'На участке'
         p.keyboard.press('ArrowRight')
-        assert p.locator('#macro-title').inner_text() == 'Стекло'
+        assert p.locator('#macro-title').inner_text() == 'Навес над парковкой'
         p.keyboard.press('Escape')
         assert not p.locator('#macro').is_visible()
         center(p,'.crew')
-        p.locator('.crew .watch').click()
-        p.wait_for_function('document.querySelector("#film video").currentTime > .05')
-        assert p.locator('#film video').get_attribute('src').endswith('install.mp4')
-        p.keyboard.press('Escape')
-        p.wait_for_function('!document.querySelector("#film video").hasAttribute("src")')
+        assert p.locator('.crew img:visible').get_attribute('src').endswith('installers.webp')
+        assert not p.locator('.crew button').count()
         center(p,'.villa-orbit')
         if motion == 'reduce':
             assert p.locator('.villa-orbit video').evaluate('v => v.paused && v.currentTime === 0')
@@ -105,6 +102,7 @@ with sync_playwright() as pw:
         click(p,'[data-mode-set=business]')
         assert not p.locator('.villa-orbit').is_visible()
         assert p.locator('.final-photo').is_visible()
+        assert p.locator('.crew img:visible').get_attribute('src').endswith('biz-rows.webp')
         assert 'mode=business' in p.locator('#end-estimate').get_attribute('href')
         layout_ok = p.evaluate('document.body.scrollWidth <= innerWidth')
         assert layout_ok

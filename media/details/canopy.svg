@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 600 450">
+<defs>
+ <radialGradient id="sky" cx="47%" cy="20%" r="80%"><stop stop-color="#387768"/><stop offset="1" stop-color="#0e3027"/></radialGradient>
+ <linearGradient id="steel"><stop stop-color="#e7e4d7"/><stop offset=".42" stop-color="#bdbfb3"/><stop offset=".45" stop-color="#6f8584"/><stop offset="1" stop-color="#3d5354"/></linearGradient>
+ <linearGradient id="cell" x2=".8" y2="1"><stop stop-color="#56849d"/><stop offset=".45" stop-color="#254460"/><stop offset="1" stop-color="#101c30"/></linearGradient>
+ <linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#bceff0" stop-opacity=".55"/><stop offset=".7" stop-color="#345e77" stop-opacity="0"/></linearGradient>
+ <pattern id="cells" width="10" height="9.1667" patternUnits="userSpaceOnUse"><rect x=".3" y=".3" width="9.4" height="8.57" rx="1" fill="#121b30" stroke="#88a8ba" stroke-width=".34"/><path d="M3 0v9m4 0v9" stroke="#7ea2ae" stroke-width=".24"/></pattern>
+ <pattern id="modules" width="60" height="110" patternUnits="userSpaceOnUse"><rect width="60" height="110" fill="url(#cell)"/><rect width="60" height="110" fill="url(#cells)" opacity=".67"/><path d="M0 55h60" stroke="#acc1ce" stroke-width=".9"/><rect width="60" height="110" fill="none" stroke="#baced5" stroke-width="2.5"/></pattern>
+ <pattern id="grid" width="62" height="24" patternUnits="userSpaceOnUse"><path d="M0 0 62 24M0 24 62 0" fill="none" stroke="#a9f4b7" opacity=".14"/></pattern>
+ <pattern id="door" width="198" height="12" patternUnits="userSpaceOnUse"><rect width="198" height="11" fill="#54706e"/></pattern>
+ <g id="tree"><ellipse rx="23" ry="9" fill="#102c28" opacity=".45"/><path d="M0 0v-44" stroke="#875736" stroke-width="5"/><path d="M0-12q-35-4-5-70q6-10 11 2q32 67-6 68" fill="#6a9c45"/><path d="M0-12v-75q32 69 0 75" fill="#377047"/></g>
+ <g id="tyre"><ellipse rx="12" ry="16" fill="#132328" stroke="#0a1416" stroke-width="5"/><ellipse rx="8" ry="11" fill="#d2c896"/><ellipse rx="5" ry="7" fill="#384344"/></g>
+</defs>
+<rect width="600" height="450" fill="url(#sky)"/>
+<rect width="600" height="450" fill="url(#grid)"/>
+<path d="M27 278l286 91 261-120v12L313 386 27 293" fill="#0b211f" opacity=".65"/>
+<path d="M27 270l286 91 261-120v13L313 375 27 283" fill="#617571"/>
+<path d="M27 270 287 148l287 93-261 120Z" fill="#c2cbb8"/>
+<path d="M83 253 294 162l241 81-211 99Z" fill="#112d29" opacity=".35"/>
+<use href="#tree" x="85" y="249"/><use href="#tree" x="114" y="229"/>
+<g transform="translate(280 186)"><path d="M-15 0 0-7 15 0 0 7Z" fill="#536461"/><rect x="-5" y="-100" width="10" height="100" fill="url(#steel)"/><path d="M0-75l27 -17" stroke="#cbcec0" stroke-width="5"/></g><g transform="translate(486 251)"><path d="M-15 0 0-7 15 0 0 7Z" fill="#536461"/><rect x="-5" y="-103" width="10" height="103" fill="url(#steel)"/><path d="M0-78l-27 -34" stroke="#cbcec0" stroke-width="5"/></g><g transform="translate(145 300)">
+<ellipse cx="93" cy="-21" rx="102" ry="23" fill="#152a2c" opacity=".45"/>
+<path d="M0-24 13-38 69-49 133-81l54 15 9 23-111 58L3-6Z" fill="#e1af46"/>
+<use href="#tyre" x="20" y="-2"/><use href="#tyre" x="96" y="9"/><use href="#tyre" x="168" y="-26"/>
+<path d="M0-24Q3-36 35-41l40-24 44-16 60 17 17 20-112 52-84-23" fill="#ffda67"/>
+<path d="M30-42 68-63l70 18-34 23ZM110-20l36-24 30-12 11 4Z" fill="#203841"/>
+<path d="M85-8 197-59v18L86 13Z" fill="#b8801e"/>
+<path d="M5-20 79-2M6-9 77 9" stroke="#162b30" stroke-width="5"/><path d="M6-21l17 4m36 9 19 5" stroke="#fff9cd" stroke-width="4"/>
+</g><g transform="translate(109 267)"><path d="M-15 0 0-7 15 0 0 7Z" fill="#536461"/><rect x="-5" y="-72" width="10" height="72" fill="url(#steel)"/><path d="M0-47l27 -17" stroke="#cbcec0" stroke-width="5"/></g><g transform="translate(307 329)"><path d="M-15 0 0-7 15 0 0 7Z" fill="#536461"/><rect x="-5" y="-72" width="10" height="72" fill="url(#steel)"/><path d="M0-47l-27 -34" stroke="#cbcec0" stroke-width="5"/></g><path d="M72 191 312 264 521 143v10L312 274 72 201Z" fill="#727e7f"/>
+<path d="M72 191 312 264v10L72 201" fill="#dce5d8"/>
+<g transform="matrix(1 .304 -.95 .55 281 70)">
+ <rect width="240" height="220" fill="url(#modules)" stroke="#d6e4da" stroke-width="3"/>
+ <path d="M0 0h182L68 220H0Z" fill="url(#glass)" opacity=".55"/>
+</g><use href="#tree" x="434" y="292"/></svg>

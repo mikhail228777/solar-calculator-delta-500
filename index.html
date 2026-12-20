@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=41" type="module"></script>
+  <script src="./landing.js?v=42" type="module"></script>
   <script src="./scenery.js?v=3" type="module"></script>
   <script src="./panel3d.js?v=13" type="module"></script>
   <script type="application/ld+json">
@@ -129,7 +129,7 @@
   <script type="module" src="./media/reserve/scenes.js?v=3"></script>
   <link rel="stylesheet" href="./media/details/experience.css">
   <script type="module" src="./media/details/experience.js"></script>
-  <link rel="stylesheet" href="./upgrade.css?v=2">
+  <link rel="stylesheet" href="./upgrade.css?v=3">
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -651,9 +651,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>
         <div class="zoom-controls">
-          <button type="button" aria-label="Предыдущая деталь"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <button type="button" aria-label="Предыдущий вариант"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
           <h3 id="zoom-title" aria-live="polite"></h3>
-          <button type="button" aria-label="Следующая деталь"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" aria-label="Следующий вариант"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         </div>
       </dialog>
     </section>
@@ -996,7 +996,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="h-prices">Сколько стоит станция под ключ</h2>
-          <p class="lead">В цену входят проект, оборудование, монтаж и запуск. На итоговую сумму влияют кровля и условия подключения. Цены приведены на декабрь 2026 года.</p>
+          <p class="lead">В цену входят проект, оборудование, монтаж и запуск. На итоговую сумму влияют кровля и условия подключения. Ориентиры для расчёта на <span id="price-date">декабрь 2026</span>. Итоговую смету согласуем после осмотра.</p>
         </div>
         <div class="offer-pair">
           <article class="offer" data-mode-offer="home">
@@ -1015,7 +1015,7 @@
               <thead><tr><th scope="col">Мощность</th><th scope="col">Цена</th></tr></thead>
               <tbody><tr><td>30 кВт</td><td>1 500 000 ₽</td></tr><tr><td>50 кВт</td><td>2 500 000 ₽</td></tr><tr><td>100 кВт</td><td>5 000 000 ₽</td></tr></tbody>
             </table>
-            <p class="offer-note">Без аккумуляторов. Возможен лизинг.</p>
+            <p class="offer-note">Без аккумуляторов. Условия лизинга уточняйте отдельно.</p>
           </article>
         </div>
         <ul class="included">
@@ -1025,30 +1025,27 @@
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Монтаж и запуск</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Документы для сети</li>
         </ul>
-        <div class="panel-show">
-          <div class="panel-text">
-            <h3>Как выбираем оборудование</h3>
-            <p>Работаем с разными производителями. Сначала определяем, сколько энергии вы сможете использовать днём. Затем сравниваем панели по выработке на вашем скате, цене и условиям гарантии.</p>
-            <p>До подписания договора согласуем модели панелей и инвертора, их количество и полную стоимость работ.</p>
-            <a class="doc-link" href="./checklist.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Как сравнить две сметы<small>Памятка для покупателя · PDF, 1 страница</small></span></a>
+        <div class="place-intro">
+          <div>
+            <h3>Где ещё установить панели</h3>
+            <p>Если на основной крыше мало места или много тени, рассмотрите другие площадки. Выберите схему, чтобы узнать, что проверить.</p>
           </div>
-
+          <a class="doc-link" href="./checklist.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Бланк сравнения смет · PDF<small>Пустая таблица для заполнения вручную</small></span></a>
         </div>
-        <div class="macro-study" role="group" aria-label="Детали станции крупным планом">
-          <button type="button" aria-haspopup="dialog" data-detail="Внешнее стекло пропускает свет к ячейкам и защищает их от осадков. При выборе панели проверяем допустимую снеговую нагрузку.">
-            <img src="./media/details/glass.webp" alt="" width="1152" height="864" loading="lazy">
-            <span>Стекло</span>
+        <div class="macro-study" role="group" aria-label="Варианты установки">
+          <button type="button" aria-haspopup="dialog" data-detail="Панели дают тень на парковке. Перед проектированием проверяем высоту проезда, отвод воды и устойчивость опор при ветре и снегопаде.">
+            <img src="./media/details/canopy.svg" alt="" width="960" height="720" loading="lazy">
+            <span>Навес над парковкой</span>
           </button>
-          <button type="button" aria-haspopup="dialog" data-detail="Ячейки преобразуют солнечный свет в электричество. Тонкие проводящие линии собирают ток с их поверхности.">
-            <img src="./media/details/cells.webp" alt="" width="1152" height="864" loading="lazy">
-            <span>Ячейки</span>
+          <button type="button" aria-haspopup="dialog" data-detail="Крыша гаража может получать больше солнца, чем основной скат. Проверяем прочность перекрытий, тени от соседних зданий и длину кабеля до щита.">
+            <img src="./media/details/garage.svg" alt="" width="960" height="720" loading="lazy">
+            <span>Гараж</span>
           </button>
-          <button type="button" aria-haspopup="dialog" data-detail="Прижим удерживает раму панели на направляющей. Тип опоры подбираем под кровлю с учётом ветра и снега.">
-            <img src="./media/details/mount.webp" alt="" width="1152" height="864" loading="lazy">
-            <span>Крепления</span>
+          <button type="button" aria-haspopup="dialog" data-detail="На земле можно выбирать угол и направление панелей. Учитываем грунт, тени от деревьев и расстояние между рядами. Для расчёта опор нужен осмотр участка.">
+            <img src="./media/details/ground.svg" alt="" width="960" height="720" loading="lazy">
+            <span>На участке</span>
           </button>
         </div>
-        <p class="macro-hint">Визуализация · Нажмите на деталь, чтобы рассмотреть её ближе.</p>
       </div>
     </section>
 
@@ -1057,13 +1054,13 @@
       <div class="wrap process">
         <h2 id="h-how">От расчёта до запуска</h2>
         <figure class="crew">
-          <img src="./media/details/install.webp" width="1800" height="1013" loading="lazy" decoding="async" alt="Монтажники закрепляют солнечную панель на направляющих">
+          <img data-show="home" src="./media/installers.webp" width="1920" height="1072" loading="lazy" decoding="async" alt="Два монтажника закрепляют панель на скате">
+          <img data-show="business" src="./media/biz-rows.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Ряды панелей на плоской крыше предприятия">
           <figcaption>Визуализация</figcaption>
-          <button type="button" class="watch" data-film="install" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Смотреть монтаж · 5 с</button>
         </figure>
         <ol class="timeline">
-          <li><h3>Предварительный расчёт</h3><p>По снимку или размерам крыши оцениваем число панелей, стоимость и экономию.</p></li>
-          <li><h3>Выезд инженера</h3><p>Проверяем кровлю, тени на скате и электрический щит.</p></li>
+          <li><h3>Предварительное предложение</h3><p>Менеджер уточняет <span data-show="home">ваш расход и размеры ската</span><span data-show="business">необходимую мощность и график работы</span>, готовит предложение и обсуждает его с вами.</p></li>
+          <li><h3>Выезд инженера</h3><p>Стоимость и условия выезда согласуем заранее. На месте проверим площадку, затенение и электрический щит.</p></li>
           <li><h3>Проект и договор</h3><p>Согласуем оборудование, схему подключения, смету и сроки.</p></li>
           <li><h3>Монтаж</h3><p>Устанавливаем крепления, панели и инвертор, прокладываем кабели.</p></li>
           <li><h3>Запуск станции</h3><p>Проверяем выработку, показываем, как её отслеживать, и готовим документы для сети.</p></li>
@@ -1074,16 +1071,16 @@
     <!-- 12. О компании -->
     <section class="about" id="about" aria-labelledby="h-about">
       <div class="wrap about-grid">
-        <div class="founder">
-          <figure class="founder-pic"><span class="demo-tag">Визуализация</span><img src="./media/founder.webp" alt="Сергей Рябцев, основатель «Зелёного тарифа»" width="800" height="1000" loading="lazy"><figcaption>Сергей Рябцев, основатель</figcaption></figure>
-        </div>
+        <figure class="plan-photo">
+          <img src="./media/step-3.webp" alt="План расположения панелей на скате" width="744" height="870" loading="lazy">
+          <figcaption class="demo-tag">Визуализация</figcaption>
+        </figure>
         <div>
-          <h2 id="h-about">Кто отвечает за&nbsp;проект</h2>
-          <p class="lead">«Зелёный тариф» проектирует и устанавливает солнечные станции в Ростове-на-Дону и области. У основателя компании Сергея Рябцева дома тоже работает солнечная станция.</p>
+          <h2 id="h-about">Команда проекта</h2>
           <ul class="about-points">
-            <li>Проверяем расчёт на месте до начала монтажа.</li>
-            <li>Фиксируем состав работ, цену и сроки в договоре.</li>
-            <li>При запуске показываем, как следить за выработкой.</li>
+            <li><strong>Менеджер</strong> уточнит адрес объекта, возможность выезда в ваш регион и бюджет. С ним можно обсудить смету и сроки.</li>
+            <li><strong>Инженер</strong> подберёт панели, крепления и инвертор под вашу площадку. Модели и количество оборудования согласуем до подписания договора.</li>
+            <li><strong>Монтажники</strong> соберут станцию и проверят подключение. При запуске покажут, как следить за выработкой.</li>
           </ul>
         </div>
       </div>
@@ -1099,10 +1096,12 @@
         <div class="faq-list">
           <details data-show="home"><summary>Будет ли свет при отключении сети?</summary><p>Обычная сетевая станция отключится вместе с сетью. Для резерва нужны аккумулятор, гибридный инвертор с резервным выходом и отдельная линия. <a href="#h-battery">Выберите приборы и проверьте время работы.</a></p></details>
           <details data-show="business"><summary>Выгодна ли станция при ночной смене?</summary><p>Если днём потребление невелико, часть энергии с крыши останется невостребованной. Сопоставьте почасовые показания счётчика с выработкой. Стоимость накопителей нужно оценить отдельно.</p></details>
-          <details><summary>Как станция работает ночью?</summary><p>Ночью панели не вырабатывают электричество. Дом получает энергию из сети или из заряженной батареи. Для работы при отключении сети нужен инвертор с резервным выходом.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-night.webp" alt="Дом с панелями поздним вечером, в окнах свет" width="820" height="547" loading="lazy" decoding="async"><figcaption>Визуализация</figcaption></figure></details>
+          <details data-show="business"><summary>Что взять для расчёта предприятия?</summary><p>Пригодятся счета за год, тариф за кВт·ч и график смен. Если есть почасовые показания, по ним можно точнее оценить, сколько энергии вы используете сразу.</p></details>
+          <details data-show="business"><summary>Продолжит ли работать цех при отключении?</summary><p>Сетевой инвертор отключается вместе с сетью. Для бесперебойной работы нужно отдельно определить критичные нагрузки и спроектировать резервное питание.</p></details>
+          <details data-show="home"><summary>Как станция работает ночью?</summary><p>Ночью панели не вырабатывают электричество. Дом получает энергию из сети или из заряженной батареи. Для работы при отключении сети нужен инвертор с резервным выходом.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-night.webp" alt="Дом с панелями поздним вечером, в окнах свет" width="820" height="547" loading="lazy" decoding="async"><figcaption>Визуализация</figcaption></figure></details>
           <details><summary>Работают ли панели зимой и в облачную погоду?</summary><p>Да. Короткий день, облака и снег снижают выработку. В расчёте для крыши можно посмотреть каждый месяц отдельно.</p><figure class="editorial-shot shot-winter"><img src="./media/editorial/winter.webp" alt="Солнечная станция на крыше дома зимой" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Визуализация</figcaption></figure></details>
           <details><summary>Не протечёт ли крыша?</summary><p>Риск зависит от состояния кровли и способа монтажа. На осмотре инженер проверит покрытие и подберёт крепления. Способ герметизации и ответственность за работы стоит зафиксировать в договоре.</p></details>
-          <details><summary>Не загорится ли дом?</summary><p>Риск снижают правильно подобранные кабели и защита, совместимые разъёмы и проверка соединений. При приёмке попросите схему и результаты проверки, а также уточните график обслуживания.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-fire.webp" alt="Инвертор на стене дома, кабели убраны в короб" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Визуализация</figcaption></figure></details>
+          <details data-show="home"><summary>Не загорится ли дом?</summary><p>Риск снижают правильно подобранные кабели и защита, совместимые разъёмы и проверка соединений. При приёмке попросите схему и результаты проверки, а также уточните график обслуживания.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-fire.webp" alt="Инвертор на стене дома, кабели убраны в короб" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Визуализация</figcaption></figure></details>
           <details><summary>Когда окупится станция?</summary><p>Для простой оценки разделите стоимость станции на годовую экономию. Чем больше солнечной энергии используете в часы выработки, тем меньше покупаете из сети. Срок зависит от тарифа, тени, ориентации крыши и расходов на обслуживание.</p></details>
           <details><summary>Можно ли продавать излишки?</summary><p>Возможность продажи зависит от условий подключения. До начала выдачи в сеть нужно согласовать подключение, организовать учёт и оформить договор. В расчёт экономии доход от продажи не включён.</p><figure class="editorial-shot shot-winter"><img src="./media/faq-surplus.webp" alt="Открытый щит учёта на стене дома, на крыше панели" width="1230" height="820" loading="lazy" decoding="async"><figcaption>Визуализация</figcaption></figure></details>
           <details><summary>Можно ли выбрать другого производителя?</summary><p>Да. Если вы уже выбрали панель, пришлите её характеристики. Проверим, сколько таких панелей поместится на крыше, подойдёт ли инвертор и как изменится смета. Сроки гарантии зависят от выбранного оборудования.</p></details>
@@ -1132,10 +1131,9 @@
           <p class="lead"><span data-show="home">Возьмите квитанцию за обычный месяц. Укажите адрес или размеры ската, чтобы увидеть раскладку, цену и экономию.</span><span data-show="business">Подготовьте счёт за электроэнергию и размеры крыши. Для уточнения мощности понадобится график работы оборудования.</span></p>
         </div>
         <div class="estimate-exit" hidden>
-          <h3>Сравните раскладки</h3>
-          <p>Выберите два варианта для своей крыши и сохраните их в PDF.</p>
-          <a class="btn btn-gold" id="end-estimate" href="./raschet.html">Рассчитать по крыше</a>
-          <a class="dims-link" href="./checklist.pdf" target="_blank" rel="noopener">Как сравнить сметы · PDF</a>
+          <h3>Ваш расчёт в PDF</h3>
+          <p>Обведите скат на карте или введите размеры. В результате можно скачать отчёт с раскладкой, стоимостью и прогнозом экономии.</p>
+          <a class="btn btn-gold" id="end-estimate" href="./raschet.html">Перейти к расчёту</a>
         </div>
         <form class="lead-form" id="lead" novalidate data-goal="lead_final">
           <label>Имя<input name="name" type="text" autocomplete="name" maxlength="60"></label>
@@ -1174,19 +1172,10 @@
     <button type="button" class="macro-close" aria-label="Закрыть" autofocus>×</button>
     <div class="macro-nav">
       <h2 id="macro-title" aria-live="polite"></h2>
-      <button type="button" aria-label="Предыдущая деталь" data-step="-1">←</button>
-      <button type="button" aria-label="Следующая деталь" data-step="1">→</button>
+      <button type="button" aria-label="Предыдущий вариант" data-step="-1">←</button>
+      <button type="button" aria-label="Следующий вариант" data-step="1">→</button>
     </div>
     <p id="macro-info"></p>
-  </dialog>
-
-  <dialog id="film" aria-labelledby="film-title" aria-describedby="film-summary">
-    <div class="film-head">
-      <h2 id="film-title">Как работает станция</h2>
-      <button type="button" aria-label="Закрыть видео" autofocus>×</button>
-    </div>
-    <video playsinline controls preload="none" aria-labelledby="film-title" aria-describedby="film-summary"></video>
-    <p id="film-summary"></p>
   </dialog>
 
   <!-- 15. Подвал -->
@@ -1202,7 +1191,7 @@
       </div>
       <div>
         <p><a href="./raschet.html">Расчёт выгоды</a></p>
-        <p><a href="./checklist.pdf" target="_blank" rel="noopener">Как сравнить сметы</a></p>
+        <p><a href="./checklist.pdf" target="_blank" rel="noopener">Бланк сравнения смет · PDF</a></p>
         <p class="footer-note">Иллюстрации и ролики показывают примеры решений. Комплектацию согласуем в проекте.</p>
       </div>
     </div>

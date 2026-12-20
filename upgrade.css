@@ -74,3 +74,26 @@
 #charge-profile svg{width:100%;display:block;margin:12px 0}
 #charge-profile text{fill:#fff;font:11px var(--font)}
 .reserve-preview:has(#charge-profile:not([hidden])) > div{position:static;background:#11291f;padding:5% 6%}
+
+.place-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(34px,5vw,70px)}
+.place-intro h3{font-size:clamp(25px,3vw,42px);line-height:1.07;letter-spacing:-.04em;margin-bottom:12px}
+.place-intro p{max-width:60ch}
+.place-intro .doc-link{margin:0;flex-shrink:0}
+.plan-photo{position:relative;margin:0}
+.plan-photo img{width:100%;display:block;border-radius:20px;aspect-ratio:1/1;object-fit:cover}
+.plan-photo .demo-tag{top:12px;left:12px}
+.about-grid .about-points{margin-top:24px}
+@media(min-width:768px){#about .about-grid{grid-template-columns: minmax(0,4fr) minmax(0,6fr);gap:6%}}
+@media(max-width:899px){.place-intro{display:grid;justify-items:start}}
+@media(max-width:767px){
+ .plan-photo img{aspect-ratio:1.7}
+ .macro-study button:first-child img{object-position:center 55%}
+}
+@media(min-width:960px){
+ #contact .villa-orbit{aspect-ratio:auto;height:clamp(290px,44svh,575px)}
+ #contact .final-grid{margin-top:0}
+ #contact .final-grid h2{font-size:clamp(36px,3.8vw,60px)}
+ #contact .final-grid .lead{font-size:clamp(16px,1.4vw,20px)}
+ #contact .estimate-exit{padding:25px}
+ #contact .estimate-exit p{margin-block:12px 18px}
+}
