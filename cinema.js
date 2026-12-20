@@ -1,4 +1,4 @@
-import { reserveEstimate } from './scenarios.js?v=1';
+import { reserveEstimate, durationLabel, remainingReserve, billOptions, smallerOption } from './scenarios.js?v=2';
 import { PRICES } from './prices.js?v=2';
 import { calculateSolar, PANEL } from './solar.js?v=4';
 
@@ -46,6 +46,18 @@ function setMeter(input, value) {
   input.setAttribute('aria-valuetext', value);
 }
 
+export function monthlyBars(values) {
+  const max = Math.max(1,...values);
+  const plot = byId('output-plot');
+  plot.hidden = false;
+  plot.replaceChildren(...values.map((value,month) => {
+    const bar = document.createElement('i');
+    bar.style.setProperty('--month', month);
+    bar.style.height = (100 * value / max) + '%';
+    return bar;
+  }));
+}
+
 const consumption = byId('usage-example');
 const examples = {
   home: { units: 'bill', value: 3500, ranges: {bill:[500,21000,100], kwh:[70,3000,10]} },
@@ -84,10 +96,13 @@ export function showSavings(mode, kw, site, irradiation) {
     : 'Пример для предприятия с дневной нагрузкой.') +
     ' Тариф в примере — ' + number(p.tariff) + ' ₽ за кВт·ч.';
   byId('example-method').textContent = (irradiation ?
-    'Используем данные NASA POWER для южного ската с наклоном ' + site.tilt + '° и потерями 14%. ' :
+    'Пример для Ростова-на-Дону. Используем данные NASA POWER для южного ската с наклоном ' + site.tilt + '° и потерями 14%. ' :
     'Упрощённая оценка по выработке ' + number(PRICES.specificYield) + ' кВт·ч в год на 1 кВт мощности. ') +
     'Для собственных нужд учитываем до ' + p.selfUse + '% выработки, максимум ' + PRICES.maxCoverage +
     '% расхода ' + (irradiation ? 'за каждый месяц.' : 'за год.');
+  const perKw = irradiation
+    ? calculateSolar(irradiation, {...site, panels:1 / PANEL.kilowatts}).monthly
+    : Array(12).fill(PRICES.specificYield / 12);
   function update() {
     const kw = profile.selected;
     const count = kw / PANEL.kilowatts;
@@ -104,21 +119,36 @@ export function showSavings(mode, kw, site, irradiation) {
       }));
       byId('array-count').textContent = count + ' × ' + PANEL.watts + ' Вт = ' + kw + ' кВт';
     }
-    const cost = kw * p.price;
+
     byId('example-size').textContent = kw + ' кВт';
     options.forEach((button, i) => button.setAttribute('aria-pressed', String(kw === sizes[i])));
     const monthly = profile.units === 'bill' ? profile.value / p.tariff : profile.value;
     const before = monthly * p.tariff;
     const selfUse = p.selfUse / 100;
     const maxShare = PRICES.maxCoverage / 100;
-    const saving = irradiation ? calculateSolar(irradiation, {
-      ...site, panels: kw / PANEL.kilowatts, consumption: monthly, tariff: p.tariff, cost, selfUse, maxShare
-    }).saving : Math.min(PRICES.specificYield * kw * selfUse, monthly * 12 * maxShare) * p.tariff;
+    const offers = billOptions(sizes, perKw, {...p, consumption:monthly, selfUse, maxShare});
+    const selected = offers.find(item => item.kw === kw);
+    const {cost, saving} = selected;
+    const smaller = smallerOption(offers, selected);
+    const tip = byId('economy-tip');
+    tip.parentElement.hidden = !smaller;
+    byId('smaller').onclick = null;
+    if (smaller) {
+      tip.textContent = 'При таком расходе ' + smaller.kw + ' кВт дадут около ' +
+        rubles(smaller.saving) + ' экономии за год. Станция дешевле на ' + rubles(cost - smaller.cost) + '.';
+      byId('smaller').textContent = 'Сравнить с ' + smaller.kw + ' кВт';
+      byId('smaller').onclick = () => {
+        profile.selected = smaller.kw;
+        update();
+        options[sizes.indexOf(smaller.kw)].focus({preventScroll:true});
+      };
+    }
     const label = display(profile.value);
     byId('usage-value').textContent = label;
     setMeter(consumption, label);
     byId('saved-year').textContent = '≈ ' + rubles(saving);
     if (!home) {
+      monthlyBars(selected.monthly);
       byId('output-kwh').textContent = '≈ ' + number(Math.round(saving));
       byId('output-size').textContent = 'Пример · ' + kw + ' кВт · ' + rubles(before) + '/мес.';
     }
@@ -168,7 +198,8 @@ function backup() {
   const target = Number(byId('duration').value);
   const estimate = reserveEstimate(Number(battery.value), watts, target);
   byId('device-total').textContent = number(watts) + ' Вт';
-  byId('hours').textContent = estimate ? '≈ ' + number(Math.round(estimate.hours * 10) / 10) + ' ч' : '—';
+  byId('hours').textContent = estimate ? '≈ ' + durationLabel(estimate.hours) : '—';
+  drawCharge(estimate?.hours, target);
   byId('reserve-note').textContent = estimate
     ? 'На ' + target + ' ч при нагрузке ' + number(watts) + ' Вт нужно около ' + number(estimate.required) + ' кВт·ч. ' +
       (estimate.enough ? 'По расчёту заряда хватит.' : 'Выберите батарею большей ёмкости или уменьшите нагрузку.')
@@ -176,3 +207,21 @@ function backup() {
 }
 document.querySelector('.battery').addEventListener('input', backup);
 backup();
+
+function drawCharge(hours, target) {
+  const left = remainingReserve(hours, target);
+  const svg = document.querySelector('#charge-profile svg');
+  svg.style.visibility = left === null ? 'hidden' : 'visible';
+  byId('charge-status').textContent = left === null ? 'Задайте нагрузку' :
+    'Через ' + target + ' ч останется ' + Math.floor(left * 100) + '% запаса';
+  if (left === null) return;
+  const horizon = Math.ceil(Math.max(hours, target));
+  const x = t => 37 + 267 * t / horizon;
+  const end = x(hours);
+  byId('charge-fill').setAttribute('d', 'M37 18L' + end + ' 126H37Z');
+  byId('charge-line').setAttribute('d', 'M37 18L' + end + ' 126H304');
+  byId('charge-guide').setAttribute('d', 'M' + x(target) + ' 18V126');
+  byId('charge-dot').setAttribute('cx', x(target));
+  byId('charge-dot').setAttribute('cy', 126 - 108 * left);
+  byId('charge-end').textContent = horizon + ' ч';
+}

@@ -1,5 +1,5 @@
 import { heroScroll } from './hero-scroll.js?v=1';
-import { showSavings } from './cinema.js?v=9';
+import { showSavings, monthlyBars } from './cinema.js?v=10';
 import { calculateSolar, PANEL } from './solar.js?v=4';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
@@ -111,21 +111,15 @@ function showDayExample() {
   const plot = document.querySelector('#output-plot');
   const site = { lat: 47.2357, tilt: mode === 'home' ? 30 : 45, azimuth: 180, loss: .14 };
   showSavings(mode, kw, site, irradiation);
-  const annual = irradiation && calculateSolar(irradiation, { ...site, panels: kw / PANEL.kilowatts });
-  const yieldKwh = annual ? annual.annual : kw * PRICES.specificYield;
   document.querySelector('#output-label').textContent = mode === 'home' ? 'Выработка за год' : 'Экономия за год';
   document.querySelector('#output-unit').textContent = mode === 'home' ? 'кВт·ч' : '₽';
-  if (mode === 'home') document.querySelector('#output-kwh').textContent = '≈ ' + format(Math.round(yieldKwh / 10) * 10);
-  if (mode === 'home') document.querySelector('#output-size').textContent = 'Пример · Станция ' + kw + ' кВт';
+  if (mode === 'business') return;
+  const annual = irradiation && calculateSolar(irradiation, { ...site, panels: kw / PANEL.kilowatts });
+  const yieldKwh = annual ? annual.annual : kw * PRICES.specificYield;
+  document.querySelector('#output-kwh').textContent = '≈ ' + format(Math.round(yieldKwh / 10) * 10);
+  document.querySelector('#output-size').textContent = 'Пример · Станция ' + kw + ' кВт';
   plot.hidden = !annual;
-  if (!annual) return;
-  const max = Math.max(...annual.monthly);
-  plot.replaceChildren(...annual.monthly.map((value, month) => {
-    const bar = document.createElement('i');
-    bar.style.setProperty('--month', month);
-    bar.style.height = (100 * value / max) + '%';
-    return bar;
-  }));
+  if (annual) monthlyBars(annual.monthly);
 }
 function showLight() {
   const night = mode === 'home' && light === 'night';

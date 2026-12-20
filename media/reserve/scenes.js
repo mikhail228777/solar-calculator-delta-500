@@ -1,121 +1,53 @@
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+// The same switch controls the phone and the street. Neither waits for video.
 const street = document.querySelector('.blackout');
-const film = street.querySelector('video');
 const toggle = street.querySelector('.grid-toggle');
 const state = street.querySelector('.power-state');
 const cut = document.querySelector('#cut-power');
-// One simulated grid for the phone and the street. Only the street starts a film.
-function syncPhone(off) {
-  if (cut.checked === off) return;
-  cut.checked = off;
-  cut.dispatchEvent(new Event('change'));
-}
-cut.addEventListener('change', () => {
-  if (cut.checked !== street.classList.contains('disconnected') || (!cut.checked && street.classList.contains('playing'))) showStreet(cut.checked);
-});
-let attempt = 0;
-let watchdog;
 
-function showStreet(off) {
-  attempt++;
-  clearTimeout(watchdog);
-  film.pause();
-  street.classList.toggle('disconnected', off);
-  street.classList.remove('playing');
-  syncPhone(off);
+// Window bounds in the photograph's 960 × 540 reference frame. The SVG uses
+// the same centre crop as the two exposures, including on narrow displays.
+const panes = [
+  [82,332,22,10],[136,319,20,23],[188,332,20,10],[107,364,31,20],[191,363,18,18],
+  [740,302,9,20],[755,306,9,19],[802,326,23,20],[859,319,11,21],[905,324,20,17],[800,369,23,18],
+  [267,206,11,11],[289,207,12,10],[320,208,13,9],[264,229,13,10],[319,230,9,10],
+  [473,210,12,9],[536,209,9,10],[475,231,9,7],[535,232,9,7],
+  [660,202,9,10],[688,204,10,9],[717,202,8,11],[661,224,8,10],[717,223,10,11],
+  [851,201,7,9],[872,202,10,9],[889,202,12,9],[910,202,10,9],[874,221,10,8],
+  [189,169,6,6],[207,168,7,9],[224,169,5,7],[191,186,6,7],[226,186,6,7],
+  [329,165,5,8],[346,165,6,8],[366,165,6,8],[459,162,5,7],[476,162,6,7],[499,162,6,7],
+  [596,173,9,5],[623,159,9,7],[649,173,7,5],[743,162,10,6],[774,161,9,6],
+  [532,132,5,6],[549,132,5,6],[570,132,5,6],[392,129,5,5],[403,129,5,5],[432,129,5,5]
+];
+street.querySelector('.street-lights').innerHTML = `
+  <defs><radialGradient id="warm-glow"><stop stop-color="#ffac46" stop-opacity=".85"/>
+  <stop offset="1" stop-color="#ffaf46" stop-opacity="0"/></radialGradient></defs>
+  ${panes.map(([x,y,w,h],i) => `<g transform="translate(${x} ${y})" opacity="${.7+(i%4)*.09}">
+    <ellipse cx="${w/2}" cy="${h/2}" rx="${w*1.6}" ry="${h*1.6}" fill="url(#warm-glow)"/>
+    <rect width="${w}" height="${h}" fill="${i%3 ? '#ffbd61' : '#ffe5ae'}"/>
+    <path d="M${w/2} 0v${h}M0 ${h*.32}h${w}" stroke="#623f26" stroke-width=".8"/>
+  </g>`).join('')}`;
+
+function updateStreet() {
+  const off = cut.checked;
+  street.classList.toggle('disconnected',off);
   state.textContent = off ? 'Дом на резерве' : 'Сеть работает';
   toggle.querySelector('span').textContent = off ? 'Вернуть сеть' : 'Отключить сеть';
 }
-function finishFilm() {
-  if (street.classList.contains('playing')) showStreet(true);
-}
+cut.addEventListener('change', updateStreet);
 toggle.addEventListener('click', () => {
-  if (street.matches('.playing,.disconnected')) return showStreet(false);
-  if (reduced.matches || navigator.connection?.saveData) return showStreet(true);
-  const id = ++attempt;
-  street.classList.add('playing');
-  state.textContent = 'Отключение сети';
-  toggle.querySelector('span').textContent = 'Вернуть сеть';
-  film.currentTime = 0;
-  watchdog = setTimeout(finishFilm, 2200);
-  film.play().then(() => {
-    if (id === attempt) {
-      clearTimeout(watchdog);
-      watchdog = setTimeout(finishFilm, 7000);
-    }
-  }).catch(() => { if (id === attempt) finishFilm(); });
+  cut.checked = !cut.checked;
+  cut.dispatchEvent(new Event('change', {bubbles:true}));
 });
-film.addEventListener('timeupdate', () => {
-  if (film.currentTime > 3.2 && street.classList.contains('playing')) {
-    street.classList.add('disconnected');
-    syncPhone(true);
-    if (state.textContent !== 'Дом на резерве') state.textContent = 'Дом на резерве';
-  }
-});
-film.addEventListener('ended', finishFilm);
-film.addEventListener('error', finishFilm);
-reduced.addEventListener('change', finishFilm);
-new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) finishFilm();
-}).observe(street);
+updateStreet();
 
-const preview = document.querySelector('.reserve-preview');
-const panel = preview.querySelector('.cutaway');
-const stage = panel.querySelector('.cell-stage');
-const slider = panel.querySelector('input');
-const caption = panel.querySelector('.part-caption');
 const choices = document.querySelectorAll('[data-battery]');
-let loadModel, model, frame;
-function position(percent) {
-  slider.value = Math.round(percent);
-  slider.setAttribute('aria-valuetext', 'Модуль разобран на ' + slider.value + '%');
-  const message = percent < 32 ? 'Корпус защищает ячейки и электронику.'
-    : percent < 68 ? 'Ячейки хранят энергию, полученную днём.'
-    : 'Плата управления следит за зарядом и температурой ячеек.';
-  if (caption.textContent !== message) caption.textContent = message;
-  model?.render(percent / 100);
-}
-function stop() { cancelAnimationFrame(frame); }
-function fallback() {
-  stop();
-  model = null;
-  const image = new Image();
-  image.src = './media/reserve/module.webp';
-  image.alt = '';
-  stage.replaceChildren(image);
-  slider.parentElement.hidden = true;
-  caption.textContent = 'Внутри модуля — ячейки и плата управления зарядом.';
-}
-async function inspect() {
-  if (loadModel) return;
-  position(0);
-  loadModel = import('./module.js').then(({ createModule }) => {
-    model = createModule(stage, fallback, stop);
-    slider.disabled = false;
-    if (reduced.matches || panel.hidden) return position(100);
-    const start = performance.now();
-    function unfold(t) {
-      const elapsed = Math.min(1, Math.max(0, (t - start) / 1900));
-      position(100 * elapsed * elapsed * (3 - 2 * elapsed));
-      if (elapsed < 1) frame = requestAnimationFrame(unfold);
-    }
-    unfold(start);
-  }).catch(fallback);
-}
-slider.disabled = true;
-slider.addEventListener('pointerdown', stop);
-slider.addEventListener('input', event => {
-  event.stopPropagation();
-  stop();
-  position(slider.valueAsNumber);
-});
-reduced.addEventListener('change', () => { if (reduced.matches) stop(); });
+const preview = document.querySelector('.reserve-preview');
 for (const button of choices) {
   button.addEventListener('click', () => {
-    panel.hidden = button.dataset.battery !== 'cutaway';
-    preview.querySelector(':scope > img').hidden = !panel.hidden;
-    for (const choice of choices) choice.setAttribute('aria-pressed', String(choice === button));
-    if (panel.hidden) stop();
-    else inspect();
+    const chart = button.dataset.battery === 'chart';
+    preview.querySelector('#charge-profile').hidden = !chart;
+    preview.querySelector('img').hidden = chart;
+    preview.querySelector('figcaption').hidden = chart;
+    choices.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
   });
 }

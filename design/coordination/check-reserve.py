@@ -15,7 +15,7 @@ def viewport(page, width):
     page.set_viewport_size(dict(width=width, height=844))
     page.wait_for_timeout(120)
     assert page.evaluate('document.body.scrollWidth <= innerWidth'), width
-    for target in ['.plant-room button', '.grid-toggle', '.view-switch', '#devices label', '.unpack']:
+    for target in ['.plant-room button', '.grid-toggle', '.view-switch', '#devices label', '#charge-profile']:
         assert page.locator(target).evaluate_all('''nodes => nodes.every(n => {
           const box = n.getBoundingClientRect();
           return !box.width || (box.x >= 0 && box.right <= innerWidth + 1 && n.scrollWidth <= n.clientWidth + 1)
@@ -50,35 +50,21 @@ with sync_playwright() as pw:
         p.locator('.grid-toggle').evaluate('el=>el.scrollIntoView({block:"center",behavior:"instant"})')
         p.wait_for_timeout(300)
         p.locator('.grid-toggle').click()
-        if motion == 'no-preference':
-            p.wait_for_function('document.querySelector(".blackout video").currentTime > .1')
-            click(p, '.grid-toggle')
-            assert p.locator('.power-state').inner_text() == 'Сеть работает'
-            click(p, '.grid-toggle')
-            p.wait_for_function('document.querySelector(".blackout video").ended')
-        else:
-            assert p.locator('.blackout video').evaluate('el=>el.paused && el.currentTime===0')
+        assert p.locator('#cut-power').is_checked()
+        assert p.locator('.blackout.disconnected .street-lights rect').count() >= 40
         assert p.locator('.power-state').inner_text() == 'Дом на резерве'
         click(p, '.grid-toggle')
         assert p.locator('.power-state').inner_text() == 'Сеть работает'
         p.locator('.reserve-result').evaluate('el=>el.scrollIntoView({block:"center",behavior:"instant"})')
         before = p.locator('#hours').inner_text()
-        click(p, '[data-battery=cutaway]')
-        ready = 'document.querySelector(".cell-stage img")?.naturalWidth > 0'
-        if motion == 'reduce':
-            p.wait_for_function(ready)
-        else:
-            p.wait_for_function('document.querySelector(".unpack input").value === "100"')
-            p.locator('.unpack input').press('Home')
-            assert p.locator('.unpack input').input_value() == '0'
-            p.locator('.cell-stage canvas').press('ArrowRight')
-            p.locator('.unpack input').press('End')
+        click(p, '[data-battery=chart]')
+        assert p.locator('#charge-profile').is_visible()
         assert p.locator('#hours').inner_text() == before
         for width in (320,390,767,768,1024,1366):
             viewport(p, width)
-        if motion != 'reduce':
-            p.locator('.cell-stage canvas').evaluate('''c=>c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()''')
-            p.wait_for_function(ready)
+        click(p, '[name=storage][value="30"]')
+        assert '2 сут. 21 ч' in p.locator('#hours').inner_text()
+        assert '88%' in p.locator('#charge-status').inner_text()
         click(p, '[name=storage][value="15"]')
         assert p.locator('#hours').inner_text() != before
         click(p, '[data-battery=photo]')

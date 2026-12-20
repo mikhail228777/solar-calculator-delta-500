@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=40" type="module"></script>
+  <script src="./landing.js?v=41" type="module"></script>
   <script src="./scenery.js?v=3" type="module"></script>
   <script src="./panel3d.js?v=13" type="module"></script>
   <script type="application/ld+json">
@@ -126,10 +126,10 @@
   <script type="module" src="./journey.js?v=8"></script>
   <link rel="stylesheet" href="./media/reserve/scenes.css">
   <script type="module" src="./station.js?v=3"></script>
-  <script type="module" src="./media/reserve/scenes.js?v=2"></script>
+  <script type="module" src="./media/reserve/scenes.js?v=3"></script>
   <link rel="stylesheet" href="./media/details/experience.css">
   <script type="module" src="./media/details/experience.js"></script>
-  <link rel="stylesheet" href="./upgrade.css?v=1">
+  <link rel="stylesheet" href="./upgrade.css?v=2">
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -491,7 +491,7 @@
       <figure class="blackout-photo">
         <img src="./media/reserve/grid.webp" width="1920" height="1080" alt="Вечерний посёлок и дом с солнечными панелями в центре" loading="lazy">
         <img class="island" src="./media/reserve/island.webp" width="1920" height="1080" alt="" loading="lazy">
-        <video playsinline muted preload="none" aria-hidden="true" src="./media/films/reserve.mp4"></video>
+        <svg class="street-lights" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
         <span class="demo-tag">Визуализация</span>
         <span class="power-state" role="status">Сеть работает</span>
       </figure>
@@ -552,17 +552,26 @@
           </details>
         </div>
         <div class="reserve-result">
-          <div class="view-switch" role="group" aria-label="Вид аккумулятора">
+          <div class="view-switch" role="group" aria-label="Как показать резерв">
             <button type="button" data-battery="photo" aria-pressed="true">Установка</button>
-            <button type="button" data-battery="cutaway" aria-pressed="false">Внутри батареи · 3D</button>
+            <button type="button" data-battery="chart" aria-pressed="false">График разряда</button>
           </div>
           <figure class="reserve-preview">
             <img width="700" height="525" loading="lazy" src="./media/bat-min.webp" alt="">
             <figcaption>Визуализация</figcaption>
-            <section class="cutaway" aria-label="Устройство одного модуля" hidden>
-              <span class="cell-stage" role="group" aria-label="Разборная модель аккумулятора с крышкой, ячейками, платой и корпусом"></span>
-              <p class="part-caption" aria-live="polite"></p>
-              <label class="unpack">Собрать<input type="range" min="0" max="100" value="0" aria-label="Степень разборки модуля">Разобрать</label>
+            <section id="charge-profile" aria-label="График резерва" hidden>
+              <h3>Остаток доступной энергии</h3>
+              <p id="charge-status"></p>
+              <svg viewBox="0 0 320 158" aria-hidden="true">
+                <path d="M37 18H304M37 72H304M37 126H304" fill="none" stroke="#90b8a8" stroke-dasharray="3 4"/>
+                <text x="0" y="21">100%</text><text x="6" y="75">50%</text><text x="12" y="129">0%</text>
+                <path id="charge-fill" fill="#77d7a5" opacity=".22"/>
+                <path id="charge-line" fill="none" stroke="#ffce46" stroke-width="3"/>
+                <path id="charge-guide" stroke="#faf7e7" stroke-dasharray="3 3"/>
+                <circle id="charge-dot" r="5" fill="#ffce46" stroke="#132d20"/>
+                <text x="37" y="149">0 ч</text><text x="304" y="149" text-anchor="end" id="charge-end"></text>
+              </svg>
+              <p>Постоянная нагрузка без подзарядки. Пунктиром отмечено выбранное время.</p>
             </section>
             <div><p>Время работы от батарей</p><output id="hours" aria-label="Время работы"></output></div>
           </figure>
@@ -717,7 +726,7 @@
           <div class="meter-scale" aria-hidden="true"><span></span><span></span></div>
           <details class="explain"><summary>Что входит в расчёт</summary>
             <p id="example-method"></p>
-            <p>Окупаемость считаем по экономии первого года при неизменном тарифе. В расчёт не входят обслуживание, износ, кредит, батареи и продажа излишков.</p>
+            <p data-show="business">Окупаемость считаем по экономии первого года при неизменном тарифе. В расчёт не входят обслуживание, износ, кредит, батареи и продажа излишков.</p>
           </details>
           <details class="explain" data-show="home"><summary>Что выбрать для резерва</summary>
             <p>ИБП поддерживает несколько приборов, пока есть заряд. Генератор может работать дольше, но требует топлива и обслуживания.</p>
@@ -740,10 +749,15 @@
             <p class="line bill-difference">Экономия в месяц <strong id="saved-month"></strong></p>
           </div>
           <p class="line">Станция без батарей <strong id="array-cost"></strong></p>
-          <p class="line">Простая окупаемость <strong id="break-even"></strong></p>
-          <a class="btn btn-gold" id="example-link" href="./raschet.html">Проверить крышу по адресу <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p data-show="business" class="line">Простая окупаемость <strong id="break-even"></strong></p>
+          <a class="reserve-link" data-show="home" href="#reserve">На сколько хватит батареи при отключении? ↗</a>
+          <aside class="right-size" hidden>
+            <p id="economy-tip" role="status"></p>
+            <button type="button" id="smaller"></button>
+          </aside>
+          <a class="btn btn-gold" id="example-link" href="./raschet.html">Уточнить по карте <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a id="example-dims" class="dims-link" href="./raschet.html#input=dims" data-goal="dims_from_estimate">Ввести размеры без адреса</a>
-          <p class="carry">Число панелей уточним по размерам крыши.</p>
+          <p class="carry">Оценка готова. Для точной раскладки нужны размеры ската.</p>
         </div>
       </div>
     </section>

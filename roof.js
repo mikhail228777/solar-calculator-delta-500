@@ -1034,8 +1034,9 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
     <div class="kpis">
       <div class="kpi"><i class="kpi-icon">${icon('zap')}</i><span>Выработка за год</span><b>${energy(result.annual)} кВт·ч</b>
         <small>летом ≈ ${fmt(summer, summer < 10 ? 1 : 0)} кВт·ч в день, зимой ≈ ${fmt(winter, 1)}</small></div>
-      <div class="kpi"><i class="kpi-icon">${icon('clock')}</i><span>Простая окупаемость</span><b>${result.payback ? `≈ ${years(result.payback)}` : '—'}</b>
-        <small>по первому году без обслуживания</small></div>
+      ${home ? `<div class="kpi"><i class="kpi-icon">${icon('battery')}</i><span>Резерв с батареей</span><b>≈ ${backupHours} ч</b>
+        <small>пример · ${BATTERY_KWH} кВт·ч при ${BACKUP_LOAD_KW} кВт, за доплату</small></div>` : `<div class="kpi"><i class="kpi-icon">${icon('clock')}</i><span>Простая окупаемость</span><b>${result.payback ? `≈ ${years(result.payback)}` : '—'}</b>
+        <small>по первому году без обслуживания</small></div>`}
       <div class="kpi"><i class="kpi-icon">${icon('wallet')}</i><span>Цена без батарей</span><b>${money(cost)} ₽</b>
         <small>${money(price)} ₽ за 1 кВт под ключ</small></div>
       <div class="kpi"><i class="kpi-icon">${icon('home')}</i><span>Ваш расход</span><b>${energy(consumption)} кВт·ч</b>
@@ -1060,18 +1061,19 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
       В модели солнечная энергия покрывает до ${MAX_COVERAGE * 100}% месячного расхода. Реальная доля зависит от того, когда вы пользуетесь электричеством.</p>
     </div>
     ${home ? `<div class="card">
-      <h3>${icon('battery')}Аккумуляторы</h3>
+      <h3>${icon('battery')}Резервное питание за доплату</h3>
       <div class="batteries" aria-hidden="true">${icon('battery').repeat(Math.min(6, batteries))}</div>
       <p>Для запаса на половину суточного расхода при глубине разряда и КПД по 90% нужно примерно <b>${batteries} ${plural(batteries, ['аккумулятор', 'аккумулятора', 'аккумуляторов'])} по ${BATTERY_KWH} кВт·ч</b>.
       Батареи и резервный выход гибридного инвертора считаются отдельно. При постоянной нагрузке ${fmt(BACKUP_LOAD_KW, 1)} кВт одной заряженной батареи хватит примерно на <b>${backupHours} ${plural(backupHours, ['час', 'часа', 'часов'])}</b>.</p>
     </div>` : ''}
     <div class="actions">
       <button type="button" class="btn ghost" id="show-map">${icon('map')}Панели на карте</button>
-      <button type="button" class="btn ghost" id="pdf">${icon('file')}Скачать PDF</button>
+      <button type="button" class="btn ghost" id="pdf">${icon('file')}Сохранить мой расчёт в PDF</button>
       <button type="button" class="btn ghost" id="share">${icon('share')}Поделиться</button>
     </div>`;
 
   $('assume-list').innerHTML = `
+    ${home && result.payback ? `<li>Простая окупаемость без батарей — ≈ ${years(result.payback)} при экономии первого года без обслуживания.</li>` : ''}
     <li>Солнце: многолетние данные NASA POWER (2001–2020) для точки ${fmt(lat, 2)}° с. ш.</li>
     <li>Параметры для расчёта — ${moduleLabel()}. Раскладка — ${placement}. Отступ от краёв ${fmt(EDGE, 1)} м.</li>
     <li>Потери в инверторе, проводах, от нагрева и пыли — ${Math.round(SYSTEM_LOSS * 100)}%.</li>
