@@ -118,6 +118,10 @@ export function showSavings(mode, kw, site, irradiation) {
     byId('usage-value').textContent = label;
     setMeter(consumption, label);
     byId('saved-year').textContent = '≈ ' + rubles(saving);
+    if (!home) {
+      byId('output-kwh').textContent = '≈ ' + number(Math.round(saving));
+      byId('output-size').textContent = 'Пример · ' + kw + ' кВт · ' + rubles(before) + '/мес.';
+    }
     byId('bill-before').textContent = rubles(before);
     byId('bill-after').textContent = rubles(before - saving / 12);
     const share = saving / (12 * before);

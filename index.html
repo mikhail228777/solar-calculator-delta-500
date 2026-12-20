@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Солнечные станции под ключ в Ростове — Зелёный тариф</title>
-  <meta name="description" content="Солнечные станции под ключ в Ростове-на-Дону и области: оцените стоимость, выработку и экономию для дома или бизнеса по снимку или размерам крыши.">
+  <title>Солнечные станции под ключ — Зелёный тариф</title>
+  <meta name="description" content="Подберите солнечную станцию для дома или предприятия. Оцените выработку, экономию и стоимость установки по снимку или размерам крыши.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Солнечные станции под ключ в Ростове — Зелёный тариф">
+  <meta property="og:title" content="Солнечные станции под ключ — Зелёный тариф">
   <meta property="og:description" content="Солнечная энергия и резервное питание для дома и бизнеса. Посчитайте выгоду по снимку своей крыши.">
   <meta property="og:image" content="https://mikhail228777.github.io/solar-calculator-delta-500/media/og-home.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,9 +20,9 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=39" type="module"></script>
+  <script src="./landing.js?v=40" type="module"></script>
   <script src="./scenery.js?v=3" type="module"></script>
-  <script src="./panel3d.js?v=12" type="module"></script>
+  <script src="./panel3d.js?v=13" type="module"></script>
   <script type="application/ld+json">
 [
  {
@@ -39,10 +39,6 @@
    "addressLocality": "Ростов-на-Дону",
    "addressRegion": "Ростовская область",
    "addressCountry": "RU"
-  },
-  "founder": {
-   "@type": "Person",
-   "name": "Сергей Рябцев"
   },
   "priceRange": "от 50 000 ₽ за 1 кВт"
  },
@@ -123,16 +119,17 @@
   <link rel="stylesheet" href="./motion.css?v=3">
   <link rel="stylesheet" href="./delta.css?v=4">
   <link rel="stylesheet" href="./cinema.css?v=4">
-  <link rel="stylesheet" href="./journey.css?v=5">
+  <link rel="stylesheet" href="./journey.css?v=6">
   <link rel="stylesheet" href="./roof-study.css?v=2">
   <link rel="stylesheet" href="./estate.css?v=9">
-  <script type="module" src="./roof-study.js?v=3"></script>
-  <script type="module" src="./journey.js?v=7"></script>
+  <script type="module" src="./roof-study.js?v=4"></script>
+  <script type="module" src="./journey.js?v=8"></script>
   <link rel="stylesheet" href="./media/reserve/scenes.css">
   <script type="module" src="./station.js?v=3"></script>
   <script type="module" src="./media/reserve/scenes.js?v=2"></script>
   <link rel="stylesheet" href="./media/details/experience.css">
   <script type="module" src="./media/details/experience.js"></script>
+  <link rel="stylesheet" href="./upgrade.css?v=1">
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -172,7 +169,7 @@
         <button type="button" role="radio" aria-checked="false" data-mode-set="business">Для бизнеса</button>
       </div>
       <nav class="nav" aria-label="Разделы">
-        <a href="#system">Как работает</a>
+        <a data-guide href="#monitor">Как работает</a>
         <a href="#savings">Экономия</a>
         <a href="#prices">Цены</a>
         <a href="#about">О компании</a>
@@ -192,7 +189,7 @@
   <dialog class="menu" id="menu" aria-label="Меню сайта" hidden>
     <button class="menu-close" type="button" aria-label="Закрыть меню"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     <nav aria-label="Меню">
-      <a href="#system">Как работает</a>
+      <a data-guide href="#monitor">Как работает</a>
       <a href="#equipment">Подбор панелей</a>
       <a href="#savings">Экономия</a>
       <a data-show="home" href="#roof-study">Панели на вашей крыше</a>
@@ -220,7 +217,7 @@
           <svg class="solar-art" data-show="home" viewBox="0 0 1774 887">
             <defs>
               <clipPath id="open-sky"><path d="M0 -450H1774V510H1720V455L1641 312 1270 193 934 209 454 353 445 361 498 389V577L440 530 384 600H0Z"/></clipPath>
-              <clipPath id="roof-face"><path d="M905 234L1285 218 1294 308 878 324Z"/></clipPath>
+              <clipPath id="roof-face"><path d="M939 234L1289 218 1243 306 852 322Z"/></clipPath>
               <radialGradient id="sun-glow">
                 <stop stop-color="#fff"/><stop offset=".08" stop-color="#fffde7"/><stop offset=".17" stop-color="#fff0a5" stop-opacity=".85"/>
                 <stop offset=".38" stop-color="#ffc460" stop-opacity=".46"/><stop offset="1" stop-color="#ff9138" stop-opacity="0"/>
@@ -258,30 +255,30 @@
                 <rect class="glass-light" x="676" y="212" width="190" height="115" fill="url(#sun-streak)"/>
               </g>
               <g class="blueprint" stroke="#ffe096" stroke-width="1.7" fill="none" stroke-linecap="round">
-                <path d="M869 339L1307 320 1297 206M869 331v16m438-35v16m-18-122h16" pathLength="1"/>
-                <path d="M1307 320L1536 313 1547 516" pathLength="1"/>
+                <path d="M834 334L1254 316 1308 206M834 326v16m420-34v16m46-118h16" pathLength="1"/>
+                <path d="M1254 316L1536 313 1547 516" pathLength="1"/>
                 <circle cx="1547" cy="516" r="5" fill="#ffca3b"/>
               </g>
             </g>
           </svg>
         </div>
       </div>
-      <div class="sky-title">
-        <h1 id="h-hero">Зелёный <span>тариф</span></h1>
-      </div>
+      <h1 id="h-hero" class="visually-hidden">Солнечные станции для дома и бизнеса</h1>
       <a class="roof-point" href="#equipment"><span class="beacon"></span><span class="point-label"><span>Панель в 3D</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
       <div class="scene-foot">
         <div class="station-intro">
-          <p class="area-label"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Ростов-на-Дону и область<button type="button" class="watch" aria-label="Видео · 14 с — как работает станция"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Видео · </span>14 с</button></p>
-          <p class="scene-offer" data-show="home">Выработка и экономия<br>для вашего дома</p>
-          <p class="scene-offer" data-show="business">Выработка и экономия<br>для предприятия</p>
+          <div class="audience"><span data-show="home">Частный дом</span><span data-show="business">Предприятие</span>
+            <button type="button" class="other-mode"><span data-show="home">Для бизнеса ↗</span><span data-show="business">Для дома ↗</span></button>
+          </div>
+          <p class="scene-offer" data-show="home">Солнечная станция<br>для вашего дома</p>
+          <p class="scene-offer" data-show="business">Сколько сэкономит<br>ваш бизнес?</p>
           <form class="address hero-cta" id="hero-form" data-goal="address_hero">
             <label class="field"><span class="visually-hidden">Адрес объекта</span>
               <input name="q" type="text" placeholder="Адрес дома" autocomplete="street-address" maxlength="160">
             </label>
             <button class="btn btn-gold" type="submit">Выбрать на карте <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </form>
-          <p class="hero-why"><a href="#savings" data-goal="quick_bill">Посчитать без адреса</a> · Без телефона</p>
+          <p class="hero-why"><a href="#savings" data-goal="quick_bill">Оценить по счёту</a> · Без адреса и телефона</p>
         </div>
         <div class="estate-controls" data-show="home">
           <div class="scene-switch" data-show="home" role="group" aria-label="Освещение дома">
@@ -296,8 +293,8 @@
         <div class="energy-wrap">
           <div class="energy-tile" aria-live="polite">
             <div class="energy-day">
-              <p><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Энергия за год</p>
-              <strong id="output-kwh"></strong> кВт·ч
+              <p><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><span id="output-label">Выработка за год</span></p>
+              <strong id="output-kwh"></strong> <span id="output-unit">кВт·ч</span>
               <div id="output-plot" aria-hidden="true"></div>
               <small id="output-size"></small>
             </div>
@@ -313,7 +310,346 @@
       </div>
     </section>
 
-    <section class="delta" id="equipment" aria-labelledby="delta-title" data-view="0">
+    <section class="monitor" id="monitor" data-phase="day" data-show="home" aria-labelledby="h-monitor">
+      <div class="wrap">
+        <div class="monitor-copy">
+          <p class="eyebrow">Пример мониторинга · Станция 5 кВт</p>
+          <h2 id="h-monitor">День из жизни дома</h2>
+          <p>Двигайте ползунок времени. Нажмите на крышу, дом или батарею, чтобы сменить график. Проведите по нему пальцем или нажмите «Сутки» для просмотра всего дня.</p>
+        </div>
+        <div class="model-home">
+          <img src="./media/monitor-house.webp" width="1152" height="864" alt="Визуализация дома с солнечной крышей, инвертором и батареей" loading="lazy">
+          <svg viewBox="0 0 800 600" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <radialGradient id="warm-window"><stop stop-color="#ffb434" stop-opacity=".85"/><stop offset="1" stop-color="#ffad28" stop-opacity="0"/></radialGradient>
+            </defs>
+            <g data-pv="model"></g>
+            <ellipse class="warm-light" cx="389" cy="339" rx="162" ry="78" fill="url(#warm-window)"/>
+            <g stroke="#ffdb72" stroke-width="3">
+              <path class="circuit from-sky" d="M398 239L543 263L610 319V346" pathLength="1"/>
+              <path class="circuit at-store" d="M610 346L636 336V358" pathLength="1"/>
+              <path class="circuit to-home" d="M610 346L522 380L404 357" pathLength="1"/>
+              <path class="circuit from-grid" d="M763 394L691 374L610 346" pathLength="1"/>
+            </g>
+          </svg>
+          <button type="button" class="sensor" data-sensor="pv" aria-pressed="true"><span>Крыша</span></button>
+          <button type="button" class="sensor" data-sensor="load" aria-pressed="false"><span>Дом</span></button>
+          <button type="button" class="sensor" data-sensor="bat" aria-pressed="false"><span>Батарея</span></button>
+        </div>
+        <div class="monitor-controls">
+          <label for="solar-hour">Время суток <strong id="hour-text">13:00</strong></label>
+          <input type="range" min="0" max="23" step="1" id="solar-hour" value="13">
+          <div class="quick-time" role="group" aria-label="Выбрать время суток">
+            <button type="button" data-hour="7">Утро</button><button type="button" data-hour="13">День</button><button type="button" data-hour="19">Вечер</button><button type="button" data-hour="22">Ночь</button>
+          </div>
+          <label class="cut-power"><input type="checkbox" role="switch" id="cut-power"><span></span>Отключить сеть</label>
+        </div>
+        <div class="smartphone">
+          <img class="device-shell" src="./media/phone.svg" loading="lazy" alt="">
+          <div class="device-display">
+            <span class="phone-reflection" aria-hidden="true"></span>
+            <div class="app-sky">
+              <svg class="app-landscape" viewBox="0 0 360 254" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sky-tone" x2="0" y2="1">
+                    <stop stop-color="var(--zenith)"/><stop offset="1" stop-color="var(--horizon)"/>
+                  </linearGradient>
+                  <radialGradient id="sun-halo">
+                    <stop stop-color="#fff5c3" stop-opacity=".75"/><stop offset="1" stop-color="#fff8d8" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="lake" x2="0" y2="1">
+                    <stop stop-color="#f6e8aa"/><stop offset="1" stop-color="#809c83"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 0H360V254H0Z" fill="url(#sky-tone)"/>
+                <g id="app-sun" transform="translate(268 125)">
+                  <circle r="95" fill="url(#sun-halo)"/><circle r="33" fill="#fffae4"/>
+                  <path class="moon-shadow" d="M9-32A33 33 0 0 1 32 7A31 31 0 0 1 9-32" fill="#394a60"/>
+                </g>
+                <g fill="#fff" class="app-stars">
+                  <circle cx="221" cy="82" r="1"/><circle cx="317" cy="108" r="1.5"/><circle cx="164" cy="61" r="1.1"/><circle cx="256" cy="65" r="1.2"/><circle cx="227" cy="113" r="1.6"/>
+                </g>
+                <g class="ridges">
+                  <path d="M0 196L62 180L98 185L177 160L194 165L219 159L245 164L318 139L341 144L360 138V254H0Z" fill="#b9a565" opacity=".65"/>
+                  <path d="M0 168Q76 154 131 181L214 190L293 179L360 151V254H0Z" fill="#858756"/>
+                  <path d="M0 179L50 170L91 184L179 198L241 186H360V254H0Z" fill="url(#lake)"/>
+                  <path d="M360 143L328 152L308 165L284 162L254 177L239 179L192 197L134 209L360 211Z" fill="#596b4d"/>
+                  <path d="M0 151L47 165L65 162L112 176L125 177L167 195L207 208L259 215L360 195V254H0Z" fill="#354d3a"/>
+                  <path d="M0 223L71 210L122 218L221 212L291 192L331 193L360 175V254H0Z" fill="#192f28"/>
+                </g>
+                <g class="app-villa">
+                  <path fill="#b09167" d="M225 154h104v58H225z"/>
+                  <path fill="#856c51" d="M329 154l18 9v49h-18z"/>
+                  <path fill="#202c2b" d="M210 155l32-26h65l40 26z"/>
+                  <path fill="#364042" d="M307 129l27 9 23 25-23-8z"/>
+                  <path fill="#18202c" stroke="#718083" d="M244 133h59l21 18h-99z"/>
+                  <path stroke="#839195" stroke-width=".8" d="M235 142h78m-58-9-11 18m23-18-3 18m15-18 4 18m7-18 12 18"/>
+                  <path class="app-windows" stroke="#463b2e" stroke-width="2" fill="#435354"
+                    d="M235 162h18v13h-18zM268 162h18v13h-18zM300 162h18v13h-18zM235 184h18v18h-18zM268 184h18v18h-18zM300 184h18v18h-18z"/>
+                  <path stroke="#453927" d="M244 162v13m33-13v13m32-13v13m-65 9v18m33-18v18m32-18v18M225 179h104"/>
+                  <path fill="#253b2d" d="M183 227l21-66 16 38 7-22 13 32 95-1 14-34 11 34v18z"/>
+                </g>
+              </svg>
+              <div class="phone-status"><span id="phone-time">13:00</span>
+                <svg viewBox="0 0 76 16" aria-hidden="true">
+                  <path d="M1 14V10H4V14ZM6 14V7H9V14ZM11 14V4H14V14ZM16 14V1H19V14Z" fill="currentColor"/>
+                  <path d="M24 5Q33-3 42 5L40 7Q33 1 26 7ZM27 8Q33 3 39 8L37 10Q33 7 29 10ZM30 11Q33 9 36 11L33 15Z" fill="currentColor"/>
+                  <rect x="48" y="2" width="24" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".65"/>
+                  <rect x="50" y="4" width="18" height="8" rx="2" fill="currentColor"/><path d="M74 6v4" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="phone-title">Мой дом</div>
+              <span id="system-state"></span>
+            </div>
+            <div class="app-report">
+              <p id="screen-label">Солнечные панели</p>
+              <div class="power-reading">
+                <output id="screen-value" for="solar-hour cut-power"></output>
+                <button type="button" class="day-run" aria-label="Показать сутки" title="Показать сутки">
+                  <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+                    <path class="start" d="M3 1l11 7-11 7z"/><path class="pause" d="M2 2h4v12H2zm8 0h4v12h-4z"/>
+                  </svg>
+                  <span>Сутки</span>
+                </button>
+              </div>
+              <div class="graph-control">
+                <svg class="power-chart" viewBox="0 0 240 86" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="curve-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffbf27" stop-opacity=".88"/><stop offset="1" stop-color="#ffc330" stop-opacity=".06"/></linearGradient></defs>
+                  <path d="M4 10H234M4 43H234M4 76H234" stroke="#1b2b1f26" stroke-dasharray="2 4"/>
+                  <path id="curve-area" fill="url(#curve-fill)"/>
+                  <path id="curve-line" stroke="#b06a08" stroke-width="2.1" stroke-linejoin="round" fill="none"/>
+                  <g id="curve-mark"><circle class="curve-halo" r="10" fill="#ffb02c" opacity=".38"/><path d="M0 5V76" stroke="#162b21" stroke-dasharray="2 3"/><circle r="5" stroke="#fff" stroke-width="2" fill="#162b21"/></g>
+                </svg>
+                <input type="range" min="0" max="23" value="13" step="1" id="chart-hour" aria-label="Время на графике телефона">
+              </div>
+              <div class="app-hours" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+              <div class="app-stats" role="group" aria-label="График мощности на телефоне">
+                <button type="button" data-channel="pv"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.8"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4"/></svg>Панели</span><strong id="gen-kw"></strong></button>
+                <button type="button" data-channel="load"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11L12 3L22 11M5 9V21H10V14H14V21H19V9"/></svg>Дом</span><strong id="home-kw"></strong></button>
+                <button type="button" data-channel="bat"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="18" height="12" rx="2"/><path d="M23 10V14M6 10V14M10 10V14"/></svg><span id="battery-label">Заряд</span></span><strong id="bat-kw"></strong></button>
+                <button type="button" data-channel="grid"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3V8M16 3V8M4 8H20M6 8V12A6 6 0 0 0 18 12V8M12 18V22"/></svg>Из сети</span><strong id="grid-kw"></strong></button>
+              </div>
+              <p id="energy-tip" role="status"></p>
+            </div>
+          </div>
+        </div>
+        <p class="monitor-disclaimer">Пример работы гибридной станции с запасом энергии в батарее. Каждый час — отдельный пример. При отключении сети остаются только резервные приборы. <a href="#h-battery">На сколько хватит заряда?</a></p>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz" aria-labelledby="h-quiz">
+      <div class="wrap quiz-grid">
+        <div class="quiz-intro">
+          <h2 id="h-quiz">Какая станция подойдёт вам</h2>
+          <p class="lead">Отметьте скат на карте или укажите размеры. По площади и расходу энергии подберём мощность станции.</p>
+          <ul class="ticks">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Мощность станции и выработка по месяцам</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Экономия за месяц и за год</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Цена станции без аккумуляторов</li>
+          </ul>
+          <p class="quiz-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Для расчёта не нужны телефон и регистрация.</p>
+        </div>
+        <div class="quiz" id="quiz-card">
+          <div class="quiz-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <p class="quiz-step-label" id="quiz-label">Шаг 1 из 4</p>
+          <fieldset class="quiz-step" data-step="1">
+            <legend>Для чего солнечная станция?</legend>
+            <div class="options">
+              <button type="button" class="option" data-name="segment" data-value="home"><svg aria-hidden="true"><use href="#i-home"/></svg>Частный дом</button>
+              <button type="button" class="option" data-name="segment" data-value="business"><svg aria-hidden="true"><use href="#i-factory"/></svg>Бизнес</button>
+            </div>
+          </fieldset>
+          <fieldset class="quiz-step" data-step="2" hidden>
+            <legend id="usage-legend">Сколько электричества тратите в месяц?</legend>
+            <div class="options" id="usage-options"></div>
+            <p class="hint" id="usage-hint"></p>
+          </fieldset>
+          <fieldset class="quiz-step" data-step="3" hidden>
+            <legend id="step3-legend">Бывают отключения света?</legend>
+            <div class="options" id="step3-options"></div><p class="hint">Добавим ответ в текст запроса инженеру. Предварительный расчёт от него не меняется.</p>
+          </fieldset>
+          <fieldset class="quiz-step" data-step="4" hidden>
+            <legend>Где объект?</legend>
+            <form class="address quiz-address" id="quiz-form">
+              <label class="field">
+                <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                <span class="visually-hidden">Адрес</span>
+                <input name="q" type="text" placeholder="Город, улица, дом" autocomplete="street-address" maxlength="160">
+              </label>
+              <button class="btn btn-gold" type="submit" data-goal="quiz_done">Перейти к разметке</button>
+            </form>
+            <figure class="quiz-preview"><img src="./media/quiz-roof.webp" alt="Пример: скат на спутниковом снимке обведён, на нём разложены панели" width="900" height="675" loading="lazy"><span class="demo-tag">Пример</span></figure>
+            <p class="hint">Оставьте поле пустым, чтобы задать размеры крыши вручную.</p>
+          </fieldset>
+          <button type="button" class="link-btn" id="quiz-back" hidden>Назад</button>
+        </div>
+        <div class="quiz-plan" id="quiz-plan" data-rows="0" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="blackout" data-show="home" aria-labelledby="h-blackout">
+      <figure class="blackout-photo">
+        <img src="./media/reserve/grid.webp" width="1920" height="1080" alt="Вечерний посёлок и дом с солнечными панелями в центре" loading="lazy">
+        <img class="island" src="./media/reserve/island.webp" width="1920" height="1080" alt="" loading="lazy">
+        <video playsinline muted preload="none" aria-hidden="true" src="./media/films/reserve.mp4"></video>
+        <span class="demo-tag">Визуализация</span>
+        <span class="power-state" role="status">Сеть работает</span>
+      </figure>
+      <div class="wrap blackout-copy">
+        <div>
+          <h2 id="h-blackout">А если погаснет весь посёлок?</h2>
+          <p>Свет, котёл и холодильник могут работать от батареи. Для этого их подключают к резервному выходу гибридного инвертора.</p>
+        </div>
+        <button type="button" class="grid-toggle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 2v10M6 5a9 9 0 1 0 12 0"/>
+          </svg>
+          <span>Отключить сеть</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="reserve" class="battery" data-show="home" aria-labelledby="h-battery">
+      <div class="wrap example-grid">
+        <div>
+          <p class="eyebrow">Резервное питание · Отдельная опция</p>
+          <h2 id="h-battery">На сколько хватит заряда</h2>
+          <p class="lead">Что должно работать, пока нет света? Отметьте приборы и проверьте, хватит ли заряда до возвращения электричества.</p>
+          <fieldset class="storage-options">
+            <legend>Ёмкость батарей</legend>
+            <label><input type="radio" name="storage" value="5" data-image="min" checked><span>5 кВт·ч</span></label>
+            <label><input type="radio" name="storage" value="15" data-image="opt"><span>15 кВт·ч</span></label>
+            <label><input type="radio" name="storage" value="30" data-image="max"><span>30 кВт·ч</span></label>
+          </fieldset>
+          <fieldset class="load-modes" aria-label="Как указать нагрузку">
+            <label><input type="radio" name="load-mode" value="devices" checked><span>По приборам</span></label>
+            <label><input type="radio" name="load-mode" value="manual"><span>Вручную</span></label>
+          </fieldset>
+          <fieldset id="devices" aria-label="Приборы и их примерная мощность">
+            <label><input type="checkbox" value="60" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg><span>Свет<small>60 Вт</small></span></label>
+            <label><input type="checkbox" value="20" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13V6m16 7V6M2 13h20v7H2zM6 16.5h1m3 0h1M8 6q4-4 8 0m-6 2q2-2 4 0"/></svg><span>Роутер<small>20 Вт</small></span></label>
+            <label><input type="checkbox" value="150" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v19H5zM5 9h14M8 5v1m0 6v3"/></svg><span>Холодильник<small>150 Вт</small></span></label>
+            <label><input type="checkbox" value="120" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v17H5zM8 19v3m8-3v3M5 15h14m-7-10c0 3-3 4-3 6a3 3 0 0 0 6 0q0-2-3-6z"/></svg><span>Газовый котёл<small>120 Вт</small></span></label>
+            <label><input type="checkbox" value="650"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20h14M8 18v2m8-2v2M12 5V2h8v3h-4v2M5 10H2v4h3m14-2a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-4 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>Насос<small>650 Вт</small></span></label>
+            <label><input type="checkbox" value="65"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v13H4zM4 17l-2 3h20l-2-3"/></svg><span>Ноутбук<small>65 Вт</small></span></label>
+          </fieldset>
+          <div id="manual-load" hidden>
+            <label class="meter-label" for="load-example">Мощность приборов <strong id="load-value"></strong></label>
+            <input type="range" class="meter" id="load-example" min="250" max="2500" step="250" value="1000">
+            <div class="meter-scale" aria-hidden="true"><span>250 Вт</span><span>2 500 Вт</span></div>
+          </div>
+          <div class="reserve-target">
+            <label>Нужен резерв на
+              <select id="duration">
+                <option value="4">4 ч</option><option value="8" selected>8 ч</option>
+                <option value="12">12 ч</option><option value="24">24 ч</option>
+              </select>
+            </label>
+            <strong id="device-total"></strong>
+          </div>
+          <details class="explain"><summary>Что влияет на время работы</summary>
+            <p>Мощности приборов примерные. Считаем непрерывную работу от полного заряда без подзарядки. Глубина разряда и КПД инвертора — по 90%. Не учитываем собственный расход инвертора, износ батареи и циклы включения. Пусковые токи насоса и холодильника нужно отдельно проверить при подборе инвертора.</p>
+          </details>
+        </div>
+        <div class="reserve-result">
+          <div class="view-switch" role="group" aria-label="Вид аккумулятора">
+            <button type="button" data-battery="photo" aria-pressed="true">Установка</button>
+            <button type="button" data-battery="cutaway" aria-pressed="false">Внутри батареи · 3D</button>
+          </div>
+          <figure class="reserve-preview">
+            <img width="700" height="525" loading="lazy" src="./media/bat-min.webp" alt="">
+            <figcaption>Визуализация</figcaption>
+            <section class="cutaway" aria-label="Устройство одного модуля" hidden>
+              <span class="cell-stage" role="group" aria-label="Разборная модель аккумулятора с крышкой, ячейками, платой и корпусом"></span>
+              <p class="part-caption" aria-live="polite"></p>
+              <label class="unpack">Собрать<input type="range" min="0" max="100" value="0" aria-label="Степень разборки модуля">Разобрать</label>
+            </section>
+            <div><p>Время работы от батарей</p><output id="hours" aria-label="Время работы"></output></div>
+          </figure>
+          <p id="reserve-note" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="beauty" id="roof-study" data-show="home" aria-labelledby="h-beauty">
+      <div class="wrap roof-heading">
+        <h2 id="h-beauty">Панели на вашей крыше</h2>
+        <div class="roof-view" role="group" aria-label="Вид крыши" hidden>
+          <button type="button" data-roof-view="plan" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+            Схема монтажа
+          </button>
+          <button type="button" data-roof-view="compare" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 5H3v14h5m8-14h5v14h-5M6 12h1m10 0h1"/></svg>
+            До и после
+          </button>
+        </div>
+      </div>
+      <figure class="before-after" style="--pos: 50%">
+        <picture>
+          <source media="(max-width: 659px)" srcset="./media/home-bare-tall.webp">
+          <img class="ba-after" src="./media/home-bare-wide.webp" alt="Два ряда по пять чёрных панелей на скате дома" width="1920" height="1086" loading="lazy">
+        </picture>
+        <svg class="house-array" aria-hidden="true"></svg>
+        <picture>
+          <source media="(max-width: 659px)" srcset="./media/home-bare-tall.webp">
+          <img class="ba-before" src="./media/home-bare-wide.webp" alt="Дом без станции" width="1920" height="1086" loading="lazy">
+        </picture>
+        <span class="ba-line" aria-hidden="true"><span class="ba-handle"></span></span>
+        <span class="ba-label ba-label-before" aria-hidden="true">Без станции</span>
+        <span class="ba-label ba-label-after" aria-hidden="true">Со станцией</span>
+        <input class="ba-range" aria-valuetext="Без станции 50%, со станцией 50%" aria-describedby="roof-hint" type="range" min="0" max="100" value="50" aria-label="Сравнить дом без станции и со станцией: двигайте ползунок">
+        <div class="roof-inspect" hidden>
+          <div class="roof-grid" aria-hidden="true"></div>
+          <div class="roof-drawing" aria-hidden="true"></div>
+          <button class="roof-lens" type="button" aria-haspopup="dialog" aria-label="Увеличить деталь">
+            <img src="./media/roof-detail-0.webp" loading="lazy" alt="" width="1024" height="1024">
+            <img src="./media/details/mount.webp" loading="lazy" alt="" width="1024" height="1024">
+            <img src="./media/detail-edge.webp" loading="lazy" alt="" width="1024" height="1024">
+            <span class="zoom-label">Увеличить</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6 6M10 20H4v-6m0 6 6-6"/></svg>
+          </button>
+          <div class="roof-copy" aria-live="polite" aria-atomic="true">
+            <div>
+              <h3>Ровные ряды</h3>
+              <p>Ровные линии панелей повторяют форму ската. Чёрные рамки объединяют модули в одно полотно.</p>
+            </div>
+            <div hidden>
+              <h3>Опора под рамой</h3>
+              <p>Чёрный прижим удерживает раму панели на направляющей. Крепёж подбираем под тип кровли и нагрузку.</p>
+            </div>
+            <div hidden>
+              <h3>Скрытая проводка</h3>
+              <p>Кабели прячем под краем панели. На доме показан пример пути до инвертора. Перед пуском проверяем изоляцию.</p>
+            </div>
+          </div>
+          <div class="roof-layers" role="group" aria-label="Показать деталь монтажа">
+            <button type="button" aria-pressed="true"><span>01</span>Раскладка</button>
+            <button type="button" aria-pressed="false"><span>02</span>Крепления</button>
+            <button type="button" aria-pressed="false"><span>03</span>Кабель</button>
+          </div>
+        </div>
+        <span class="demo-tag">Визуализация</span>
+      </figure>
+      <div class="wrap roof-bottom">
+        <p id="roof-hint">Потяните разделитель, чтобы сравнить дом до и после монтажа.</p>
+        <a href="./raschet.html#mode=home">Рассчитать для своей крыши <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <dialog class="roof-zoom" aria-labelledby="zoom-title">
+        <img alt="" width="1024" height="1024">
+        <span class="demo-tag">Визуализация</span>
+        <button type="button" class="roof-close" aria-label="Закрыть" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <div class="zoom-controls">
+          <button type="button" aria-label="Предыдущая деталь"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <h3 id="zoom-title" aria-live="polite"></h3>
+          <button type="button" aria-label="Следующая деталь"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </dialog>
+    </section>
+
+    <section class="delta" data-show="home" id="equipment" aria-labelledby="delta-title" data-view="0">
       <div class="delta-sticky">
         <div class="delta-layout">
           <h2 class="visually-hidden" id="delta-title">Как подбираем оборудование для станции</h2>
@@ -364,7 +700,7 @@
       </div>
       <div class="wrap example-grid">
         <div>
-          <p class="eyebrow">Пример · Ростов-на-Дону</p>
+          <p class="eyebrow">Быстрая оценка</p>
           <h2 id="h-compare"><span data-show="home">Как изменится счёт за свет</span><span data-show="business">Сколько сэкономит предприятие</span></h2>
           <p class="lead" id="example-intro"></p>
           <div class="size-options flow-options" role="group" aria-label="Мощность станции для сравнения">
@@ -412,7 +748,7 @@
       </div>
     </section>
 
-    <section id="system" data-flow="day" aria-labelledby="h-system">
+    <section data-show="home" id="system" data-flow="day" aria-labelledby="h-system">
       <div class="wrap system-layout">
         <h2 id="h-system">Откуда берётся<br>энергия в розетке</h2>
         <div class="system-parts">
@@ -574,357 +910,16 @@
             <div class="bar-col"><span class="bar grid" data-year="10"><b></b><i>32</i></span><span class="bar own"><b></b><i>2</i></span><em>через 10 лет</em></div>
           </div>
           <p class="legend"><span class="sw grid"></span>из сети<span class="sw own"></span>своя энергия</p>
-          
+
           <p class="rate-note" id="rate-note" aria-live="polite"></p>
           <p class="rate-source">Для сравнения делим цену станции на всю выработку за 20 лет с учётом износа панелей. Себестоимость использованного киловатт-часа будет выше, если часть энергии останется невостребованной.</p>
-          <a class="btn btn-gold rate-cta" href="#quiz" data-goal="cta_invest">Посчитать для своей крыши</a>
+          <a class="btn btn-gold rate-cta" href="#quiz" data-goal="cta_invest">Рассчитать для предприятия</a>
         </figure>
         <p class="footnote">Рост тарифа на <span data-rate-text>8%</span> в год взят для примера. Реальный тариф зависит от договора с поставщиком. Расходы на финансирование, ремонт и обслуживание не учтены.</p>
       </div>
     </section>
 
-    <!-- 5. Квиз-калькулятор -->
-    <section class="quiz-section" id="quiz" aria-labelledby="h-quiz">
-      <div class="wrap quiz-grid">
-        <div class="quiz-intro">
-          <h2 id="h-quiz">Какая станция подойдёт вам</h2>
-          <p class="lead">Узнайте, как разместить панели и сколько будет стоить станция.</p>
-          <ul class="ticks">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Мощность станции и выработка по месяцам</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Экономия в месяц и окупаемость</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Цена станции без аккумуляторов</li>
-          </ul>
-          <p class="quiz-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Для расчёта не нужны телефон и регистрация.</p>
-        </div>
-        <div class="quiz" id="quiz-card">
-          <div class="quiz-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-          <p class="quiz-step-label" id="quiz-label">Шаг 1 из 4</p>
-          <fieldset class="quiz-step" data-step="1">
-            <legend>Для чего станция?</legend>
-            <div class="options">
-              <button type="button" class="option" data-name="segment" data-value="home"><svg aria-hidden="true"><use href="#i-home"/></svg>Частный дом</button>
-              <button type="button" class="option" data-name="segment" data-value="business"><svg aria-hidden="true"><use href="#i-factory"/></svg>Бизнес</button>
-            </div>
-          </fieldset>
-          <fieldset class="quiz-step" data-step="2" hidden>
-            <legend id="usage-legend">Сколько электричества тратите в месяц?</legend>
-            <div class="options" id="usage-options"></div>
-            <p class="hint" id="usage-hint"></p>
-          </fieldset>
-          <fieldset class="quiz-step" data-step="3" hidden>
-            <legend id="step3-legend">Бывают отключения света?</legend>
-            <div class="options" id="step3-options"></div><p class="hint">Добавим ответ в текст запроса инженеру. Предварительный расчёт от него не меняется.</p>
-          </fieldset>
-          <fieldset class="quiz-step" data-step="4" hidden>
-            <legend>Где объект?</legend>
-            <form class="address quiz-address" id="quiz-form">
-              <label class="field">
-                <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-                <span class="visually-hidden">Адрес</span>
-                <input name="q" type="text" placeholder="Город, улица, дом" autocomplete="street-address" maxlength="160">
-              </label>
-              <button class="btn btn-gold" type="submit" data-goal="quiz_done">Перейти к разметке</button>
-            </form>
-            <figure class="quiz-preview"><img src="./media/quiz-roof.webp" alt="Пример: скат на спутниковом снимке обведён, на нём разложены панели" width="900" height="675" loading="lazy"><span class="demo-tag">Пример</span></figure>
-            <p class="hint">Оставьте поле пустым, чтобы задать размеры крыши вручную.</p>
-          </fieldset>
-          <button type="button" class="link-btn" id="quiz-back" hidden>Назад</button>
-        </div>
-        <div class="quiz-plan" id="quiz-plan" data-rows="0" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- 6. Красиво и надёжно -->
-    <section class="beauty" id="roof-study" data-show="home" aria-labelledby="h-beauty">
-      <div class="wrap roof-heading">
-        <h2 id="h-beauty">Панели на вашей крыше</h2>
-        <div class="roof-view" role="group" aria-label="Вид крыши" hidden>
-          <button type="button" data-roof-view="plan" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
-            Схема монтажа
-          </button>
-          <button type="button" data-roof-view="compare" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 5H3v14h5m8-14h5v14h-5M6 12h1m10 0h1"/></svg>
-            До и после
-          </button>
-        </div>
-      </div>
-      <figure class="before-after" style="--pos: 50%">
-        <picture>
-          <source media="(max-width: 659px)" srcset="./media/home-bare-tall.webp">
-          <img class="ba-after" src="./media/home-bare-wide.webp" alt="Два ряда по пять чёрных панелей на скате дома" width="1920" height="1086" loading="lazy">
-        </picture>
-        <svg class="house-array" aria-hidden="true"></svg>
-        <picture>
-          <source media="(max-width: 659px)" srcset="./media/home-bare-tall.webp">
-          <img class="ba-before" src="./media/home-bare-wide.webp" alt="Дом без станции" width="1920" height="1086" loading="lazy">
-        </picture>
-        <span class="ba-line" aria-hidden="true"><span class="ba-handle"></span></span>
-        <span class="ba-label ba-label-before" aria-hidden="true">Без станции</span>
-        <span class="ba-label ba-label-after" aria-hidden="true">Со станцией</span>
-        <input class="ba-range" aria-valuetext="Без станции 50%, со станцией 50%" aria-describedby="roof-hint" type="range" min="0" max="100" value="50" aria-label="Сравнить дом без станции и со станцией: двигайте ползунок">
-        <div class="roof-inspect" hidden>
-          <div class="roof-grid" aria-hidden="true"></div>
-          <div class="roof-drawing" aria-hidden="true"></div>
-          <button class="roof-lens" type="button" aria-haspopup="dialog" aria-label="Увеличить деталь">
-            <img src="./media/roof-detail-0.webp" loading="lazy" alt="" width="1024" height="1024">
-            <img src="./media/roof-detail-1.webp" loading="lazy" alt="" width="1024" height="1024">
-            <img src="./media/roof-detail-2.webp" loading="lazy" alt="" width="1024" height="1024">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6 6M10 20H4v-6m0 6 6-6"/></svg>
-          </button>
-          <div class="roof-copy" aria-live="polite" aria-atomic="true">
-            <div>
-              <h3>Ровные ряды</h3>
-              <p>Выравниваем панели по карнизу. Оставляем место у края ската и проход к дымоходу для обслуживания.</p>
-            </div>
-            <div hidden>
-              <h3>Опора под рамой</h3>
-              <p>Для фальцевой кровли можно подобрать зажим без сверления. Тип крепежа и нагрузку проверяем до монтажа.</p>
-            </div>
-            <div hidden>
-              <h3>Скрытая проводка</h3>
-              <p>Кабели крепим под панелями. На схеме показан пример маршрута. Перед запуском проверяем изоляцию и защиту.</p>
-            </div>
-          </div>
-          <div class="roof-layers" role="group" aria-label="Показать деталь монтажа">
-            <button type="button" aria-pressed="true"><span>01</span>Раскладка</button>
-            <button type="button" aria-pressed="false"><span>02</span>Крепления</button>
-            <button type="button" aria-pressed="false"><span>03</span>Кабель</button>
-          </div>
-        </div>
-        <span class="demo-tag">Визуализация</span>
-      </figure>
-      <div class="wrap roof-bottom">
-        <p id="roof-hint">Потяните разделитель, чтобы сравнить дом до и после монтажа.</p>
-        <a href="./raschet.html#mode=home">Рассчитать для своей крыши <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-      <dialog class="roof-zoom" aria-labelledby="zoom-title">
-        <img alt="" width="1024" height="1024">
-        <span class="demo-tag">Визуализация</span>
-        <button type="button" class="roof-close" aria-label="Закрыть" autofocus>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-        </button>
-        <div class="zoom-controls">
-          <button type="button" aria-label="Предыдущая деталь"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-          <h3 id="zoom-title" aria-live="polite"></h3>
-          <button type="button" aria-label="Следующая деталь"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-        </div>
-      </dialog>
-    </section>
-
-    <section class="monitor" id="monitor" data-phase="day" data-show="home" aria-labelledby="h-monitor">
-      <div class="wrap">
-        <div class="monitor-copy">
-          <p class="eyebrow">Пример мониторинга · Станция 5 кВт</p>
-          <h2 id="h-monitor">День из жизни дома</h2>
-          <p>Нажмите на крышу, дом или батарею, чтобы сменить график. Проведите по нему пальцем или нажмите «Сутки» для просмотра всего дня.</p>
-        </div>
-        <div class="model-home">
-          <img src="./media/monitor-house.webp" width="1152" height="864" alt="Визуализация дома с солнечной крышей, инвертором и батареей" loading="lazy">
-          <svg viewBox="0 0 800 600" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <defs>
-              <radialGradient id="warm-window"><stop stop-color="#ffb434" stop-opacity=".85"/><stop offset="1" stop-color="#ffad28" stop-opacity="0"/></radialGradient>
-            </defs>
-            <g data-pv="model"></g>
-            <ellipse class="warm-light" cx="389" cy="339" rx="162" ry="78" fill="url(#warm-window)"/>
-            <g stroke="#ffdb72" stroke-width="3">
-              <path class="circuit from-sky" d="M398 239L543 263L610 319V346" pathLength="1"/>
-              <path class="circuit at-store" d="M610 346L636 336V358" pathLength="1"/>
-              <path class="circuit to-home" d="M610 346L522 380L404 357" pathLength="1"/>
-              <path class="circuit from-grid" d="M763 394L691 374L610 346" pathLength="1"/>
-            </g>
-          </svg>
-          <button type="button" class="sensor" data-sensor="pv" aria-pressed="true"><span>Крыша</span></button>
-          <button type="button" class="sensor" data-sensor="load" aria-pressed="false"><span>Дом</span></button>
-          <button type="button" class="sensor" data-sensor="bat" aria-pressed="false"><span>Батарея</span></button>
-        </div>
-        <div class="monitor-controls">
-          <label for="solar-hour">Время суток <strong id="hour-text">13:00</strong></label>
-          <input type="range" min="0" max="23" step="1" id="solar-hour" value="13">
-          <div class="quick-time" role="group" aria-label="Выбрать время суток">
-            <button type="button" data-hour="7">Утро</button><button type="button" data-hour="13">День</button><button type="button" data-hour="19">Вечер</button><button type="button" data-hour="22">Ночь</button>
-          </div>
-          <label class="cut-power"><input type="checkbox" role="switch" id="cut-power"><span></span>Отключить сеть</label>
-        </div>
-        <div class="smartphone">
-          <img class="device-shell" src="./media/phone.svg" loading="lazy" alt="">
-          <div class="device-display">
-            <span class="phone-reflection" aria-hidden="true"></span>
-            <div class="app-sky">
-              <svg class="app-landscape" viewBox="0 0 360 254" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="sky-tone" x2="0" y2="1">
-                    <stop stop-color="var(--zenith)"/><stop offset="1" stop-color="var(--horizon)"/>
-                  </linearGradient>
-                  <radialGradient id="sun-halo">
-                    <stop stop-color="#fff5c3" stop-opacity=".75"/><stop offset="1" stop-color="#fff8d8" stop-opacity="0"/>
-                  </radialGradient>
-                  <linearGradient id="lake" x2="0" y2="1">
-                    <stop stop-color="#f6e8aa"/><stop offset="1" stop-color="#809c83"/>
-                  </linearGradient>
-                </defs>
-                <path d="M0 0H360V254H0Z" fill="url(#sky-tone)"/>
-                <g id="app-sun" transform="translate(268 125)">
-                  <circle r="95" fill="url(#sun-halo)"/><circle r="33" fill="#fffae4"/>
-                  <path class="moon-shadow" d="M9-32A33 33 0 0 1 32 7A31 31 0 0 1 9-32" fill="#394a60"/>
-                </g>
-                <g fill="#fff" class="app-stars">
-                  <circle cx="221" cy="82" r="1"/><circle cx="317" cy="108" r="1.5"/><circle cx="164" cy="61" r="1.1"/><circle cx="256" cy="65" r="1.2"/><circle cx="227" cy="113" r="1.6"/>
-                </g>
-                <g class="ridges">
-                  <path d="M0 196L62 180L98 185L177 160L194 165L219 159L245 164L318 139L341 144L360 138V254H0Z" fill="#b9a565" opacity=".65"/>
-                  <path d="M0 168Q76 154 131 181L214 190L293 179L360 151V254H0Z" fill="#858756"/>
-                  <path d="M0 179L50 170L91 184L179 198L241 186H360V254H0Z" fill="url(#lake)"/>
-                  <path d="M360 143L328 152L308 165L284 162L254 177L239 179L192 197L134 209L360 211Z" fill="#596b4d"/>
-                  <path d="M0 151L47 165L65 162L112 176L125 177L167 195L207 208L259 215L360 195V254H0Z" fill="#354d3a"/>
-                  <path d="M0 223L71 210L122 218L221 212L291 192L331 193L360 175V254H0Z" fill="#192f28"/>
-                </g>
-                <g class="app-villa">
-                  <path fill="#b09167" d="M225 154h104v58H225z"/>
-                  <path fill="#856c51" d="M329 154l18 9v49h-18z"/>
-                  <path fill="#202c2b" d="M210 155l32-26h65l40 26z"/>
-                  <path fill="#364042" d="M307 129l27 9 23 25-23-8z"/>
-                  <path fill="#18202c" stroke="#718083" d="M244 133h59l21 18h-99z"/>
-                  <path stroke="#839195" stroke-width=".8" d="M235 142h78m-58-9-11 18m23-18-3 18m15-18 4 18m7-18 12 18"/>
-                  <path class="app-windows" stroke="#463b2e" stroke-width="2" fill="#435354"
-                    d="M235 162h18v13h-18zM268 162h18v13h-18zM300 162h18v13h-18zM235 184h18v18h-18zM268 184h18v18h-18zM300 184h18v18h-18z"/>
-                  <path stroke="#453927" d="M244 162v13m33-13v13m32-13v13m-65 9v18m33-18v18m32-18v18M225 179h104"/>
-                  <path fill="#253b2d" d="M183 227l21-66 16 38 7-22 13 32 95-1 14-34 11 34v18z"/>
-                </g>
-              </svg>
-              <div class="phone-status"><span id="phone-time">13:00</span>
-                <svg viewBox="0 0 76 16" aria-hidden="true">
-                  <path d="M1 14V10H4V14ZM6 14V7H9V14ZM11 14V4H14V14ZM16 14V1H19V14Z" fill="currentColor"/>
-                  <path d="M24 5Q33-3 42 5L40 7Q33 1 26 7ZM27 8Q33 3 39 8L37 10Q33 7 29 10ZM30 11Q33 9 36 11L33 15Z" fill="currentColor"/>
-                  <rect x="48" y="2" width="24" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".65"/>
-                  <rect x="50" y="4" width="18" height="8" rx="2" fill="currentColor"/><path d="M74 6v4" stroke="currentColor" stroke-width="2"/>
-                </svg>
-              </div>
-              <div class="phone-title">Мой дом</div>
-              <span id="system-state"></span>
-            </div>
-            <div class="app-report">
-              <p id="screen-label">Солнечные панели</p>
-              <div class="power-reading">
-                <output id="screen-value" for="solar-hour cut-power"></output>
-                <button type="button" class="day-run" aria-label="Показать сутки" title="Показать сутки">
-                  <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
-                    <path class="start" d="M3 1l11 7-11 7z"/><path class="pause" d="M2 2h4v12H2zm8 0h4v12h-4z"/>
-                  </svg>
-                  <span>Сутки</span>
-                </button>
-              </div>
-              <div class="graph-control">
-                <svg class="power-chart" viewBox="0 0 240 86" preserveAspectRatio="none" aria-hidden="true">
-                  <defs><linearGradient id="curve-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffbf27" stop-opacity=".88"/><stop offset="1" stop-color="#ffc330" stop-opacity=".06"/></linearGradient></defs>
-                  <path d="M4 10H234M4 43H234M4 76H234" stroke="#1b2b1f26" stroke-dasharray="2 4"/>
-                  <path id="curve-area" fill="url(#curve-fill)"/>
-                  <path id="curve-line" stroke="#b06a08" stroke-width="2.1" stroke-linejoin="round" fill="none"/>
-                  <g id="curve-mark"><circle class="curve-halo" r="10" fill="#ffb02c" opacity=".38"/><path d="M0 5V76" stroke="#162b21" stroke-dasharray="2 3"/><circle r="5" stroke="#fff" stroke-width="2" fill="#162b21"/></g>
-                </svg>
-                <input type="range" min="0" max="23" value="13" step="1" id="chart-hour" aria-label="Время на графике телефона">
-              </div>
-              <div class="app-hours" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
-              <div class="app-stats" role="group" aria-label="График мощности на телефоне">
-                <button type="button" data-channel="pv"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.8"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4"/></svg>Панели</span><strong id="gen-kw"></strong></button>
-                <button type="button" data-channel="load"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11L12 3L22 11M5 9V21H10V14H14V21H19V9"/></svg>Дом</span><strong id="home-kw"></strong></button>
-                <button type="button" data-channel="bat"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="18" height="12" rx="2"/><path d="M23 10V14M6 10V14M10 10V14"/></svg><span id="battery-label">Заряд</span></span><strong id="bat-kw"></strong></button>
-                <button type="button" data-channel="grid"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3V8M16 3V8M4 8H20M6 8V12A6 6 0 0 0 18 12V8M12 18V22"/></svg>Из сети</span><strong id="grid-kw"></strong></button>
-              </div>
-              <p id="energy-tip" role="status"></p>
-            </div>
-          </div>
-        </div>
-        <p class="monitor-disclaimer">Пример работы гибридной станции с запасом энергии в батарее. Каждый час — отдельный пример. При отключении сети остаются только резервные приборы. <a href="#h-battery">На сколько хватит заряда?</a></p>
-      </div>
-    </section>
-
-    <!-- 7. Дом: свет при отключениях и честные аккумуляторы / Бизнес: преимущества -->
-    <section class="blackout" data-show="home" aria-labelledby="h-blackout">
-      <figure class="blackout-photo">
-        <img src="./media/reserve/grid.webp" width="1920" height="1080" alt="Вечерний посёлок и дом с солнечными панелями в центре" loading="lazy">
-        <img class="island" src="./media/reserve/island.webp" width="1920" height="1080" alt="" loading="lazy">
-        <video playsinline muted preload="none" aria-hidden="true" src="./media/films/reserve.mp4"></video>
-        <span class="demo-tag">Визуализация</span>
-        <span class="power-state" role="status">Сеть работает</span>
-      </figure>
-      <div class="wrap blackout-copy">
-        <div>
-          <h2 id="h-blackout">А если погаснет весь посёлок?</h2>
-          <p>Свет, котёл и холодильник могут работать от батареи. Для этого их подключают к резервному выходу гибридного инвертора.</p>
-        </div>
-        <button type="button" class="grid-toggle">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M12 2v10M6 5a9 9 0 1 0 12 0"/>
-          </svg>
-          <span>Отключить сеть</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="battery" data-show="home" aria-labelledby="h-battery">
-      <div class="wrap example-grid">
-        <div>
-          <p class="eyebrow">Резервное питание · Отдельная опция</p>
-          <h2 id="h-battery">На сколько хватит заряда</h2>
-          <p class="lead">Что должно работать, пока нет света? Отметьте приборы и проверьте, хватит ли заряда до возвращения электричества.</p>
-          <fieldset class="storage-options">
-            <legend>Ёмкость батарей</legend>
-            <label><input type="radio" name="storage" value="5" data-image="min" checked><span>5 кВт·ч</span></label>
-            <label><input type="radio" name="storage" value="15" data-image="opt"><span>15 кВт·ч</span></label>
-            <label><input type="radio" name="storage" value="30" data-image="max"><span>30 кВт·ч</span></label>
-          </fieldset>
-          <fieldset class="load-modes" aria-label="Как указать нагрузку">
-            <label><input type="radio" name="load-mode" value="devices" checked><span>По приборам</span></label>
-            <label><input type="radio" name="load-mode" value="manual"><span>Вручную</span></label>
-          </fieldset>
-          <fieldset id="devices" aria-label="Приборы и их примерная мощность">
-            <label><input type="checkbox" value="60" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg><span>Свет<small>60 Вт</small></span></label>
-            <label><input type="checkbox" value="20" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13V6m16 7V6M2 13h20v7H2zM6 16.5h1m3 0h1M8 6q4-4 8 0m-6 2q2-2 4 0"/></svg><span>Роутер<small>20 Вт</small></span></label>
-            <label><input type="checkbox" value="150" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v19H5zM5 9h14M8 5v1m0 6v3"/></svg><span>Холодильник<small>150 Вт</small></span></label>
-            <label><input type="checkbox" value="120" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v17H5zM8 19v3m8-3v3M5 15h14m-7-10c0 3-3 4-3 6a3 3 0 0 0 6 0q0-2-3-6z"/></svg><span>Газовый котёл<small>120 Вт</small></span></label>
-            <label><input type="checkbox" value="650"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20h14M8 18v2m8-2v2M12 5V2h8v3h-4v2M5 10H2v4h3m14-2a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-4 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>Насос<small>650 Вт</small></span></label>
-            <label><input type="checkbox" value="65"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v13H4zM4 17l-2 3h20l-2-3"/></svg><span>Ноутбук<small>65 Вт</small></span></label>
-          </fieldset>
-          <div id="manual-load" hidden>
-            <label class="meter-label" for="load-example">Мощность приборов <strong id="load-value"></strong></label>
-            <input type="range" class="meter" id="load-example" min="250" max="2500" step="250" value="1000">
-            <div class="meter-scale" aria-hidden="true"><span>250 Вт</span><span>2 500 Вт</span></div>
-          </div>
-          <div class="reserve-target">
-            <label>Нужен резерв на
-              <select id="duration">
-                <option value="4">4 ч</option><option value="8" selected>8 ч</option>
-                <option value="12">12 ч</option><option value="24">24 ч</option>
-              </select>
-            </label>
-            <strong id="device-total"></strong>
-          </div>
-          <details class="explain"><summary>Что влияет на время работы</summary>
-            <p>Мощности приборов примерные. Считаем непрерывную работу от полного заряда без подзарядки. Глубина разряда и КПД инвертора — по 90%. Не учитываем собственный расход инвертора, износ батареи и циклы включения. Пусковые токи насоса и холодильника нужно отдельно проверить при подборе инвертора.</p>
-          </details>
-        </div>
-        <div class="reserve-result">
-          <div class="view-switch" role="group" aria-label="Вид аккумулятора">
-            <button type="button" data-battery="photo" aria-pressed="true">Установка</button>
-            <button type="button" data-battery="cutaway" aria-pressed="false">Внутри батареи · 3D</button>
-          </div>
-          <figure class="reserve-preview">
-            <img width="700" height="525" loading="lazy" src="./media/bat-min.webp" alt="">
-            <figcaption>Визуализация</figcaption>
-            <section class="cutaway" aria-label="Устройство одного модуля" hidden>
-              <span class="cell-stage" role="group" aria-label="Разборная модель аккумулятора с крышкой, ячейками, платой и корпусом"></span>
-              <p class="part-caption" aria-live="polite"></p>
-              <label class="unpack">Собрать<input type="range" min="0" max="100" value="0" aria-label="Степень разборки модуля">Разобрать</label>
-            </section>
-            <div><p>Время работы от батарей</p><output id="hours" aria-label="Время работы"></output></div>
-          </figure>
-          <p id="reserve-note" role="status"></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="biz" data-show="business" aria-labelledby="h-biz">
+    <section id="enterprise" class="biz" data-show="business" aria-labelledby="h-biz">
       <figure class="blackout-photo">
         <img src="./media/biz-rows.webp" alt="Ряды панелей под углом на плоской крыше предприятия, проход между рядами" width="1536" height="1024" loading="lazy">
         <span class="demo-tag">Визуализация</span>
@@ -1023,7 +1018,7 @@
             <p>До подписания договора согласуем модели панелей и инвертора, их количество и полную стоимость работ.</p>
             <a class="doc-link" href="./checklist.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Как сравнить две сметы<small>Памятка для покупателя · PDF, 1 страница</small></span></a>
           </div>
-          <div class="panel-art" aria-hidden="true"><img src="./media/3d/delta-0.webp" width="1050" height="1050" loading="lazy" alt=""></div>
+
         </div>
         <div class="macro-study" role="group" aria-label="Детали станции крупным планом">
           <button type="button" aria-haspopup="dialog" data-detail="Внешнее стекло пропускает свет к ячейкам и защищает их от осадков. При выборе панели проверяем допустимую снеговую нагрузку.">
@@ -1185,7 +1180,7 @@
     <div class="wrap footer-grid">
       <div>
         <a class="logo" href="./"><svg class="solar-logo" viewBox="0 0 50 44" aria-hidden="true"><path fill="#ffbe24" d="M11 21a15 15 0 1 1 30 0Z"/><path stroke="#ffbe24" stroke-width="2.6" d="M26 0v4M15 3l2 4M7 11l4 2M37 3l-2 4M45 11l-4 2"/><path fill="currentColor" d="M11 19h11l-4 9H7zm13 0h11l-4 9H20zm13 0h11l-4 9H33zM6 30h11l-5 10H1zm13 0h11l-5 10H14zm13 0h11l-5 10H27z"/></svg><span>Зелёный тариф</span></a>
-        <p>Солнечные станции под ключ для домов и предприятий. Ростов-на-Дону и область.</p>
+        <p>Солнечные станции под ключ для домов и предприятий.</p>
       </div>
       <div>
         <p><a data-contact="phone"><span data-contact-text>+7 (XXX) XXX-XX-XX</span></a></p>

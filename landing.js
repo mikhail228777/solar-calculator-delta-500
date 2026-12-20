@@ -1,5 +1,5 @@
 import { heroScroll } from './hero-scroll.js?v=1';
-import { showSavings } from './cinema.js?v=8';
+import { showSavings } from './cinema.js?v=9';
 import { calculateSolar, PANEL } from './solar.js?v=4';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
@@ -113,8 +113,10 @@ function showDayExample() {
   showSavings(mode, kw, site, irradiation);
   const annual = irradiation && calculateSolar(irradiation, { ...site, panels: kw / PANEL.kilowatts });
   const yieldKwh = annual ? annual.annual : kw * PRICES.specificYield;
-  document.querySelector('#output-kwh').textContent = '≈ ' + format(Math.round(yieldKwh / 10) * 10);
-  document.querySelector('#output-size').textContent = 'Пример · Станция ' + kw + ' кВт';
+  document.querySelector('#output-label').textContent = mode === 'home' ? 'Выработка за год' : 'Экономия за год';
+  document.querySelector('#output-unit').textContent = mode === 'home' ? 'кВт·ч' : '₽';
+  if (mode === 'home') document.querySelector('#output-kwh').textContent = '≈ ' + format(Math.round(yieldKwh / 10) * 10);
+  if (mode === 'home') document.querySelector('#output-size').textContent = 'Пример · Станция ' + kw + ' кВт';
   plot.hidden = !annual;
   if (!annual) return;
   const max = Math.max(...annual.monthly);
@@ -131,8 +133,9 @@ function showLight() {
   document.querySelector('.energy-night').setAttribute('aria-hidden', String(!night));
   document.querySelector('.energy-day').setAttribute('aria-hidden', String(night));
   lightButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.light === light)));
-  document.querySelector('.roof-point').href = night ? '#system' : '#equipment';
-  document.querySelector('.point-label span').textContent = night ? 'Аккумулятор' : 'Панель в 3D';
+  const enterprise = mode === 'business';
+  document.querySelector('.roof-point').href = enterprise ? '#savings' : night ? '#reserve' : '#equipment';
+  document.querySelector('.point-label span').textContent = enterprise ? 'Проверить выгоду' : night ? 'Время резерва' : 'Панель в 3D';
 }
 // The first scroll previews the battery at night. Either button takes manual control.
 const stage = document.querySelector('.hero');
@@ -200,7 +203,7 @@ document.querySelector('.roof-point').addEventListener('click', () => {
   document.querySelector('.system-parts details:' + part + '-child').open = true;
 });
 function loadHeroMedia() {
-  const src = mode === 'home' ? 'villa-day' : tallQuery.matches ? 'biz-tall' : 'biz-wide';
+  const src = mode === 'home' ? 'villa-day' : 'pavilion';
   document.querySelector('#hero-form input').placeholder = tallQuery.matches && mode === 'business'
     ? 'Адрес' : mode === 'business' ? 'Адрес объекта' : 'Адрес дома';
   const url = './media/' + src + '.webp';
@@ -221,6 +224,11 @@ function setMode(next, { user = false } = {}) {
   const changed = next !== mode;
   mode = next;
   document.body.dataset.mode = next;
+  // Keep the keyboard sequence aligned with the visual order in both journeys.
+  const savings = document.getElementById('savings');
+  const previous = document.querySelector(next === 'home' ? '#equipment' : '.hero');
+  if (previous.nextElementSibling !== savings) previous.after(savings);
+  document.querySelectorAll('a[data-guide]').forEach(a => a.href = next === 'home' ? '#monitor' : '#enterprise');
   if (changed) {
     setPanels(true);
     resetDaylight();
@@ -250,6 +258,8 @@ function setMode(next, { user = false } = {}) {
     requestAnimationFrame(onScroll);
   }
 }
+document.querySelector('.other-mode').addEventListener('click', () =>
+  setMode(mode === 'home' ? 'business' : 'home', { user:true }));
 document.querySelectorAll('[data-mode-set]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.modeSet, { user: true })));
 document.querySelector('.mode-switch').addEventListener('keydown', event => {
   if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
@@ -503,7 +513,7 @@ function drawTariff() {
   const percent = `${PRICES.tariffGrowth}%`;
   document.querySelectorAll('[data-rate-text]').forEach(node => { node.textContent = percent; });
   const later = at(10);
-  document.getElementById('rate-note').textContent = `При таком росте через 10 лет киловатт-час из сети будет стоить около ${price(later)} ₽. Средняя стоимость выработки на крыше за ${PRICES.lifeYears} лет — ${price(OWN)} ₽ за кВт·ч.`;
+  document.getElementById('rate-note').textContent = `При таком росте через 10 лет киловатт-час из сети будет стоить около ${price(later)} ₽. Средняя стоимость выработки станции за ${PRICES.lifeYears} лет — ${price(OWN)} ₽ за кВт·ч.`;
 }
 drawTariff();
 

@@ -1,18 +1,16 @@
-import { heroScroll } from './hero-scroll.js?v=1';
-// A single WebGL context travels between the product tour and the price list.
+// One model travels from the roof detail to the equipment tour and estimate.
 // SVG follows the same flight path when WebGL is unavailable.
 const tour = document.querySelector('.delta');
 const block = tour.querySelector('.delta-sticky');
 const stage = tour.querySelector('.delta-canvas');
 const messengerBar = document.getElementById('chat-fab');
-const price = document.querySelector('.panel-art');
 const still = tour.querySelector('.delta-still');
 const buttons = [...tour.querySelectorAll('.delta-controls button')];
 const copy = [...tour.querySelectorAll('.delta-copy')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
 let active = 0, sticky = false, focus = 0, draw = () => {};
-let cursorX = 0, cursorY = 0, spin = 0;
+let cursorX = 0, cursorY = 0;
 
 function select(index) {
   if (index === active) return;
@@ -40,8 +38,6 @@ function read(time) {
       select(Math.round(focus));
     }
   }
-  const p = price.getBoundingClientRect();
-  spin = clamp((p.top + p.height / 2) / innerHeight - .5, -.8, .8);
   draw(time);
 }
 function measure() {
@@ -70,7 +66,8 @@ buttons.forEach((button, index) => {
     }
   });
 });
-for (const el of [stage.parentElement, price]) {
+{
+  const el = stage.parentElement;
   el.addEventListener('pointermove', e => {
     if (reduce.matches || e.pointerType !== 'mouse') return;
     const r = el.getBoundingClientRect();
@@ -84,9 +81,9 @@ measure();
 
 // The same model lifts off the roof, opens on the bench and returns to a
 // module slot in the estimator. Positions depend on actual layout, not wheel speed.
-const hero = document.querySelector('.hero');
-const cover = hero.querySelector('[data-pv=cover]');
-const intro = hero.querySelector('.station-intro');
+const roofStudy = document.querySelector('#roof-study .before-after');
+const cover = roofStudy.querySelector('.house-array');
+const intro = roofStudy.querySelector('.roof-layers');
 const topRail = block.querySelector('.delta-top');
 const info = block.querySelector('.delta-info');
 const array = document.getElementById('array-plan');
@@ -124,18 +121,20 @@ function flight(canvas, fit, height) {
   const narrow = innerWidth<768;
   let mask = 'none', slotOpacity = 1;
   let cx=centerX, cy=centerY, scale=1, opacity=1, launch=0, land=0, liftGlow=0;
-  const roof = document.body.dataset.mode === 'home' && !hero.classList.contains('bare');
+  const roof = roofStudy.dataset.mode === 'plan';
   if (sticky && box.top>edge && roof) {
     // The lower centre module is the source. Its projected width, including
     // the current crop, fixes the starting size of the rotated 3D model.
-    if (!sourcePanel) {
+    if (!sourcePanel?.isConnected) {
       const panels = cover.querySelectorAll('.pv-module');
       sourcePanel = panels[Math.floor(panels.length * .75)];
       sourcePanel?.classList.add('lift-source');
     }
     if (sourcePanel) {
       const start = sourcePanel.getBoundingClientRect();
-      const {travel} = heroScroll(scrollY, innerHeight);
+      // Start locally, once the source has moved to the upper third. No
+      // dependence on how many sections above us have changed height.
+      const travel = Math.max(0, innerHeight * .38 - (start.top + start.height/2));
       const t = clamp(travel/Math.max(1,travel+box.top-edge));
       const lift = fade(t,.025,1);
       const arc = Math.sin(Math.PI*lift);
@@ -339,11 +338,25 @@ function vectorPanel() {
 function animatePanel(surface) {
   const {canvas} = surface;
   const vector = canvas.hasAttribute('data-vector');
-  let host = null, width = 0, height = 0, last = 0;
-  let x = 0, y = 0, position = 0, turn = 0;
+  const host = stage;
+  let width = 0, height = 0, last = 0;
+  canvas.className = 'delta-model';
+  document.body.append(canvas);
+  let x = 0, y = 0, position = 0;
   const orbit = tour.querySelector('.orbit');
   function paint(time) {
-    if (!host || document.hidden) return;
+    if (document.hidden) return;
+    if (document.body.dataset.mode !== 'home') {
+      canvas.hidden = true;
+      clearGuides();
+      return;
+    }
+    const bounds = tour.getBoundingClientRect();
+    if (bounds.top > innerHeight * 2 || bounds.bottom < -innerHeight) {
+      canvas.style.opacity = 0;
+      clearGuides();
+      return;
+    }
     if (vector && reduce.matches) {
       canvas.hidden = true;
       host.classList.remove('has-3d');
@@ -358,30 +371,25 @@ function animatePanel(surface) {
       width = w; height = h;
       surface.resize(w,h);
     }
-    const card = host === price;
-    if (!card) {
-      canvas.style.width = w+'px';
-      canvas.style.height = h+'px';
-    }
+    canvas.style.width = w+'px';
+    canvas.style.height = h+'px';
     const ease = !last || reduce.matches ? 1 : 1 - Math.exp(-Math.max(1,time-last)/82);
     last = time;
     const px = reduce.matches ? 0 : cursorX;
     const py = reduce.matches ? 0 : cursorY;
-    const target = card ? 0 : focus;
-    const swivel = card && !reduce.matches ? spin : 0;
+    const target = focus;
     x += (px-x)*ease; y += (py-y)*ease;
-    position = sticky && !card ? target : lerp(position,target,ease);
-    turn += (swivel-turn)*ease;
+    position = sticky ? target : lerp(position,target,ease);
     const a=clamp(position), b=clamp(position-1);
     const mix=(first,middle,end) => first+(middle-first)*a+(end-middle)*b;
     const spread=clamp((a-.08)/.92)*(1-clamp(b*1.95));
-    const roll=card ? -.08 : mix(-.24,.17,-.15);
-    const yaw=card ? -.50 + turn*.89 : mix(-.54,-1.02,-3.53);
-    const pitch=card ? -.11 : mix(.14,-.24,.10);
-    const heightFit=card ? 2.44 : mix(2.53,2.85,2.52);
-    const widthFit=card ? 1.65 : mix(1.67,2.39,1.75);
+    const roll=mix(-.24,.17,-.15);
+    const yaw=mix(-.54,-1.02,-3.53);
+    const pitch=mix(.14,-.24,.10);
+    const heightFit=mix(2.53,2.85,2.52);
+    const widthFit=mix(1.67,2.39,1.75);
     const fit = Math.max(heightFit,widthFit*h/w);
-    const {launch,land,opacity} = card ? {launch:0,land:0,opacity:1} : flight(canvas,fit,h);
+    const {launch,land,opacity} = flight(canvas,fit,h);
     // While the model is on the roof or in its slot, the viewer must be empty.
     // Otherwise its still peeks into view and vanishes on the first flight frame.
     host.classList.add('has-3d');
@@ -389,55 +397,30 @@ function animatePanel(surface) {
     // End both trips flush with the projected glass, independent of the pointer.
     const aligned = lerp(yaw, -Math.PI*2, land);
     const free = 1-launch-land;
-    if (!card) orbit.style.setProperty('--spin',(position*115+x*10)+'deg');
+    orbit.style.setProperty('--spin',(position*115+x*10)+'deg');
     surface.render(lerp(pitch,-.13,launch)*(1-land)+y*.25*free,
       lerp(aligned,-.08,launch)+x*.38*free,lerp(roll*(1-land),-Math.PI/2+.04,launch),
       spread,fit,launch);
-    if (Math.abs(px-x)+Math.abs(py-y)+Math.abs(target-position)+Math.abs(swivel-turn)>.001) schedule();
+    if (Math.abs(px-x)+Math.abs(py-y)+Math.abs(target-position)>.001) schedule();
   }
   draw = paint;
-  const onscreen = new Set();
-  const switchHost = new IntersectionObserver(entries=>{
-    for(const entry of entries) {
-      if(entry.isIntersecting) onscreen.add(entry.target);
-      else onscreen.delete(entry.target);
-    }
-    const next = onscreen.has(stage) ? stage : onscreen.has(price) ? price : null;
-    if (next === host) return;
-    if (host === stage) {
-      still.src = './media/3d/delta-' + active + '.webp';
-      clearGuides();
-    }
-    if (host) host.classList.remove('has-3d');
-    host = next;
-    if (!host) {canvas.remove();return;}
-    last = 0;
-    canvas.className = host === price ? 'panel-3d' : 'delta-model';
-    canvas.removeAttribute('style');
-    if (host === stage) {
-      // A fixed layer escapes clipping by the sticky stage during both journeys.
-      document.body.append(canvas);
-    } else host.append(canvas);
-    width = height = 0;
-    schedule();
-  },{rootMargin:'1000px 0px 1050px 0px'});
-  const resize = new ResizeObserver(schedule);
-  for (const el of [stage,price]) { switchHost.observe(el); resize.observe(el); }
+  const resize = new ResizeObserver(measure);
+  resize.observe(stage);
+  schedule();
   document.addEventListener('visibilitychange',schedule);
   const flightChanges = new MutationObserver(schedule);
   flightChanges.observe(array, {childList:true});
-  flightChanges.observe(hero, {attributes:true,attributeFilter:['class']});
+  flightChanges.observe(roofStudy, {attributes:true,attributeFilter:['data-mode']});
+  flightChanges.observe(cover, {childList:true});
   flightChanges.observe(document.body, {attributes:true,attributeFilter:['data-mode']});
   document.fonts.ready.then(measure);
   canvas.addEventListener('webglcontextlost', () => {
-    switchHost.disconnect();
     flightChanges.disconnect();
     resize.disconnect();
     document.removeEventListener('visibilitychange',schedule);
     clearGuides();
     host?.classList.remove('has-3d');
     still.src = './media/3d/delta-' + active + '.webp';
-    host=null;
     canvas.remove();
     animatePanel(vectorPanel());
   }, {once:true});
@@ -450,7 +433,7 @@ if ('IntersectionObserver' in window) {
       .catch(error => console.warn('Using the vector panel', error))
       .then(surface => animatePanel(surface || vectorPanel()));
   }, {rootMargin:'850px 0px'});
-  if (!reduce.matches) loader.observe(hero);
+  if (!reduce.matches) loader.observe(roofStudy);
   loader.observe(tour);
-  loader.observe(price);
+
 }

@@ -18,7 +18,7 @@ def state(page, expected):
     assert page.locator(f'[data-light={expected}][aria-pressed=true]').count() == 1
     assert page.locator(f'.energy-{expected}').get_attribute('aria-hidden') == 'false'
     assert page.locator('.roof-point').get_attribute('href') == (
-        '#equipment' if expected == 'day' else '#system')
+        '#equipment' if expected == 'day' else '#reserve')
 
 
 def controls(page):
@@ -48,7 +48,7 @@ with sync_playwright() as pw:
         page.goto(url)
         page.wait_for_function("document.querySelector('.evening').naturalWidth>0")
         page.evaluate('document.fonts.ready')
-        page.wait_for_selector('.lift-source', state='attached')
+        assert page.locator('.delta-model').count() == 0  # deferred until the roof study
         page.wait_for_timeout(1100)
         controls(page)
         state(page, 'day')
@@ -59,8 +59,7 @@ with sync_playwright() as pw:
         scroll(page, end)
         state(page, 'night')
         assert page.locator('.roof-point').evaluate('el=>getComputedStyle(el).pointerEvents') != 'none'
-        assert page.locator('.delta-model').evaluate('el=>+el.style.opacity') == 0
-        assert page.locator('.delta-still').is_hidden()
+        assert page.locator('.delta-model').count() == 0
         scroll(page, 0)
         state(page, 'day')
         page.emulate_media(reduced_motion='reduce')

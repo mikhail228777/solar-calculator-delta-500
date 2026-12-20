@@ -1,0 +1,32 @@
+/* A clear roofline in both scenes, with the brand kept in the navigation. */
+.hero #h-hero.visually-hidden{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.hero .station-intro,.hero .energy-tile{border-radius:16px}
+.audience{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#0b5639;font:600 14px/1.1 var(--font)}
+.audience>span{display:flex;align-items:center;gap:7px}
+.audience>span:before{content:"";width:8px;height:8px;border-radius:100%;background:#0e7952}
+.other-mode{cursor:pointer;background:transparent;color:inherit;font:inherit;border:0;padding:10px 0;margin:-8px 0;text-decoration:underline;text-underline-offset:4px}
+.other-mode:hover,.hero-why a:hover{color:#006331}
+.hero-why a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+[data-mode=business] .hero-media img{height:100%;width:100%;object-fit:cover;object-position:50% 46%;inset:0;mask-image:none}
+[data-mode=business] .hero-media:after{background:linear-gradient(#fffdf6de 4%,transparent 24%,transparent 64%,#03110c80)}
+[data-mode=business] .hero .roof-point{top:43%;left:44%}
+[data-mode=business] .energy-tile{width:260px}
+[data-mode=business] .energy-tile strong{font-size:clamp(25px,2.4vw,34px)}
+.hero .scene-switch button,.hero .compare-roof{transition:background .16s}
+.zoom-label{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font:600 clamp(11px,1vw,15px)/1 var(--font);padding:8px 10px;border-radius:6px;background:#ffcf47;color:#141809}
+.roof-lens .zoom-label+svg{display:none}
+.roof-lens:hover .zoom-label{background:#ffdf80}
+.before-after .roof-lens img{object-fit:cover}
+@media(min-width:768px){
+ [data-mode=home] .hero{height:clamp(640px,98svh,78vw)}
+ [data-mode=business] .hero{height:clamp(640px,97svh,72vw)}
+ [data-mode=home] .estate-frame{top:4%;width:max(100%,192cqh);left:min(0px,calc((100% - 192cqh)*.55))}
+}
+@media(max-width:767px){
+ .hero .station-intro{border-radius:18px 18px 0 0}
+ .audience{font-size:13px}
+ [data-mode=home] .estate-frame{height:max(87%,50vw)}
+ [data-mode=business] .hero .roof-point{top:calc(var(--photo)*.42);left:35%}
+ [data-mode=business] .energy-tile{width:auto}
+ .hero .hero-why{font-size:clamp(11px,3vw,13px)}
+}

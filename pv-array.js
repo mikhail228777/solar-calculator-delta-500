@@ -1,11 +1,11 @@
 // Corners in the coordinate space of each photograph, clockwise from
 // top left. The two study photos show the same 5 × 2 installation.
 export const scenes = {
-  wide: {corners:[[1056,251],[1452,205],[1385,317],[951,360]], cols:5, rows:2, depth:5},
+  wide: {corners:[[1056,251],[1452,205],[1383,317],[949,360]], cols:5, rows:2, depth:5},
   tall: {corners:[[343,714],[735,731],[793,818],[356,801]], cols:5, rows:2, depth:5},
   model: {corners:[[312,190],[509,217],[454,288],[253,256]], cols:5, rows:2, depth:2.4},
   blackout: {corners:[[721,216],[1191,216],[1243,336],[677,336]], cols:8, rows:3, depth:6},
-  cover: {corners:[[905,234],[1285,218],[1294,308],[878,324]], cols:5, rows:2, depth:4}
+  cover: {corners:[[939,234],[1289,218],[1243,306],[852,322]], cols:5, rows:2, depth:4}
 };
 
 // Project a unit square onto a roof plane. This keeps both families of

@@ -21,7 +21,9 @@ def move(page, fraction):
       const q = s=>document.querySelector(s);
       const scene = q('.delta-sticky');
       const start = scrollY + q('#equipment').getBoundingClientRect().top - parseFloat(getComputedStyle(scene).top);
-      scrollTo({top:start*fraction,behavior:'instant'});
+      const source = q('.house-array .pv-module:nth-last-child(3)').getBoundingClientRect();
+      const lift = scrollY + source.top + source.height/2 - innerHeight*.38;
+      scrollTo({top:lift+(start-lift)*fraction,behavior:'instant'});
       for(let i=0; i<5; i++) await new Promise(requestAnimationFrame);
       const bounds = node => {
         const b = node.getBoundingClientRect();
@@ -56,7 +58,7 @@ def fast_scroll(page):
       const dock = exit + (finish - exit)*.93;
       const samples = [];
       for (const [y, target] of [[from+10,'.delta-canvas'], [dock,slot], [finish+3,slot],
-                                 [dock,slot], [from+10,'.delta-canvas'], [0,'.lift-source']]) {
+                                 [dock,slot], [from+10,'.delta-canvas'], [rect('.lift-source').top+scrollY-innerHeight*.44,'.lift-source']]) {
         scrollTo({top:y,behavior:'instant'});
         await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve,0)));
         const t = rect(target), c = rect('.delta-model');
@@ -83,6 +85,7 @@ with sync_playwright() as pw:
     page.goto(url)
     page.evaluate('document.fonts.ready')
     click(page, '[data-light=day]')
+    page.locator('#roof-study').evaluate("e=>e.scrollIntoView({behavior:'instant'})")
     page.wait_for_selector('.lift-source', state='attached')
     for w, h in [(390,844), (767,1024), (768,1024), (1280,600), (1366,768), (390,844)]:
         page.set_viewport_size(dict(width=w, height=h))
@@ -90,26 +93,24 @@ with sync_playwright() as pw:
         start = move(page, 0)
         assert start['width'] == w and start['opacity'] == 0, start
         aligned(start, 'from')
-        # End the daylight preview before lifting the panel, also on tall screens.
-        hold = page.evaluate('''() => Math.min(innerHeight * .16, 120) /
-            (document.querySelector('.delta').getBoundingClientRect().top -
-             parseFloat(getComputedStyle(document.querySelector('.delta-sticky')).top))''')
-        assert move(page, hold*.85)['opacity'] == 0
-        assert move(page, hold + (1 - hold)*.1)['glow'] > .95
+        assert move(page,.10)['glow'] > .95
         up = move(page, .43)
         aligned(move(page, 1), 'slot')
         down = move(page, .43)
         for a,b in zip(up['canvas'],down['canvas']):
             assert abs(a-b)<1, (up,down)
         aligned(move(page, 0), 'from')
-        click(page,'.compare-roof')
+        click(page,'.roof-view button:nth-child(2)')
+        assert page.locator('.before-after').get_attribute('data-mode') != 'plan'
         bare = move(page, .43)
         assert bare['glow'] == 0
         aligned(bare, 'slot')
-        click(page,'.compare-roof')
+        click(page,'.roof-view button:first-child')
         click(page,'header [data-mode-set=business]')
-        aligned(move(page,.43), 'slot')
+        page.wait_for_selector('.delta-model',state='hidden')
+        assert page.locator('#equipment').is_hidden()
         click(page,'header [data-mode-set=home]')
+        page.wait_for_function("document.querySelector('.delta').classList.contains('scroll-show')")
         move(page, 0)
         if vector:
             assert page.locator('.delta-model[data-vector] .pv-stack svg').count() == 5
@@ -124,18 +125,22 @@ with sync_playwright() as pw:
         page.set_viewport_size(dict(width=w, height=h))
         move(page, 0)
         fast_scroll(page)
-        finish = page.evaluate("""() => {
+        finish = page.evaluate('''() => {
           const last = document.querySelector('#array-plan i:last-child').getBoundingClientRect();
           const head = parseFloat(getComputedStyle(document.querySelector('.delta-sticky')).top);
-          return (last.y+last.height/2-innerHeight*.33) /
-            (document.querySelector('#equipment').getBoundingClientRect().top-head);
-        }""")
-        peak = move(page, finish+.01)
+          const roof = document.querySelector('.lift-source').getBoundingClientRect();
+          const lift = roof.top + roof.height/2 - innerHeight*.38;
+          return (last.y+last.height/2-innerHeight*.33-lift) /
+            (document.querySelector('#equipment').getBoundingClientRect().top-head-lift);
+        }''')
+        peak = move(page, finish+.003)
         assert peak['opacity']==0, peak
         target = page.locator('#array-plan i:last-child').bounding_box()
         aligned({**peak, 'target':[target['x']+target['width']/2, target['y']+target['height']/2]}, 'target')
         aligned(move(page,1), 'slot')
         aligned(move(page,0), 'from')
+        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+        page.wait_for_function("getComputedStyle(document.querySelector('.delta-model')).opacity==='0'")
         print(w, 'array landing and return OK')
     # Simulate the height reserved for an iOS home indicator under the chat bar.
     page.set_viewport_size(dict(width=390, height=844))

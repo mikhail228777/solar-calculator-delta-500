@@ -204,7 +204,7 @@ body > .delta-model {position:fixed;left:0;top:0;z-index:5;pointer-events:none;t
 .hero .hero-media {z-index:0}
 .hero .scene-foot {z-index:6}
 @media(prefers-reduced-motion:no-preference){
-  [data-pv=cover] .lift-source path:first-child {
+  .house-array .lift-source path:first-child {
     stroke:color-mix(in srgb,#ffce62 calc(100% * var(--lift-glow,0)),#57595d);
     stroke-width:calc(1.16px + 2.5px * var(--lift-glow,0));
   }
