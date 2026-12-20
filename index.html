@@ -129,7 +129,7 @@
   <script type="module" src="./media/reserve/scenes.js?v=3"></script>
   <link rel="stylesheet" href="./media/details/experience.css">
   <script type="module" src="./media/details/experience.js"></script>
-  <link rel="stylesheet" href="./upgrade.css?v=4">
+  <link rel="stylesheet" href="./upgrade.css?v=5">
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -272,9 +272,10 @@
           </div>
           <p class="scene-offer" data-show="home">Солнечная станция<br>для вашего дома</p>
           <p class="scene-offer" data-show="business">Сколько сэкономит<br>ваш бизнес?</p>
+          <p class="map-purpose" id="map-purpose">По площади крыши оценим выработку и экономию.</p>
           <form class="address hero-cta" id="hero-form" data-goal="address_hero">
             <label class="field"><span class="visually-hidden">Адрес объекта</span>
-              <input name="q" type="text" placeholder="Адрес дома" autocomplete="street-address" maxlength="160">
+              <input name="q" aria-describedby="map-purpose" type="text" placeholder="Адрес дома" autocomplete="street-address" maxlength="160">
             </label>
             <button class="btn btn-gold" type="submit">Выбрать на карте <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </form>

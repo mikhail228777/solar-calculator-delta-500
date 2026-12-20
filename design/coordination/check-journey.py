@@ -33,7 +33,7 @@ def check_hero(page, mode):
 def compact(page):
     page.goto(url)
     page.evaluate('document.fonts.ready')
-    for w,h in [(320,568),(320,620),(360,640),(375,667),(390,844),(767,700),(768,768),(820,1180),(1024,690),(1100,768)]:
+    for w,h in [(320,568),(320,620),(360,640),(375,667),(390,844),(430,730),(540,720),(767,700),(768,768),(820,1180),(1024,690),(1100,768)]:
         page.set_viewport_size(dict(width=w,height=h))
         for mode in ('business','home'):
             page.locator(f'[data-mode-set="{mode}"]').click()
