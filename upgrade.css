@@ -97,3 +97,57 @@
  #contact .estimate-exit{padding:25px}
  #contact .estimate-exit p{margin-block:12px 18px}
 }
+
+/* Instantaneous power is shown independently of the monthly bill. */
+.supply-grid{display:grid;align-items:center;gap:clamp(28px,6vw,88px)}
+@media(min-width:940px){.supply-grid{grid-template-columns: minmax(0,5fr) minmax(0,6fr)}}
+.supply h2{max-width:14ch}
+.supply p{margin:18px 0 0;max-width:55ch}
+.sky-options{display:flex;gap:6px;margin-top:24px}
+.sky-options button{cursor:pointer;background:transparent;border:1px solid #6f7d71;font:600 clamp(14px,1.3vw,17px) var(--font);padding:10px clamp(8px,2vw,28px);min-height:44px;color:#0c291e;border-radius:32px}
+.sky-options button[aria-pressed=true]{background:#113529;border-color:#113529;color:white}
+#supply-note{font-weight:550;min-height:4.5em}
+.supply-limit{font-size:15px;color:#435143}
+.plant-flow{margin:0;position:relative;overflow:hidden;border-radius:22px;background:#10291e;color:#fff9e9}
+.plant-flow img{display:block;width:100%;height:auto;aspect-ratio:2.55;object-fit:cover;mask-image:linear-gradient(black 64%,transparent)}
+.plant-flow .demo-tag{top:12px;left:12px}
+.branches{display:grid;grid-template-columns:1fr 1fr;text-align:center;align-items:end;gap:6px;font-size:clamp(13px,1.35vw,18px)}
+.plant-flow strong{font-size:clamp(21px,2.4vw,36px);line-height:1.2;letter-spacing:-.04em;font-weight:600}
+.branches strong{display:block;color:#bce6dd;margin-top:4px}
+.branches .solar-source strong{color:var(--sun)}
+.plant-flow svg{display:block;width:100%;height:44px;margin-top:9px}
+.plant-flow.no-solar path:first-child,.plant-flow.no-grid path:last-child{opacity:.25;stroke-dasharray:2 4}
+.shop-load{display:flex;align-items:center;justify-content:space-between;margin:0 6%;gap:6px;padding-top:12px;border-top:1px solid #ffffff50;font-size:clamp(14px,1.5vw,19px)}
+.shop-split{border-radius:8px;overflow:hidden;background:#bce6dd;height:10px;margin:12px 6% 6%}
+.shop-split i{display:block;height:100%;background:var(--sun);width:var(--share)}
+@media(prefers-reduced-motion:no-preference){.shop-split i{transition:width .34s ease}}
+.capital{margin-top:24px;border:1px solid #ffffff50;border-radius:16px;padding:18px}
+.capital summary{font-weight:600;cursor:pointer;color:var(--sun)}
+.capital p,.capital label,.capital dl,.capital a{margin:16px 0 0;font-size:15px;line-height:1.5}
+.capital a{display:inline-block;color:var(--sun);text-decoration:underline}
+.capital dl div,.capital label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.capital dd{font-weight:600;margin:0}
+.capital input{width:7em;font:inherit;font-size:16px;border:0;border-radius:8px;padding:8px 10px;color:#10271d;background:#fff9e9}
+.biz .wrap{margin-top:0}
+.biz .wrap h2{max-width:none;margin-bottom:8px}
+.biz-illustration{font-size:14px;color:#c0d0c8;margin-bottom:22px}
+@media(max-width:500px){
+ .supply .supply-limit{font-size:14px;margin-top:10px}
+ .supply h2{font-size:clamp(32px,8.5vw,40px)}
+ .supply .sky-options button{flex:1}
+ .plant-flow img{aspect-ratio:2.25}
+ .plant-flow svg{height:28px}
+ .branches{padding-inline:4px}
+ .branches span{display:block;max-width:13ch;min-height:2.6em;margin:auto;align-content:center}
+}
+@media(max-width:600px){
+ #enterprise{padding-top:32px;padding-bottom:34px}
+ .supply-grid>div{display:contents}
+ .supply-grid{gap:14px}
+ .supply p,.supply .supply-limit,.supply .sky-options{margin:0}
+ .supply .supply-limit{order:6}
+ #supply-note{min-height:0;font-size:16px}
+}
+@media(min-width:768px) and (max-width:859px){
+ #savings .bill-paper{margin-inline:-16px}
+}

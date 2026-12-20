@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=28">
-  <script src="./landing.js?v=42" type="module"></script>
+  <script src="./landing.js?v=43" type="module"></script>
   <script src="./scenery.js?v=3" type="module"></script>
   <script src="./panel3d.js?v=13" type="module"></script>
   <script type="application/ld+json">
@@ -129,7 +129,7 @@
   <script type="module" src="./media/reserve/scenes.js?v=3"></script>
   <link rel="stylesheet" href="./media/details/experience.css">
   <script type="module" src="./media/details/experience.js"></script>
-  <link rel="stylesheet" href="./upgrade.css?v=3">
+  <link rel="stylesheet" href="./upgrade.css?v=4">
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -909,12 +909,52 @@
       </div>
     </section>
 
+    <section class="supply" id="enterprise" data-show="business" aria-labelledby="h-supply">
+      <div class="wrap supply-grid">
+        <div>
+          <h2 id="h-supply">Что питает цех сейчас?</h2>
+          <p>Допустим, оборудованию нужно 35 кВт. Выберите условия и посмотрите, как меняется нагрузка на сеть.</p>
+          <div class="sky-options" role="group" aria-label="Условия выработки">
+            <button type="button" aria-pressed="true" data-sun="0.8">Солнце</button>
+            <button type="button" aria-pressed="false" data-sun="0.24">Облачно</button>
+            <button type="button" aria-pressed="false" data-sun="0">Ночь</button>
+          </div>
+          <p id="supply-note" role="status"></p>
+          <p class="supply-limit">Пример для одного момента времени. При отключении сети сетевой инвертор остановится. Резервное питание проектируют отдельно.</p>
+        </div>
+        <figure class="plant-flow">
+          <img src="./media/workshop.webp" width="1376" height="768" alt="Производственная линия в цехе" loading="lazy">
+          <figcaption class="demo-tag">Визуализация</figcaption>
+          <div class="branches">
+            <div class="solar-source"><span>Панели → инвертор</span><strong id="solar-source"></strong></div>
+            <div><span>Из сети</span><strong id="grid-source"></strong></div>
+          </div>
+          <svg viewBox="0 0 400 49" preserveAspectRatio="none" fill="none" stroke-width="2" aria-hidden="true">
+            <path d="M100 0V12Q100 24 112 24H200V49" stroke="#ffcd47"/>
+            <path d="M300 0V12Q300 24 288 24H200V49" stroke="#bce6dd"/>
+          </svg>
+          <div class="shop-load">Оборудование <strong>35 кВт</strong></div>
+          <div class="shop-split" aria-hidden="true"><i></i></div>
+        </figure>
+      </div>
+    </section>
+
     <section class="invest" data-show="business" aria-labelledby="h-invest">
       <div class="wrap invest-grid">
         <div>
           <h2 id="h-invest">Своя энергия и тариф из сети</h2>
-          <p class="lead">При дневной смене станки и вентиляция сразу используют энергию с крыши. При ночной смене экономия может быть ниже. Для точной оценки сравните почасовой расход с выработкой.</p>
-          <figure class="editorial-shot shot-workshop"><img src="./media/workshop.webp" alt="Солнечный свет на упаковочной линии в работающем цехе" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Визуализация</figcaption></figure>
+          <p class="lead">При дневной смене станки и вентиляция сразу используют энергию станции. При ночной смене экономия может быть ниже. Для точной оценки сравните почасовой расход с выработкой.</p>
+          <details class="capital">
+            <summary>Сравнить со вкладом за первый год</summary>
+            <p>Сумма равна цене выбранной станции — <strong id="principal"></strong>. Укажите годовую ставку вашего банка.</p>
+            <label>Ставка, % годовых <input id="interest" inputmode="decimal" type="number" step="any" min="0" max="100" placeholder="0–100"></label>
+            <dl aria-live="polite">
+              <div><dt>Проценты за год</dt><dd id="gross-interest"></dd></div>
+              <div><dt>Экономия на энергии</dt><dd id="gross-saving"></dd></div>
+            </dl>
+            <p>У вклада сохраняется основная сумма, у предприятия остаётся оборудование. Здесь учтены только простые проценты и снижение счёта за первый год при постоянном тарифе. Налоги, обслуживание и реинвестирование исключены.</p>
+            <a href="#savings">Изменить мощность и счёт</a>
+          </details>
         </div>
         <figure class="chart-card" aria-labelledby="chart-caption">
           <figcaption id="chart-caption">Цена кВт·ч в рублях при росте тарифа на <span data-rate-text>8%</span> в год</figcaption>
@@ -933,18 +973,15 @@
       </div>
     </section>
 
-    <section id="enterprise" class="biz" data-show="business" aria-labelledby="h-biz">
-      <figure class="blackout-photo">
-        <img src="./media/biz-rows.webp" alt="Ряды панелей под углом на плоской крыше предприятия, проход между рядами" width="1536" height="1024" loading="lazy">
-        <span class="demo-tag">Визуализация</span>
-      </figure>
+    <section class="biz" data-show="business" aria-labelledby="h-biz">
       <div class="wrap">
         <h2 id="h-biz">Что проверить до покупки</h2>
+        <p class="biz-illustration">Иллюстрации для примера</p>
         <ul class="biz-list">
           <li><img class="biz-pic" src="./media/biz-day.webp" alt="Торговый павильон днём, панели на крыше" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><h3>График работы</h3><p>Сравните дневной расход в будни и выходные. В дни простоя часть выработки может остаться невостребованной.</p></li>
-          <li><img class="biz-pic" src="./media/biz-tariff.webp" alt="Крыша склада с рядами панелей вокруг холодильного оборудования" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg><h3>Тариф из счёта</h3><p>Уточните, какая часть платежа зависит от потреблённых киловатт-часов. Фиксированные платежи сохранятся.</p></li>
-          <li><img class="biz-pic" src="./media/biz-power.webp" alt="Цех с панелями на крыше и трансформаторной подстанцией у стены" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Мощность сети</h3><p>В солнечные часы панели снижают нагрузку на сеть. Разрешённая мощность подключения при этом остаётся прежней.</p></li>
-          <li><img class="biz-pic" src="./media/biz-lease.webp" alt="Папка и калькулятор на столе, за окном крыша цеха с панелями" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><h3>Условия лизинга</h3><p>Сопоставьте график платежей с сезонной экономией. Зимой выработка ниже, чем летом.</p></li>
+          <li><img class="biz-pic" src="./media/biz-lease.webp" alt="Папка и калькулятор для проверки счетов" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg><h3>Тариф из счёта</h3><p>Уточните, какая часть платежа зависит от потреблённых киловатт-часов. Фиксированные платежи сохранятся.</p></li>
+          <li><img class="biz-pic" src="./media/inverters.webp" alt="Сетевые инверторы в техническом помещении" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Мощность сети</h3><p>В солнечные часы панели снижают нагрузку на сеть. Разрешённая мощность подключения при этом остаётся прежней.</p></li>
+          <li><img class="biz-pic" src="./media/details/canopy.svg" alt="Пример проекта навеса над парковкой" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><h3>Место установки</h3><p>Сравните крышу, навес над парковкой и открытый участок. Смета зависит от опор и расстояния до щита.</p></li>
         </ul>
       </div>
     </section>

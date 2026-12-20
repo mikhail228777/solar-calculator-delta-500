@@ -28,6 +28,40 @@ const examples = {
   home: { units: 'bill', value: 3500, ranges: {bill:[500,21000,100], kwh:[70,3000,10]} },
   business: { units: 'bill', value: 50000, ranges: {bill:[10000,375000,500], kwh:[800,30000,100]} }
 };
+// Instantaneous supply is a separate illustration, never an input to annual savings.
+const skies = [...document.querySelectorAll('[data-sun]')];
+const rate = byId('interest');
+function showEnterprise({ kw, cost, saving }) {
+  const load = 35;
+  const power = value => number(value) + ' кВт';
+  function supply(sky) {
+    skies.forEach(item => item.setAttribute('aria-pressed', String(item === sky)));
+    const available = kw * Number(sky.dataset.sun);
+    const used = Math.min(load, available);
+    const grid = load - used;
+    byId('solar-source').textContent = power(used);
+    byId('grid-source').textContent = power(grid);
+    byId('enterprise').style.setProperty('--share', 100 * used / load + '%');
+    const flow = document.querySelector('.plant-flow');
+    flow.classList.toggle('no-solar', !used);
+    flow.classList.toggle('no-grid', !grid);
+    byId('supply-note').textContent = 'Станция ' + power(kw) + (available === 0
+      ? ' ночью не вырабатывает энергию. Все 35 кВт поступают из сети.'
+      : available > load
+        ? ' может дать ' + power(available) + '. Цех использует 35 кВт. Продажа излишка ' + power(available - used) + ' в расчёт не входит.'
+        : ' даёт цеху ' + power(used) + '. Из сети поступает ' + power(grid) + '.');
+  }
+  skies.forEach(sky => sky.onclick = () => supply(sky));
+  supply(skies.find(sky => sky.getAttribute('aria-pressed') === 'true'));
+  byId('principal').textContent = rubles(cost);
+  byId('gross-saving').textContent = rubles(saving);
+  rate.oninput = () => {
+    byId('gross-interest').textContent = !rate.validity.valid ? 'Введите 0–100%' :
+      rate.value === '' ? 'Укажите ставку' : rubles(cost * rate.valueAsNumber / 100);
+  };
+  rate.oninput();
+}
+
 export function showSavings(mode, kw, site, irradiation) {
   const profile = examples[mode];
   const p = PRICES[mode];
@@ -113,6 +147,7 @@ export function showSavings(mode, kw, site, irradiation) {
     setMeter(consumption, label);
     byId('saved-year').textContent = '≈ ' + rubles(saving);
     if (!home) {
+      showEnterprise(selected);
       monthlyBars(selected.monthly);
       byId('output-kwh').textContent = '≈ ' + number(Math.round(saving));
       byId('output-size').textContent = 'Пример · ' + kw + ' кВт · ' + rubles(before) + '/мес.';
