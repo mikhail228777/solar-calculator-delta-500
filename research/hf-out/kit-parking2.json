@@ -1,8 +1,8 @@
 {
   "status": "failed",
   "error": "Your credit balance is too low to complete this request. Please top up your balance and try again.",
-  "request_id": "01a2bd63-03e9-7273-a0d1-feb8b2a11645",
-  "status_url": "https://api.higgsfield.ai/requests/01a2bd63-03e9-7273-a0d1-feb8b2a11645/status",
-  "cancel_url": "https://api.higgsfield.ai/requests/01a2bd63-03e9-7273-a0d1-feb8b2a11645/cancel",
-  "expires_at": "2027-01-04T16:01:53.112434+00:00"
+  "request_id": "01a2bd6f-80c2-75a1-ad26-43035389544d",
+  "status_url": "https://api.higgsfield.ai/requests/01a2bd6f-80c2-75a1-ad26-43035389544d/status",
+  "cancel_url": "https://api.higgsfield.ai/requests/01a2bd6f-80c2-75a1-ad26-43035389544d/cancel",
+  "expires_at": "2027-01-04T16:15:31.576870+00:00"
 }
