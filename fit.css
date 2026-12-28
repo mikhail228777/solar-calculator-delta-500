@@ -216,3 +216,4 @@ body :is(main,.bottom-bar,.menu,dialog) .btn-gold:hover{background:#ffd666}
 }
 
 #for-business img{-webkit-mask:radial-gradient(closest-side,#000 74%,transparent 100%);mask:radial-gradient(closest-side,#000 74%,transparent 100%)}
+.footer .logo{display:inline-flex;align-items:center;gap:10px;font:700 22px/1 var(--font);letter-spacing:-.05em}
