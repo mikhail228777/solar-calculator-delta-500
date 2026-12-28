@@ -11,7 +11,22 @@ main>section:not(.hero) h2,.delta h3{font-family:var(--font);font-weight:650;let
 .biz-entry .lead{color:#d5ddd6;margin:0 0 24px;max-width:34em}
 .biz-entry .wrap{display:grid;gap:28px;align-items:center}
 .biz-entry img{display:block;width:100%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 12% 90%,transparent),linear-gradient(transparent,#000 12% 88%,transparent);mask-composite:intersect}
-.offer-price span{font-family:var(--font);letter-spacing:-.04em}
+.price-cards{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:18px}
+.price-cards li{background:#fff;border-radius:24px;padding:32px 30px;box-shadow:inset 0 0 0 1px var(--line)}
+.price-cards .popular{background:#ffc93c;box-shadow:none}
+.price-cards h3{font-size:30px;margin:0}
+.price-cards p{font-size:19px;margin:8px 0 0;color:inherit}
+.price-cards .price-sum{display:block;margin-top:46px;font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.035em;white-space:nowrap}
+.price-cards small{display:block;font-size:18px;margin-top:8px}
+@media(min-width:768px){.price-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){
+  .price-cards{gap:10px;margin-top:14px}
+  .price-cards li{padding:18px 20px;border-radius:20px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}
+  .price-cards h3{font-size:22px}
+  .price-cards p{font-size:15px;margin:0;grid-column:1/-1;grid-row:2}
+  .price-cards .price-sum{margin:0;font-size:25px;text-align:right}
+  .price-cards small{font-size:14px;margin:0;grid-column:1/-1}
+}
 body :is(main,.bottom-bar,.menu,dialog) .btn-gold{background:#ffc93c;color:#14261b}
 body :is(main,.bottom-bar,.menu,dialog) .btn-gold:hover{background:#ffd666}
 
@@ -187,8 +202,6 @@ body :is(main,.bottom-bar,.menu,dialog) .btn-gold:hover{background:#ffd666}
   .part-pin{font-size:13px;min-height:28px;padding:0 10px}
   .pin-inv{left:78%}.pin-bat{left:80%}
 
-  body[data-mode=home] .offer[data-mode-offer=business],body[data-mode=business] .offer[data-mode-offer=home]{display:none}
-  .offer .offer-note{margin-top:10px}
   .biz .biz-list{display:grid;gap:18px;margin-top:18px}
   .biz .biz-list li{display:grid;grid-template-columns:42% 1fr;gap:2px 14px;padding:0;margin:0;align-content:start}
   .biz .biz-list .biz-pic{grid-row:1/4;width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin:0}
@@ -201,3 +214,5 @@ body :is(main,.bottom-bar,.menu,dialog) .btn-gold:hover{background:#ffd666}
   .cover .house-model{width:min(56vw,calc((min(100svh,1000px) - 84px - 104px)*2.05));right:0}
   .cover-copy{width:580px}
 }
+
+#for-business img{-webkit-mask:radial-gradient(closest-side,#000 74%,transparent 100%);mask:radial-gradient(closest-side,#000 74%,transparent 100%)}

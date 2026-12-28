@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=29">
-  <script src="./landing.js?v=44" type="module"></script>
+  <script src="./landing.js?v=45" type="module"></script>
   <script src="./scenery.js?v=4" type="module"></script>
   <script src="./panel3d.js?v=14" type="module"></script>
   <script type="application/ld+json">
@@ -127,7 +127,7 @@
   <link rel="stylesheet" href="./upgrade.css?v=6">
   <link rel="stylesheet" href="./hero-model.css?v=2">
   <link rel="stylesheet" href="./cover.css?v=1">
-  <link rel="stylesheet" href="./fit.css?v=1">
+  <link rel="stylesheet" href="./fit.css?v=2">
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -211,7 +211,7 @@
     <section class="hero cover" aria-labelledby="h-hero">
       <div class="hero-media" aria-hidden="true">
         <div class="studio-night" data-show="home"></div>
-        <img class="hero-poster" data-show="business" loading="lazy" src="./media/pavilion.webp" alt="" width="1920" height="1071">
+        <img class="hero-poster" data-show="business" loading="lazy" src="./media/pavilion.webp?v=2" alt="" width="1920" height="1071">
       </div>
       <!-- Ten modules are renders of media/3d/delta500.glb through the camera of the model (design/hero/). -->
       <div class="house-model" data-show="home">
@@ -823,7 +823,7 @@
           <li><img class="biz-pic" src="./media/kit/cafe.webp" alt="Макет кафе с панелями на крыше" width="1152" height="864" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><h3>График работы</h3><p>Сравните дневной расход в будни и выходные. В дни простоя часть выработки может остаться невостребованной.</p></li>
           <li><img class="biz-pic" src="./media/biz-lease.webp" alt="Папка и калькулятор для проверки счетов" width="700" height="394" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg><h3>Тариф из счёта</h3><p>Уточните, какая часть платежа зависит от потреблённых киловатт-часов. Фиксированные платежи сохранятся.</p></li>
           <li><img class="biz-pic" src="./media/kit/warehouse.webp" alt="Макет небольшого склада с панелями на скате" width="1152" height="864" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Мощность сети</h3><p>В солнечные часы панели снижают нагрузку на сеть. Разрешённая мощность подключения при этом остаётся прежней.</p></li>
-          <li><img class="biz-pic" src="./media/kit/parking.webp" alt="Макет навеса с панелями над парковкой" width="1152" height="864" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><h3>Место установки</h3><p>Сравните крышу, навес над парковкой и открытый участок. Смета зависит от опор и расстояния до щита.</p></li>
+          <li><img class="biz-pic" src="./media/kit/parking.webp?v=2" alt="Макет навеса с панелями над парковкой" width="1152" height="864" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><h3>Место установки</h3><p>Сравните крышу, навес над парковкой и открытый участок. Смета зависит от опор и расстояния до щита.</p></li>
         </ul>
       </div>
     </section>
@@ -841,7 +841,7 @@
             <span>Навес над машинами</span>
           </button>
           <button type="button" aria-haspopup="dialog" data-detail="Крыша гаража может получать больше солнца, чем дом. Проверяем прочность перекрытий, тени от соседних зданий и длину кабеля до щита.">
-            <img src="./media/kit/garage.webp" alt="" width="1152" height="864" loading="lazy">
+            <img src="./media/kit/garage.webp?v=2" alt="" width="1152" height="864" loading="lazy">
             <span>Гараж рядом с домом</span>
           </button>
           <button type="button" aria-haspopup="dialog" data-detail="На земле можно выбрать лучший угол и направление. Учитываем грунт, тени от деревьев и расстояние между рядами. Для расчёта опор нужен осмотр участка.">
@@ -860,7 +860,7 @@
           <p class="lead">Посчитаем экономию в рублях для кафе, склада, мастерской или офиса. Панели можно поставить на крышу, парковку или участок.</p>
           <button type="button" class="btn btn-gold" data-audience="business">Посмотреть для бизнеса <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
-        <img src="./media/kit/workshop.webp" width="1152" height="864" alt="Макет небольшой мастерской с офисом и панелями на крыше" loading="lazy">
+        <img src="./media/kit/workshop.webp?v=2" width="1152" height="864" alt="Макет небольшой мастерской с офисом и панелями на крыше" loading="lazy">
       </div>
     </section>
 
@@ -913,25 +913,21 @@
           <h2 id="h-prices">Сколько стоит станция под ключ</h2>
           <p class="lead">В цену входят проект, оборудование, монтаж и запуск. На итоговую сумму влияют кровля и условия подключения. Ориентиры для расчёта на <span id="price-date">декабрь 2026</span>. Итоговую смету согласуем после осмотра.</p>
         </div>
-        <div class="offer-pair">
-          <article class="offer" data-mode-offer="home">
-            <h3>Частный дом</h3>
-            <p class="offer-price"><span>90&nbsp;000</span> ₽<small>за 1 кВт под ключ</small></p>
-            <table>
-              <thead><tr><th scope="col">Мощность</th><th scope="col">Цена</th></tr></thead>
-              <tbody><tr><td>3 кВт</td><td>270 000 ₽</td></tr><tr><td>5 кВт</td><td>450 000 ₽</td></tr><tr><td>10 кВт</td><td>900 000 ₽</td></tr></tbody>
-            </table>
-            <p class="offer-note">Резерв для котла, света и других приборов считаем отдельно.</p>
-          </article>
-          <article class="offer" data-mode-offer="business">
-            <h3>Бизнес</h3>
-            <p class="offer-price"><span>50&nbsp;000</span> ₽<small>за 1 кВт под ключ</small></p>
-            <table>
-              <thead><tr><th scope="col">Мощность</th><th scope="col">Цена</th></tr></thead>
-              <tbody><tr><td>30 кВт</td><td>1 500 000 ₽</td></tr><tr><td>50 кВт</td><td>2 500 000 ₽</td></tr><tr><td>100 кВт</td><td>5 000 000 ₽</td></tr></tbody>
-            </table>
-            <p class="offer-note">Без аккумуляторов. Условия лизинга уточняйте отдельно.</p>
-          </article>
+        <div data-price="home" data-show="home">
+          <ul class="price-cards">
+            <li data-kw="3"><h3>3 кВт</h3><p>Небольшой дом или дача</p><strong class="price-sum">270&nbsp;000 ₽</strong><small>6 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small></li>
+            <li class="popular" data-kw="5"><h3>5 кВт</h3><p>Дом для семьи</p><strong class="price-sum">450&nbsp;000 ₽</strong><small>10 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small></li>
+            <li data-kw="10"><h3>10 кВт</h3><p>Большой дом</p><strong class="price-sum">900&nbsp;000 ₽</strong><small>20 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small></li>
+          </ul>
+          <p class="offer-note">Резерв для котла, света и других приборов считаем отдельно.</p>
+        </div>
+        <div data-price="business" data-show="business">
+          <ul class="price-cards">
+            <li data-kw="30"><h3>30 кВт</h3><p>Кафе или магазин</p><strong class="price-sum">1&nbsp;500&nbsp;000 ₽</strong><small>60 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small></li>
+            <li class="popular" data-kw="50"><h3>50 кВт</h3><p>Мастерская или офис</p><strong class="price-sum">2&nbsp;500&nbsp;000 ₽</strong><small>100 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small></li>
+            <li data-kw="100"><h3>100 кВт</h3><p>Цех или склад</p><strong class="price-sum">5&nbsp;000&nbsp;000 ₽</strong><small>200 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small></li>
+          </ul>
+          <p class="offer-note">Без аккумуляторов. Условия лизинга уточняйте отдельно.</p>
         </div>
         <ul class="included">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Замеры и проект</li>
@@ -949,7 +945,7 @@
         <h2 id="h-how">От расчёта до запуска</h2>
         <figure class="crew">
           <img data-show="home" src="./media/installers.webp" width="1920" height="1072" loading="lazy" decoding="async" alt="Два монтажника закрепляют панель на скате">
-          <img data-show="business" src="./media/biz-rows.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Ряды панелей на плоской крыше предприятия">
+          <img data-show="business" src="./media/biz-rows.webp?v=2" width="1536" height="1024" loading="lazy" decoding="async" alt="Ряды панелей на плоской крыше предприятия">
         </figure>
         <ol class="timeline">
           <li><h3>Предварительное предложение</h3><p>Менеджер уточняет <span data-show="home">ваш расход и размеры ската</span><span data-show="business">необходимую мощность и график работы</span>, готовит предложение и обсуждает его с вами.</p></li>

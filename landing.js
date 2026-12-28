@@ -451,11 +451,11 @@ function countUp(node, target, suffix = '', duration = 1400) {
 
 // The examples and both price tables share the calculator's rates.
 document.getElementById('price-date').textContent = PRICES.updated;
-for (const card of document.querySelectorAll('[data-mode-offer]')) {
-  const { price } = PRICES[card.dataset.modeOffer];
-  card.querySelector('.offer-price span').textContent = format(price);
-  for (const row of card.querySelectorAll('tbody tr')) {
-    row.cells[1].textContent = format(price * parseInt(row.cells[0].textContent, 10)) + ' ₽';
+for (const list of document.querySelectorAll('[data-price]')) {
+  const { price } = PRICES[list.dataset.price];
+  for (const card of list.querySelectorAll('[data-kw]')) {
+    card.querySelector('.price-sum').textContent = format(price * card.dataset.kw) + ' ₽';
+    card.querySelector('.price-rate').textContent = format(price);
   }
 }
 
