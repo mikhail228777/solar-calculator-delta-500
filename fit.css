@@ -217,3 +217,56 @@ body :is(main,.bottom-bar,.menu,dialog) .btn-gold:hover{background:#ffd666}
 
 #for-business img{-webkit-mask:radial-gradient(closest-side,#000 74%,transparent 100%);mask:radial-gradient(closest-side,#000 74%,transparent 100%)}
 .footer .logo{display:inline-flex;align-items:center;gap:10px;font:700 22px/1 var(--font);letter-spacing:-.05em}
+
+/* Attention: solid gold marks the way to the estimate. Selected options are dark on light, white on dark. */
+main>section[hidden]{display:none!important}
+@media(min-width:1100px){
+  .header:not(.solid) .mode-switch{visibility:hidden}
+  .header:not(.solid) .header-cta,.night-view .header:not(.solid) .header-cta{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+}
+.header.solid .header-cta{background:#ffc93c;color:#14261b}
+.header.solid .header-cta:hover{background:#ffd666}
+.size-options.flow-options button[aria-pressed=true]{background:#14261b;color:#fff}
+#system .flow-options button[aria-pressed=true]{background:#14261b;color:#fff}
+body .cover .scene-switch button[aria-pressed=true],.delta-controls [aria-pressed=true],.roof-layers [aria-pressed=true],#reserve .view-switch [aria-pressed=true],.storage-options input:checked+span{background:#fff;color:#14261b}
+.load-modes input:checked+span{color:#fff}
+#devices label:has(:checked){background:#ffffff14;border-color:#ffffff8c}
+#devices :is(input,svg){accent-color:#fff;color:#fff}
+.part-pin{background:#fff}
+main .blackout .grid-toggle{background:#fff;color:#14261b}
+body main .biz-entry .btn-gold{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff8c}
+body main .biz-entry .btn-gold:hover{background:#ffffff1a}
+
+/* The answer first: the sum is the largest thing in the block. */
+#savings .array-row{display:none}
+#savings .receipt output{font-size:clamp(46px,5.6vw,84px);font-weight:700;margin-bottom:22px}
+#savings .carry{display:none}
+#reserve .reserve-preview output{font-size:clamp(44px,5.4vw,80px);font-weight:700}
+
+.price-cards .btn{margin-top:26px;width:100%;box-sizing:border-box;background:none;color:#14261b;box-shadow:inset 0 0 0 1.5px #14261b66}
+.price-cards .btn:hover{background:#14261b12}
+.price-cards .popular .btn{background:#14261b;color:#fff;box-shadow:none}
+.price-cards .popular .btn:hover{background:#294834}
+@media(min-width:768px){.price-cards .price-sum{margin-top:30px}}
+@media(max-width:767px){.price-cards .btn{grid-column:1/-1;margin-top:10px;min-height:48px}}
+
+.roof-cta.btn{min-height:44px;padding:0 20px;text-decoration:none;white-space:nowrap}
+@media(min-width:1100px){
+  :is(#savings,#reserve,.invest,#prices) .lead{font-size:20px}
+  :is(#savings,#reserve) :is(button,.storage-options span,.load-modes span,.usage-units button){font-size:17px}
+  #prices .included li{font-size:17px}
+  .invest .chart-card{padding-block:20px}
+  .invest .rate-cta{margin-top:12px}
+  .invest .footnote{margin-top:8px}
+  .invest .bars{--track:100px!important}
+}
+
+.part-pin.pin-load{background:#14261be0}
+.roof-lens .zoom-label{background:#fff}
+@media(min-width:1100px){#reserve .lead{margin-bottom:6px}#reserve .storage-options{margin-bottom:12px}#reserve fieldset.load-modes{margin-bottom:8px}}
+@media(max-width:767px){
+  .roof-bottom .roof-cta{width:100%;margin:14px 0 10px;box-sizing:border-box}
+  #prices .included{display:flex;flex-wrap:wrap;gap:8px 18px}
+  #prices .included li{margin:0;font-size:15px}
+  #savings .explain[data-show=home]{display:none}
+}

@@ -164,8 +164,8 @@ function loadHeroMedia() {
 
 // Money comes first for a business, the living house comes first for a family.
 const ORDER = {
-  home: ['monitor','quiz','blackout','reserve','roof-study','equipment','savings','system','places','for-business','objects','prices','how','about','faq','contact'],
-  business: ['deposit','savings','enterprise','quiz','invest','checks','prices','how','about','faq','contact']
+  home: ['savings','blackout','reserve','roof-study','equipment','places','quiz','prices','system','how','for-business','faq','contact'],
+  business: ['savings','deposit','enterprise','invest','prices','checks','how','quiz','faq','contact']
 };
 const audience = document.querySelectorAll('.cover [data-audience]');
 function setMode(next, { user = false } = {}) {
@@ -181,7 +181,10 @@ function setMode(next, { user = false } = {}) {
     previous = section;
   }
   audience.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.audience === next)));
-  document.querySelectorAll('a[data-guide]').forEach(a => a.href = next === 'home' ? '#monitor' : '#enterprise');
+  document.querySelectorAll('a[data-guide]').forEach(a => {
+    a.href = next === 'home' ? '#blackout' : '#deposit';
+    a.textContent = next === 'home' ? 'Если нет света' : 'Станция или вклад';
+  });
   if (changed) {
     setPanels(true);
     resetDaylight();

@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=29">
-  <script src="./landing.js?v=45" type="module"></script>
+  <script src="./landing.js?v=46" type="module"></script>
   <script src="./scenery.js?v=4" type="module"></script>
   <script src="./panel3d.js?v=14" type="module"></script>
   <script type="application/ld+json">
@@ -127,7 +127,7 @@
   <link rel="stylesheet" href="./upgrade.css?v=6">
   <link rel="stylesheet" href="./hero-model.css?v=2">
   <link rel="stylesheet" href="./cover.css?v=1">
-  <link rel="stylesheet" href="./fit.css?v=3">
+  <link rel="stylesheet" href="./fit.css?v=5">
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -167,10 +167,10 @@
         <button type="button" role="radio" aria-checked="false" data-mode-set="business">Для бизнеса</button>
       </div>
       <nav class="nav" aria-label="Разделы">
-        <a data-guide href="#monitor">Как работает</a>
+        <a data-guide href="#blackout">Если нет света</a>
         <a href="#savings">Экономия</a>
         <a href="#prices">Цены</a>
-        <a href="#about">О компании</a>
+        <a href="#how">Как работаем</a>
         <a href="#faq">Вопросы</a>
       </nav>
       <div class="header-actions">
@@ -187,14 +187,13 @@
   <dialog class="menu" id="menu" aria-label="Меню сайта" hidden>
     <button class="menu-close" type="button" aria-label="Закрыть меню"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     <nav aria-label="Меню">
-      <a data-guide href="#monitor">Как работает</a>
-      <a href="#equipment">Подбор панелей</a>
+      <a data-guide href="#blackout">Если нет света</a>
+      <a data-show="home" href="#equipment">Подбор панелей</a>
       <a href="#savings">Экономия</a>
       <a data-show="home" href="#roof-study">Панели на вашей крыше</a>
       <a href="#prices">Цены</a>
       <a data-show="home" href="#places">Навес, гараж, участок</a>
-      <a data-show="home" href="#objects">Объекты</a>
-      <a href="#about">О компании</a>
+      <a href="#how">Как работаем</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <a class="menu-phone" data-contact="phone"><span data-contact-text>+7 (XXX) XXX-XX-XX</span></a>
@@ -243,8 +242,8 @@
           <button type="button" data-audience="home" aria-pressed="true">Для дома</button>
           <button type="button" data-audience="business" aria-pressed="false">Для бизнеса</button>
         </div>
-        <h1 id="h-hero"><span data-show="home">Солнечная станция для вашего дома</span><span data-show="business">Своя энергия по&nbsp;≈&nbsp;2&nbsp;₽ вместо 12,5&nbsp;₽ за&nbsp;кВт·ч</span></h1>
-        <p class="cover-sub" id="map-purpose"><span data-show="home">Покажем, сколько панелей поместится на крыше и сколько вы сэкономите. <span class="wide-only">С аккумулятором свет останется, даже когда посёлок погас.</span></span><span data-show="business">Солнечная станция для кафе, склада, цеха или офиса. Поставим на крышу, парковку или участок.</span></p>
+        <h1 id="h-hero"><span data-show="home">Дома есть свет, даже когда посёлок погас</span><span data-show="business">Своя энергия по&nbsp;≈&nbsp;2&nbsp;₽ вместо 12,5&nbsp;₽ за&nbsp;кВт·ч</span></h1>
+        <p class="cover-sub" id="map-purpose"><span data-show="home">Солнечная станция снижает счёт, а аккумулятор держит дом при отключении. <span class="wide-only">Укажите адрес: покажем панели на крыше и вашу экономию.</span></span><span data-show="business">Солнечная станция для кафе, склада, цеха или офиса. Поставим на крышу, парковку или участок.</span></p>
         <form class="address cover-form" id="hero-form" data-goal="address_hero">
           <label><span class="visually-hidden">Адрес объекта</span>
             <input name="q" aria-describedby="map-purpose" type="text" placeholder="Город, улица, дом" autocomplete="street-address" maxlength="160">
@@ -267,7 +266,7 @@
       </div>
     </section>
 
-    <section class="monitor" id="monitor" data-phase="day" data-show="home" aria-labelledby="h-monitor">
+    <section hidden class="monitor" id="monitor" data-phase="day" aria-labelledby="h-monitor">
       <div class="wrap">
         <div class="monitor-copy">
           <h2 id="h-monitor">День из жизни дома</h2>
@@ -534,7 +533,7 @@
 
     <section class="beauty" id="roof-study" data-show="home" aria-labelledby="h-beauty">
       <div class="wrap roof-heading">
-        <h2 id="h-beauty">Панели на вашей крыше</h2>
+        <h2 id="h-beauty">Самый красивый дом на улице</h2>
         <div class="roof-view" role="group" aria-label="Вид крыши" hidden>
           <button type="button" data-roof-view="plan" aria-pressed="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
@@ -571,8 +570,8 @@
           </button>
           <div class="roof-copy" aria-live="polite" aria-atomic="true">
             <div>
-              <h3>Самый красивый дом на улице</h3>
-              <p>Чёрные панели лежат ровно по скату. Соседи заметят, а крыша останется аккуратной.</p>
+              <h3>Чёрные панели ровно по скату</h3>
+              <p>Один тон, без белых линий. Соседи заметят, а крыша останется аккуратной.</p>
             </div>
             <div hidden>
               <h3>Опора под рамой</h3>
@@ -587,7 +586,7 @@
       </figure>
       <div class="wrap roof-bottom">
         <p id="roof-hint">Потяните разделитель, чтобы сравнить дом до и после монтажа.</p>
-        <a href="./raschet.html#mode=home">Рассчитать для своей крыши <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-gold roof-cta" href="./raschet.html#mode=home">Рассчитать для моей крыши <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <ul class="wrap roof-safety">
         <li><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg><span><strong>Крыша не потечёт.</strong> Осматриваем кровлю и герметизируем крепления.</span></li>
@@ -654,7 +653,7 @@
       </div>
       <div class="wrap example-grid">
         <div>
-          <h2 id="h-compare"><span data-show="home">Как изменится счёт за свет</span><span data-show="business">Сколько сэкономит предприятие</span></h2>
+          <h2 id="h-compare"><span data-show="home">Счёт за свет станет меньше</span><span data-show="business">Сколько сэкономит предприятие</span></h2>
           <p class="lead" id="example-intro"></p>
           <div class="size-options flow-options" role="group" aria-label="Мощность станции для сравнения">
             <button type="button" aria-pressed="false">3 кВт</button>
@@ -699,7 +698,7 @@
             <p id="economy-tip" role="status"></p>
             <button type="button" id="smaller"></button>
           </aside>
-          <a class="btn btn-gold" id="example-link" href="./raschet.html">Уточнить по карте <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-gold" id="example-link" href="./raschet.html">Рассчитать для моей крыши <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a id="example-dims" class="dims-link" href="./raschet.html#input=dims" data-goal="dims_from_estimate">Ввести размеры без адреса</a>
           <p class="carry">Оценка готова. Для точной раскладки нужны размеры ската.</p>
         </div>
@@ -796,7 +795,7 @@
     <section class="invest" id="invest" data-show="business" aria-labelledby="h-invest">
       <div class="wrap invest-grid">
         <div>
-          <h2 id="h-invest">Своя энергия и тариф из сети</h2>
+          <h2 id="h-invest">Тариф растёт, цена своей энергии нет</h2>
           <p class="lead">При дневной смене станки и вентиляция сразу используют энергию станции. При ночной смене экономия может быть ниже. Для точной оценки сравните почасовой расход с выработкой.</p>
         </div>
         <figure class="chart-card" aria-labelledby="chart-caption">
@@ -865,7 +864,7 @@
     </section>
 
     <!-- 9. Объекты -->
-    <section class="objects" data-show="home" id="objects" aria-labelledby="h-objects">
+    <section hidden class="objects" id="objects" aria-labelledby="h-objects">
       <div class="wrap">
         <div class="section-head">
           <h2 id="h-objects">Пример раскладки на доме</h2>
@@ -915,17 +914,17 @@
         </div>
         <div data-price="home" data-show="home">
           <ul class="price-cards">
-            <li data-kw="3"><h3>3 кВт</h3><p>Небольшой дом или дача</p><strong class="price-sum">270&nbsp;000 ₽</strong><small>6 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small></li>
-            <li class="popular" data-kw="5"><h3>5 кВт</h3><p>Дом для семьи</p><strong class="price-sum">450&nbsp;000 ₽</strong><small>10 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small></li>
-            <li data-kw="10"><h3>10 кВт</h3><p>Большой дом</p><strong class="price-sum">900&nbsp;000 ₽</strong><small>20 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small></li>
+            <li data-kw="3"><h3>3 кВт</h3><p>Небольшой дом или дача</p><strong class="price-sum">270&nbsp;000 ₽</strong><small>6 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small><a class="btn" href="./raschet.html#mode=home&amp;kw=3" data-goal="price_3">Рассчитать 3 кВт</a></li>
+            <li class="popular" data-kw="5"><h3>5 кВт</h3><p>Дом для семьи</p><strong class="price-sum">450&nbsp;000 ₽</strong><small>10 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small><a class="btn" href="./raschet.html#mode=home&amp;kw=5" data-goal="price_5">Рассчитать 5 кВт</a></li>
+            <li data-kw="10"><h3>10 кВт</h3><p>Большой дом</p><strong class="price-sum">900&nbsp;000 ₽</strong><small>20 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small><a class="btn" href="./raschet.html#mode=home&amp;kw=10" data-goal="price_10">Рассчитать 10 кВт</a></li>
           </ul>
           <p class="offer-note">Резерв для котла, света и других приборов считаем отдельно.</p>
         </div>
         <div data-price="business" data-show="business">
           <ul class="price-cards">
-            <li data-kw="30"><h3>30 кВт</h3><p>Кафе или магазин</p><strong class="price-sum">1&nbsp;500&nbsp;000 ₽</strong><small>60 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small></li>
-            <li class="popular" data-kw="50"><h3>50 кВт</h3><p>Мастерская или офис</p><strong class="price-sum">2&nbsp;500&nbsp;000 ₽</strong><small>100 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small></li>
-            <li data-kw="100"><h3>100 кВт</h3><p>Цех или склад</p><strong class="price-sum">5&nbsp;000&nbsp;000 ₽</strong><small>200 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small></li>
+            <li data-kw="30"><h3>30 кВт</h3><p>Кафе или магазин</p><strong class="price-sum">1&nbsp;500&nbsp;000 ₽</strong><small>60 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small><a class="btn" href="./raschet.html#mode=business&amp;kw=30" data-goal="price_30">Рассчитать 30 кВт</a></li>
+            <li class="popular" data-kw="50"><h3>50 кВт</h3><p>Мастерская или офис</p><strong class="price-sum">2&nbsp;500&nbsp;000 ₽</strong><small>100 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small><a class="btn" href="./raschet.html#mode=business&amp;kw=50" data-goal="price_50">Рассчитать 50 кВт</a></li>
+            <li data-kw="100"><h3>100 кВт</h3><p>Цех или склад</p><strong class="price-sum">5&nbsp;000&nbsp;000 ₽</strong><small>200 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small><a class="btn" href="./raschet.html#mode=business&amp;kw=100" data-goal="price_100">Рассчитать 100 кВт</a></li>
           </ul>
           <p class="offer-note">Без аккумуляторов. Условия лизинга уточняйте отдельно.</p>
         </div>
@@ -958,7 +957,7 @@
     </section>
 
     <!-- 12. О компании -->
-    <section class="about" id="about" aria-labelledby="h-about">
+    <section hidden class="about" id="about" aria-labelledby="h-about">
       <div class="wrap about-grid">
         <figure class="plan-photo">
           <img src="./media/step-3.webp" alt="План расположения панелей на скате" width="744" height="870" loading="lazy">
@@ -1020,7 +1019,7 @@
         <div class="estimate-exit" hidden>
           <h3>Ваш расчёт в PDF</h3>
           <p>Обведите скат на карте или введите размеры. В результате можно скачать отчёт с раскладкой, стоимостью и прогнозом экономии.</p>
-          <a class="btn btn-gold" id="end-estimate" href="./raschet.html">Перейти к расчёту</a>
+          <a class="btn btn-gold" id="end-estimate" href="./raschet.html">Рассчитать выгоду</a>
         </div>
         <form class="lead-form" id="lead" novalidate data-goal="lead_final">
           <label>Имя<input name="name" type="text" autocomplete="name" maxlength="60"></label>
