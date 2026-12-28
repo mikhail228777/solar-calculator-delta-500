@@ -3,31 +3,31 @@
   "maxUsd": 0.2,
   "jobs": [
     {
-      "id": "dio-day-qwen",
+      "id": "dio-night-grok",
+      "endpoint": "xai/grok-imagine-image-2.0",
+      "body": {
+        "prompt": "Relight this exact architectural scale model as a clear night scene. Same house, same camera angle, same framing, same scale, every object stays in exactly the same place and shape, bare metal roof without solar panels. Deep blue moonlight falls softly from the upper left on the metal roof, grass, birch tree and timber walls, darker cool shadows. Strong warm golden light glows from the interior through all the windows, the wall lamp and the garden path lights, spilling onto the terrace, steps and nearby grass. Plain seamless uniform dark navy background. Crisp premium architectural visualization, very sharp. No text.",
+        "image_urls": [
+          "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/dio-day-grok.png"
+        ],
+        "resolution": "2k",
+        "aspect_ratio": "4:3",
+        "quality": "medium"
+      }
+    },
+    {
+      "id": "dio-night-qwen",
       "endpoint": "alibaba/qwen-image-3/edit",
       "body": {
-        "prompt": "Remove all the solar panels, rails and their shadow from the roof. The front roof slope must be completely bare: clean dark graphite standing-seam metal with straight continuous vertical seams, evenly lit. Keep everything else exactly the same: the same architectural scale model of a timber barnhouse with panoramic windows, warm lit interior, birch tree, shrubs, steps, white inverter and battery on the gable wall, lawn on a dark walnut plinth, same camera angle, same framing, same scale. Plain seamless uniform light warm grey background. Crisp premium architectural visualization, very sharp fine detail in timber cladding, grass and glass, soft morning daylight. No text.",
-        "negative_prompt": "solar panels, rails, text, watermark, people, changed framing, cropped plinth, blur",
+        "prompt": "Relight this exact architectural scale model as a clear night scene. Same house, same camera angle, same framing, same scale, every object stays in exactly the same place and shape, bare metal roof without solar panels. Deep blue moonlight falls softly from the upper left on the metal roof, grass, birch tree and timber walls, darker cool shadows. Strong warm golden light glows from the interior through all the windows, the wall lamp and the garden path lights, spilling onto the terrace, steps and nearby grass. Plain seamless uniform dark navy background. Crisp premium architectural visualization, very sharp. No text.",
+        "negative_prompt": "solar panels, text, changed framing, moon",
         "image_urls": [
-          "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-in/diorama.jpg"
+          "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/dio-day-grok.png"
         ],
         "resolution": "2k",
         "aspect_ratio": "4:3",
         "prompt_extend": false,
         "enable_thinking": false
-      }
-    },
-    {
-      "id": "dio-day-grok",
-      "endpoint": "xai/grok-imagine-image-2.0",
-      "body": {
-        "prompt": "Remove all the solar panels, rails and their shadow from the roof. The front roof slope must be completely bare: clean dark graphite standing-seam metal with straight continuous vertical seams, evenly lit. Keep everything else exactly the same: the same architectural scale model of a timber barnhouse with panoramic windows, warm lit interior, birch tree, shrubs, steps, white inverter and battery on the gable wall, lawn on a dark walnut plinth, same camera angle, same framing, same scale. Plain seamless uniform light warm grey background. Crisp premium architectural visualization, very sharp fine detail in timber cladding, grass and glass, soft morning daylight. No text.",
-        "image_urls": [
-          "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-in/diorama.jpg"
-        ],
-        "resolution": "2k",
-        "aspect_ratio": "4:3",
-        "quality": "medium"
       }
     }
   ]
