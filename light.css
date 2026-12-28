@@ -214,3 +214,47 @@ body main>section#contact{background:var(--canvas)!important}
   .works-more .link-btn{min-height:44px;padding:0 4px;display:inline}
   [data-mode=business] #contact .final-grid{padding:28px 28px 0}
 }
+
+/* One grid and one heading size for every block. --z is the block's own scale, so edges and type divide by it. */
+@media(min-width:1100px){
+  :root{--edge-in:max(48px,calc(50vw - 712px))}
+  main>section{--z:1}
+  #savings{--z:.86}#reserve{--z:.79}#prices{--z:.86}.how{--z:.88}#faq{--z:.86}.invest{--z:.86}#monitor{--z:.78}
+  main>section:not(.hero)>.wrap,.header .wrap,.footer .wrap{max-width:none!important;width:100%;box-sizing:border-box;
+    padding-inline:calc(var(--edge-in)/(var(--z,1)*var(--zk,1)))!important}
+  :is(#savings,#reserve,#prices,.how,#faq,.invest,#monitor){--zk:var(--k)}
+  main>section:not(.hero):not(#equipment) h2{font-size:calc(54px*var(--k)/(var(--z)*var(--zk,1)))!important;letter-spacing:-.045em;line-height:1.02;font-weight:680}
+  .delta-layout{width:calc(100% - 2*var(--edge-in));max-width:none}
+  .delta-copy h3{font-size:calc(54px*var(--k))!important}
+  #roof-study .before-after,#roof-study .roof-safety,#roof-study .roof-heading,#roof-study .roof-bottom{width:100%;max-width:none}
+  #roof-study .before-after{width:calc(100% - 2*var(--edge-in))!important}
+  #roof-study .roof-safety{width:auto!important}
+  .quiz-section{padding-inline:var(--edge-in)!important}
+  .quiz-section>.quiz-grid{padding-inline:56px!important}
+  .works{height:calc(480px*var(--k))}
+  .blackout .blackout-copy,#contact .final-grid{padding-inline:calc(var(--edge-in) + 56px)!important}
+}
+@media(min-width:1100px){
+  main>section.blackout>.blackout-copy.wrap,main>section#contact>.final-grid.wrap{padding-inline:calc(var(--edge-in) + 56px)!important}
+  #prices h2,#monitor h2{max-width:none!important;white-space:nowrap}
+  #monitor>.wrap{grid-template-columns:27% minmax(0,1fr) 300px;grid-template-areas:'title title phone' 'intro house phone' 'sliders house phone' 'note note phone';gap:4px 24px}
+  #monitor .monitor-copy{display:contents}
+  #monitor .monitor-copy h2{grid-area:title;margin:0}
+  #monitor .monitor-copy p{grid-area:intro;align-self:end;font-size:20px}
+  #monitor .model-home{width:auto;max-width:calc(860px);justify-self:center;margin:-40px 0 -30px}
+  #reserve{--z:.74}#reserve>.wrap{zoom:calc(.74*var(--k))}
+  #reserve .reserve-preview img{aspect-ratio:1.5;object-fit:cover}
+  #reserve .example-grid h2{max-width:none!important}
+  main>section#roof-study .roof-safety{width:100%!important;padding-inline:var(--edge-in)!important;box-sizing:border-box}
+}
+/* The same heading size in every block on a phone. */
+@media(max-width:767px){
+  main>section:not(.hero) h2,.delta-copy h3,.delta-copy:last-child h3{font-size:clamp(28px,8.2vw,36px)!important;line-height:1.05;letter-spacing:-.04em;font-weight:680;max-width:none}
+}
+@media(min-width:1100px){
+  #monitor .model-home{max-width:1010px;margin:-90px 0 -70px}
+  #monitor .monitor-copy p{margin-bottom:14px}
+  #reserve #devices label,#reserve #devices small{font-size:19px}
+  #reserve :is(legend,summary,.load-modes span,.reserve-target,.reserve-target label,.view-switch button,.lead){font-size:20px!important}
+  #reserve #devices label{padding:11px 12px;gap:6px}
+}
