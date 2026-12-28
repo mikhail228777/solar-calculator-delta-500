@@ -1,7 +1,6 @@
 /* One plate for the two exposures, the sky mask and the projected glass. */
 .hero {--cycle:3.8s;--paper-sky:#fff8eb}
 .hero.manual-light{--cycle:1.55s}
-[data-mode=home] .hero {height:clamp(708px,max(56vw,97svh),68vw)}
 [data-mode=home] .hero-media{background:var(--paper-sky);transition:background-color var(--cycle)}
 [data-mode=home].night-view .hero-media{background:#061430}
 [data-mode=home] .hero-media:before{display:none}
@@ -18,7 +17,6 @@
 @property --ink-foot{syntax:"<color>";inherits:false;initial-value:#adab9f}
 @property --ink-bottom{syntax:"<color>";inherits:false;initial-value:#e0dbd1}
 .sky-title{position:absolute;inset:0;pointer-events:none}
-[data-mode=home] .sky-title{clip-path:var(--ridge,none)}
 .hero #h-hero{
   font-weight:800;font-size:min(10.24vw,18.3cqh);line-height:1;letter-spacing:-.055em;
   top:max(94px,7vw);padding:.025em .055em .08em 0;

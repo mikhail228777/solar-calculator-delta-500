@@ -7,16 +7,16 @@ output = root.parent / 'zelenyi-tarif-reg-ru.zip'
 pages = """
 index.html raschet.html home.html industry.html methodology.html
 checklist.pdf methodology.pdf LICENSE-Leaflet.txt
-estate.css type.css roof-study.css journey.css cinema.css delta.css sunlight.css
+estate.css hero-model.css type.css roof-study.css journey.css cinema.css delta.css sunlight.css
 motion.css landing.css editorial.css roof.css raschet-theme.css leaflet.css style.css
-pv-array.js roof-study.js journey.js house-profile.js scenarios.js cinema.js
+pv-array.js hero-array.js roof-study.js journey.js house-profile.js scenarios.js cinema.js
 station.js landing.js scenery.js sunpath.js panel3d.js prices.js roof.js solar.js
 geometry.js providers.js map-view.js map-yandex.js map-leaflet.js config.js
 raschet-motion.js leaflet.js app.js calculator-template.js
 """.split()
 unused = {
     'home-wide.webp', 'home-tall.webp', 'panel.glb', 'delta-module.png',
-    'willow.webp', 'solar-night.webp', 'solar-day.webp', 'estate-day.webp', 'estate-night.webp'
+    'willow.webp', 'villa-day.webp', 'villa-night.webp', 'solar-night.webp', 'solar-day.webp', 'estate-day.webp', 'estate-night.webp'
 }
 files = [root / name for name in pages]
 for folder in ('media', 'vendor', 'images', 'data'):

@@ -83,7 +83,7 @@ measure();
 // The same model lifts off the roof, opens on the bench and returns to a
 // module slot in the estimator. Positions depend on actual layout, not wheel speed.
 const hero = document.querySelector('.hero');
-const cover = hero.querySelector('[data-pv=cover]');
+const cover = hero.querySelector('.roof-array');
 const intro = hero.querySelector('.station-intro');
 const topRail = block.querySelector('.delta-top');
 const info = block.querySelector('.delta-info');
@@ -107,6 +107,7 @@ function behindSheet(height, center, scale, top, bottom) {
 let sourcePanel;
 function clearGuides() {
   sourcePanel?.style.removeProperty('--lift-glow');
+  sourcePanel?.style.removeProperty('--gone');
   array.style.removeProperty('--seat-glow');
 }
 
@@ -137,7 +138,9 @@ function flight(canvas) {
       const arc = Math.sin(Math.PI*lift);
       const fromX = start.left+start.width/2;
       const fromY = start.top+start.height/2;
-      const initial = start.width * 2.53 / (slot.height * moduleHeight);
+      // 95.5 px per metre on the 2180 px plate (design/hero/array.html).
+      const metre = cover.offsetWidth * 95.5 / 2180;
+      const initial = metre * 2.53 / slot.height;
       launch = 1-lift;
       opacity = fade(t,.015,.083);
       liftGlow = opacity*(1-fade(t,.12,.34));
@@ -166,6 +169,7 @@ function flight(canvas) {
     }
   }
   sourcePanel?.style.setProperty('--lift-glow',liftGlow);
+  sourcePanel?.style.setProperty('--gone',launch ? opacity : 0);
   array.style.setProperty('--seat-glow', Math.sin(land*Math.PI)**2);
   canvas.style.maskImage = mask;
   canvas.style.transform = 'translate3d('+(cx-slot.width/2)+'px,'+(cy-slot.height/2)+'px,0) scale('+scale+') skewX('+(-13*land)+'deg)';
@@ -313,11 +317,12 @@ async function init() {
     const roll=card ? -.08 : mix(-.24,.17,-.15);
     const yaw=card ? -.50 + turn*.89 : mix(-.54,-1.02,-3.53);
     const pitch=card ? -.11 : mix(.14,-.24,.10);
+    // The launch pose is a landscape module on the slope of the model.
     // End both trips flush with the projected glass, independent of the pointer.
     const aligned = lerp(yaw, -Math.PI*2, land);
     const free = 1-launch-land;
-    panel.rotation.set(lerp(pitch,-.13,launch)*(1-land)+y*.25*free,lerp(aligned,-.08,launch)+x*.38*free,
-      lerp(roll*(1-land),-Math.PI/2+.04,launch),'ZXY');
+    panel.rotation.set(lerp(pitch,.6295,launch)*(1-land)+y*.25*free,lerp(aligned,-.7679,launch)+x*.38*free,
+      lerp(roll*(1-land),-1.7505,launch),'ZXY');
     const heightFit=card ? 2.44 : mix(2.53,2.85,2.52);
     const widthFit=card ? 1.65 : mix(1.67,2.39,1.75);
     camera.position.z=Math.max(heightFit,widthFit/camera.aspect)/(2*Math.tan(13*Math.PI/180));

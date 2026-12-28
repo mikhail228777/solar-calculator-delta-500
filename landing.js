@@ -197,11 +197,11 @@ document.querySelector('.roof-point').addEventListener('click', () => {
   document.querySelector('.system-parts details:' + part + '-child').open = true;
 });
 function loadHeroMedia() {
-  const src = mode === 'home' ? 'villa-day' : tallQuery.matches ? 'biz-tall' : 'biz-wide';
   document.querySelector('#hero-form input').placeholder = tallQuery.matches && mode === 'business'
     ? 'Адрес' : mode === 'business' ? 'Адрес объекта' : 'Адрес дома';
-  const url = './media/' + src + '.webp';
-  if (poster.getAttribute('src') !== url) {
+  // The home scene is the scale model in the markup. Only business uses a photograph.
+  const url = './media/' + (tallQuery.matches ? 'biz-tall' : 'biz-wide') + '.webp';
+  if (mode === 'business' && poster.getAttribute('src') !== url) {
     poster.onload = () => {
       if (motion && poster.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         poster.animate([{ opacity: .48 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
