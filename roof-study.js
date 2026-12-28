@@ -54,8 +54,7 @@ const zoom = find('.roof-zoom');
 const portrait = matchMedia('(max-width:659px)');
 const descriptions = [
   'Стык четырёх модулей с ровными зазорами',
-  'Прижим на краю рамы солнечной панели',
-  'Край модуля, под которым проходит кабель'
+  'Прижим на краю рамы солнечной панели'
 ];
 let layer = 0;
 
@@ -70,8 +69,7 @@ function drawing() {
   const detail = [
     '<path class="selected-array" d="'+view.array+'"/><path class="ticks" d="'+view.guides+'"/>',
     '<path class="rails" d="'+view.rails+'"/>'+view.mounts.map(([x,y]) =>
-      '<rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" rx="2" fill="#ffce45"/>').join(''),
-    '<path class="wire-bed" d="'+view.wire+'"/><path class="conduit" d="'+view.wire+'"/>'
+      '<rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" rx="2" fill="#ffce45"/>').join('')
   ][layer];
   find('.roof-drawing').innerHTML = `<svg viewBox="0 0 ${view.width} ${view.height}" fill="none" stroke-linejoin="round" stroke-linecap="round">
     <g class="roof-outline"><path d="${view.outline}"/><path d="${view.array}"/></g>

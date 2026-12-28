@@ -11,22 +11,10 @@ function setMeter(input, value) {
   input.setAttribute('aria-valuetext', value);
 }
 
-export function monthlyBars(values) {
-  const max = Math.max(1,...values);
-  const plot = byId('output-plot');
-  plot.hidden = false;
-  plot.replaceChildren(...values.map((value,month) => {
-    const bar = document.createElement('i');
-    bar.style.setProperty('--month', month);
-    bar.style.height = (100 * value / max) + '%';
-    return bar;
-  }));
-}
-
 const consumption = byId('usage-example');
 const examples = {
   home: { units: 'bill', value: 3500, ranges: {bill:[500,21000,100], kwh:[70,3000,10]} },
-  business: { units: 'bill', value: 50000, ranges: {bill:[10000,375000,500], kwh:[800,30000,100]} }
+  business: { units: 'bill', value: 85500, ranges: {bill:[10000,375000,500], kwh:[800,30000,100]} }
 };
 // Instantaneous supply is a separate illustration, never an input to annual savings.
 const skies = [...document.querySelectorAll('[data-sun]')];
@@ -54,10 +42,18 @@ function showEnterprise({ kw, cost, saving }) {
   skies.forEach(sky => sky.onclick = () => supply(sky));
   supply(skies.find(sky => sky.getAttribute('aria-pressed') === 'true'));
   byId('principal').textContent = rubles(cost);
-  byId('gross-saving').textContent = rubles(saving);
+  byId('gross-saving').textContent = '≈ ' + rubles(saving) + ' в год';
+  byId('deposit-kw').textContent = power(kw);
+  byId('deposit-share').textContent = 'Около ' + Math.round(100 * saving / cost) + '%';
   rate.oninput = () => {
+    const known = rate.validity.valid && rate.value !== '';
+    const interest = known ? cost * rate.valueAsNumber / 100 : 0;
     byId('gross-interest').textContent = !rate.validity.valid ? 'Введите 0–100%' :
-      rate.value === '' ? 'Укажите ставку' : rubles(cost * rate.valueAsNumber / 100);
+      known ? '≈ ' + rubles(interest) : 'Введите ставку';
+    const gap = saving - interest;
+    byId('deposit-gap').textContent = !known ? '' : gap >= 0
+      ? 'Это на ' + rubles(gap) + ' больше, чем проценты по вкладу.'
+      : 'Вклад даст на ' + rubles(-gap) + ' больше за первый год.';
   };
   rate.oninput();
 }
@@ -95,7 +91,7 @@ export function showSavings(mode, kw, site, irradiation) {
     : 'Пример для предприятия с дневной нагрузкой.') +
     ' Тариф в примере — ' + number(p.tariff) + ' ₽ за кВт·ч.';
   byId('example-method').textContent = (irradiation ?
-    'Пример для Ростова-на-Дону. Используем данные NASA POWER для южного ската с наклоном ' + site.tilt + '° и потерями 14%. ' :
+    'Пример для юга России. Используем данные NASA POWER для южного ската с наклоном ' + site.tilt + '° и потерями 14%. ' :
     'Упрощённая оценка по выработке ' + number(PRICES.specificYield) + ' кВт·ч в год на 1 кВт мощности. ') +
     'Для собственных нужд учитываем до ' + p.selfUse + '% выработки, максимум ' + PRICES.maxCoverage +
     '% расхода ' + (irradiation ? 'за каждый месяц.' : 'за год.');
@@ -148,10 +144,14 @@ export function showSavings(mode, kw, site, irradiation) {
     byId('saved-year').textContent = '≈ ' + rubles(saving);
     if (!home) {
       showEnterprise(selected);
-      monthlyBars(selected.monthly);
-      byId('output-kwh').textContent = '≈ ' + number(Math.round(saving));
-      byId('output-size').textContent = 'Пример · ' + kw + ' кВт · ' + rubles(before) + '/мес.';
+      byId('deposit-bill').textContent = rubles(before);
     }
+    byId('fact-saving').textContent = '≈ ' + rubles(saving) + (home ? '' : ' в год');
+    byId('fact-bill').textContent = 'экономия' + (home ? ' за год' : '') + ' при счёте ' + rubles(before) + '/мес.';
+    const panels = { one: ' панель', few: ' панели' }[new Intl.PluralRules('ru').select(count)] || ' панелей';
+    byId('fact-size').textContent = home ? count + panels : kw + ' кВт';
+    byId('fact-size-note').textContent = home ? 'станция ' + kw + ' кВт на одном скате' : 'станция для небольшого предприятия';
+    byId('fact-cost').textContent = rubles(cost);
     byId('bill-before').textContent = rubles(before);
     byId('bill-after').textContent = rubles(before - saving / 12);
     const share = saving / (12 * before);

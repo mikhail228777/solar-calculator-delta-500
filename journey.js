@@ -1,37 +1,17 @@
-import { heroScroll } from './hero-scroll.js?v=1';
+import { drawArray } from './hero-array.js?v=2';
 import {snapshot} from './house-profile.js?v=1';
 
-// The technical drawing shares the exact crop of the architectural photograph.
+// The light on the glass of the model follows the pointer.
 const hero = document.querySelector('.hero');
 const motionOff = matchMedia('(prefers-reduced-motion: reduce)');
 const limit = n => Math.min(1, Math.max(0, n));
-const frame = hero.querySelector('.estate-frame');
-function frameArtwork() {
-  // Keep the interactive marker over the ten projected panels.
-  frame.style.setProperty('--frame-left',(hero.offsetWidth*.5 - frame.offsetWidth*.588)+'px');
-  const skyX = (hero.offsetWidth * .135 - frame.offsetLeft) * 1774 / Math.max(frame.offsetWidth,1);
-  frame.querySelector('.sky-track').setAttribute('transform', 'translate(' + skyX + ' 0)');
-  hero.style.setProperty('--pin-x', (frame.offsetLeft + frame.offsetWidth * 1080 / 1774) + 'px');
-  hero.style.setProperty('--pin-y', (frame.offsetTop + frame.offsetHeight * 267 / 887) + 'px');
-}
-new ResizeObserver(frameArtwork).observe(frame);
-window.addEventListener('resize', frameArtwork);
-frameArtwork();
-let pointerX = .42, pointerY = .5, pending = false;
+drawArray(hero.querySelector('.roof-array'));
+let pointerX = .42, pending = false;
 function updateHero() {
   pending = false;
   const offset = motionOff.matches ? 0 : limit(scrollY / hero.offsetHeight);
-  const { travel: lift } = heroScroll(scrollY, innerHeight);
-  const label = motionOff.matches ? 1 : 1 - limit(lift / 44);
-  hero.querySelector('.roof-point').style.pointerEvents = label === 0 ? 'none' : '';
   const px = motionOff.matches ? .5 : pointerX;
-  const py = motionOff.matches ? .5 : pointerY;
-  const travel = offset * Math.min(115,hero.offsetHeight*.145);
-  hero.style.setProperty('--head-y', (travel + (py-.5)*5) + 'px');
-  hero.style.setProperty('--head-x', ((px-.5)*10) + 'px');
-  hero.style.setProperty('--glint', (120 + px*745 + offset*420) + 'px');
-  hero.style.setProperty('--trace', limit(offset*3.5));
-  hero.style.setProperty('--fade-point', label);
+  hero.style.setProperty('--glint', (px*900 + offset*420) + 'px');
 }
 function scheduleHero() {
   if (!pending) { pending = true; requestAnimationFrame(updateHero); }
@@ -39,10 +19,9 @@ function scheduleHero() {
 hero.addEventListener('pointermove', e => {
   if (motionOff.matches || e.pointerType !== 'mouse') return;
   pointerX = e.clientX / hero.clientWidth;
-  pointerY = (e.clientY + scrollY) / hero.offsetHeight;
   scheduleHero();
 });
-hero.addEventListener('pointerleave', () => {pointerX = .42; pointerY = .5; scheduleHero();});
+hero.addEventListener('pointerleave', () => {pointerX = .42; scheduleHero();});
 window.addEventListener('scroll', () => {
   if (scrollY < hero.offsetHeight + innerHeight) scheduleHero();
 }, {passive:true});

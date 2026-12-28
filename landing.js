@@ -1,6 +1,5 @@
 import { heroScroll } from './hero-scroll.js?v=1';
-import { showSavings, monthlyBars } from './cinema.js?v=12';
-import { calculateSolar, PANEL } from './solar.js?v=4';
+import { showSavings } from './cinema.js?v=13';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
 // Landing page v2: contacts, home/business mode, hero media, quiz, lead form, slow reveals.
@@ -97,51 +96,24 @@ const store = {
   get: () => { try { return localStorage.getItem('zt-mode'); } catch { return null; } },
   set: value => { try { localStorage.setItem('zt-mode', value); } catch { /* storage is optional */ } }
 };
-const poster = document.querySelector('.hero-poster');
 const lightButtons = document.querySelectorAll('[data-light]');
 const tallQuery = window.matchMedia('(max-width: 767px)');
 let mode = 'home';
 let light = 'day';
 
-// One illustrative system per segment. Monthly bars use the same local climatology
-// and panel model as the full calculator. No network request to the map provider.
+// The facts on the cover come from the same estimate as the bill section below.
 let irradiation;
 function showDayExample() {
-  const kw = mode === 'home' ? 5 : 50;
-  const plot = document.querySelector('#output-plot');
   const site = { lat: 47.2357, tilt: mode === 'home' ? 30 : 45, azimuth: 180, loss: .14 };
-  showSavings(mode, kw, site, irradiation);
-  document.querySelector('#output-label').textContent = mode === 'home' ? 'Выработка за год' : 'Экономия за год';
-  document.querySelector('#output-unit').textContent = mode === 'home' ? 'кВт·ч' : '₽';
-  if (mode === 'business') return;
-  const annual = irradiation && calculateSolar(irradiation, { ...site, panels: kw / PANEL.kilowatts });
-  const yieldKwh = annual ? annual.annual : kw * PRICES.specificYield;
-  document.querySelector('#output-kwh').textContent = '≈ ' + format(Math.round(yieldKwh / 10) * 10);
-  document.querySelector('#output-size').textContent = 'Пример · Станция ' + kw + ' кВт';
-  plot.hidden = !annual;
-  if (annual) monthlyBars(annual.monthly);
+  showSavings(mode, mode === 'home' ? 5 : 30, site, irradiation);
 }
 function showLight() {
   const night = mode === 'home' && light === 'night';
   document.body.classList.toggle('night-view', night);
-  document.querySelector('.energy-night').setAttribute('aria-hidden', String(!night));
-  document.querySelector('.energy-day').setAttribute('aria-hidden', String(night));
   lightButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.light === light)));
-  const enterprise = mode === 'business';
-  document.querySelector('.roof-point').href = enterprise ? '#savings' : night ? '#reserve' : '#equipment';
-  document.querySelector('.point-label span').textContent = enterprise ? 'Проверить выгоду' : night ? 'Время резерва' : 'Панель в 3D';
 }
 // The first scroll previews the battery at night. Either button takes manual control.
 const stage = document.querySelector('.hero');
-const sky = stage.querySelector('.stars');
-for (let i=1;i<=116;i++) {
-  const star = document.createElementNS(sky.namespaceURI,'circle');
-  star.setAttribute('cx', (i*191.93)%1774);
-  star.setAttribute('cy', (i*i*197.9)%650-240);
-  star.setAttribute('r', .55 + (i*1.14)%1.25);
-  star.setAttribute('opacity', .4 + (i*2.37)%.55);
-  sky.append(star);
-}
 const quiet = matchMedia('(prefers-reduced-motion: reduce)');
 const nightPlate = stage.querySelector('.evening');
 let manualLight = false;
@@ -152,8 +124,6 @@ function followDaylight() {
   const { dusk: t } = heroScroll(scrollY, innerHeight);
   if (t === dusk) return;
   dusk = t;
-  stage.classList.add('scroll-light');
-  stage.style.setProperty('--dusk', dusk);
   const next = t >= .5 ? 'night' : 'day';
   if (next !== light) {
     light = next;
@@ -161,8 +131,6 @@ function followDaylight() {
   }
 }
 function resetDaylight() {
-  stage.classList.remove('scroll-light','changing');
-  stage.style.removeProperty('--dusk');
   dusk = -1;
   if (!manualLight) light = 'day';
 }
@@ -175,10 +143,6 @@ nightPlate.addEventListener('load', followDaylight);
 lightButtons.forEach(b => b.addEventListener('click', () => {
   manualLight = true;
   resetDaylight();
-  if (light !== b.dataset.light) {
-    void stage.offsetWidth;
-    stage.classList.add('changing');
-  }
   light = b.dataset.light;
   showLight();
   reachGoal('scene_' + light);
@@ -186,42 +150,37 @@ lightButtons.forEach(b => b.addEventListener('click', () => {
 const preview = stage.querySelector('.compare-roof');
 function setPanels(visible) {
   stage.classList.toggle('bare', !visible);
-  preview.querySelector('span').textContent = visible ? 'Убрать панели' : 'Вернуть панели';
+  preview.querySelector('span').textContent = visible ? 'Без панелей' : 'С панелями';
 }
 preview.addEventListener('click', () => {
   setPanels(stage.classList.contains('bare'));
   reachGoal('roof_preview');
 });
-document.querySelector('.roof-point').addEventListener('click', () => {
-  const part = mode === 'home' && light === 'night' ? 'last' : 'first';
-  document.querySelector('.system-parts details:' + part + '-child').open = true;
-});
 function loadHeroMedia() {
-  const src = mode === 'home' ? 'villa-day' : 'pavilion';
-  document.querySelector('#hero-form input').placeholder = tallQuery.matches && mode === 'business'
-    ? 'Адрес' : mode === 'business' ? 'Адрес объекта' : 'Адрес дома';
-  const url = './media/' + src + '.webp';
-  if (poster.getAttribute('src') !== url) {
-    poster.onload = () => {
-      if (motion && poster.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        poster.animate([{ opacity: .48 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
-      }
-    };
-    poster.setAttribute('src', url);
-  }
+  document.querySelector('#hero-form input').placeholder = mode === 'business' ? 'Адрес предприятия' : 'Город, улица, дом';
   showLight();
   showDayExample();
 }
 
+// Money comes first for a business, the living house comes first for a family.
+const ORDER = {
+  home: ['monitor','quiz','blackout','reserve','roof-study','equipment','savings','system','places','for-business','objects','prices','how','about','faq','contact'],
+  business: ['deposit','savings','enterprise','quiz','invest','checks','prices','how','about','faq','contact']
+};
+const audience = document.querySelectorAll('.cover [data-audience]');
 function setMode(next, { user = false } = {}) {
   if (next !== 'home' && next !== 'business') return;
   const changed = next !== mode;
   mode = next;
   document.body.dataset.mode = next;
   // Keep the keyboard sequence aligned with the visual order in both journeys.
-  const savings = document.getElementById('savings');
-  const previous = document.querySelector(next === 'home' ? '#equipment' : '.hero');
-  if (previous.nextElementSibling !== savings) previous.after(savings);
+  let previous = stage;
+  for (const id of ORDER[next]) {
+    const section = document.getElementById(id);
+    if (previous.nextElementSibling !== section) previous.after(section);
+    previous = section;
+  }
+  audience.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.audience === next)));
   document.querySelectorAll('a[data-guide]').forEach(a => a.href = next === 'home' ? '#monitor' : '#enterprise');
   if (changed) {
     setPanels(true);
@@ -252,8 +211,13 @@ function setMode(next, { user = false } = {}) {
     requestAnimationFrame(onScroll);
   }
 }
-document.querySelector('.other-mode').addEventListener('click', () =>
-  setMode(mode === 'home' ? 'business' : 'home', { user:true }));
+document.querySelectorAll('[data-audience]').forEach(button => button.addEventListener('click', () => {
+  setMode(button.dataset.audience, { user: true });
+  if (!button.closest('.cover')) {
+    scrollTo({ top: 0, behavior: 'instant' });
+    stage.querySelector('[data-audience=business]').focus({ preventScroll: true });
+  }
+}));
 document.querySelectorAll('[data-mode-set]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.modeSet, { user: true })));
 document.querySelector('.mode-switch').addEventListener('keydown', event => {
   if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
@@ -359,8 +323,6 @@ function showStep(number, focus = true) {
   });
   progress.forEach((bar, index) => bar.classList.toggle('done', index < number));
   label.textContent = `Шаг ${number} из ${steps.length}`;
-  // The roof drawing under the card fills one row of modules per answered question.
-  document.getElementById('quiz-plan')?.setAttribute('data-rows', String(number - 1));
   back.hidden = number === 1;
   const target = steps[number - 1].querySelector('input, .option');
   if (target && focus) target.focus({ preventScroll: true });
@@ -396,7 +358,6 @@ back.addEventListener('click', () => {
   showStep(Math.max(1, current - 1));
 });
 document.getElementById('quiz-form').addEventListener('submit', event => {
-  document.getElementById('quiz-plan')?.setAttribute('data-rows', '4');
   event.preventDefault();
   openCalculator(event.currentTarget.elements.q.value);
 });

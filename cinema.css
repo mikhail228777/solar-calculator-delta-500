@@ -68,10 +68,9 @@ html:has(#film[open]) {overflow:hidden}
 .crew {grid-area:photo;align-self:stretch}
 .crew img {position:absolute;inset:0;object-position:58% center}
 .crew .watch {position:absolute;left:22px;bottom:22px;min-height:48px;padding:0 18px;font-size:15px;gap:8px}
-.timeline {grid-area:list;counter-reset:step;list-style:none;padding:0;margin:0}
-.timeline li {counter-increment:step;position:relative;padding:16px 0 16px 48px;border-top:1px solid #23281d26}
+.timeline {grid-area:list;list-style:none;padding:0;margin:0}
+.timeline li {position:relative;padding:16px 0;border-top:1px solid #23281d26}
 .timeline li:last-child {padding-bottom:0}
-.timeline li::before {content:counter(step,decimal-leading-zero);position:absolute;left:0;top:17px;font-size:16px;font-weight:600;color:#805600}
 .timeline h3 {font:600 clamp(19px,1.6vw,24px)/1.2 var(--font);letter-spacing:-.025em}
 .timeline p {margin-top:6px;color:var(--ink-2);font-size:16px;line-height:1.42}
 @media (min-width:851px) and (prefers-reduced-motion:no-preference) {
@@ -92,7 +91,6 @@ html:has(#film[open]) {overflow:hidden}
   .meter-label strong {font-size:18px}
   .receipt output,.reserve-preview output {font-size:clamp(33px,10.3vw,54px)}
   .receipt .btn {font-size:clamp(13px,3.6vw,16px);gap:5px;padding-inline:6px}
-  .timeline li {padding-left:36px}
   .timeline p {font-size:15px}
   .crew .watch {left:14px;bottom:14px;font-size:13px;min-height:44px;padding-inline:13px}
 }

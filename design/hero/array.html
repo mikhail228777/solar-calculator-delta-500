@@ -1,0 +1,83 @@
+<!doctype html><meta charset="utf-8"><title>Рендер 3D-панелей под ракурс макета</title><body style="margin:0;background:#888">
+<script type="module">
+// Renders the Delta module mesh ten times through the camera recovered from
+// the scale-model photograph (see roof_camera.py). render-array.cjs saves the layers.
+import * as T from '../../vendor/three/three.module.min.js';
+import {GLTFLoader} from '../../vendor/three/GLTFLoader.js';
+const W=2368,H=1776;
+const q=new URLSearchParams(location.search);
+const portrait=q.has('portrait');
+const F=5800, K=portrait?17/14:1;                  // focal length in px, house scale
+const POSE=JSON.parse(q.get('pose'));               // [rx,ry,rz,tx,ty,tz,slope]
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W*2,H*2,false);renderer.setClearColor(0,0);
+renderer.toneMapping=T.ACESFilmicToneMapping;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+document.body.append(renderer.domElement);
+const scene=new T.Scene();
+const camera=new T.PerspectiveCamera(2*Math.atan(H/2/F)*180/Math.PI,W/H,10,300);
+const roof=new T.Group();
+const v=new T.Vector3(...POSE.slice(0,3));const a=v.length();
+roof.quaternion.setFromAxisAngle(v.normalize(),a);
+roof.position.set(...POSE.slice(3,6)).multiplyScalar(K);
+scene.add(roof);
+// Studio: one broad softbox, a low warm strip and a dark room, so the glass stays black.
+const room=new T.Scene();
+const card=(x,y,z,w,h,c,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);room.add(m);};
+room.background=new T.Color(0x0b0e12);
+const up=new T.Vector3(0,1,0);
+{ // place the card where the glass mirrors it to the lens, off to the left end
+  const n=new T.Vector3(0,0,1).applyQuaternion(roof.quaternion);
+  const r=new T.Vector3(0,0,-1).reflect(n);                         // mirrored view ray
+  const side=new T.Vector3().crossVectors(r,up).normalize();
+  const p=r.clone().multiplyScalar(10).addScaledVector(side,-3.4);card(p.x,p.y,p.z,4,9,0xc4d8f0,1.6);
+}
+card(-8,8,4,8,5,0xfff2dd,2.2);card(8,2,6,4,5,0xaac4e6,1.1);
+scene.environment=new T.PMREMGenerator(renderer).fromScene(room,.05).texture;
+const sun=new T.DirectionalLight(0xfff0d8,1.7);
+sun.position.set(-9,14,10).add(roof.position);sun.target=roof;scene.add(sun);
+sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.radius=7;sun.shadow.blurSamples=16;
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:60});
+const {scene:model}=await new GLTFLoader().loadAsync('../../media/3d/delta500.glb');
+const mats={
+ Silicon:new T.MeshStandardMaterial({color:0x0a0b0d,roughness:.55,metalness:.1,envMapIntensity:.35}),
+ // The lens sees the whole array within a few degrees, so the sky gradient on the
+ // glass is drawn in roof metres. It stays under 20% to keep the modules black.
+ SolarGlass:new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{inv:{value:new T.Matrix4()}},
+  vertexShader:`uniform mat4 inv;varying vec3 r;varying vec3 l;void main(){l=position;vec4 w=modelMatrix*vec4(position,1.);r=(inv*w).xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+  fragmentShader:`varying vec3 r;varying vec3 l;
+   float soft(float d,float w){return exp(-d*d/(w*w));}
+   void main(){
+    float id=floor(r.x/1.983+.5)*1.7+step(0.,r.y)*2.3;
+    float g=r.x+r.y*.95+.16*sin(id*2.1);
+    float sky=.20*smoothstep(1.6,-5.4,g)+.24*soft(g+2.9,.62)+.12*soft(g+1.75,.17)+.10*soft(g-2.7,.8);
+    vec3 c=mix(vec3(.80,.88,1.),vec3(1.,.86,.66),smoothstep(0.,3.5,g));
+    gl_FragColor=vec4(c,sky*.5+.006);
+   }`}),
+ 'Black anodized alloy':new T.MeshStandardMaterial({color:0x4a4d53,roughness:.4,metalness:.55,envMapIntensity:1.4})
+};
+model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.material=mats[o.material.name]||new T.MeshStandardMaterial({color:0x050506,roughness:.8});}});
+roof.updateMatrixWorld(true);mats.SolarGlass.uniforms.inv.value.copy(roof.matrixWorld).invert();
+const size=new T.Box3().setFromObject(model).getSize(new T.Vector3());
+const gap=.022,lift=.13;
+const mw=portrait?size.x:size.y,mh=portrait?size.y:size.x;
+const modules=[];
+for(let j=0;j<2;j++)for(let i=0;i<5;i++){
+  const g=new T.Group();const m=model.clone();if(!portrait)m.rotation.z=Math.PI/2;
+  m.rotation.x=(Math.sin(i*7.3+j*3.1))*.006;m.rotation.y=(Math.cos(i*4.7+j*5.9))*.006; // installers' tolerance: each glass mirrors a little differently
+  g.add(m);g.position.set((i-2)*(mw+gap),(.5-j)*(mh+gap)-.03,lift);roof.add(g);modules.push(g);
+}
+const slope=POSE[6]*K;
+const ground=new T.Mesh(new T.PlaneGeometry(14*K,slope),new T.ShadowMaterial({opacity:.62}));
+ground.receiveShadow=true;roof.add(ground);
+window.info={size,mw,mh,slope,euler:(()=>{const e=new T.Euler().setFromQuaternion(roof.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),portrait?0:Math.PI/2)),'ZXY');return[e.x,e.y,e.z]})()};
+window.layer=(name)=>{ // 'all' | 'shadow' | 0..9
+  modules.forEach((g,i)=>{g.visible=name==='all'||name==='shadow'||name===i;});
+  // Shadow pass: the modules still cast, but leave no colour or depth behind.
+  model.traverse(o=>{if(o.isMesh){o.material.colorWrite=name!=='shadow';o.material.depthWrite=name!=='shadow'&&o.material.type!=='ShaderMaterial';}});
+  sun.shadow.needsUpdate=true;
+  ground.visible=name==='all'||name==='shadow';
+  renderer.render(scene,camera);return renderer.domElement.toDataURL('image/png');
+};
+window.ready=true;
+</script>
