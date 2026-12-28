@@ -164,7 +164,7 @@ function loadHeroMedia() {
 
 // The cover makes a promise and the next block proves it: light without the grid for a family, money for a business.
 const ORDER = {
-  home: ['objects','savings','monitor','blackout','reserve','prices','roof-study','equipment','places','quiz','how','faq','contact','system','for-business'],
+  home: ['day','objects','savings','reserve','prices','roof-study','places','quiz','how','faq','contact','monitor','blackout','equipment','system','for-business'],
   business: ['objects','savings','deposit','invest','prices','enterprise','how','quiz','faq','contact','checks']
 };
 const audience = document.querySelectorAll('.cover [data-audience]');
@@ -182,8 +182,8 @@ function setMode(next, { user = false } = {}) {
   }
   audience.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.audience === next)));
   document.querySelectorAll('a[data-guide]').forEach(a => {
-    a.href = next === 'home' ? '#blackout' : '#deposit';
-    a.textContent = next === 'home' ? 'Если нет света' : 'Станция или вклад';
+    a.href = next === 'home' ? '#day' : '#deposit';
+    a.textContent = next === 'home' ? 'Сутки дома' : 'Станция или вклад';
   });
   if (changed) {
     setPanels(true);
