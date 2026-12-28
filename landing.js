@@ -1,5 +1,5 @@
 import { heroScroll } from './hero-scroll.js?v=1';
-import { showSavings } from './cinema.js?v=14';
+import { showSavings } from './cinema.js?v=15';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
 // Landing page v2: contacts, home/business mode, hero media, quiz, lead form, slow reveals.

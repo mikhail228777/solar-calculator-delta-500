@@ -1,4 +1,4 @@
-import { reserveEstimate, durationLabel, remainingReserve, billOptions, smallerOption } from './scenarios.js?v=2';
+import { billOptions, smallerOption } from './scenarios.js?v=2';
 import { PRICES } from './prices.js?v=2';
 import { calculateSolar, PANEL } from './solar.js?v=4';
 
@@ -31,6 +31,7 @@ function showEnterprise({ kw, cost, saving }) {
     byId('grid-source').textContent = power(grid);
     byId('enterprise').style.setProperty('--share', 100 * used / load + '%');
     const flow = document.querySelector('.plant-flow');
+    flow.dataset.sky = sky.dataset.sun;
     flow.classList.toggle('no-solar', !used);
     flow.classList.toggle('no-grid', !grid);
     byId('supply-note').textContent = 'Станция ' + power(kw) + (available === 0
@@ -86,9 +87,9 @@ export function showSavings(mode, kw, site, irradiation) {
     update();
   });
   setup();
-  byId('example-intro').textContent = 'Выберите мощность и передвиньте ползунок, чтобы сравнить счета. ' + (home
-    ? 'Батареи считаем отдельно.'
-    : 'Пример для предприятия с дневной нагрузкой.') +
+  byId('example-intro').textContent = (home
+    ? 'Нажмите мощность, и панели появятся на крыше.'
+    : 'Выберите мощность и передвиньте ползунок. Пример для предприятия с дневной нагрузкой.') +
     ' Тариф в примере — ' + number(p.tariff) + ' ₽ за кВт·ч.';
   byId('example-method').textContent = (irradiation ?
     'Пример для юга России. Используем данные NASA POWER для южного ската с наклоном ' + site.tilt + '° и потерями 14%. ' :
@@ -115,6 +116,16 @@ export function showSavings(mode, kw, site, irradiation) {
       byId('array-count').textContent = count + ' × ' + PANEL.watts + ' Вт = ' + kw + ' кВт';
     }
 
+    if (home) {
+      // The photograph has ten columns of two modules; smaller stations take the middle of the slope.
+      const columns = count / 2;
+      const first = Math.floor((10 - columns) / 2);
+      document.querySelectorAll('.roof-fit i').forEach((column, i) => {
+        column.style.transitionDelay = Math.abs(i - 4.5) * 35 + 'ms';
+        column.classList.toggle('on', i >= first && i < first + columns);
+      });
+      byId('roof-fit-note').textContent = count + ' панелей по ' + PANEL.watts + ' Вт';
+    }
     byId('example-size').textContent = kw + ' кВт';
     options.forEach((button, i) => button.setAttribute('aria-pressed', String(kw === sizes[i])));
     const monthly = profile.units === 'bill' ? profile.value / p.tariff : profile.value;
@@ -189,49 +200,4 @@ export function showSavings(mode, kw, site, irradiation) {
   });
   consumption.oninput = () => { profile.value = consumption.valueAsNumber; profile.source = null; update(); };
   update();
-}
-
-const load = byId('load-example');
-function backup() {
-  const battery = document.querySelector('[name="storage"]:checked');
-  const img = document.querySelector('.reserve-preview img');
-  const src = './media/bat-' + battery.dataset.image + '.webp';
-  if (img.getAttribute('src') !== src) img.src = src;
-  const label = number(load.valueAsNumber) + ' Вт';
-  byId('load-value').textContent = label;
-  setMeter(load, label);
-  const manual = document.querySelector('[name="load-mode"]:checked').value === 'manual';
-  byId('manual-load').hidden = !manual;
-  byId('devices').hidden = manual;
-  const watts = manual ? load.valueAsNumber : Array.from(byId('devices').querySelectorAll(':checked'))
-    .reduce((sum, item) => sum + Number(item.value), 0);
-  const target = Number(byId('duration').value);
-  const estimate = reserveEstimate(Number(battery.value), watts, target);
-  byId('device-total').textContent = number(watts) + ' Вт';
-  byId('hours').textContent = estimate ? '≈ ' + durationLabel(estimate.hours) : '—';
-  drawCharge(estimate?.hours, target);
-  byId('reserve-note').textContent = estimate
-    ? 'На ' + target + ' ч при нагрузке ' + number(watts) + ' Вт нужно около ' + number(estimate.required) + ' кВт·ч. ' +
-      (estimate.enough ? 'По расчёту заряда хватит.' : 'Выберите батарею большей ёмкости или уменьшите нагрузку.')
-    : 'Выберите хотя бы один прибор или укажите мощность вручную.';
-}
-document.querySelector('.battery').addEventListener('input', backup);
-backup();
-
-function drawCharge(hours, target) {
-  const left = remainingReserve(hours, target);
-  const svg = document.querySelector('#charge-profile svg');
-  svg.style.visibility = left === null ? 'hidden' : 'visible';
-  byId('charge-status').textContent = left === null ? 'Задайте нагрузку' :
-    'Через ' + target + ' ч останется ' + Math.floor(left * 100) + '% запаса';
-  if (left === null) return;
-  const horizon = Math.ceil(Math.max(hours, target));
-  const x = t => 37 + 267 * t / horizon;
-  const end = x(hours);
-  byId('charge-fill').setAttribute('d', 'M37 18L' + end + ' 126H37Z');
-  byId('charge-line').setAttribute('d', 'M37 18L' + end + ' 126H304');
-  byId('charge-guide').setAttribute('d', 'M' + x(target) + ' 18V126');
-  byId('charge-dot').setAttribute('cx', x(target));
-  byId('charge-dot').setAttribute('cy', 126 - 108 * left);
-  byId('charge-end').textContent = horizon + ' ч';
 }

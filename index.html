@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=30">
-  <script src="./landing.js?v=49" type="module"></script>
+  <script src="./landing.js?v=50" type="module"></script>
   <script src="./scenery.js?v=4" type="module"></script>
   <script src="./panel3d.js?v=14" type="module"></script>
   <script type="application/ld+json">
@@ -120,10 +120,11 @@
   <script type="module" src="./roof-study.js?v=5"></script>
   <script type="module" src="./journey.js?v=9"></script>
   <link rel="stylesheet" href="./media/reserve/scenes.css?v=1">
+  <script type="module" src="./room.js?v=1"></script>
   <script type="module" src="./station.js?v=4"></script>
-  <script type="module" src="./media/reserve/scenes.js?v=3"></script>
+  <script type="module" src="./media/reserve/scenes.js?v=4"></script>
   <link rel="stylesheet" href="./media/details/experience.css?v=1">
-  <script type="module" src="./media/details/experience.js"></script>
+  <script type="module" src="./media/details/experience.js?v=2"></script>
   <link rel="stylesheet" href="./upgrade.css?v=7">
   <link rel="stylesheet" href="./hero-model.css?v=2">
   <link rel="stylesheet" href="./cover.css?v=2">
@@ -131,6 +132,7 @@
   <link rel="stylesheet" href="./light.css?v=3">
   <link rel="stylesheet" href="./day.css?v=2">
   <link rel="stylesheet" href="./serious.css?v=1">
+  <link rel="stylesheet" href="./room.css?v=1">
   <script defer src="./vendor/gsap/gsap.min.js"></script>
   <script defer src="./vendor/gsap/ScrollTrigger.min.js"></script>
   <script type="module" src="./day.js?v=2"></script>
@@ -506,71 +508,47 @@
       </div>
     </section>
 
-    <section id="reserve" class="battery" data-show="home" aria-labelledby="h-battery">
-      <div class="wrap example-grid">
-        <div>
-          <h2 id="h-battery">На сколько хватит заряда</h2>
-          <p class="lead">Что должно работать, пока нет света? Отметьте приборы и проверьте, хватит ли заряда до возвращения электричества.</p>
-          <fieldset class="storage-options">
-            <legend>Ёмкость батарей</legend>
-            <label><input type="radio" name="storage" value="5" data-image="min" checked><span>5 кВт·ч</span></label>
-            <label><input type="radio" name="storage" value="15" data-image="opt"><span>15 кВт·ч</span></label>
-            <label><input type="radio" name="storage" value="30" data-image="max"><span>30 кВт·ч</span></label>
+    <section id="reserve" class="room" data-show="home" aria-labelledby="h-battery">
+      <div class="room-stage">
+        <div class="room-photo">
+          <img src="./media/room/off.webp" srcset="./media/room/off-1280.webp 1280w, ./media/room/off.webp 1920w" sizes="(max-width:767px) 720px, 100vw" width="1920" height="1080" alt="Кухня загородного дома вечером: лампа, роутер, котёл, мойка, холодильник и ноутбук" loading="lazy">
+          <img class="lit lit-lamp" data-lit="lamp" src="./media/room/lamp.webp" srcset="./media/room/lamp-1280.webp 1280w, ./media/room/lamp.webp 1920w" sizes="(max-width:767px) 720px, 100vw" alt="" loading="lazy">
+          <img class="lit lit-laptop" data-lit="laptop" src="./media/room/laptop.webp" alt="" loading="lazy">
+          <img class="lit lit-router" data-lit="router" src="./media/room/router.webp" alt="" loading="lazy">
+          <img class="lit lit-boiler" data-lit="boiler" src="./media/room/boiler.webp" alt="" loading="lazy">
+          <img class="lit lit-pump" data-lit="pump" src="./media/room/pump.webp" alt="" loading="lazy">
+          <img class="lit lit-fridge" data-lit="fridge" src="./media/room/fridge.webp" alt="" loading="lazy">
+          <fieldset id="room-devices" aria-label="Что работает от батареи">
+            <label class="at-lamp"><input type="checkbox" value="60" data-lit="lamp" checked><span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg><b>Свет</b> <small>60 Вт</small></span></label>
+            <label class="at-router"><input type="checkbox" value="20" data-lit="router" checked><span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13V6m16 7V6M2 13h20v7H2zM6 16.5h1m3 0h1M8 6q4-4 8 0m-6 2q2-2 4 0"/></svg><b>Роутер</b> <small>20 Вт</small></span></label>
+            <label class="at-fridge"><input type="checkbox" value="150" data-lit="fridge" checked><span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v19H5zM5 9h14M8 5v1m0 6v3"/></svg><b>Холодильник</b> <small>150 Вт</small></span></label>
+            <label class="at-boiler"><input type="checkbox" value="120" data-lit="boiler" checked><span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v17H5zM8 19v3m8-3v3M5 15h14m-7-10c0 3-3 4-3 6a3 3 0 0 0 6 0q0-2-3-6z"/></svg><b>Котёл</b> <small>120 Вт</small></span></label>
+            <label class="at-pump"><input type="checkbox" value="650" data-lit="pump"><span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20h14M8 18v2m8-2v2M12 5V2h8v3h-4v2M5 10H2v4h3m14-2a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-4 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><b>Насос</b> <small>650 Вт</small></span></label>
+            <label class="at-laptop"><input type="checkbox" value="65" data-lit="laptop"><span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v13H4zM4 17l-2 3h20l-2-3"/></svg><b>Ноутбук</b> <small>65 Вт</small></span></label>
           </fieldset>
-          <fieldset class="load-modes" aria-label="Как указать нагрузку">
-            <label><input type="radio" name="load-mode" value="devices" checked><span>По приборам</span></label>
-            <label><input type="radio" name="load-mode" value="manual"><span>Вручную</span></label>
-          </fieldset>
-          <fieldset id="devices" aria-label="Приборы и их примерная мощность">
-            <label><input type="checkbox" value="60" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg><span>Свет<small>60 Вт</small></span></label>
-            <label><input type="checkbox" value="20" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13V6m16 7V6M2 13h20v7H2zM6 16.5h1m3 0h1M8 6q4-4 8 0m-6 2q2-2 4 0"/></svg><span>Роутер<small>20 Вт</small></span></label>
-            <label><input type="checkbox" value="150" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v19H5zM5 9h14M8 5v1m0 6v3"/></svg><span>Холодильник<small>150 Вт</small></span></label>
-            <label><input type="checkbox" value="120" checked><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v17H5zM8 19v3m8-3v3M5 15h14m-7-10c0 3-3 4-3 6a3 3 0 0 0 6 0q0-2-3-6z"/></svg><span>Газовый котёл<small>120 Вт</small></span></label>
-            <label><input type="checkbox" value="650"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20h14M8 18v2m8-2v2M12 5V2h8v3h-4v2M5 10H2v4h3m14-2a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-4 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>Насос<small>650 Вт</small></span></label>
-            <label><input type="checkbox" value="65"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v13H4zM4 17l-2 3h20l-2-3"/></svg><span>Ноутбук<small>65 Вт</small></span></label>
-          </fieldset>
-          <div id="manual-load" hidden>
-            <label class="meter-label" for="load-example">Мощность приборов <strong id="load-value"></strong></label>
-            <input type="range" class="meter" id="load-example" min="250" max="2500" step="250" value="1000">
-            <div class="meter-scale" aria-hidden="true"><span>250 Вт</span><span>2 500 Вт</span></div>
-          </div>
-          <div class="reserve-target">
-            <label>Нужен резерв на
-              <select id="duration">
-                <option value="4">4 ч</option><option value="8" selected>8 ч</option>
-                <option value="12">12 ч</option><option value="24">24 ч</option>
-              </select>
-            </label>
-            <strong id="device-total"></strong>
-          </div>
-          <details class="explain"><summary>Что влияет на время работы</summary>
+        </div>
+        <div class="room-copy">
+          <h2 id="h-battery">Сети нет. Что оставить включённым?</h2>
+          <p class="lead">Нажимайте на приборы в комнате.</p>
+          <p class="room-result"><span>Батареи хватит на</span><output id="hours"></output></p>
+          <p id="reserve-note" role="status"></p>
+          <details class="room-terms"><summary>Как считаем</summary>
             <p>Мощности приборов примерные. Считаем непрерывную работу от полного заряда без подзарядки. Глубина разряда и КПД инвертора — по 90%. Не учитываем собственный расход инвертора, износ батареи и циклы включения. Пусковые токи насоса и холодильника нужно отдельно проверить при подборе инвертора.</p>
           </details>
         </div>
-        <div class="reserve-result">
-          <div class="view-switch" role="group" aria-label="Как показать резерв">
-            <button type="button" data-battery="photo" aria-pressed="true">Установка</button>
-            <button type="button" data-battery="chart" aria-pressed="false">График разряда</button>
+        <div class="room-board">
+          <fieldset class="room-storage">
+            <legend>Батарея</legend>
+            <label><input type="radio" name="storage" value="5" checked><span>5 кВт·ч</span></label>
+            <label><input type="radio" name="storage" value="15"><span>15 кВт·ч</span></label>
+            <label><input type="radio" name="storage" value="30"><span>30 кВт·ч</span></label>
+          </fieldset>
+          <button type="button" class="room-play" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="on-stop" d="M7 4l13 8-13 8z"/><path class="on-play" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>Пустить время</span></button>
+          <div class="room-time">
+            <label for="outage">Без сети <strong id="outage-value"></strong></label>
+            <input type="range" class="meter" id="outage" min="0" max="24" step="0.25" value="0">
           </div>
-          <figure class="reserve-preview">
-            <img width="700" height="525" loading="lazy" src="./media/bat-min.webp" alt="">
-            <section id="charge-profile" aria-label="График резерва" hidden>
-              <h3>Остаток доступной энергии</h3>
-              <p id="charge-status"></p>
-              <svg viewBox="0 0 320 158" aria-hidden="true">
-                <path d="M37 18H304M37 72H304M37 126H304" fill="none" stroke="#90b8a8" stroke-dasharray="3 4"/>
-                <text x="0" y="21">100%</text><text x="6" y="75">50%</text><text x="12" y="129">0%</text>
-                <path id="charge-fill" fill="#77d7a5" opacity=".22"/>
-                <path id="charge-line" fill="none" stroke="#ffce46" stroke-width="3"/>
-                <path id="charge-guide" stroke="#faf7e7" stroke-dasharray="3 3"/>
-                <circle id="charge-dot" r="5" fill="#ffce46" stroke="#132d20"/>
-                <text x="37" y="149">0 ч</text><text x="304" y="149" text-anchor="end" id="charge-end"></text>
-              </svg>
-              <p>Постоянная нагрузка без подзарядки. Пунктиром отмечено выбранное время.</p>
-            </section>
-            <div><p>Время работы от батарей</p><output id="hours" aria-label="Время работы"></output></div>
-          </figure>
-          <p id="reserve-note" role="status"></p>
+          <div class="room-charge"><span>Заряд</span><strong id="charge-left"></strong><i aria-hidden="true"></i></div>
         </div>
       </div>
     </section>
@@ -699,6 +677,12 @@
         <div>
           <h2 id="h-compare"><span data-show="home">Счёт за свет станет меньше</span><span data-show="business">Сколько сэкономит предприятие</span></h2>
           <p class="lead" id="example-intro"></p>
+          <figure class="roof-fit" data-show="home">
+            <img src="./media/real/roof.webp" width="1400" height="490" alt="Крыша дома: число панелей зависит от выбранной мощности" loading="lazy">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <figcaption id="roof-fit-note"></figcaption>
+          </figure>
+          <div class="pick-row">
           <div class="size-options flow-options" role="group" aria-label="Мощность станции для сравнения">
             <button type="button" aria-pressed="false">3 кВт</button>
             <button type="button" aria-pressed="true">5 кВт</button>
@@ -707,6 +691,7 @@
           <div class="usage-units" role="group" aria-label="Что указать за месяц">
             <button type="button" aria-pressed="true" data-units="bill">Платёж в ₽</button>
             <button type="button" aria-pressed="false" data-units="kwh">Расход в кВт·ч</button>
+          </div>
           </div>
           <label class="meter-label" for="usage-example"><span id="usage-title">Платёж в месяц</span> <strong id="usage-value"></strong></label>
           <input type="range" class="meter" id="usage-example" aria-describedby="example-intro">
@@ -821,7 +806,11 @@
           <p class="supply-limit">Пример для одного момента времени. При отключении сети сетевой инвертор остановится. Резервное питание проектируют отдельно.</p>
         </div>
         <figure class="plant-flow">
-          <img src="./media/workshop.webp" width="1376" height="768" alt="Производственная линия в цехе" loading="lazy">
+          <div class="skies">
+            <img src="./media/real/sky-sun.webp" width="1280" height="502" alt="Склад с солнечными панелями на крыше" loading="lazy">
+            <img class="sky-cloud" src="./media/real/sky-cloud.webp" alt="" loading="lazy">
+            <img class="sky-night" src="./media/real/sky-night.webp" alt="" loading="lazy">
+          </div>
           <div class="branches">
             <div class="solar-source"><span>Панели → инвертор</span><strong id="solar-source"></strong></div>
             <div><span>Из сети</span><strong id="grid-source"></strong></div>

@@ -20,7 +20,7 @@ let flash;
 new MutationObserver(() => {
   if (!paper.classList.contains('printed') || reduced.matches || !month.animate) return;
   flash?.cancel();
-  flash = month.animate([{backgroundColor:'#ffca3b'}, {backgroundColor:'transparent'}], {duration:420});
+  flash = month.animate([{backgroundColor:'#b9d6c6'}, {backgroundColor:'transparent'}], {duration:420});
 }).observe(month, {childList:true});
 
 // The same image files are used for the close-ups and the gallery.

@@ -39,15 +39,3 @@ toggle.addEventListener('click', () => {
   cut.dispatchEvent(new Event('change', {bubbles:true}));
 });
 updateStreet();
-
-const choices = document.querySelectorAll('[data-battery]');
-const preview = document.querySelector('.reserve-preview');
-for (const button of choices) {
-  button.addEventListener('click', () => {
-    const chart = button.dataset.battery === 'chart';
-    preview.querySelector('#charge-profile').hidden = !chart;
-    preview.querySelector('img').hidden = chart;
-    preview.querySelector('figcaption').hidden = chart;
-    choices.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
-  });
-}
