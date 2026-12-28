@@ -164,8 +164,8 @@ function loadHeroMedia() {
 
 // The cover makes a promise and the next block proves it: light without the grid for a family, money for a business.
 const ORDER = {
-  home: ['blackout','reserve','savings','quiz','prices','system','roof-study','equipment','places','for-business','how','faq','contact'],
-  business: ['savings','deposit','enterprise','invest','prices','checks','how','quiz','faq','contact']
+  home: ['objects','savings','monitor','blackout','reserve','prices','roof-study','equipment','places','quiz','how','faq','contact','system','for-business'],
+  business: ['objects','savings','deposit','invest','prices','enterprise','how','quiz','faq','contact','checks']
 };
 const audience = document.querySelectorAll('.cover [data-audience]');
 function setMode(next, { user = false } = {}) {
@@ -564,3 +564,26 @@ renderQuiz();
 // The visitor has already chosen a home or a business, so the quiz opens on the next question.
 showStep(2, false);
 onScroll();
+
+// Drone footage of a finished roof: plays only while it is on screen and never against the visitor's motion setting.
+{
+  const film = document.querySelector('.work-tesla video');
+  const button = document.querySelector('.work-play');
+  let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = () => {
+    button.classList.toggle('stopped', film.paused);
+    button.setAttribute('aria-label', film.paused ? 'Включить видео' : 'Остановить видео');
+  };
+  film.addEventListener('play', show);
+  film.addEventListener('pause', show);
+  button.hidden = false;
+  show();
+  button.addEventListener('click', () => {
+    stopped = !film.paused;
+    if (stopped) film.pause(); else film.play().catch(show);
+  });
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) film.pause();
+    else if (!stopped) film.play().catch(show);
+  }, { threshold: .35 }).observe(film);
+}

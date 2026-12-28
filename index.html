@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=29">
-  <script src="./landing.js?v=47" type="module"></script>
+  <script src="./landing.js?v=48" type="module"></script>
   <script src="./scenery.js?v=4" type="module"></script>
   <script src="./panel3d.js?v=14" type="module"></script>
   <script type="application/ld+json">
@@ -127,7 +127,8 @@
   <link rel="stylesheet" href="./upgrade.css?v=6">
   <link rel="stylesheet" href="./hero-model.css?v=2">
   <link rel="stylesheet" href="./cover.css?v=1">
-  <link rel="stylesheet" href="./fit.css?v=6">
+  <link rel="stylesheet" href="./fit.css?v=7">
+  <link rel="stylesheet" href="./light.css?v=1">
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -167,7 +168,7 @@
         <button type="button" role="radio" aria-checked="false" data-mode-set="business">Для бизнеса</button>
       </div>
       <nav class="nav" aria-label="Разделы">
-        <a data-guide href="#blackout">Если нет света</a>
+        <a href="#objects">Наши станции</a>
         <a href="#savings">Экономия</a>
         <a href="#prices">Цены</a>
         <a href="#how">Как работаем</a>
@@ -187,7 +188,8 @@
   <dialog class="menu" id="menu" aria-label="Меню сайта" hidden>
     <button class="menu-close" type="button" aria-label="Закрыть меню"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     <nav aria-label="Меню">
-      <a data-guide href="#blackout">Если нет света</a>
+      <a href="#objects">Наши станции</a>
+        <a data-guide href="#blackout">Если нет света</a>
       <a data-show="home" href="#equipment">Подбор панелей</a>
       <a href="#savings">Экономия</a>
       <a data-show="home" href="#roof-study">Панели на вашей крыше</a>
@@ -266,7 +268,7 @@
       </div>
     </section>
 
-    <section hidden class="monitor" id="monitor" data-phase="day" aria-labelledby="h-monitor">
+    <section class="monitor" id="monitor" data-show="home" data-phase="day" aria-labelledby="h-monitor">
       <div class="wrap">
         <div class="monitor-copy">
           <h2 id="h-monitor">День из жизни дома</h2>
@@ -410,8 +412,8 @@
           <fieldset class="quiz-step" data-step="1">
             <legend>Для чего солнечная станция?</legend>
             <div class="options options-pictures">
-              <button type="button" class="option" data-name="segment" data-value="home"><img src="./media/kit/house.webp" alt="" width="800" height="600" loading="lazy">Частный дом</button>
-              <button type="button" class="option" data-name="segment" data-value="business"><img src="./media/kit/warehouse.webp" alt="" width="800" height="600" loading="lazy">Бизнес</button>
+              <button type="button" class="option" data-name="segment" data-value="home"><img src="./media/kit/house-light.webp" alt="" width="800" height="600" loading="lazy">Частный дом</button>
+              <button type="button" class="option" data-name="segment" data-value="business"><img src="./media/kit/warehouse-light.webp" alt="" width="800" height="600" loading="lazy">Бизнес</button>
             </div>
           </fieldset>
           <fieldset class="quiz-step" data-step="2" hidden>
@@ -705,7 +707,7 @@
       </div>
     </section>
 
-    <section data-show="home" id="system" data-flow="day" aria-labelledby="h-system">
+    <section hidden data-show="home" id="system" data-flow="day" aria-labelledby="h-system">
       <div class="wrap system-layout">
         <h2 id="h-system">Откуда берётся<br>энергия в розетке</h2>
         <ul class="system-parts">
@@ -814,7 +816,7 @@
       </div>
     </section>
 
-    <section class="biz" id="checks" data-show="business" aria-labelledby="h-biz">
+    <section hidden class="biz" id="checks" data-show="business" aria-labelledby="h-biz">
       <div class="wrap">
         <h2 id="h-biz">Что проверить до покупки</h2>
         <ul class="biz-list">
@@ -835,15 +837,15 @@
         </div>
         <div class="macro-study" role="group" aria-label="Варианты установки">
           <button type="button" aria-haspopup="dialog" data-detail="Машины стоят в тени, а крыша навеса вырабатывает энергию. До проекта проверяем высоту проезда, отвод воды и устойчивость опор при ветре и снеге.">
-            <img src="./media/kit/canopy.webp" alt="" width="1152" height="864" loading="lazy">
+            <img src="./media/kit/canopy-light.webp" alt="" width="1152" height="864" loading="lazy">
             <span>Навес над машинами</span>
           </button>
           <button type="button" aria-haspopup="dialog" data-detail="Крыша гаража может получать больше солнца, чем дом. Проверяем прочность перекрытий, тени от соседних зданий и длину кабеля до щита.">
-            <img src="./media/kit/garage.webp?v=2" alt="" width="1152" height="864" loading="lazy">
+            <img src="./media/kit/garage-light.webp" alt="" width="1152" height="864" loading="lazy">
             <span>Гараж рядом с домом</span>
           </button>
           <button type="button" aria-haspopup="dialog" data-detail="На земле можно выбрать лучший угол и направление. Учитываем грунт, тени от деревьев и расстояние между рядами. Для расчёта опор нужен осмотр участка.">
-            <img src="./media/kit/ground.webp" alt="" width="1152" height="864" loading="lazy">
+            <img src="./media/kit/ground-light.webp" alt="" width="1152" height="864" loading="lazy">
             <span>На траве у дома</span>
           </button>
         </div>
@@ -851,7 +853,7 @@
     </section>
 
     <!-- Вход на страницу для бизнеса -->
-    <section class="biz-entry" id="for-business" data-show="home" aria-labelledby="h-entry">
+    <section hidden class="biz-entry" id="for-business" data-show="home" aria-labelledby="h-entry">
       <div class="wrap">
         <div>
           <h2 id="h-entry">Есть своё предприятие?</h2>
@@ -863,44 +865,31 @@
     </section>
 
     <!-- 9. Объекты -->
-    <section hidden class="objects" id="objects" aria-labelledby="h-objects">
+    <section class="objects" id="objects" aria-labelledby="h-objects">
       <div class="wrap">
-        <div class="section-head">
-          <h2 id="h-objects">Пример раскладки на доме</h2>
+        <div class="works-head">
+          <h2 id="h-objects">Станции, которые уже работают</h2>
+          <p class="works-more" data-show="home">Для кафе, склада, цеха? <button type="button" class="link-btn" data-audience="business">Посмотреть для бизнеса</button></p>
         </div>
-        <article class="object-feature">
-          <div class="object-video object-soon">
-            <svg class="survey" viewBox="0 0 360 172" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <defs>
-                <pattern id="survey-grid" width="18" height="18" patternUnits="userSpaceOnUse">
-                  <path d="M18 0H0V18" stroke="#f4f0e6" opacity=".14"/>
-                </pattern>
-                <linearGradient id="survey-light" x2="0" y2="1">
-                  <stop stop-color="#ffce55" stop-opacity="0"/><stop offset="1" stop-color="#ffce55" stop-opacity=".36"/>
-                </linearGradient>
-              </defs>
-              <rect x="1" y="1" width="358" height="170" fill="url(#survey-grid)"/>
-              <g transform="translate(180 86) rotate(-12)">
-                <path class="survey-outline" pathLength="1" stroke="#fbf4df" d="M-110-49H110V49H-110ZM-110-49l40 30H70l40-30M-70-19l-40 68M70-19l40 68"/>
-                <g class="survey-array" fill="#12191c" stroke="#ffce55">
-                  <path d="M-61-10H61V37H-61Z"/>
-                  <path d="M-61 13.5H61M-37-10V37M-12-10V37M12-10V37M37-10V37"/>
-                </g>
-              </g>
-              <g class="survey-scan" opacity="0">
-                <path d="M0-50H360V0H0Z" fill="url(#survey-light)"/>
-                <path d="M0 0h360" stroke="#ffce55" stroke-width="2"/>
-              </g>
-              <path class="survey-frame" stroke="#ffce55" stroke-width="2" d="M2 23V2H23M337 2H358V23M358 149V170H337M23 170H2V149"/>
-            </svg>
-            <span class="object-wait">Пример раскладки</span>
-          </div>
-          <div class="object-copy">
-            <h3>«ТеслаДом», Батайск</h3>
-            <p>Сетевая станция мощностью 5 кВт на крыше многоквартирного дома. Днём часть электричества поступает прямо с крыши.</p>
-            <a class="btn btn-ghost" href="#quiz">Посчитать для своей крыши</a>
-          </div>
-        </article>
+        <div class="works">
+          <figure class="work work-tesla">
+            <video poster="./media/objects/tesla-dom.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Съёмка с дрона: два ряда панелей на крыше дома «ТеслаДом»" src="./media/objects/tesla-dom.mp4"></video>
+            <button type="button" class="work-play" aria-label="Остановить видео" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="on" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="off" d="M6 3l15 9-15 9z"/></svg></button>
+            <figcaption><b>«ТеслаДом», Батайск</b>5 кВт на крыше многоквартирного дома</figcaption>
+          </figure>
+          <figure class="work work-plant">
+            <img src="./media/objects/roof-rows.webp" width="1600" height="1200" alt="Ряды солнечных панелей на плоской крыше промышленного корпуса" loading="lazy">
+            <figcaption><b>Промышленный корпус</b>Панели рядами на плоской крыше</figcaption>
+          </figure>
+          <figure class="work work-inverter">
+            <img src="./media/objects/inverter.webp" width="800" height="917" alt="Белый инвертор на стене" loading="lazy">
+            <figcaption>Инвертор на том же объекте</figcaption>
+          </figure>
+          <figure class="work work-display">
+            <img src="./media/objects/display.webp" width="800" height="533" alt="Экран инвертора: сейчас 7,48 кВт" loading="lazy">
+            <figcaption>Отдаёт 7,48 кВт в момент съёмки</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 

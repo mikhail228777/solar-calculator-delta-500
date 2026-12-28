@@ -7,7 +7,7 @@ output = root.parent / 'zelenyi-tarif-reg-ru.zip'
 pages = """
 index.html raschet.html home.html industry.html methodology.html
 checklist.pdf methodology.pdf LICENSE-Leaflet.txt
-upgrade.css cover.css fit.css hero-model.css estate.css type.css roof-study.css journey.css cinema.css delta.css sunlight.css
+upgrade.css cover.css fit.css light.css hero-model.css estate.css type.css roof-study.css journey.css cinema.css delta.css sunlight.css
 motion.css landing.css editorial.css roof.css raschet-theme.css leaflet.css style.css
 pv-array.js hero-array.js hero-scroll.js roof-study.js journey.js house-profile.js scenarios.js cinema.js
 station.js landing.js scenery.js panel3d.js prices.js roof.js energy-balance.js forecast.js forecast-view.js solar.js
@@ -27,7 +27,7 @@ for folder in ('media', 'vendor', 'images', 'data'):
         f for f in (root / folder).rglob('*')
         if f.is_file() and not f.is_symlink() and f.name not in unused
         and not any(part.startswith('.') for part in f.relative_to(root).parts)
-        and (f.suffix != '.mp4' or f.parent.name == 'films')
+        and (f.suffix != '.mp4' or f.parent.name in ('films', 'objects'))
     ))
 with ZipFile(output, 'w') as archive:
     for source in files:
