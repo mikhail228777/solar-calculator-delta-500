@@ -925,7 +925,10 @@ async function calculate({ scroll = true } = {}) {
   drawPanels();
   const firstShow = $('result').hidden;
   $('result').hidden = false; // the chart measures its container, so it must be visible first
-  if (firstShow) $('result').classList.add('reveal');
+  if (firstShow) {
+    $('result').classList.add('reveal');
+    window.ztGoal?.('calc_done');
+  }
   renderResult({
     result, layout, count, capacity, needed, recommended, homeLimit, consumption,
     consumptionText: usage.text, tariff, price, cost, lat: center.lat, sideLoss: 1 - perPanel / southPanel
@@ -1344,6 +1347,7 @@ window.addEventListener('afterprint', () => {
 });
 
 async function downloadPdf() {
+  window.ztGoal?.('calc_pdf');
   const button = $('pdf');
   const label = button.lastChild;
   const text = label.textContent;

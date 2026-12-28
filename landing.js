@@ -13,11 +13,8 @@ const CONTACTS = {
   max: ''         // full link to the company chat in MAX
 };
 
-// Yandex Metrika goals, once a counter is installed: window.ym(COUNTER_ID, 'reachGoal', name).
-const COUNTER_ID = null;
-const reachGoal = name => {
-  if (COUNTER_ID && typeof window.ym === 'function') window.ym(COUNTER_ID, 'reachGoal', name);
-};
+// The counter and the A/B version live in ab.js, one place for both pages.
+const reachGoal = name => window.ztGoal?.(name);
 document.querySelectorAll('[data-goal]').forEach(element => {
   element.addEventListener(element.tagName === 'FORM' ? 'submit' : 'click', () => reachGoal(element.dataset.goal));
 });
