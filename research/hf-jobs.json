@@ -1,122 +1,44 @@
 {
- "action": "estimate",
+ "action": "generate",
  "maxUsd": 0.3,
  "jobs": [
   {
-   "id": "nb0",
-   "endpoint": "google/nano-banana-3",
+   "id": "kit-garage2",
+   "endpoint": "xai/grok-imagine-image-2.0",
    "body": {
-    "prompt": "Minimal flat logo",
-    "aspect_ratio": "1:1",
-    "resolution": "1k"
+    "prompt": "Replace the carport and the cars with a separate small detached garage standing in the front yard of the timber house: dark vertical cladding, one wide closed sectional door facing the viewer, wall lamp, single-slope metal roof tilted towards the viewer fully covered with ten black solar modules in two rows of five, short paved driveway. The house roof stays bare. Keep the exact style, dark green background, wooden plinth, grass, shrubs, camera angle, lighting and sharpness of the reference. All solar modules identical, matte black, thin black frames, no white lines, flush in one plane, nothing floating. No people, no text.",
+    "image_urls": [
+     "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/kit-canopy.png"
+    ],
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "quality": "medium"
    }
   },
   {
-   "id": "nb1",
-   "endpoint": "google/nano-banana-3/text-to-image",
+   "id": "kit-workshop2",
+   "endpoint": "xai/grok-imagine-image-2.0",
    "body": {
-    "prompt": "Minimal flat logo",
-    "aspect_ratio": "1:1",
-    "resolution": "1k"
+    "prompt": "Turn this building into a small workshop with an attached two-storey glazed office on the right side: graphite and timber facade, one wide workshop gate open with warm light and machine tools inside, flat roof carrying neat rows of black solar modules on low tilted frames. Remove the van. Keep the exact style, dark green background, wooden plinth, grass, shrubs, camera angle, lighting and sharpness of the reference. All solar modules identical, matte black, thin black frames, no white lines, flush in one plane, nothing floating. No people, no text.",
+    "image_urls": [
+     "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/kit-warehouse.png"
+    ],
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "quality": "medium"
    }
   },
   {
-   "id": "nb2",
-   "endpoint": "nano-banana-3",
+   "id": "kit-parking2",
+   "endpoint": "xai/grok-imagine-image-2.0",
    "body": {
-    "prompt": "Minimal flat logo",
-    "aspect_ratio": "1:1",
-    "resolution": "1k"
-   }
-  },
-  {
-   "id": "nb3",
-   "endpoint": "nano-banana-3/text-to-image",
-   "body": {
-    "prompt": "Minimal flat logo",
-    "aspect_ratio": "1:1",
-    "resolution": "1k"
-   }
-  },
-  {
-   "id": "nb4",
-   "endpoint": "google/nano-banana-pro",
-   "body": {
-    "prompt": "Minimal flat logo",
-    "aspect_ratio": "1:1",
-    "resolution": "1k"
-   }
-  },
-  {
-   "id": "nb5",
-   "endpoint": "nano-banana-pro",
-   "body": {
-    "prompt": "Minimal flat logo",
-    "aspect_ratio": "1:1",
-    "resolution": "1k"
-   }
-  },
-  {
-   "id": "nb6",
-   "endpoint": "nano-banana-pro/text-to-image",
-   "body": {
-    "prompt": "Minimal flat logo",
-    "aspect_ratio": "1:1",
-    "resolution": "1k"
-   }
-  },
-  {
-   "id": "nb7",
-   "endpoint": "google/nano-banana-pro/text-to-image",
-   "body": {
-    "prompt": "Minimal flat logo",
-    "aspect_ratio": "1:1",
-    "resolution": "1k"
-   }
-  },
-  {
-   "id": "nb8",
-   "endpoint": "google/nano-banana-2",
-   "body": {
-    "prompt": "Minimal flat logo",
-    "aspect_ratio": "1:1",
-    "resolution": "1k"
-   }
-  },
-  {
-   "id": "nb9",
-   "endpoint": "nano-banana-2",
-   "body": {
-    "prompt": "Minimal flat logo",
-    "aspect_ratio": "1:1",
-    "resolution": "1k"
-   }
-  },
-  {
-   "id": "nb10",
-   "endpoint": "google/nano-banana",
-   "body": {
-    "prompt": "Minimal flat logo",
-    "aspect_ratio": "1:1",
-    "resolution": "1k"
-   }
-  },
-  {
-   "id": "nb11",
-   "endpoint": "higgsfield-ai/nano-banana-3",
-   "body": {
-    "prompt": "Minimal flat logo",
-    "aspect_ratio": "1:1",
-    "resolution": "1k"
-   }
-  },
-  {
-   "id": "nb12",
-   "endpoint": "nano_banana_3",
-   "body": {
-    "prompt": "Minimal flat logo",
-    "aspect_ratio": "1:1",
-    "resolution": "1k"
+    "prompt": "Replace the house with a small one-storey glazed office building at the back, and extend the carport into a long parking canopy over four parked cars in a row, its single flat sloping roof made of black solar modules in two rows of twelve on graphite steel posts, asphalt with parking lines. Keep the exact style, dark green background, wooden plinth, grass, shrubs, camera angle, lighting and sharpness of the reference. All solar modules identical, matte black, thin black frames, no white lines, flush in one plane, nothing floating. No people, no text.",
+    "image_urls": [
+     "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/kit-canopy.png"
+    ],
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "quality": "medium"
    }
   }
  ]
