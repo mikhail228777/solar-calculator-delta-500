@@ -1,38 +1,119 @@
 [
   {
-    "id": "hero-16x9",
-    "endpoint": "higgsfield-ai/soul/cinema",
+    "id": "nb0",
+    "endpoint": "google/nano-banana-3",
     "action": "estimate",
-    "httpStatus": 401,
+    "httpStatus": 404,
     "result": {
-      "detail": "Invalid credentials"
+      "detail": "model_not_found"
     }
   },
   {
-    "id": "video-turbo-720",
-    "endpoint": "kling-video/v3.0-turbo/image-to-video",
+    "id": "nb1",
+    "endpoint": "google/nano-banana-3/text-to-image",
     "action": "estimate",
-    "httpStatus": 401,
+    "httpStatus": 404,
     "result": {
-      "detail": "Invalid credentials"
+      "detail": "model_not_found"
     }
   },
   {
-    "id": "video-turbo-1080",
-    "endpoint": "kling-video/v3.0-turbo/image-to-video",
+    "id": "nb2",
+    "endpoint": "nano-banana-3",
     "action": "estimate",
-    "httpStatus": 401,
+    "httpStatus": 404,
     "result": {
-      "detail": "Invalid credentials"
+      "detail": "model_not_found"
     }
   },
   {
-    "id": "video-o3-flf",
-    "endpoint": "kling-video/o3/first-last-frame",
+    "id": "nb3",
+    "endpoint": "nano-banana-3/text-to-image",
     "action": "estimate",
-    "httpStatus": 401,
+    "httpStatus": 404,
     "result": {
-      "detail": "Invalid credentials"
+      "detail": "model_not_found"
+    }
+  },
+  {
+    "id": "nb4",
+    "endpoint": "google/nano-banana-pro",
+    "action": "estimate",
+    "httpStatus": 404,
+    "result": {
+      "detail": "model_not_found"
+    }
+  },
+  {
+    "id": "nb5",
+    "endpoint": "nano-banana-pro",
+    "action": "estimate",
+    "httpStatus": 503,
+    "result": {
+      "detail": "model_disabled"
+    }
+  },
+  {
+    "id": "nb6",
+    "endpoint": "nano-banana-pro/text-to-image",
+    "action": "estimate",
+    "httpStatus": 404,
+    "result": {
+      "detail": "model_not_found"
+    }
+  },
+  {
+    "id": "nb7",
+    "endpoint": "google/nano-banana-pro/text-to-image",
+    "action": "estimate",
+    "httpStatus": 404,
+    "result": {
+      "detail": "model_not_found"
+    }
+  },
+  {
+    "id": "nb8",
+    "endpoint": "google/nano-banana-2",
+    "action": "estimate",
+    "httpStatus": 404,
+    "result": {
+      "detail": "model_not_found"
+    }
+  },
+  {
+    "id": "nb9",
+    "endpoint": "nano-banana-2",
+    "action": "estimate",
+    "httpStatus": 404,
+    "result": {
+      "detail": "model_not_found"
+    }
+  },
+  {
+    "id": "nb10",
+    "endpoint": "google/nano-banana",
+    "action": "estimate",
+    "httpStatus": 404,
+    "result": {
+      "detail": "model_not_found"
+    }
+  },
+  {
+    "id": "nb11",
+    "endpoint": "higgsfield-ai/nano-banana-3",
+    "action": "estimate",
+    "httpStatus": 404,
+    "result": {
+      "detail": "model_not_found"
+    }
+  },
+  {
+    "id": "nb12",
+    "endpoint": "nano_banana_3",
+    "action": "estimate",
+    "httpStatus": 404,
+    "result": {
+      "detail": "model_not_found"
     }
   }
 ]
