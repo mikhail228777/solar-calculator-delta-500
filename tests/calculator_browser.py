@@ -213,17 +213,18 @@ class Calculator(unittest.TestCase):
             self.dimensions(p)
             p.fill('#address', 'А' * 160)
             p.click('#calculate')
-            count = 3
+            count = 2
             if mode == 'business':
                 p.select_option('#shift', 'night')
                 p.wait_for_function("location.hash.includes('shift=night')")
                 p.click('#variants summary')
                 p.wait_for_selector('#compare-rows td')
-                count += 1
-            p.wait_for_selector('#forecast-rows td')
+                count += 2
+                p.wait_for_selector('#forecast-rows td')
+            p.wait_for_selector('#pdf')
             p.evaluate('document.fonts.ready')
-            metrics = [p.inner_text(selector) for selector in
-                       ['.saving-sub', '#forecast-method', '#forecast-break', '#forecast-totals b']]
+            metrics = [p.inner_text(selector) for selector in ['.saving-sub'] + (
+                       ['#forecast-method', '#forecast-break', '#forecast-totals b'] if mode == 'business' else [])]
             p.emulate_media(media='print')
             p.evaluate("window.dispatchEvent(new Event('beforeprint'))")
             report = p.locator('.print-report')
@@ -278,12 +279,14 @@ class Calculator(unittest.TestCase):
                     p.press(f'[name=roof][value={roof}]', 'Space')
                     self.assertEqual(p.inner_text('#fit-out b').split()[0], count)
                 p.press('#calculate', 'Enter')
-                p.wait_for_selector('#forecast-rows td')
+                p.wait_for_selector('#pdf')
+                self.assertEqual(p.is_visible('#forecast'), mode == 'business')
                 p.press('#variants summary', 'Enter')
                 p.wait_for_selector('#compare-rows td')
-                p.press('#forecast-settings summary', 'Enter')
-                p.press('#forecast-year', 'ArrowRight')
-                self.assertEqual(p.inner_text('#forecast-index'), '11')
+                if mode == 'business':
+                    p.press('#forecast-settings summary', 'Enter')
+                    p.press('#forecast-year', 'ArrowRight')
+                    self.assertEqual(p.inner_text('#forecast-index'), '11')
                 p.press('#share', 'Enter')
                 p.wait_for_selector('#share-dialog[open]')
                 self.assertTrue(p.evaluate('document.activeElement.id === "share-cancel"'))
@@ -312,11 +315,19 @@ class Calculator(unittest.TestCase):
         p.wait_for_selector('#pdf')
         self.assertEqual(p.input_value('#a-self'), '0')
         self.assertEqual(p.inner_text('.saving-sub').split()[1], '0')
-        self.assertIn('не окупается', p.inner_text('#forecast-break'))
+        self.assertNotIn('купа', p.inner_text('#result'))
+
+    def test_power_from_landing(self):
+        p = self.page
+        p.goto(self.base + 'raschet.html#mode=home&bill=3500&kw=3&input=dims')
+        self.dimensions(p)
+        p.click('#calculate')
+        p.wait_for_selector('.station')
+        self.assertIn('3 кВт', p.inner_text('.station').replace('\xa0', ' '))
 
     def test_forecast(self):
         p = self.page
-        p.goto(self.base + 'raschet.html#mode=home&kwh=300&input=dims')
+        p.goto(self.base + 'raschet.html#mode=business&billb=40000&input=dims')
         self.dimensions(p)
         p.click('#calculate')
         p.click('#forecast-settings summary')

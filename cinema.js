@@ -165,6 +165,7 @@ export function showSavings(mode, kw, site, irradiation) {
     const params = new URLSearchParams({mode});
     const origin = profile.source || profile;
     params.set(origin.units + (home ? '' : 'b'), String(origin.value));
+    params.set('kw', String(kw));
     byId('example-link').hash = params.toString();
     byId('end-estimate').hash = params.toString();
     params.set('input','dims');

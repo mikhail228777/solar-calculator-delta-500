@@ -137,7 +137,7 @@ function syncIntro() {
   $('roof-edit').textContent = manual ? 'Изменить размеры' : 'Изменить скат на карте';
   $('h-type').textContent = home ? 'Крыша дома' : 'Крыша здания';
   $('address').placeholder = manual ? 'Адрес для PDF (необязательно)' : home ? 'Город, улица, дом' : 'Адрес предприятия';
-  $('search-help').textContent = manual ? 'Адрес попадёт в PDF. Для расчёта без карты используем центр Ростова-на-Дону или ранее выбранную точку.'
+  $('search-help').textContent = manual ? 'Адрес попадёт в PDF. Для расчёта без карты используем солнечные данные юга России или ранее выбранную точку.'
     : 'Для поиска улицы передадим адрес в Photon.';
   $('find').disabled = manual;
   $('address').enterKeyHint = manual ? 'done' : 'search';
@@ -910,13 +910,17 @@ async function calculate({ scroll = true } = {}) {
   const homeLimit = Math.floor(HOME_GRID_KW / state.panel.kilowatts);
   const limit = state.mode === 'home' ? Math.min(capacity, homeLimit) : capacity;
   const recommended = Math.min(needed, limit);
-  const count = state.panels ? Math.min(state.panels, capacity) : recommended;
+  // The power chosen on the landing page stays selected until the visitor moves the slider.
+  const asked = state.power ? Math.ceil(state.power * 1000 / state.panel.watts) : recommended;
+  const count = Math.min(state.panels || asked, capacity);
   const estimate = n => applyBalance(quote(climate.irradiation, options, price, n), options);
   const result = estimate(count);
   const cost = result.cost;
   comparison = { main: result, capacity, estimate, options };
   renderShifts(result, options);
   forecast.update(result, options);
+  // A family looks at independence from outages, the payback forecast is for a business.
+  $('forecast').hidden = state.mode !== 'business';
   state.chosen = count;
   drawPanels();
   const firstShow = $('result').hidden;
@@ -1073,7 +1077,6 @@ function renderResult({ result, layout, count, capacity, needed, recommended, ho
     </div>`;
 
   $('assume-list').innerHTML = `
-    ${home && result.payback ? `<li>Простая окупаемость без батарей — ≈ ${years(result.payback)} при экономии первого года без обслуживания.</li>` : ''}
     <li>Солнце: многолетние данные NASA POWER (2001–2020) для точки ${fmt(lat, 2)}° с. ш.</li>
     <li>Параметры для расчёта — ${moduleLabel()}. Раскладка — ${placement}. Отступ от краёв ${fmt(EDGE, 1)} м.</li>
     <li>Потери в инверторе, проводах, от нагрева и пыли — ${Math.round(SYSTEM_LOSS * 100)}%.</li>
@@ -1117,7 +1120,7 @@ function renderComparison() {
     ['Цена станции', q => rub(q.cost)],
     ['Выработка за год', q => fmt(Math.round(q.annual)) + ' кВт·ч'],
     ['Экономия за год', q => rub(q.saving)],
-    ['Окупаемость', q => q.payback ? years(q.payback) : '—']
+    ...(state.mode === 'business' ? [['Окупаемость', q => q.payback ? years(q.payback) : '—']] : [])
   ];
   $('compare-rows').innerHTML = lines.map(([title, show]) =>
     `<tr><th scope="row">${title}</th><td>${show(main)}</td><td>${show(other)}</td></tr>`).join('');
@@ -1302,15 +1305,18 @@ function buildReport() {
       + plural(state.alternative, ['панель', 'панели', 'панелей']);
     const note = document.createElement('p');
     note.className = 'pdf-spec';
-    note.textContent = 'В колонке «На схеме» указана станция с первой страницы. В обоих вариантах одинаковые панели, скат, расход и тариф. Окупаемость простая, без резерва и обслуживания.';
+    note.textContent = 'В колонке «На схеме» указана станция с первой страницы. В обоих вариантах одинаковые панели, скат, расход и тариф.'
+      + (state.mode === 'business' ? ' Окупаемость простая, без резерва и обслуживания.' : '');
     third.append(preview, copy('.quote-data'), note);
   }
+  if (!$('forecast').hidden) {
   const last = page('pdf-forecast', 'Прогноз на 25 лет');
   const selected = copy('.forecast-label', 'pdf-selected');
   selected.removeAttribute('for');
   last.append(copy('#forecast-method'), copy('#forecast-break'), copy('#forecast-plot', 'pdf-plot'),
     copy('#forecast-note'), selected, copy('#forecast-totals', 'pdf-totals'),
     copy('#forecast .quote-table'), copy('#forecast-limit', 'pdf-spec'));
+  }
   Array.from(sheet.children).forEach((box, i) => {
     const foot = document.createElement('footer');
     foot.className = 'pdf-foot';
@@ -1478,6 +1484,7 @@ function restore() {
   state.tariff = parseNumber(params.get('tariff') ?? '');
   state.price = parseNumber(params.get('price') ?? '');
   state.selfUse = readShare(params.get('self'));
+  state.power = parseNumber(params.get('kw') ?? '');
   const panels = Number(params.get('n'));
   const points = (params.get('r') ?? '').split(';').map(pair => pair.split(',').map(Number))
     .filter(([lat, lng]) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180)

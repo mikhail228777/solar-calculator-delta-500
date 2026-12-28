@@ -11,10 +11,9 @@ main>section:not(.hero) h2,.delta h3{font-family:var(--font);font-weight:650;let
 .biz-entry .lead{color:#d5ddd6;margin:0 0 24px;max-width:34em}
 .biz-entry .wrap{display:grid;gap:28px;align-items:center}
 .biz-entry img{display:block;width:100%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 12% 90%,transparent),linear-gradient(transparent,#000 12% 88%,transparent);mask-composite:intersect}
-.about-grid.about-grid{border:0;padding-top:0}
 .offer-price span{font-family:var(--font);letter-spacing:-.04em}
-main .btn-gold{background:#ffc93c;color:#14261b}
-main .btn-gold:hover{background:#ffd666}
+body :is(main,.bottom-bar,.menu,dialog) .btn-gold{background:#ffc93c;color:#14261b}
+body :is(main,.bottom-bar,.menu,dialog) .btn-gold:hover{background:#ffd666}
 
 .options-pictures{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px}
 .quiz .options-pictures .option{display:block;padding:0 0 15px;overflow:hidden;text-align:center;font-size:18px;font-weight:600}
@@ -36,6 +35,8 @@ main .btn-gold:hover{background:#ffd666}
 .energy-model>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 [data-flow=night] .energy-model>img,[data-flow=outage] .energy-model>img{filter:brightness(.62) saturate(.8) drop-shadow(0 24px 18px #0007)}
 [data-flow=night] .energy-model [data-pv],[data-flow=outage] .energy-model [data-pv]{filter:brightness(.6)}
+.house-glow{opacity:0;mix-blend-mode:screen;transition:opacity .5s}
+:is([data-flow=night],[data-flow=outage]) .house-glow{opacity:1}
 .flow{stroke-dasharray:13 11;opacity:0;transition:opacity .3s}
 [data-flow=day] :is(.flow-sun,.flow-charge,.flow-home),[data-flow=night] :is(.flow-store,.flow-home,.flow-grid),[data-flow=outage] :is(.flow-store,.flow-home){opacity:1}
 .flow-grid{stroke:#bce6dd}
@@ -78,7 +79,7 @@ main .btn-gold:hover{background:#ffd666}
   @media(max-height:690px){:root{--k:.92;--room:568px}}
   @media(min-height:790px){:root{--k:1.1;--room:690px}}
   @media(min-height:880px){:root{--k:1.2;--room:750px}}
-  main>section:not(.hero):not(#equipment):not(.blackout){padding-block:calc(22px*var(--k));min-height:var(--room);box-sizing:border-box;display:grid;align-content:center;scroll-margin-top:84px}
+  main>section:not(.hero):not(#equipment):not(.blackout){padding-block:calc(22px*var(--k));min-height:var(--room);box-sizing:border-box;display:grid;align-content:center}
   main>section>.wrap{margin-block:0;padding-block:0}
   main>section:not(.blackout) h2{font-size:calc(42px*var(--k));margin:0 0 calc(12px*var(--k))}
   main>section .lead{font-size:18px;line-height:1.45;margin-block:0 calc(16px*var(--k))}
@@ -103,6 +104,7 @@ main .btn-gold:hover{background:#ffd666}
   .biz-entry img{height:calc(470px*var(--k));object-fit:cover}
   .biz-entry h2{font-size:calc(52px*var(--k))!important}
 
+  .about-grid.about-grid{border:0;padding-top:0}
   #about .plan-photo img{height:calc(460px*var(--k));aspect-ratio:auto}
   #roof-study h2{font-size:calc(40px*var(--k));white-space:nowrap}
   #roof-study .roof-heading{margin-bottom:calc(10px*var(--k))}
@@ -120,12 +122,13 @@ main .btn-gold:hover{background:#ffd666}
   #system .system-layout{grid-template:"title media" auto "parts media" auto "flow media" auto/minmax(0,5fr) minmax(0,7fr);gap:8px clamp(24px,4vw,64px);align-content:center;min-height:0}
   #system .system-layout>h2{grid-area:title;align-self:end}
   #system .system-parts{grid-area:parts}
-  #system .flow-scenarios{grid-area:flow;margin:0;display:block;text-align:left}
-  #system .flow-options{width:max-content}
+  #system .flow-scenarios{grid-area:flow;margin:0;display:grid;justify-items:start;gap:0;text-align:left}
+  #system .flow-options{width:max-content;margin:0}
+  #system .flow-scenarios{margin-top:8px}
   #system #flow-description{margin:10px 0 0;text-align:left;max-width:none}
   .energy-model{width:calc(740px*var(--k));max-width:100%;justify-self:center;margin-block:-30px}
 
-  .blackout{position:relative;height:var(--room);min-height:0;overflow:hidden;scroll-margin-top:84px}
+  .blackout{position:relative;height:var(--room);min-height:0;overflow:hidden}
   .blackout .blackout-photo{height:100%;margin:0}
   .blackout .blackout-copy{position:absolute;inset:auto 0 0;padding-bottom:26px;margin-inline:auto}
   #contact{padding:0!important;position:relative}
@@ -140,10 +143,61 @@ main .btn-gold:hover{background:#ffd666}
 @media(min-width:1100px){
   :is(#savings,#prices,#reserve,#monitor,.invest,.how) :is(small,th,.meter-scale,.meter-scale span,.rate-source,.legend,.bars em,.carry,.array-note span,.quick-time button,.sensor span,.storage-options legend,.power-reading+*){font-size:17px}
   #reserve .lead{margin-bottom:8px}
-  .invest .footnote,.offer-note,.monitor .monitor-note{font-size:17px}
+  .invest .footnote,.offer-note,.monitor .monitor-disclaimer{font-size:17px}
   .invest .chart-card .bars{--track:120px;margin-top:14px}
   .invest :is(.chart-card,figcaption,.rate-note,.rate-source,.footnote,.footnote span,p){font-size:17px}
   .invest .lead{font-size:20px}
   :is(#savings,#reserve,.invest) :is(summary,legend,.usage-units button,.load-modes span,.reserve-target,#device-total){font-size:17px}
   .delta-foot>span{font-size:15px}
+}
+
+/* Phone: the picture, the result and the button come without long scrolling. */
+@media(max-width:767px){
+  main>section:not(.hero):not(#equipment):not(.blackout):not(#contact){padding-block:34px}
+  main>section>.wrap{margin-top:0;padding-block:0}
+  main .section-head{display:block;margin-bottom:0}
+  main .lead{font-size:17px;line-height:1.45;margin-block:10px 18px}
+  .about-grid.about-grid{border:0}
+  .plan-photo img{height:auto}
+
+  .quiz-section .quiz-doc{order:9;margin-top:4px}
+  .monitor .smartphone{width:min(68vw,290px);margin-inline:auto}
+  .monitor .monitor-disclaimer{display:none}
+  .about .wrap{border:0;padding-top:0}
+  #system{overflow:clip}
+  #system .flow-options{width:100%;box-sizing:border-box}
+  #system .flow-options button{white-space:nowrap;padding:0 8px}
+  #reserve #devices{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #reserve #devices label{padding:9px 8px;font-size:13px}
+  #reserve .reserve-preview img{aspect-ratio:1.7;object-fit:cover}
+  #savings .carry,#savings .array-row .array-note span{display:none}
+  #savings .explain+.explain{display:none}
+
+  #roof-study .before-after{aspect-ratio:1080/1700}
+  #roof-study #roof-hint{display:none}
+  .roof-safety{padding-inline:16px}
+
+  #system .system-layout{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  #system .system-layout>h2{font-size:32px;margin:0}
+  #system .energy-model{order:1;width:112%;margin:-18px -6% -14px}
+  #system .flow-scenarios{order:2;display:block;margin:0;text-align:left}
+  #system .flow-options button{flex:1}
+  #system #flow-description{margin-top:10px;max-width:none;text-align:left}
+  #system .system-parts{order:3}
+  .part-pin{font-size:13px;min-height:28px;padding:0 10px}
+  .pin-inv{left:78%}.pin-bat{left:80%}
+
+  body[data-mode=home] .offer[data-mode-offer=business],body[data-mode=business] .offer[data-mode-offer=home]{display:none}
+  .offer .offer-note{margin-top:10px}
+  .biz .biz-list{display:grid;gap:18px;margin-top:18px}
+  .biz .biz-list li{display:grid;grid-template-columns:42% 1fr;gap:2px 14px;padding:0;margin:0;align-content:start}
+  .biz .biz-list .biz-pic{grid-row:1/4;width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin:0}
+  .biz .biz-list .icon{display:none}
+  .biz .biz-list h3{margin:0;font-size:18px;align-self:end}
+  .biz .biz-list p{margin:4px 0 0;font-size:15px;line-height:1.4}
+}
+
+@media(min-width:1700px){
+  .cover .house-model{width:min(56vw,calc((min(100svh,1000px) - 84px - 104px)*2.05));right:0}
+  .cover-copy{width:580px}
 }

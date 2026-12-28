@@ -7,10 +7,10 @@ output = root.parent / 'zelenyi-tarif-reg-ru.zip'
 pages = """
 index.html raschet.html home.html industry.html methodology.html
 checklist.pdf methodology.pdf LICENSE-Leaflet.txt
-upgrade.css estate.css type.css roof-study.css journey.css cinema.css delta.css sunlight.css
+upgrade.css cover.css fit.css hero-model.css estate.css type.css roof-study.css journey.css cinema.css delta.css sunlight.css
 motion.css landing.css editorial.css roof.css raschet-theme.css leaflet.css style.css
-pv-array.js hero-scroll.js roof-study.js journey.js house-profile.js scenarios.js cinema.js
-station.js landing.js scenery.js sunpath.js panel3d.js prices.js roof.js energy-balance.js forecast.js forecast-view.js solar.js
+pv-array.js hero-array.js hero-scroll.js roof-study.js journey.js house-profile.js scenarios.js cinema.js
+station.js landing.js scenery.js panel3d.js prices.js roof.js energy-balance.js forecast.js forecast-view.js solar.js
 geometry.js providers.js map-view.js map-yandex.js map-leaflet.js config.js
 raschet-motion.js leaflet.js app.js calculator-template.js
 """.split()
@@ -18,7 +18,8 @@ unused = {
     'home-wide.webp', 'home-tall.webp', 'panel.glb', 'delta-module.png',
     'founder.webp', 'roof-detail-1.webp', 'roof-detail-2.webp', 'glass.webp', 'cells.webp',
     'install.webp', 'install.mp4', 'reserve.mp4', 'home.mp4', 'biz.mp4', 'module.js', 'module.webp',
-    'willow.webp', 'solar-night.webp', 'solar-day.webp', 'estate-day.webp', 'estate-night.webp'
+    'willow.webp', 'villa-day.webp', 'villa-night.webp', 'detail-edge.webp', 'inverters.webp', 'biz-day.webp', 'solar-night.webp', 'solar-day.webp', 'estate-day.webp', 'estate-night.webp',
+    'canopy.svg', 'garage.svg', 'ground.svg'
 }
 files = [root / name for name in pages]
 for folder in ('media', 'vendor', 'images', 'data'):
