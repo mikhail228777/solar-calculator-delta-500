@@ -1,26 +1,6 @@
 [
   {
-    "id": "dio-day-qwen",
-    "endpoint": "alibaba/qwen-image-3/edit",
-    "action": "generate",
-    "estimate": {
-      "type": "estimate",
-      "credits": "0.840",
-      "usd": "0.053",
-      "discount": {
-        "percentage": "30.00",
-        "credits": "0.360",
-        "usd": "0.023"
-      }
-    },
-    "estimatedUsd": 0.053,
-    "httpStatus": 200,
-    "requestId": "01a2bc39-baf6-7c14-85b8-ad644e747fd4",
-    "finalStatus": "completed",
-    "file": "research/hf-out/dio-day-qwen.png"
-  },
-  {
-    "id": "dio-day-grok",
+    "id": "dio-night-grok",
     "endpoint": "xai/grok-imagine-image-2.0",
     "action": "generate",
     "estimate": {
@@ -35,8 +15,28 @@
     },
     "estimatedUsd": 0.063,
     "httpStatus": 200,
-    "requestId": "01a2bc3a-0fed-789e-97a8-e95641dc29a7",
+    "requestId": "01a2bc3b-575f-7ba4-a1ec-03365cb00219",
     "finalStatus": "completed",
-    "file": "research/hf-out/dio-day-grok.png"
+    "file": "research/hf-out/dio-night-grok.png"
+  },
+  {
+    "id": "dio-night-qwen",
+    "endpoint": "alibaba/qwen-image-3/edit",
+    "action": "generate",
+    "estimate": {
+      "type": "estimate",
+      "credits": "0.840",
+      "usd": "0.053",
+      "discount": {
+        "percentage": "30.00",
+        "credits": "0.360",
+        "usd": "0.023"
+      }
+    },
+    "estimatedUsd": 0.053,
+    "httpStatus": 200,
+    "requestId": "01a2bc3c-160e-70c7-afd3-d0cfc9020366",
+    "finalStatus": "completed",
+    "file": "research/hf-out/dio-night-qwen.png"
   }
 ]
