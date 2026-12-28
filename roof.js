@@ -947,6 +947,9 @@ $('lead-button').addEventListener('click', () => {
   const lines = [
     'Здравствуйте! Прошу проверить предварительный расчёт станции для ' + (home ? 'дома.' : 'предприятия.'),
     $('roof-caption').textContent,
+    ...(home && state.houseArea ? ['Площадь дома — ' + fmt(state.houseArea) + ' м².'] : []),
+    ...(comparison ? ['Мощность станции — ' + fmt(comparison.main.power, 3) + ' кВт. Выработка — ' + fmt(Math.round(comparison.main.annual)) + ' кВт·ч в год. Экономия — ' + fmt(Math.round(comparison.main.saving)) + ' ₽ в год.',
+      'Потребление — ' + fmt(Math.round(comparison.options.consumption)) + ' кВт·ч в месяц.'] : []),
     ...(comparison ? ['Цена без батарей в расчёте — ' + fmt(comparison.main.cost) + ' ₽.'] : []),
     ...(state.shift ? ['Пример в расчёте — ' + SHIFTS.get(state.shift) + '.'] : []),
     ...(survey[state.mode].has(quizContext) ? [survey[state.mode].get(quizContext)] : []),

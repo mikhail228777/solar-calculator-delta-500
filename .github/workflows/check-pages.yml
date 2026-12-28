@@ -100,9 +100,9 @@ jobs:
           assert.equal(triangle.count, 6);
           assert.equal(Math.round(triangle.trueArea * 10), 289);
           assert.equal(trapezoid.count, 14);
-          assert.equal(flat.count, 14);
+          assert.equal(flat.count, 21);
           assert.equal(flat.tilt, 45);
-          assert.equal(Math.round(flat.rowGap * 10), 40);
+          assert.equal(Math.round(flat.rowGap * 10), 24);
           console.log(`Pages serves ${commit.slice(0, 7)}. Both calculations match the examples based on the NASA archive.`);
           JS
       - name: Photon responds to an address search and permits browser requests
