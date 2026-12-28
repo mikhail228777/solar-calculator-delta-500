@@ -192,3 +192,18 @@ body > .delta-model {position:fixed;left:0;top:0;z-index:5;pointer-events:none;t
   [data-sensor=bat][aria-pressed=true] span {translate:-18px}
   [data-sensor=bat][aria-pressed=true] span:after {translate:18px}
 }
+
+/* The flying module sits between the photograph and the interactive cards. */
+.hero {isolation:auto}
+.hero .hero-media {z-index:0}
+.hero .scene-foot {z-index:6}
+@media(prefers-reduced-motion:no-preference){
+  [data-pv=cover] .lift-source path:first-child {
+    stroke:color-mix(in srgb,#ffce62 calc(100% * var(--lift-glow,0)),#57595d);
+    stroke-width:calc(1.16px + 2.5px * var(--lift-glow,0));
+  }
+  #array-plan i:last-child:before {
+    content:"";position:absolute;inset:-3px;border:2px solid #e4a215;
+    z-index:1;background:#fff2cdbd;box-shadow:0 0 15px #e6ac3580;opacity:var(--seat-glow,0);
+  }
+}

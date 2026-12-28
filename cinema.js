@@ -16,7 +16,15 @@ for (const trigger of document.querySelectorAll('.watch')) {
     byId('film-summary').textContent = 'Визуализация · Станцию подбирают по форме крыши, затенению и дневному расходу энергии. ' +
       (home ? 'При отключении сети резерв обеспечивают гибридный инвертор и аккумулятор.' :
         'Днём цех использует энергию с крыши и покупает меньше электричества из сети.');
-    video.src = home ? './media/films/home.mp4' : './media/films/biz.mp4';
+    if (trigger.dataset.film === 'install') {
+      byId('film-title').textContent = 'Монтаж панели';
+      byId('film-summary').textContent = 'Визуализация · Монтажники выравнивают панель на направляющих перед фиксацией.';
+      video.poster = './media/details/install.webp';
+      video.src = './media/films/install.mp4';
+    } else {
+      video.removeAttribute('poster');
+      video.src = home ? './media/films/home.mp4' : './media/films/biz.mp4';
+    }
     dialog.showModal();
     video.play().catch(() => { /* Keep native controls available if playback requires a second tap. */ });
   });
@@ -112,7 +120,10 @@ export function showSavings(mode, kw, site, irradiation) {
     byId('saved-year').textContent = '≈ ' + rubles(saving);
     byId('bill-before').textContent = rubles(before);
     byId('bill-after').textContent = rubles(before - saving / 12);
-    document.querySelector('.bill-track i').style.width = 100 * (1 - saving / (12 * before)) + '%';
+    const share = saving / (12 * before);
+    byId('saved-month').textContent = '≈ ' + rubles(saving / 12);
+    byId('bill-percent').textContent = '−' + number(Math.round(share * 100)) + '%';
+    document.querySelector('.bill-track i').style.width = 100 * (1 - share) + '%';
     byId('array-cost').textContent = rubles(cost);
     const years = Math.round(cost / saving * 10) / 10;
     const unit = { one: 'год', few: 'года', many: 'лет', other: 'года' }[new Intl.PluralRules('ru').select(years)];

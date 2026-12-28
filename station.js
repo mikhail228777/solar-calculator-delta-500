@@ -79,8 +79,8 @@ const system = document.getElementById('system');
 const flowButtons = [...system.querySelectorAll('[data-flow-set]')];
 const captions = {
   day: document.getElementById('flow-description').textContent,
-  night: 'После заката выработка прекращается. В этом примере часть энергии даёт батарея, остальное поступает из сети.',
-  outage: 'Сеть отключена. Гибридный инвертор питает от батареи только резервную линию. Обычная сетевая станция остановится.'
+  night: 'Вечером приборы работают от батареи. Если заряда не хватает, помогает сеть.',
+  outage: 'Без сети батарея через гибридный инвертор питает только выбранные приборы. Обычная сетевая станция отключится.'
 };
 const traces = [...plan.querySelectorAll('.wire')].map(wire => {
   const pulse = wire.cloneNode(false);
@@ -111,3 +111,37 @@ for (const button of flowButtons) {
 document.querySelector('.roof-point').addEventListener('click', () => {
   showFlow(document.body.classList.contains('night-view') ? 'night' : 'day');
 });
+
+// Keep the same power scenario when switching between diagram and installation.
+const views = system.querySelectorAll('button[data-view]');
+const room = system.querySelector('.plant-room');
+const parts = [...system.querySelectorAll('.system-parts details')];
+const pins = room.querySelectorAll('[data-part]');
+function selectView(view) {
+  finish();
+  system.dataset.view = view;
+  room.hidden = view !== 'room';
+  plan.style.display = room.hidden ? '' : 'none';
+  for (const button of views) button.setAttribute('aria-pressed', String(button.dataset.view === view));
+}
+function selectPart() {
+  for (const pin of pins) pin.setAttribute('aria-pressed', String(parts[pin.dataset.part].open));
+}
+for (const button of views) {
+  button.addEventListener('click', () => {
+    selectView(button.dataset.view);
+    if (!room.hidden && !parts.slice(1).some(part => part.open)) parts[1].open = true;
+  });
+}
+for (const pin of pins) {
+  pin.addEventListener('click', () => {
+    parts[pin.dataset.part].open = true;
+    selectPart();
+  });
+}
+for (const part of parts) {
+  part.addEventListener('toggle', () => {
+    if (part === parts[0] && part.open && !room.hidden) selectView('plan');
+    selectPart();
+  });
+}
