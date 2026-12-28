@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {projection, renderPanels, scenes} from '../pv-array.js';
-import {layout} from '../hero-array.js';
 
 const cross = ([x,y],[a,b],[u,v]) => (a-x)*(v-y)-(b-y)*(u-x);
 
@@ -44,21 +43,15 @@ test('Both photos keep the full 5 × 2 installation inside the hip roof', () => 
   }
 });
 
-test('Hero shows ten equal modules on one slope, clear of ridge and eaves', () => {
-  const {size:[w,h],cell,places} = layout;
-  assert.equal(places.length,10);
-  // Roof face of the model plate, clockwise from the left end of the ridge.
-  const face = [[633,27],[1686,176],[1476,448],[411,258]];
-  const glass = [[717,91],[1461,202],[1346,345],[597,219]];
-  for (const point of glass) {
+test('Hero uses the same ten modules on one face, clear of the hip and eaves', () => {
+  const {corners,cols,rows,depth} = scenes.cover;
+  assert.deepEqual([cols,rows], [5,2]);
+  const face = [[454,353],[934,209],[1270,193],[1641,312]];
+  for (const point of corners) {
     face.forEach((start,i) => {
-      const end = face[(i+1)%4];
+      const end = face[(i+1)%face.length];
       const length = Math.hypot(end[0]-start[0],end[1]-start[1]);
-      assert.ok(cross(start,end,point)/length > 20);
+      assert.ok(cross(start,end,point)/length > depth*2);
     });
   }
-  const left = Math.min(...places.map(p => p[0]))*w/100;
-  const right = Math.max(...places.map(p => p[0]+cell[0]))*w/100;
-  assert.ok(Math.abs(left-597)<8 && Math.abs(right-1461)<12, left+' '+right);
-  assert.ok(Math.min(...places.map(p => p[1]))*h/100 > 80);
 });

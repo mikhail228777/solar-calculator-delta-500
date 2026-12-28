@@ -31,7 +31,11 @@ export async function createYandexView(container, { center, zoom }, key) {
   const params = new URLSearchParams({ lang: 'ru_RU' });
   if (key) params.set('apikey', key);
   if (!window.ymaps) await loadScript(`${API}?${params}`, 10000);
-  await new Promise((resolve, reject) => window.ymaps.ready(resolve, reject));
+  await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('Yandex Maps: ready timeout')), 10000);
+    window.ymaps.ready(() => { clearTimeout(timer); resolve(); },
+      error => { clearTimeout(timer); reject(error); });
+  });
   const { ymaps } = window;
 
   const map = new ymaps.Map(container, {
@@ -60,6 +64,7 @@ export async function createYandexView(container, { center, zoom }, key) {
   return {
     provider: 'yandex',
     destroy: () => map.destroy(),
+    resize: () => map.container.fitToViewport(),
     onClick: callback => map.events.add('click', event => callback(point(event.get('coords')))),
     onMove: callback => map.events.add('mousemove', event => callback(point(event.get('coords')))),
     onZoom: callback => map.events.add('boundschange', event => {

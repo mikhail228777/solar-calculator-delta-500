@@ -78,13 +78,13 @@
  .roof-point .beacon{animation:dial-in .52s var(--ease) .28s backwards}
  .roof-point:after{transform-origin:left;animation:trace .45s var(--ease) .4s backwards}
  .point-label{animation:glide .47s var(--ease) .53s backwards}
- .scene-switch{--knob:45px;--pad:4px;isolation:isolate;animation:rise-in .55s var(--ease) .22s backwards}
- .scene-switch:before{content:"";position:absolute;width:var(--knob);height:var(--knob);top:var(--pad);left:var(--pad);background:var(--sun);border-radius:50%;z-index:-1;transition:translate .42s var(--ease)}
+ .scene-switch{--pad:4px;isolation:isolate;animation:rise-in .55s var(--ease) .22s backwards}
+ .scene-switch:before{content:"";position:absolute;width:var(--knob);height:calc(100% - var(--pad) * 2);top:var(--pad);left:var(--pad);background:var(--sun);border-radius:40px;z-index:-1;transition:translate .42s var(--ease)}
  .night-view .scene-switch:before{translate:calc(var(--knob) + 2px) 0}
  .scene-switch button{transition:color .26s,scale .2s}
  .scene-switch [aria-pressed=true]{background:none}
  .scene-switch .icon{transition:rotate .52s var(--ease)}
- .scene-switch [aria-pressed=false] .icon{rotate:-55deg}
+ .scene-switch [aria-pressed=false] .icon{rotate:-18deg}
  .night-view .roof-point,.roof-point{transition:top .6s var(--ease)}
  .hero .hero-media:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 32% 45% at 14% 54%,#ffb34580,transparent);opacity:0}
  [data-mode=home]:not(.night-view) .hero-media:before{animation:dawn 1.65s ease-out}

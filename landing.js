@@ -1,5 +1,5 @@
-import { showSavings } from './cinema.js?v=7';
-import { calculateSolar, PANEL } from './solar.js?v=4';
+import { heroScroll } from './hero-scroll.js?v=1';
+import { showSavings } from './cinema.js?v=13';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
 // Landing page v2: contacts, home/business mode, hero media, quiz, lead form, slow reveals.
@@ -96,91 +96,55 @@ const store = {
   get: () => { try { return localStorage.getItem('zt-mode'); } catch { return null; } },
   set: value => { try { localStorage.setItem('zt-mode', value); } catch { /* storage is optional */ } }
 };
-const poster = document.querySelector('.hero-poster');
 const lightButtons = document.querySelectorAll('[data-light]');
 const tallQuery = window.matchMedia('(max-width: 767px)');
 let mode = 'home';
 let light = 'day';
 
-// One illustrative system per segment. Monthly bars use the same local climatology
-// and panel model as the full calculator. No network request to the map provider.
+// The facts on the cover come from the same estimate as the bill section below.
 let irradiation;
 function showDayExample() {
-  const kw = mode === 'home' ? 5 : 50;
-  const plot = document.querySelector('#output-plot');
   const site = { lat: 47.2357, tilt: mode === 'home' ? 30 : 45, azimuth: 180, loss: .14 };
-  showSavings(mode, kw, site, irradiation);
-  const annual = irradiation && calculateSolar(irradiation, { ...site, panels: kw / PANEL.kilowatts });
-  const yieldKwh = annual ? annual.annual : kw * PRICES.specificYield;
-  document.querySelector('#output-kwh').textContent = '≈ ' + format(Math.round(yieldKwh / 10) * 10);
-  document.querySelector('#output-size').textContent = 'Пример · Станция ' + kw + ' кВт';
-  plot.hidden = !annual;
-  if (!annual) return;
-  const max = Math.max(...annual.monthly);
-  plot.replaceChildren(...annual.monthly.map((value, month) => {
-    const bar = document.createElement('i');
-    bar.style.setProperty('--month', month);
-    bar.style.height = (100 * value / max) + '%';
-    return bar;
-  }));
+  showSavings(mode, mode === 'home' ? 5 : 30, site, irradiation);
 }
 function showLight() {
   const night = mode === 'home' && light === 'night';
   document.body.classList.toggle('night-view', night);
-  document.querySelector('.energy-night').setAttribute('aria-hidden', String(!night));
-  document.querySelector('.energy-day').setAttribute('aria-hidden', String(night));
   lightButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.light === light)));
-  document.querySelector('.roof-point').href = night ? '#system' : '#equipment';
-  document.querySelector('.point-label span').textContent = night ? 'Аккумулятор' : 'Панель в 3D';
 }
-// One sunset while the scene is visible. A manual selection always takes priority.
+// The first scroll previews the battery at night. Either button takes manual control.
 const stage = document.querySelector('.hero');
-const sky = stage.querySelector('.stars');
-for (let i=1;i<=116;i++) {
-  const star = document.createElementNS(sky.namespaceURI,'circle');
-  star.setAttribute('cx', (i*191.93)%1774);
-  star.setAttribute('cy', (i*i*197.9)%650-240);
-  star.setAttribute('r', .55 + (i*1.14)%1.25);
-  star.setAttribute('opacity', .4 + (i*2.37)%.55);
-  sky.append(star);
-}
 const quiet = matchMedia('(prefers-reduced-motion: reduce)');
-let automatic = !quiet.matches;
-let sunsetTimer;
-let inView = false;
-function stopSunset() {
-  automatic = false;
-  clearTimeout(sunsetTimer);
+const nightPlate = stage.querySelector('.evening');
+let manualLight = false;
+let dusk = -1;
+function followDaylight() {
+  if (mode !== 'home' || manualLight || quiet.matches || !nightPlate.naturalWidth) return;
+  // A short reversible transition while the switch and roof are both visible.
+  const { dusk: t } = heroScroll(scrollY, innerHeight);
+  if (t === dusk) return;
+  dusk = t;
+  const next = t >= .5 ? 'night' : 'day';
+  if (next !== light) {
+    light = next;
+    showLight();
+  }
 }
-function changeLight(next, manual) {
-  stopSunset();
-  if (next === light) return;
-  stage.classList.toggle('manual-light', manual);
-  stage.classList.remove('changing');
-  void stage.offsetWidth;
-  stage.classList.add('changing');
-  light = next;
+function resetDaylight() {
+  dusk = -1;
+  if (!manualLight) light = 'day';
+}
+quiet.addEventListener('change', () => {
+  resetDaylight();
   showLight();
-}
-function scheduleSunset() {
-  clearTimeout(sunsetTimer);
-  if (!automatic || quiet.matches || !inView || document.hidden || mode !== 'home') return;
-  sunsetTimer = setTimeout(() => {
-    const nightPlate = stage.querySelector('.evening');
-    if (nightPlate.naturalWidth && !document.querySelector('dialog[open]')) changeLight('night',false);
-  }, 4200);
-}
-new IntersectionObserver(([entry]) => {
-  inView = entry.intersectionRatio >= .55;
-  scheduleSunset();
-}, {threshold:[.55]}).observe(stage);
-document.addEventListener('visibilitychange', scheduleSunset);
-quiet.addEventListener('change', stopSunset);
-stage.querySelector('.evening').addEventListener('load', scheduleSunset);
-stage.addEventListener('focusin', stopSunset);
-stage.addEventListener('pointerdown', stopSunset);
+  followDaylight();
+});
+nightPlate.addEventListener('load', followDaylight);
 lightButtons.forEach(b => b.addEventListener('click', () => {
-  changeLight(b.dataset.light, true);
+  manualLight = true;
+  resetDaylight();
+  light = b.dataset.light;
+  showLight();
   reachGoal('scene_' + light);
 }));
 const preview = stage.querySelector('.compare-roof');
@@ -192,37 +156,37 @@ preview.addEventListener('click', () => {
   setPanels(stage.classList.contains('bare'));
   reachGoal('roof_preview');
 });
-document.querySelector('.roof-point').addEventListener('click', () => {
-  const part = mode === 'home' && light === 'night' ? 'last' : 'first';
-  document.querySelector('.system-parts details:' + part + '-child').open = true;
-});
 function loadHeroMedia() {
-  document.querySelector('#hero-form input').placeholder = tallQuery.matches && mode === 'business'
-    ? 'Адрес' : mode === 'business' ? 'Адрес объекта' : 'Адрес дома';
-  // The home scene is the scale model in the markup. Only business uses a photograph.
-  const url = './media/' + (tallQuery.matches ? 'biz-tall' : 'biz-wide') + '.webp';
-  if (mode === 'business' && poster.getAttribute('src') !== url) {
-    poster.onload = () => {
-      if (motion && poster.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        poster.animate([{ opacity: .48 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
-      }
-    };
-    poster.setAttribute('src', url);
-  }
+  document.querySelector('#hero-form input').placeholder = mode === 'business' ? 'Адрес предприятия' : 'Город, улица, дом';
   showLight();
   showDayExample();
 }
 
+// Money comes first for a business, the living house comes first for a family.
+const ORDER = {
+  home: ['monitor','quiz','blackout','reserve','roof-study','equipment','savings','system','places','for-business','objects','prices','how','about','faq','contact'],
+  business: ['deposit','savings','enterprise','quiz','invest','checks','prices','how','about','faq','contact']
+};
+const audience = document.querySelectorAll('.cover [data-audience]');
 function setMode(next, { user = false } = {}) {
   if (next !== 'home' && next !== 'business') return;
   const changed = next !== mode;
   mode = next;
   document.body.dataset.mode = next;
+  // Keep the keyboard sequence aligned with the visual order in both journeys.
+  let previous = stage;
+  for (const id of ORDER[next]) {
+    const section = document.getElementById(id);
+    if (previous.nextElementSibling !== section) previous.after(section);
+    previous = section;
+  }
+  audience.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.audience === next)));
+  document.querySelectorAll('a[data-guide]').forEach(a => a.href = next === 'home' ? '#monitor' : '#enterprise');
   if (changed) {
     setPanels(true);
-    stage.classList.remove('changing');
+    resetDaylight();
   }
-  scheduleSunset();
+  followDaylight();
   document.getElementById('end-estimate').hash = 'mode=' + next;
   document.querySelectorAll('.footer a[href^="./raschet.html"]').forEach(a => a.hash = 'mode=' + next);
   document.querySelectorAll('[data-mode-set]').forEach(button => {
@@ -247,6 +211,13 @@ function setMode(next, { user = false } = {}) {
     requestAnimationFrame(onScroll);
   }
 }
+document.querySelectorAll('[data-audience]').forEach(button => button.addEventListener('click', () => {
+  setMode(button.dataset.audience, { user: true });
+  if (!button.closest('.cover')) {
+    scrollTo({ top: 0, behavior: 'instant' });
+    stage.querySelector('[data-audience=business]').focus({ preventScroll: true });
+  }
+}));
 document.querySelectorAll('[data-mode-set]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.modeSet, { user: true })));
 document.querySelector('.mode-switch').addEventListener('keydown', event => {
   if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
@@ -257,23 +228,25 @@ document.querySelector('.mode-switch').addEventListener('keydown', event => {
 });
 tallQuery.addEventListener('change', loadHeroMedia);
 
-// Hand-off to the calculator: the address in ?q=, the mode and usage in the hash it understands.
+// Keep a street address out of request URLs. The calculator consumes it once in the same tab.
 const answers = { segment: 'home', kwh: null, billb: null, extra: null };
-function openCalculator(address) {
+function openCalculator(address, emptyInput = 'dims') {
   const params = new URLSearchParams();
   params.set('mode', answers.segment);
   if (answers.segment === 'home' && answers.kwh) params.set('kwh', String(answers.kwh));
   if (answers.segment === 'business' && answers.billb) params.set('billb', String(answers.billb));
   if (answers.extra) params.set('context', answers.extra);
   try { sessionStorage.setItem('zt-quiz', JSON.stringify(answers)); } catch { /* storage is optional */ }
-  if (!address.trim()) params.set('input','dims');
-  const query = address.trim() ? `?q=${encodeURIComponent(address.trim())}` : '';
-  window.location.href = `./raschet.html${query}#${params}`;
+  if (address.trim()) {
+    params.set('pickup', '1');
+    try { sessionStorage.setItem('zt-address', address.trim()); } catch { /* Ask again on the map. */ }
+  } else if (emptyInput === 'dims') params.set('input', 'dims');
+  window.location.href = `./raschet.html#${params}`;
 }
 document.getElementById('hero-form').addEventListener('submit', event => {
   event.preventDefault();
   answers.segment = mode;
-  openCalculator(event.currentTarget.elements.q.value);
+  openCalculator(event.currentTarget.elements.q.value, 'map');
 });
 
 // Quiz: one question per screen, four steps, then the calculator with the map.
@@ -350,8 +323,6 @@ function showStep(number, focus = true) {
   });
   progress.forEach((bar, index) => bar.classList.toggle('done', index < number));
   label.textContent = `Шаг ${number} из ${steps.length}`;
-  // The roof drawing under the card fills one row of modules per answered question.
-  document.getElementById('quiz-plan')?.setAttribute('data-rows', String(number - 1));
   back.hidden = number === 1;
   const target = steps[number - 1].querySelector('input, .option');
   if (target && focus) target.focus({ preventScroll: true });
@@ -387,7 +358,6 @@ back.addEventListener('click', () => {
   showStep(Math.max(1, current - 1));
 });
 document.getElementById('quiz-form').addEventListener('submit', event => {
-  document.getElementById('quiz-plan')?.setAttribute('data-rows', '4');
   event.preventDefault();
   openCalculator(event.currentTarget.elements.q.value);
 });
@@ -427,7 +397,9 @@ lead.addEventListener('submit', async event => {
   let sent = false;
   if (LEAD_ENDPOINT) {
     try {
-      const reply = await fetch(LEAD_ENDPOINT, { method: 'POST', body: new FormData(lead) });
+      const fields = new FormData(lead);
+      fields.set('mode', mode);
+      const reply = await fetch(LEAD_ENDPOINT, { method: 'POST', body: fields });
       sent = reply.ok;
     } catch { sent = false; }
     if (!sent) {
@@ -477,6 +449,16 @@ function countUp(node, target, suffix = '', duration = 1400) {
   requestAnimationFrame(tick);
 }
 
+// The examples and both price tables share the calculator's rates.
+document.getElementById('price-date').textContent = PRICES.updated;
+for (const card of document.querySelectorAll('[data-mode-offer]')) {
+  const { price } = PRICES[card.dataset.modeOffer];
+  card.querySelector('.offer-price span').textContent = format(price);
+  for (const row of card.querySelectorAll('tbody tr')) {
+    row.cells[1].textContent = format(price * parseInt(row.cells[0].textContent, 10)) + ' ₽';
+  }
+}
+
 // Business chart: grid price grows at the company's fixed rate (prices.js, tariffGrowth); own energy stays flat.
 // Numbers come from prices.js, so the chart follows the company's prices.
 const GRID_NOW = PRICES.business.tariff;
@@ -498,7 +480,7 @@ function drawTariff() {
   const percent = `${PRICES.tariffGrowth}%`;
   document.querySelectorAll('[data-rate-text]').forEach(node => { node.textContent = percent; });
   const later = at(10);
-  document.getElementById('rate-note').textContent = `При таком росте через 10 лет киловатт-час из сети будет стоить около ${price(later)} ₽. Средняя стоимость выработки на крыше за ${PRICES.lifeYears} лет — ${price(OWN)} ₽ за кВт·ч.`;
+  document.getElementById('rate-note').textContent = `При таком росте через 10 лет киловатт-час из сети будет стоить около ${price(later)} ₽. Средняя стоимость выработки станции за ${PRICES.lifeYears} лет — ${price(OWN)} ₽ за кВт·ч.`;
 }
 drawTariff();
 
@@ -552,6 +534,7 @@ function revealCheck() {
 let ticking = false;
 function onScroll() {
   ticking = false;
+  followDaylight();
   setHeader();
   updateBar();
   revealCheck();

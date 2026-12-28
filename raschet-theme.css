@@ -154,11 +154,7 @@ html.motion .hero .lead-in { animation: fadeUp var(--motion-data) var(--ease) 80
 :where(a, button, input, summary, label, select):focus-visible { outline: 3px solid #7E5C10; outline-offset: 3px; }
 :where(.top, .hero, .result-hero, .cta) :focus-visible { outline-color: #FAFBF8; }
 .roof-card input:checked + .card-body, .options input:checked + span { box-shadow: inset 0 0 0 2px #14532D; border-color: #14532D; background: #FAFBF8; }
-.map { min-height: 360px; }
-@media (min-width: 768px) { .map { min-height: 460px; } }
-@media (min-width: 1200px) { .map { min-height: 560px; } }
-
-/* Marking example above the map: one small drawing, folds away after the first tap. */
+/* Example below the map, folded away after the first tap. */
 .mark-example { margin: 0 0 12px; border-radius: 14px; background: #FAFBF8; box-shadow: inset 0 0 0 1px var(--line); }
 .mark-example summary { min-height: 44px; display: flex; align-items: center; padding: 0 16px; font-weight: 600; cursor: pointer; }
 .mark-body { display: grid; gap: 12px; padding: 0 16px 16px; align-items: center; }
@@ -192,41 +188,8 @@ html.motion .hero .lead-in { animation: fadeUp var(--motion-data) var(--ease) 80
 
 /* Line illustrations in the calculator (from the design set). */
 .roof-img { width: 88px; height: 88px; object-fit: contain; margin: 0 auto 6px; display: block; }
-.calc-steps { display: block; width: 100%; max-width: 520px; margin-top: 20px; border-radius: 14px; }
-.calc-dims { display: block; width: 160px; margin: 12px 0 4px; }
-.calc-steps, .calc-dims { height: auto; }
-
-/* Roof step: «На снимке / По размерам». In size mode the map steps aside and the fields come first. */
-.roof-input { margin: 0 0 14px; max-width: 420px; }
-.roof-input span { min-height: 44px; }
-.step.manual .mark-example, .step.manual #draw-hint, .step.manual .map-box, .step.manual #map-note { display: none; }
-.manual-lead { margin: 0 0 12px; }
-.step.manual .calc-dims { width: 200px; }
-
-/* Step navigation on small phones: short names stay, 44 px targets. */
-.progress a { min-height: 44px; }
-@media (max-width: 380px) { .progress .name { display: inline; font-size: 12px; } .progress a { flex-direction: column; gap: 2px; } }
-.step.manual > header p { display: none; }
-
-/* Header drawing: the sun's arcs over Rostov on 22 June, March and December (shared with the landing page). */
-.hero.compact { position: relative; overflow: hidden; isolation: isolate; }
-.hero.compact > .wrap { position: relative; z-index: 1; }
-.hero .sun-path { position: absolute; z-index: 0; right: max(16px, calc((100vw - 1100px) / 2 - 60px)); bottom: 0; width: min(440px, 36vw); height: auto; pointer-events: none; overflow: visible; }
-.sp-horizon { stroke: #D8A93B; stroke-opacity: .25; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.sp-arc { fill: none; stroke: #D8A93B; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.sp-arc-0 { stroke-opacity: .45; } .sp-arc-1 { stroke-opacity: .3; } .sp-arc-2 { stroke-opacity: .2; }
-.sp-label { font: 500 15px var(--font, system-ui); fill: #D8A93B; fill-opacity: .6; text-anchor: middle; }
-.sp-tick { fill: #D8A93B; fill-opacity: .35; }
-.sp-trail { fill: none; stroke: #D8A93B; stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.sp-halo { fill: #D8A93B; fill-opacity: .18; }
-.sp-core { fill: #D8A93B; }
-@media (max-width: 760px) {
-  .hero .sun-path { width: 120vw; right: -50vw; bottom: auto; top: 10px; opacity: .45; }
-  .sp-label { display: none; }
-}
-html.motion .hero .sp-arc { stroke-dasharray: 1; animation: spDraw 1.8s var(--ease, ease-out) both; }
-html.motion .hero .sp-arc-1 { animation-delay: .15s; } html.motion .hero .sp-arc-2 { animation-delay: .3s; }
-@keyframes spDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.calc-dims { display:block; height:auto; }
+.roof-input { max-width: 420px; }
 
 /* Roof type cards: bigger drawings on a clean card, a gold tick on the chosen one. */
 .roof-img { width: 112px; height: 112px; margin-bottom: 4px; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
@@ -242,7 +205,7 @@ html.motion .hero .sp-arc-1 { animation-delay: .15s; } html.motion .hero .sp-arc
 
 .module-actions .link-btn {padding:8px 0;color:#14532d;font:550 14px var(--font);cursor:pointer;border:none;background:none;text-decoration:underline;text-underline-offset:3px}
 #module-status {font-size:14px;line-height:1.45}
-.pdf-sheet .pdf-overview {height:1039px}
+
 .pdf-sheet .result-top {grid-template-columns:1fr}
 .pdf-sheet .roof-preview {justify-items:center;align-content:center;padding:16px}
 .pdf-sheet .roof-preview figcaption {color:#fffde8;font-size:16px}
@@ -253,7 +216,7 @@ html.motion .hero .sp-arc-1 { animation-delay: .15s; } html.motion .hero .sp-arc
 .pdf-sheet .pdf-breakdown {padding-top:12px;color:#0b1a12;font:400 15px/1.35 var(--font)}
 .pdf-sheet .pdf-breakdown .card {padding:14px 16px;margin:0 0 12px}
 .pdf-sheet .pdf-breakdown .card p {margin:0}
-.pdf-sheet .pdf-breakdown .assume ul {margin:0}
+.pdf-sheet .pdf-breakdown .assume ul {margin:0;font-size:14px;line-height:1.28}
 .pdf-sheet .pdf-breakdown .assume li+li {margin:4px 0 0}
 .pdf-sheet .pdf-address {overflow-wrap:anywhere}
 
@@ -292,3 +255,207 @@ html.motion .hero .sp-arc-1 { animation-delay: .15s; } html.motion .hero .sp-arc
 #compare-range {width:100%;height:44px;margin:2px 0 0;accent-color:var(--brand);cursor:pointer}
 /* Keep the capture origin fixed when html2canvas clones a wide desktop into its print viewport. */
 .html2pdf__container {left:0!important;right:auto!important;margin:0!important}
+
+#share-dialog {width:min(440px,94vw);max-width:94vw;padding:clamp(16px,4vw,28px);border:0;border-radius:22px;background:var(--surface);color:var(--ink)}
+#share-dialog::backdrop {background:#0b2117a6}
+#share-dialog h2 {font-size:clamp(21px,5vw,26px);line-height:1.15;margin:0}
+#share-dialog p {font-size:15px;line-height:1.45;color:var(--ink-2)}
+#share-dialog .btn,#share-manual input {width:100%;margin-top:8px;white-space:normal}
+#share-manual input {padding:10px;border:1px solid var(--ink-2);border-radius:8px}
+
+#shift-card {display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;align-items:start}
+#shift-card[hidden] {display:none}
+#shift-heading,#shift-total {grid-column:1/-1}
+#shift-card select {width:100%;padding:12px;border:1px solid var(--ink-3);border-radius:12px;background:var(--surface);font:inherit;color:var(--ink)}
+#shift-card .grid-title {grid-column:2;grid-row:2;font-weight:600}
+#shift-bars {grid-column:2;grid-row:3/5}
+.shift-row {display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:14px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.shift-row i {grid-column:1/-1;height:6px;border-radius:4px;background:#759081}
+.shift-row.selected i {background:var(--gold)}
+.shift-row.selected {font-weight:700}
+#shift-card #shift-total {padding:14px 18px;background:#11291d;color:#fff9e9;border-radius:12px;margin:0}
+@media (max-width:740px) {
+  #shift-card {display:flex;flex-direction:column;align-items:stretch}
+  #shift-card select {font-size:16px}
+}
+
+#forecast-settings {margin:16px 0;border-block:1px solid var(--line);padding:12px 0}
+#forecast-settings summary,.forecast-label {font-weight:600;cursor:pointer}
+#forecast-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+#forecast-fields label {display:flex;flex-direction:column;justify-content:space-between;font-size:15px;gap:6px}
+#forecast-fields input {font:inherit;font-size:16px;min-width:0;width:100%;padding:12px;border:1px solid #68796e;border-radius:12px;color:var(--ink);background:var(--surface)}
+#forecast-status {color:#972604}
+#forecast-plot {margin:14px 0 6px;cursor:pointer}
+#forecast-plot svg {display:block;width:100%}
+:is(#forecast-plot,.pdf-plot) .chosen rect {fill:#ffc638;stroke:#67500e;stroke-width:1}
+.forecast-label {display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.forecast-label b {padding:4px 12px;border-radius:20px;background:#ffe69a;color:#14251b}
+#forecast-year {width:100%;height:44px;margin:0;accent-color:var(--brand)}
+:is(#forecast-totals,.pdf-totals) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:#122a20;padding:18px;color:#fff9e9;border-radius:15px;font-size:14px}
+:is(#forecast-totals,.pdf-totals) b {display:block;font-size:19px;color:#ffda70;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#forecast-limit {margin-top:16px}
+#forecast .quote-table th:first-child {width:16%}
+#forecast .quote-table td,#forecast .quote-table th:not(:first-child) {width:42%}
+@media (max-width:560px) {
+  #forecast-fields,#forecast-totals {grid-template-columns:1fr}
+  #forecast .quote-table {font-size:14px}
+  #forecast .quote-table :is(td,th) {padding:10px 4px}
+}
+
+/* A4 content area after the export margins, shared by print and download. */
+.pdf-sheet .pdf-page {position:relative;display:flow-root;height:1036px;padding:12px 0 0;box-sizing:border-box;overflow-wrap:anywhere}
+.pdf-sheet .pdf-head {margin:0 0 16px}
+.pdf-sheet .pdf-foot {position:absolute;bottom:22px;left:0;right:0;border-top:1px solid #bcc8bc;padding-top:10px;display:flex;justify-content:space-between;font-size:13px}
+.pdf-sheet .pdf-foot b {color:#135333}
+.pdf-sheet .roof-preview :is(img,svg) {height:220px}
+.pdf-sheet .result-hero {padding:24px}
+.pdf-sheet .saving {font-size:44px}
+.pdf-sheet .kpi b {font-size:21px}
+.pdf-sheet .pdf-address {font-size:15px;line-height:1.28}
+.pdf-sheet .pdf-breakdown .card {padding:10px 15px;margin-bottom:9px}
+.pdf-sheet .pdf-breakdown h3 {margin-bottom:5px}
+.pdf-sheet .pdf-forecast {font-size:16px;line-height:1.35}
+.pdf-sheet .pdf-forecast p {margin:10px 0}
+.pdf-sheet .pdf-plot {margin:16px auto;width:680px}
+.pdf-sheet .pdf-plot svg {width:100%;height:245px}
+.pdf-sheet .pdf-selected {margin:14px 0 10px}
+.pdf-sheet .pdf-selected b {background:#ffe5a0;padding:4px 12px;border-radius:20px}
+.pdf-sheet .pdf-forecast .quote-table :is(td,th) {padding:10px 8px}
+.pdf-sheet .pdf-totals b {font-size:17px}
+.print-report {display:none}
+@media print {
+  @page {size:A4;margin:10mm 10mm 12mm}
+  body:has(.print-report) > :not(.print-report) {display:none!important}
+  .print-report {display:block;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .print-report .pdf-page {height:1026px;break-after:page}
+  .print-report .pdf-page:last-child {break-after:auto}
+}
+.pdf-sheet .pdf-overview .result-hero {padding:18px 24px;margin:0}
+.pdf-sheet .pdf-overview .saving-label {display:none}
+.pdf-sheet .pdf-overview .kpis {margin-top:12px}
+.pdf-sheet .pdf-overview .roof-preview :is(img,svg) {height:188px}
+.pdf-sheet .pdf-overview .pdf-spec {padding:12px 16px}
+.pdf-sheet .pdf-overview .kpi {padding:12px 0}
+.pdf-sheet .pdf-overview .kpi b {overflow-wrap:anywhere}
+
+/* Map and roof settings share one workspace. Result and PDF keep their own grid. */
+@media screen {
+  body {background:#f6f6ef}
+  .top {background:#0b3025;z-index:1100}
+  .top-inner,#calc {max-width:1260px;padding-inline:clamp(12px,3vw,40px)}
+  .top-inner {min-height:68px}
+  .top .logo {font:720 21px/1 var(--font);letter-spacing:-.05em}
+  .top-link {color:#ebf9ee}
+  .top .clients {background:#204739;border:0;border-radius:28px;padding:3px}
+  .clients span {color:#f3fff5;padding:0 16px;min-height:42px}
+  .clients input:checked+span {background:#fffaf0;color:#093e2d;border-radius:22px;box-shadow:none}
+  .calc-intro {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0 22px}
+  .calc-intro h1 {font:680 clamp(28px,3.2vw,45px)/1.07 var(--font);letter-spacing:-.048em;color:#103d2e;margin:0}
+  .calc-intro p {font-size:clamp(15px,1.3vw,17px);line-height:1.45;color:#42564d;margin:9px 0 0;max-width:76ch}
+  .calc-intro .roof-input {margin:0;flex:0 0 315px}
+  #step-roof .seg {border:none;background:#e8ede7;padding:4px}
+  #step-roof .seg span {font-size:15px;min-height:43px;font-weight:600;white-space:nowrap}
+  #step-roof .seg input:checked+span {background:#106144;color:white;box-shadow:0 1px 3px #0f35232a}
+  #step-roof .seg input:checked+span .ic {color:inherit}
+  .workspace {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(392px,1fr);gap:20px;align-items:start}
+  .workspace .step {background:#fffefa;padding:18px;border:1px solid #dfe4da;box-shadow:0 6px 24px #162c1e07;margin:0}
+  .settings {display:grid;gap:15px;min-width:0;grid-template-columns:minmax(0,1fr)}
+  .step-head {gap:11px;margin-bottom:12px}
+  .step-head h2 {font:650 23px/1.1 var(--font);letter-spacing:-.036em;margin:0 0 4px}
+  .step-head p,.workspace .small {font-size:14px;line-height:1.35;color:#495d52}
+  .step-head .num {background:#deefe1;color:#0b5037;border-radius:50%;width:30px;height:30px;font-size:15px}
+  .workspace .btn.primary {background:#ffca39;color:#151c14}
+  .workspace .btn.primary:hover {background:#fdbd11}
+  .search-field input {background:white}
+  #locate {width:50px;min-height:48px;padding:0;background:#f1f5ee;color:#145539}
+  #locate:hover {background:#dceee0}
+  #search-help,#map-note {margin:7px 0 0;font-size:13px}
+  #roof-error {margin:0 0 12px}
+  #draw-hint {scroll-margin-top:80px;margin:13px 0 0;padding:11px 15px;border-radius:14px 14px 0 0;background:#133e31;color:white;font-size:14px;font-weight:500;line-height:1.45}
+  #draw-hint::before {background:#ffd13d;width:8px;height:8px;box-shadow:0 0 0 3px #ffd13d29}
+  .map-box {isolation:isolate;margin:0;border-radius:0 0 14px 14px;overflow:hidden}
+  #map {background:#e2e8de;height:clamp(330px,49svh,575px);min-height:0;border-radius:0}
+  #map-loading {position:absolute;z-index:850;background:#e2e8deec;inset:0;display:grid;place-items:center;text-align:center;padding:32px;color:#0b4029;pointer-events:none}
+  .map-tools {z-index:1050;gap:6px;bottom:40px}
+  .map-tools .tool {min-height:44px}
+  .mark-example {margin:8px 0 0;background:none;box-shadow:none;font-size:14px;color:#175136}
+  .mark-example summary {padding:0 3px}
+  .mark-example summary::after {content:'+';font-size:21px;margin-left:auto}
+  .mark-example[open] summary::after {content:'−'}
+  #step-roof:not(.manual) :is(.dims,.calc-dims),.manual :is(#find,#locate,.map-box,#draw-hint,#map-note,.mark-example,#roof-lead) {display:none}
+  .manual .measure {display:flex;flex-direction:column}
+  .manual .manual-lead {margin:0;font-size:16px}
+  .manual .calc-dims {margin:14px auto;width:min(64%,300px);border-radius:16px}
+  .manual .dims {margin:0 0 22px}
+  .dims .dim,.dim .unit {min-width:0}
+  .workspace .roof-card .card-body {background:#fcfdf9;padding:8px 3px;grid-template-rows:auto 1fr;border:1px solid #d7dfd5;border-radius:14px}
+  .workspace .roof-card input:checked+.card-body {box-shadow:inset 0 0 0 1px #146a4a;background:#edf7ef;border-color:#146a4a}
+  .workspace .roof-card input:checked+.card-body::after {width:18px;height:18px;top:6px;right:6px;background-size:12px;background-color:#ffca39}
+  .workspace .roof-img {width:68px;height:57px;margin:0 auto 3px}
+  .workspace .card-body b {font-weight:600;font-size:14px}
+  .workspace .card-body small {display:none}
+  .workspace .module-settings,.adjust {padding:0;margin:0;border:none;border-radius:0;border-top:1px solid #dde4db}
+  .workspace .roof-cards {margin-bottom:13px}
+  .workspace .adjust summary,.workspace .module-settings summary {cursor:pointer;font-size:14px;line-height:1.4;padding:11px 0;font-weight:550;color:#204e3a;min-height:44px}
+  #module-description,#tilt-label {display:inline;margin-left:5px;font-weight:400;color:#456052}
+  .workspace .options span {padding:10px 4px;font-size:14px}
+  .workspace .adjust .label {display:none}
+  .workspace .adjust p {margin:8px 0 12px}
+  .workspace .module-settings .grid3 {grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .workspace .module-settings .grid3 label {min-width:0}
+  #roof-summary {margin-bottom:12px}
+  #roof-summary .areas {margin-top:0}
+  #roof-summary .areas>div {background:#edf4ee}
+  .facing {font-size:14px;flex-wrap:wrap;gap:4px}
+  .fit {font-size:15px}
+  .workspace .units {margin:0 0 12px}
+  #home-usage .units {grid-template-columns:1fr 1fr 1.65fr}
+  .workspace .chips {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .workspace .chips button {font-size:13px;font-weight:550;padding:0 1px;line-height:1.25;min-height:44px}
+  .workspace .big-input {display:block}
+  .workspace .big-input input {background:#fff;min-height:50px;font-size:19px;padding-right:75px}
+  #kwh-hint:empty {display:none}
+  #calculate {width:100%;margin-top:16px;font-size:17px;min-height:52px}
+  @media(max-width:940px) {
+    .top-inner,#calc {max-width:790px}
+    .workspace {grid-template-columns:minmax(0,1fr);gap:14px}
+    .calc-intro {display:block;padding:18px 0 12px}
+    .calc-intro .roof-input {margin-top:14px;max-width:none}
+  }
+  @media(max-width:599px) {
+    .top-inner {min-height:60px;gap:6px}
+    .top .logo {font-size:16px;gap:6px}
+    .top .logo svg {width:27px}
+    .clients span {font-size:14px;min-height:42px;padding:0 10px;gap:5px}
+    .top-link {display:none}
+    .calc-intro h1 {font-size:clamp(23px,6.65vw,32px)}
+    .calc-intro p {font-size:14px;line-height:1.38;margin-top:7px}
+    .workspace .step {padding:14px;border-radius:19px}
+    .workspace #step-place {padding:11px}
+    .search {gap:5px}
+    #address {padding:0 9px;min-height:46px;font-size:16px}
+    .search-field .ic {display:none}
+    #find {min-height:46px;padding:0 11px;font-size:14px}
+    #locate {width:44px;min-height:46px}
+    #search-help,#map-note {font-size:12px}
+    #draw-hint {min-height:56px;padding:9px 12px;margin-top:10px;font-size:13px}
+    #map {height:clamp(264px,44svh,440px)}
+    .mark-example {margin:0}
+    .map-tools .tool {font-size:13px;padding:0 10px}
+    #step-roof .units span {font-size:14px}
+    .workspace .roof-cards {gap:5px}
+    .workspace .card-body b {font-size:13px}
+    .workspace .chips {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dim {font-size:13px;line-height:1.25}
+    .dims {gap:6px}
+    .dim input {padding:0 28px 0 8px}
+    .dim .unit i {right:10px}
+  }
+  @media(max-width:379px) {
+    .clients .ic {display:none}
+    .top .logo {font-size:14px}
+    .workspace .card-body b {font-size:12px}
+    #step-roof .seg span {font-size:13px}
+    .search-field input::placeholder {font-size:13px}
+  }
+}

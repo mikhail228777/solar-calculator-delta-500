@@ -1,0 +1,203 @@
+/* Every block fits a laptop screen: 1521 × 704 px with an 84 px header leaves 620 px.
+   --k grows with the height of the window, so large monitors get larger type, not longer pages. */
+/* One heading face for the whole page. */
+main>section:not(.hero) h2,.delta h3{font-family:var(--font);font-weight:650;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+
+.places .section-head,.biz-entry .wrap>div{max-width:none}
+.places .macro-study button{aspect-ratio:4/3}
+.places .macro-study img{object-position:center}
+.biz-entry{background:#14261b;color:#fff}
+.biz-entry h2{color:#fff;margin:0 0 14px}
+.biz-entry .lead{color:#d5ddd6;margin:0 0 24px;max-width:34em}
+.biz-entry .wrap{display:grid;gap:28px;align-items:center}
+.biz-entry img{display:block;width:100%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 12% 90%,transparent),linear-gradient(transparent,#000 12% 88%,transparent);mask-composite:intersect}
+.offer-price span{font-family:var(--font);letter-spacing:-.04em}
+body :is(main,.bottom-bar,.menu,dialog) .btn-gold{background:#ffc93c;color:#14261b}
+body :is(main,.bottom-bar,.menu,dialog) .btn-gold:hover{background:#ffd666}
+
+.options-pictures{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px}
+.quiz .options-pictures .option{display:block;padding:0 0 15px;overflow:hidden;text-align:center;font-size:18px;font-weight:600}
+.quiz .options-pictures img{display:block;width:100%;height:auto;aspect-ratio:1.45;object-fit:cover;margin:0 0 13px;transition:scale .4s}
+.quiz .options-pictures .option:hover img{scale:1.04}
+.quiz-section .quiz-doc{margin-top:26px;display:inline-flex;background:none;border:1px solid #ffffff4d;color:#fff}
+.quiz-section .quiz-doc:hover{background:#ffffff14}
+.quiz-section .quiz-doc :is(span,small,.icon){color:inherit}
+.quiz-section .quiz-doc small{font-size:14px;color:#cdd8d0}
+
+.roof-safety{list-style:none;padding:0;margin-top:12px;display:grid;gap:8px 32px;font-size:16px;line-height:1.4}
+.roof-safety li{display:flex;gap:10px;align-items:flex-start;margin:0}
+.roof-safety .icon{flex:none;width:24px;height:24px;color:#0e7952}
+
+#system{background:radial-gradient(circle at 68% 48%,#3d4a35,#0f1f16 72%);color:#fff}
+#system h2{color:#fff}
+.energy-model{position:relative;margin:0;grid-area:media}
+.energy-model>img{display:block;width:100%;height:auto;filter:drop-shadow(0 20px 20px #0005);transition:filter .5s}
+.energy-model>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+[data-flow=night] .energy-model>img,[data-flow=outage] .energy-model>img{filter:brightness(.62) saturate(.8) drop-shadow(0 24px 18px #0007)}
+[data-flow=night] .energy-model [data-pv],[data-flow=outage] .energy-model [data-pv]{filter:brightness(.6)}
+.house-glow{opacity:0;mix-blend-mode:screen;transition:opacity .5s}
+:is([data-flow=night],[data-flow=outage]) .house-glow{opacity:1}
+.flow{stroke-dasharray:13 11;opacity:0;transition:opacity .3s}
+[data-flow=day] :is(.flow-sun,.flow-charge,.flow-home),[data-flow=night] :is(.flow-store,.flow-home,.flow-grid),[data-flow=outage] :is(.flow-store,.flow-home){opacity:1}
+.flow-grid{stroke:#bce6dd}
+@media(prefers-reduced-motion:no-preference){.live .flow{animation:run 1s linear infinite}@keyframes run{to{stroke-dashoffset:-24}}}
+.part-pin{position:absolute;translate:-50% -50%;border:0;border-radius:99px;padding:0 15px;min-height:36px;display:grid;place-items:center;font:600 15px/1 var(--font);white-space:nowrap;background:#ffcd47;color:#14261b;box-shadow:0 6px 20px #0006}
+.pin-pv{left:40%;top:27%}.pin-inv{left:79%;top:44%}.pin-bat{left:82%;top:73%}
+.pin-load{left:35%;top:73%;min-height:34px;background:#14261be0;color:#fff;font-size:14px;box-shadow:none}
+.system-layout{display:grid;gap:20px}
+#system .system-parts{list-style:none;padding:0;margin:0;display:grid;gap:0}
+#system .system-parts li{margin:0;padding:13px 0;border-top:1px solid #ffffff33;font-size:17px;line-height:1.45;color:#d5ddd0}
+#system .system-parts strong{color:#fff}
+#system #flow-description{color:#fff;font-size:16px;line-height:1.45;min-height:3em}
+.eyebrow{font-size:16px!important}
+
+.deposit{background:#0f2118;color:#fff;padding-block:48px}
+.deposit h2{color:#fff}
+.deposit-pair{display:grid;gap:16px;margin-top:24px}
+.deposit-pair>div{border-radius:22px;padding:clamp(22px,2.4vw,36px);font-size:18px;line-height:1.45}
+.deposit-pair p{margin:10px 0 0}
+.deposit-pair h3{font:600 21px/1.2 var(--font);margin:0;letter-spacing:-.02em}
+.deposit-bank{background:#1f3629}
+.deposit-bank label{display:block;margin-top:16px}
+.rate-field{display:flex;align-items:center;gap:10px;margin-top:8px}
+.rate-field input{width:5.4em;min-height:52px;box-sizing:border-box;border:2px solid #ffffff40;border-radius:12px;background:#fff;color:#14261b;font:600 21px var(--font);padding:0 14px}
+.deposit-station{background:#ffcd47;color:#14261b}
+.deposit .deposit-value{font:700 clamp(30px,3.6vw,52px)/1.1 var(--font);letter-spacing:-.03em;margin:16px 0 12px}
+.deposit-bank .deposit-value{font-size:clamp(26px,2.6vw,38px);color:#fff}
+#deposit-gap{font-weight:600}
+.deposit .footnote{color:#c6d2ca;margin:16px 0 0;max-width:none;font-size:15px}
+.deposit .footnote a{color:#ffcd47;text-decoration:underline;text-underline-offset:3px}
+
+@media(min-width:768px){
+  .biz-entry .wrap{grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,80px)}
+  .deposit-pair{grid-template-columns:1fr 1.2fr}
+  .roof-safety{grid-template-columns:1fr 1fr}
+}
+
+@media(min-width:1100px){
+  :root{--k:1;--room:620px}
+  @media(max-height:690px){:root{--k:.92;--room:568px}}
+  @media(min-height:790px){:root{--k:1.1;--room:690px}}
+  @media(min-height:880px){:root{--k:1.2;--room:750px}}
+  main>section:not(.hero):not(#equipment):not(.blackout){padding-block:calc(22px*var(--k));min-height:var(--room);box-sizing:border-box;display:grid;align-content:center}
+  main>section>.wrap{margin-block:0;padding-block:0}
+  main>section:not(.blackout) h2{font-size:calc(42px*var(--k));margin:0 0 calc(12px*var(--k))}
+  main>section .lead{font-size:18px;line-height:1.45;margin-block:0 calc(16px*var(--k))}
+  main .section-head{display:block;margin-bottom:0}
+  main .section-head .lead{max-width:none}
+  .how .timeline p{font-size:17px}
+  .how .timeline li{padding-block:13px}
+  .section-head+*,.biz-list{margin-top:18px!important}
+  .biz .biz-pic{aspect-ratio:1.5;object-fit:cover}
+  .biz .biz-list p{font-size:16px;line-height:1.45}
+
+  #monitor>.wrap{zoom:calc(.82*var(--k));max-width:1500px}
+  #savings>.wrap{zoom:calc(.86*var(--k));max-width:1440px}
+  #reserve>.wrap{zoom:calc(.79*var(--k));max-width:1500px}
+  #prices>.wrap{zoom:calc(.86*var(--k));max-width:1440px}
+  .how>.wrap{zoom:calc(.88*var(--k));max-width:1440px}
+  #faq>.wrap{zoom:calc(.86*var(--k));max-width:1440px}
+  .invest>.wrap{zoom:calc(.86*var(--k));max-width:1500px}
+
+  .places .macro-study{margin-top:0;gap:18px}
+  .places .macro-study button{aspect-ratio:auto;height:calc(400px*var(--k))}
+  .biz-entry img{height:calc(470px*var(--k));object-fit:cover}
+  .biz-entry h2{font-size:calc(52px*var(--k))!important}
+
+  .about-grid.about-grid{border:0;padding-top:0}
+  #about .plan-photo img{height:calc(460px*var(--k));aspect-ratio:auto}
+  #roof-study h2{font-size:calc(40px*var(--k));white-space:nowrap}
+  #roof-study .roof-heading{margin-bottom:calc(10px*var(--k))}
+  #roof-study .before-after{height:calc(414px*var(--k));max-height:none;min-height:0;aspect-ratio:auto;margin-block:0;container-type:size}
+  /* The photo keeps its proportions, the frame shows the band with the roof. */
+  #roof-study .before-after{--shot:56.5625cqw;--up:calc((100cqh - var(--shot))*.17)}
+  #roof-study .before-after>picture>img,#roof-study :is(.house-array,.roof-inspect){height:var(--shot);bottom:auto;top:var(--up)}
+  #roof-study .roof-copy{top:auto;bottom:calc((var(--shot) - 100cqh)*.83 + 20px);width:33%}
+  #roof-study .roof-copy h3{font-size:calc(25px*var(--k));margin-bottom:6px;white-space:nowrap}
+  #roof-study .roof-copy p{font-size:calc(16px*var(--k));line-height:1.4;max-width:none}
+  #roof-study .roof-layers{bottom:calc((var(--shot) - 100cqh)*.83 + 24px)}
+  #roof-study .roof-bottom{margin-top:8px}
+  #roof-study .roof-safety{margin-top:6px;grid-template-columns:auto auto;justify-content:space-between;gap:24px;font-size:15px}
+
+  #system .system-layout{grid-template:"title media" auto "parts media" auto "flow media" auto/minmax(0,5fr) minmax(0,7fr);gap:8px clamp(24px,4vw,64px);align-content:center;min-height:0}
+  #system .system-layout>h2{grid-area:title;align-self:end}
+  #system .system-parts{grid-area:parts}
+  #system .flow-scenarios{grid-area:flow;margin:0;display:grid;justify-items:start;gap:0;text-align:left}
+  #system .flow-options{width:max-content;margin:0}
+  #system .flow-scenarios{margin-top:8px}
+  #system #flow-description{margin:10px 0 0;text-align:left;max-width:none}
+  .energy-model{width:calc(740px*var(--k));max-width:100%;justify-self:center;margin-block:-30px}
+
+  .blackout{position:relative;height:var(--room);min-height:0;overflow:hidden}
+  .blackout .blackout-photo{height:100%;margin:0}
+  .blackout .blackout-copy{position:absolute;inset:auto 0 0;padding-bottom:26px;margin-inline:auto}
+  #contact{padding:0!important;position:relative}
+  #contact .villa-orbit,#contact .final-photo{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto}
+  #contact .villa-orbit:after{background:linear-gradient(90deg,#0a1a12f0 0,#0a1a12d9 34%,#0a1a1200 66%)}
+  #contact .villa-orbit :is(img,video){object-position:50% 30%}
+  #contact .lead{color:#e4ebe5;max-width:29em}
+  #contact .final-grid{position:relative;z-index:1;align-self:end;padding-bottom:36px}
+}
+
+/* Small print inside the scaled blocks stays readable. */
+@media(min-width:1100px){
+  :is(#savings,#prices,#reserve,#monitor,.invest,.how) :is(small,th,.meter-scale,.meter-scale span,.rate-source,.legend,.bars em,.carry,.array-note span,.quick-time button,.sensor span,.storage-options legend,.power-reading+*){font-size:17px}
+  #reserve .lead{margin-bottom:8px}
+  .invest .footnote,.offer-note,.monitor .monitor-disclaimer{font-size:17px}
+  .invest .chart-card .bars{--track:120px;margin-top:14px}
+  .invest :is(.chart-card,figcaption,.rate-note,.rate-source,.footnote,.footnote span,p){font-size:17px}
+  .invest .lead{font-size:20px}
+  :is(#savings,#reserve,.invest) :is(summary,legend,.usage-units button,.load-modes span,.reserve-target,#device-total){font-size:17px}
+  .delta-foot>span{font-size:15px}
+}
+
+/* Phone: the picture, the result and the button come without long scrolling. */
+@media(max-width:767px){
+  main>section:not(.hero):not(#equipment):not(.blackout):not(#contact){padding-block:34px}
+  main>section>.wrap{margin-top:0;padding-block:0}
+  main .section-head{display:block;margin-bottom:0}
+  main .lead{font-size:17px;line-height:1.45;margin-block:10px 18px}
+  .about-grid.about-grid{border:0}
+  .plan-photo img{height:auto}
+
+  .quiz-section .quiz-doc{order:9;margin-top:4px}
+  .monitor .smartphone{width:min(68vw,290px);margin-inline:auto}
+  .monitor .monitor-disclaimer{display:none}
+  .about .wrap{border:0;padding-top:0}
+  #system{overflow:clip}
+  #system .flow-options{width:100%;box-sizing:border-box}
+  #system .flow-options button{white-space:nowrap;padding:0 8px}
+  #reserve #devices{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #reserve #devices label{padding:9px 8px;font-size:13px}
+  #reserve .reserve-preview img{aspect-ratio:1.7;object-fit:cover}
+  #savings .carry,#savings .array-row .array-note span{display:none}
+  #savings .explain+.explain{display:none}
+
+  #roof-study .before-after{aspect-ratio:1080/1700}
+  #roof-study #roof-hint{display:none}
+  .roof-safety{padding-inline:16px}
+
+  #system .system-layout{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  #system .system-layout>h2{font-size:32px;margin:0}
+  #system .energy-model{order:1;width:112%;margin:-18px -6% -14px}
+  #system .flow-scenarios{order:2;display:block;margin:0;text-align:left}
+  #system .flow-options button{flex:1}
+  #system #flow-description{margin-top:10px;max-width:none;text-align:left}
+  #system .system-parts{order:3}
+  .part-pin{font-size:13px;min-height:28px;padding:0 10px}
+  .pin-inv{left:78%}.pin-bat{left:80%}
+
+  body[data-mode=home] .offer[data-mode-offer=business],body[data-mode=business] .offer[data-mode-offer=home]{display:none}
+  .offer .offer-note{margin-top:10px}
+  .biz .biz-list{display:grid;gap:18px;margin-top:18px}
+  .biz .biz-list li{display:grid;grid-template-columns:42% 1fr;gap:2px 14px;padding:0;margin:0;align-content:start}
+  .biz .biz-list .biz-pic{grid-row:1/4;width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin:0}
+  .biz .biz-list .icon{display:none}
+  .biz .biz-list h3{margin:0;font-size:18px;align-self:end}
+  .biz .biz-list p{margin:4px 0 0;font-size:15px;line-height:1.4}
+}
+
+@media(min-width:1700px){
+  .cover .house-model{width:min(56vw,calc((min(100svh,1000px) - 84px - 104px)*2.05));right:0}
+  .cover-copy{width:580px}
+}

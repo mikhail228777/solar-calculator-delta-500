@@ -1,39 +1,17 @@
+import { drawArray } from './hero-array.js?v=2';
 import {snapshot} from './house-profile.js?v=1';
 
-// Sky, title, model and modules are separate planes of one scene.
-import {drawArray, pins} from './hero-array.js?v=1';
+// The light on the glass of the model follows the pointer.
 const hero = document.querySelector('.hero');
 const motionOff = matchMedia('(prefers-reduced-motion: reduce)');
 const limit = n => Math.min(1, Math.max(0, n));
-const frame = hero.querySelector('.estate-frame');
-const model = hero.querySelector('.house-model');
-drawArray(model.querySelector('.roof-array'));
-function frameArtwork() {
-  const skyX = (hero.offsetWidth * .135 - frame.offsetLeft) * 1774 / Math.max(frame.offsetWidth,1);
-  frame.querySelector('.sky-track').setAttribute('transform', 'translate(' + skyX + ' 0)');
-  for (const [name,[x,y]] of Object.entries(pins)) {
-    hero.style.setProperty('--' + name + '-x', (model.offsetLeft + model.offsetWidth * x) + 'px');
-    hero.style.setProperty('--' + name + '-y', (model.offsetTop + model.offsetHeight * y) + 'px');
-  }
-}
-const sceneSize = new ResizeObserver(frameArtwork);
-sceneSize.observe(frame);
-sceneSize.observe(model);
-window.addEventListener('resize', frameArtwork);
-frameArtwork();
-let pointerX = .42, pointerY = .5, pending = false;
+drawArray(hero.querySelector('.roof-array'));
+let pointerX = .42, pending = false;
 function updateHero() {
   pending = false;
   const offset = motionOff.matches ? 0 : limit(scrollY / hero.offsetHeight);
-  hero.querySelector('.roof-point').style.pointerEvents = offset > .12 ? 'none' : '';
   const px = motionOff.matches ? .5 : pointerX;
-  const py = motionOff.matches ? .5 : pointerY;
-  const travel = offset * Math.min(115,hero.offsetHeight*.145);
-  hero.style.setProperty('--head-y', (travel + (py-.5)*5) + 'px');
-  hero.style.setProperty('--head-x', ((px-.5)*10) + 'px');
   hero.style.setProperty('--glint', (px*900 + offset*420) + 'px');
-  hero.style.setProperty('--trace', limit(offset*3.5));
-  hero.style.setProperty('--fade-point', 1-limit(offset*8));
 }
 function scheduleHero() {
   if (!pending) { pending = true; requestAnimationFrame(updateHero); }
@@ -41,14 +19,14 @@ function scheduleHero() {
 hero.addEventListener('pointermove', e => {
   if (motionOff.matches || e.pointerType !== 'mouse') return;
   pointerX = e.clientX / hero.clientWidth;
-  pointerY = (e.clientY + scrollY) / hero.offsetHeight;
   scheduleHero();
 });
-hero.addEventListener('pointerleave', () => {pointerX = .42; pointerY = .5; scheduleHero();});
+hero.addEventListener('pointerleave', () => {pointerX = .42; scheduleHero();});
 window.addEventListener('scroll', () => {
   if (scrollY < hero.offsetHeight + innerHeight) scheduleHero();
 }, {passive:true});
 motionOff.addEventListener('change', scheduleHero);
+window.addEventListener('resize', scheduleHero);
 updateHero();
 
 const monitor = document.getElementById('monitor');
