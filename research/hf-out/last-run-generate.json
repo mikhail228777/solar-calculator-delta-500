@@ -1,6 +1,6 @@
 [
   {
-    "id": "kit-canopy",
+    "id": "kit-garage2",
     "endpoint": "xai/grok-imagine-image-2.0",
     "action": "generate",
     "estimate": {
@@ -15,111 +15,11 @@
     },
     "estimatedUsd": 0.063,
     "httpStatus": 200,
-    "requestId": "01a2bd5d-da7c-74a7-9c43-0b841e47a137",
-    "finalStatus": "completed",
-    "file": "research/hf-out/kit-canopy.png"
-  },
-  {
-    "id": "kit-garage",
-    "endpoint": "xai/grok-imagine-image-2.0",
-    "action": "generate",
-    "estimate": {
-      "type": "estimate",
-      "credits": "1.008",
-      "usd": "0.063",
-      "discount": {
-        "percentage": "30.00",
-        "credits": "0.432",
-        "usd": "0.027"
-      }
-    },
-    "estimatedUsd": 0.063,
-    "httpStatus": 200,
-    "requestId": "01a2bd5e-8370-7084-beda-376b396d1288",
-    "finalStatus": "completed",
-    "file": "research/hf-out/kit-garage.png"
-  },
-  {
-    "id": "kit-ground",
-    "endpoint": "xai/grok-imagine-image-2.0",
-    "action": "generate",
-    "estimate": {
-      "type": "estimate",
-      "credits": "1.008",
-      "usd": "0.063",
-      "discount": {
-        "percentage": "30.00",
-        "credits": "0.432",
-        "usd": "0.027"
-      }
-    },
-    "estimatedUsd": 0.063,
-    "httpStatus": 200,
-    "requestId": "01a2bd5f-178a-76f0-85b7-1505f59ec40a",
-    "finalStatus": "completed",
-    "file": "research/hf-out/kit-ground.png"
-  },
-  {
-    "id": "kit-cafe",
-    "endpoint": "xai/grok-imagine-image-2.0",
-    "action": "generate",
-    "estimate": {
-      "type": "estimate",
-      "credits": "1.008",
-      "usd": "0.063",
-      "discount": {
-        "percentage": "30.00",
-        "credits": "0.432",
-        "usd": "0.027"
-      }
-    },
-    "estimatedUsd": 0.063,
-    "httpStatus": 200,
-    "requestId": "01a2bd5f-d3e0-77c8-bd1f-2d2313fb44f5",
-    "finalStatus": "completed",
-    "file": "research/hf-out/kit-cafe.png"
-  },
-  {
-    "id": "kit-warehouse",
-    "endpoint": "xai/grok-imagine-image-2.0",
-    "action": "generate",
-    "estimate": {
-      "type": "estimate",
-      "credits": "1.008",
-      "usd": "0.063",
-      "discount": {
-        "percentage": "30.00",
-        "credits": "0.432",
-        "usd": "0.027"
-      }
-    },
-    "estimatedUsd": 0.063,
-    "httpStatus": 200,
-    "requestId": "01a2bd60-7ba7-7579-b12b-172600bffb0e",
-    "finalStatus": "completed",
-    "file": "research/hf-out/kit-warehouse.png"
-  },
-  {
-    "id": "kit-workshop",
-    "endpoint": "xai/grok-imagine-image-2.0",
-    "action": "generate",
-    "estimate": {
-      "type": "estimate",
-      "credits": "1.008",
-      "usd": "0.063",
-      "discount": {
-        "percentage": "30.00",
-        "credits": "0.432",
-        "usd": "0.027"
-      }
-    },
-    "estimatedUsd": 0.063,
-    "httpStatus": 200,
-    "requestId": "01a2bd61-6079-7b1e-bd2e-12f2a4af5532",
+    "requestId": "01a2bd62-d888-7a76-9da1-719dde2bead8",
     "finalStatus": "failed"
   },
   {
-    "id": "kit-parking",
+    "id": "kit-workshop2",
     "endpoint": "xai/grok-imagine-image-2.0",
     "action": "generate",
     "estimate": {
@@ -134,7 +34,26 @@
     },
     "estimatedUsd": 0.063,
     "httpStatus": 200,
-    "requestId": "01a2bd61-7630-7dd0-becf-be9dd7b0ce53",
+    "requestId": "01a2bd62-ee23-7ea3-af53-9156bf6065c7",
+    "finalStatus": "failed"
+  },
+  {
+    "id": "kit-parking2",
+    "endpoint": "xai/grok-imagine-image-2.0",
+    "action": "generate",
+    "estimate": {
+      "type": "estimate",
+      "credits": "1.008",
+      "usd": "0.063",
+      "discount": {
+        "percentage": "30.00",
+        "credits": "0.432",
+        "usd": "0.027"
+      }
+    },
+    "estimatedUsd": 0.063,
+    "httpStatus": 200,
+    "requestId": "01a2bd63-03e9-7273-a0d1-feb8b2a11645",
     "finalStatus": "failed"
   }
 ]
