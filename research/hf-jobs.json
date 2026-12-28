@@ -1,34 +1,97 @@
 {
-  "action": "generate",
-  "maxUsd": 0.2,
-  "jobs": [
-    {
-      "id": "dio-night-grok",
-      "endpoint": "xai/grok-imagine-image-2.0",
-      "body": {
-        "prompt": "Relight this exact architectural scale model as a clear night scene. Same house, same camera angle, same framing, same scale, every object stays in exactly the same place and shape, bare metal roof without solar panels. Deep blue moonlight falls softly from the upper left on the metal roof, grass, birch tree and timber walls, darker cool shadows. Strong warm golden light glows from the interior through all the windows, the wall lamp and the garden path lights, spilling onto the terrace, steps and nearby grass. Plain seamless uniform dark navy background. Crisp premium architectural visualization, very sharp. No text.",
-        "image_urls": [
-          "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/dio-day-grok.png"
-        ],
-        "resolution": "2k",
-        "aspect_ratio": "4:3",
-        "quality": "medium"
-      }
-    },
-    {
-      "id": "dio-night-qwen",
-      "endpoint": "alibaba/qwen-image-3/edit",
-      "body": {
-        "prompt": "Relight this exact architectural scale model as a clear night scene. Same house, same camera angle, same framing, same scale, every object stays in exactly the same place and shape, bare metal roof without solar panels. Deep blue moonlight falls softly from the upper left on the metal roof, grass, birch tree and timber walls, darker cool shadows. Strong warm golden light glows from the interior through all the windows, the wall lamp and the garden path lights, spilling onto the terrace, steps and nearby grass. Plain seamless uniform dark navy background. Crisp premium architectural visualization, very sharp. No text.",
-        "negative_prompt": "solar panels, text, changed framing, moon",
-        "image_urls": [
-          "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/dio-day-grok.png"
-        ],
-        "resolution": "2k",
-        "aspect_ratio": "4:3",
-        "prompt_extend": false,
-        "enable_thinking": false
-      }
-    }
-  ]
+ "action": "generate",
+ "maxUsd": 0.6,
+ "jobs": [
+  {
+   "id": "kit-canopy",
+   "endpoint": "xai/grok-imagine-image-2.0",
+   "body": {
+    "prompt": "A carport for two cars standing in the yard next to a small part of a timber house: graphite steel posts, one single-slope flat roof made entirely of twelve black solar modules in two rows of six. Two generic modern cars, one dark grey and one white, parked under it on paving. Same visual style as the reference: premium architectural scale model on a dark wooden plinth with real grass, small shrubs, warm light timber and graphite standing seam metal, warm interior light at dusk, soft shadows, very sharp. Every solar module is identical in size, portrait 1 by 2 metres, uniformly matte black with thin black frames, no white or silver lines, all modules flush in one flat plane with equal small gaps, nothing floating. Plain seamless uniform very dark green background #14261b. Whole model in frame, three-quarter view from slightly above, large in frame. No people, no text, no logos.",
+    "image_urls": [
+     "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/dio-day-grok.png"
+    ],
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "quality": "medium"
+   }
+  },
+  {
+   "id": "kit-garage",
+   "endpoint": "xai/grok-imagine-image-2.0",
+   "body": {
+    "prompt": "A separate single-storey detached garage with one wide closed sectional door and warm wall lamp, vertical timber cladding, single-pitch graphite metal roof carrying ten black solar modules in two rows of five, a short paved driveway. Same visual style as the reference: premium architectural scale model on a dark wooden plinth with real grass, small shrubs, warm light timber and graphite standing seam metal, warm interior light at dusk, soft shadows, very sharp. Every solar module is identical in size, portrait 1 by 2 metres, uniformly matte black with thin black frames, no white or silver lines, all modules flush in one flat plane with equal small gaps, nothing floating. Plain seamless uniform very dark green background #14261b. Whole model in frame, three-quarter view from slightly above, large in frame. No people, no text, no logos.",
+    "image_urls": [
+     "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/dio-day-grok.png"
+    ],
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "quality": "medium"
+   }
+  },
+  {
+   "id": "kit-ground",
+   "endpoint": "xai/grok-imagine-image-2.0",
+   "body": {
+    "prompt": "A ground-mounted solar array on green grass in the garden: one low tilted galvanised steel frame with twelve black solar modules in two rows of six, facing the viewer, a small timber house with warm windows in the background corner of the same plinth, shrubs around. Same visual style as the reference: premium architectural scale model on a dark wooden plinth with real grass, small shrubs, warm light timber and graphite standing seam metal, warm interior light at dusk, soft shadows, very sharp. Every solar module is identical in size, portrait 1 by 2 metres, uniformly matte black with thin black frames, no white or silver lines, all modules flush in one flat plane with equal small gaps, nothing floating. Plain seamless uniform very dark green background #14261b. Whole model in frame, three-quarter view from slightly above, large in frame. No people, no text, no logos.",
+    "image_urls": [
+     "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/dio-day-grok.png"
+    ],
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "quality": "medium"
+   }
+  },
+  {
+   "id": "kit-cafe",
+   "endpoint": "xai/grok-imagine-image-2.0",
+   "body": {
+    "prompt": "A small one-storey roadside cafe with large glazed front, warm lights, outdoor tables under a timber terrace, flat roof with low parapet carrying two neat rows of eight black solar modules on low tilted frames, all facing the same way. Same visual style as the reference: premium architectural scale model on a dark wooden plinth with real grass, small shrubs, warm light timber and graphite standing seam metal, warm interior light at dusk, soft shadows, very sharp. Every solar module is identical in size, portrait 1 by 2 metres, uniformly matte black with thin black frames, no white or silver lines, all modules flush in one flat plane with equal small gaps, nothing floating. Plain seamless uniform very dark green background #14261b. Whole model in frame, three-quarter view from slightly above, large in frame. No people, no text, no logos.",
+    "image_urls": [
+     "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/dio-day-grok.png"
+    ],
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "quality": "medium"
+   }
+  },
+  {
+   "id": "kit-warehouse",
+   "endpoint": "xai/grok-imagine-image-2.0",
+   "body": {
+    "prompt": "A compact small business warehouse, about 20 by 12 metres, one storey, graphite sandwich panels, two loading doors, one small white delivery van at the gate, low-pitch gable roof with sixteen black solar modules in two rows of eight on the near slope. Same visual style as the reference: premium architectural scale model on a dark wooden plinth with real grass, small shrubs, warm light timber and graphite standing seam metal, warm interior light at dusk, soft shadows, very sharp. Every solar module is identical in size, portrait 1 by 2 metres, uniformly matte black with thin black frames, no white or silver lines, all modules flush in one flat plane with equal small gaps, nothing floating. Plain seamless uniform very dark green background #14261b. Whole model in frame, three-quarter view from slightly above, large in frame. No people, no text, no logos.",
+    "image_urls": [
+     "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/dio-day-grok.png"
+    ],
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "quality": "medium"
+   }
+  },
+  {
+   "id": "kit-workshop",
+   "endpoint": "xai/grok-imagine-image-2.0",
+   "body": {
+    "prompt": "A small workshop with an attached two-storey glazed office, graphite and timber facade, wide workshop gate slightly open with warm light and machine tools inside, flat roof with three neat rows of black solar modules on low tilted frames. Same visual style as the reference: premium architectural scale model on a dark wooden plinth with real grass, small shrubs, warm light timber and graphite standing seam metal, warm interior light at dusk, soft shadows, very sharp. Every solar module is identical in size, portrait 1 by 2 metres, uniformly matte black with thin black frames, no white or silver lines, all modules flush in one flat plane with equal small gaps, nothing floating. Plain seamless uniform very dark green background #14261b. Whole model in frame, three-quarter view from slightly above, large in frame. No people, no text, no logos.",
+    "image_urls": [
+     "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/dio-day-grok.png"
+    ],
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "quality": "medium"
+   }
+  },
+  {
+   "id": "kit-parking",
+   "endpoint": "xai/grok-imagine-image-2.0",
+   "body": {
+    "prompt": "A business parking lot canopy: a long graphite steel carport over five parked generic cars, its single flat sloping roof made entirely of black solar modules in two rows of ten, a small corner of a glazed office building behind on the same plinth. Same visual style as the reference: premium architectural scale model on a dark wooden plinth with real grass, small shrubs, warm light timber and graphite standing seam metal, warm interior light at dusk, soft shadows, very sharp. Every solar module is identical in size, portrait 1 by 2 metres, uniformly matte black with thin black frames, no white or silver lines, all modules flush in one flat plane with equal small gaps, nothing floating. Plain seamless uniform very dark green background #14261b. Whole model in frame, three-quarter view from slightly above, large in frame. No people, no text, no logos.",
+    "image_urls": [
+     "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-out/dio-day-grok.png"
+    ],
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "quality": "medium"
+   }
+  }
+ ]
 }
