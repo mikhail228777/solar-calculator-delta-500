@@ -1,61 +1,32 @@
 {
   "action": "generate",
-  "maxUsd": 1,
-  "allowTokenPriced": true,
+  "maxUsd": 0.2,
   "jobs": [
     {
-      "id": "img-home-wide-bare-qwen",
+      "id": "dio-day-qwen",
       "endpoint": "alibaba/qwen-image-3/edit",
       "body": {
-        "prompt": "Remove all the solar panels from the roof. Show the same dark graphite standing-seam metal roof without any panels, rails or cables. Keep everything else exactly the same: the house, camera angle, framing, windows, lights, garden, sky, colors and lighting. Photorealistic, no text.",
-        "negative_prompt": "solar panels, panels, rails, text, watermark, people, changed framing",
+        "prompt": "Remove all the solar panels, rails and their shadow from the roof. The front roof slope must be completely bare: clean dark graphite standing-seam metal with straight continuous vertical seams, evenly lit. Keep everything else exactly the same: the same architectural scale model of a timber barnhouse with panoramic windows, warm lit interior, birch tree, shrubs, steps, white inverter and battery on the gable wall, lawn on a dark walnut plinth, same camera angle, same framing, same scale. Plain seamless uniform light warm grey background. Crisp premium architectural visualization, very sharp fine detail in timber cladding, grass and glass, soft morning daylight. No text.",
+        "negative_prompt": "solar panels, rails, text, watermark, people, changed framing, cropped plinth, blur",
         "image_urls": [
-          "https://mikhail228777.github.io/solar-calculator-delta-500/research/hf-in/home-wide.jpg"
+          "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-in/diorama.jpg"
         ],
         "resolution": "2k",
-        "aspect_ratio": "16:9",
+        "aspect_ratio": "4:3",
         "prompt_extend": false,
         "enable_thinking": false
       }
     },
     {
-      "id": "img-home-tall-bare-qwen",
-      "endpoint": "alibaba/qwen-image-3/edit",
-      "body": {
-        "prompt": "Remove all the solar panels from the roof. Show the same dark graphite standing-seam metal roof without any panels, rails or cables. Keep everything else exactly the same: the house, camera angle, framing, windows, lights, garden, sky, colors and lighting. Photorealistic, no text.",
-        "negative_prompt": "solar panels, panels, rails, text, watermark, people, changed framing",
-        "image_urls": [
-          "https://mikhail228777.github.io/solar-calculator-delta-500/research/hf-in/home-tall.jpg"
-        ],
-        "resolution": "2k",
-        "aspect_ratio": "9:16",
-        "prompt_extend": false,
-        "enable_thinking": false
-      }
-    },
-    {
-      "id": "img-home-wide-bare-grok",
+      "id": "dio-day-grok",
       "endpoint": "xai/grok-imagine-image-2.0",
       "body": {
-        "prompt": "Remove all the solar panels from the roof. Show the same dark graphite standing-seam metal roof without any panels, rails or cables. Keep everything else exactly the same: the house, camera angle, framing, windows, lights, garden, sky, colors and lighting. Photorealistic, no text.",
+        "prompt": "Remove all the solar panels, rails and their shadow from the roof. The front roof slope must be completely bare: clean dark graphite standing-seam metal with straight continuous vertical seams, evenly lit. Keep everything else exactly the same: the same architectural scale model of a timber barnhouse with panoramic windows, warm lit interior, birch tree, shrubs, steps, white inverter and battery on the gable wall, lawn on a dark walnut plinth, same camera angle, same framing, same scale. Plain seamless uniform light warm grey background. Crisp premium architectural visualization, very sharp fine detail in timber cladding, grass and glass, soft morning daylight. No text.",
         "image_urls": [
-          "https://mikhail228777.github.io/solar-calculator-delta-500/research/hf-in/home-wide.jpg"
+          "https://raw.githubusercontent.com/mikhail228777/solar-calculator-delta-500/ccr-db917492-zv4er7/research/hf-in/diorama.jpg"
         ],
         "resolution": "2k",
-        "aspect_ratio": "16:9",
-        "quality": "medium"
-      }
-    },
-    {
-      "id": "img-home-tall-bare-grok",
-      "endpoint": "xai/grok-imagine-image-2.0",
-      "body": {
-        "prompt": "Remove all the solar panels from the roof. Show the same dark graphite standing-seam metal roof without any panels, rails or cables. Keep everything else exactly the same: the house, camera angle, framing, windows, lights, garden, sky, colors and lighting. Photorealistic, no text.",
-        "image_urls": [
-          "https://mikhail228777.github.io/solar-calculator-delta-500/research/hf-in/home-tall.jpg"
-        ],
-        "resolution": "2k",
-        "aspect_ratio": "9:16",
+        "aspect_ratio": "4:3",
         "quality": "medium"
       }
     }
