@@ -13,8 +13,8 @@ function setMeter(input, value) {
 
 const consumption = byId('usage-example');
 const examples = {
-  home: { units: 'bill', value: 3500, ranges: {bill:[500,21000,100], kwh:[70,3000,10]} },
-  business: { units: 'bill', value: 85500, ranges: {bill:[10000,375000,500], kwh:[800,30000,100]} }
+  home: { units: 'bill', value: 3500, card: 700, ranges: {bill:[500,21000,100], kwh:[70,3000,10]} },
+  business: { units: 'bill', value: 85500, card: 2850, ranges: {bill:[10000,375000,500], kwh:[800,30000,100]} }
 };
 // Instantaneous supply is a separate illustration, never an input to annual savings.
 const skies = [...document.querySelectorAll('[data-sun]')];
@@ -149,8 +149,6 @@ export function showSavings(mode, kw, site, irradiation) {
     byId('fact-saving').textContent = '≈ ' + rubles(saving) + (home ? '' : ' в год');
     byId('fact-bill').textContent = 'экономия' + (home ? ' за год' : '') + ' при счёте ' + rubles(before) + '/мес.';
     const panels = { one: ' панель', few: ' панели' }[new Intl.PluralRules('ru').select(count)] || ' панелей';
-    byId('fact-size').textContent = home ? count + panels : kw + ' кВт';
-    byId('fact-size-note').textContent = home ? 'станция ' + kw + ' кВт на одном скате' : 'станция для небольшого предприятия';
     byId('fact-cost').textContent = rubles(cost);
     byId('bill-before').textContent = rubles(before);
     byId('bill-after').textContent = rubles(before - saving / 12);
@@ -161,7 +159,11 @@ export function showSavings(mode, kw, site, irradiation) {
     byId('array-cost').textContent = rubles(cost);
     const years = Math.round(cost / saving * 10) / 10;
     const unit = { one: 'год', few: 'года', many: 'лет', other: 'года' }[new Intl.PluralRules('ru').select(years)];
-    byId('break-even').textContent = '≈ ' + number(years) + ' ' + unit;
+    const payback = '≈ ' + number(years) + ' ' + unit;
+    byId('break-even').textContent = payback;
+    byId('fact-size').textContent = home ? count + panels : payback;
+    byId('fact-size-note').textContent = home ? 'станция ' + kw + ' кВт на одном скате' : 'простая окупаемость при таком счёте';
+    byId('fact-cost-note').textContent = home ? 'под ключ, аккумулятор отдельно' : 'станция ' + kw + ' кВт под ключ, без аккумулятора';
     const params = new URLSearchParams({mode});
     const origin = profile.source || profile;
     params.set(origin.units + (home ? '' : 'b'), String(origin.value));
@@ -171,6 +173,13 @@ export function showSavings(mode, kw, site, irradiation) {
     params.set('input','dims');
     byId('example-dims').hash = params.toString();
   }
+  // Price cards show the result next to the price, for a bill in proportion to the station.
+  document.querySelectorAll('[data-price="' + mode + '"] li[data-kw]').forEach(card => {
+    const kw = Number(card.dataset.kw);
+    const bill = examples[mode].card * kw;
+    const [offer] = billOptions([kw], perKw, {...p, consumption:bill / p.tariff, selfUse:p.selfUse / 100, maxShare:PRICES.maxCoverage / 100});
+    card.querySelector('.price-gain').innerHTML = '<b>≈ ' + rubles(offer.saving) + ' экономии в год</b>при счёте ' + rubles(bill) + ' в месяц';
+  });
   options.forEach((button, i) => {
     button.textContent = sizes[i] + ' кВт';
     button.onclick = () => {

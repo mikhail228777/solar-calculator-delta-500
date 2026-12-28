@@ -1,5 +1,5 @@
 import { heroScroll } from './hero-scroll.js?v=1';
-import { showSavings } from './cinema.js?v=13';
+import { showSavings } from './cinema.js?v=14';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
 // Landing page v2: contacts, home/business mode, hero media, quiz, lead form, slow reveals.
@@ -162,9 +162,9 @@ function loadHeroMedia() {
   showDayExample();
 }
 
-// Money comes first for a business, the living house comes first for a family.
+// The cover makes a promise and the next block proves it: light without the grid for a family, money for a business.
 const ORDER = {
-  home: ['savings','blackout','reserve','roof-study','equipment','places','quiz','prices','system','how','for-business','faq','contact'],
+  home: ['blackout','reserve','savings','quiz','prices','system','roof-study','equipment','places','for-business','how','faq','contact'],
   business: ['savings','deposit','enterprise','invest','prices','checks','how','quiz','faq','contact']
 };
 const audience = document.querySelectorAll('.cover [data-audience]');
@@ -209,7 +209,7 @@ function setMode(next, { user = false } = {}) {
     if (changed) {
       cancelStep();
       syncQuizSegment();
-      if (current > 1) showStep(1, false);
+      showStep(2, false);
     }
     requestAnimationFrame(onScroll);
   }
@@ -327,6 +327,7 @@ function showStep(number, focus = true) {
   progress.forEach((bar, index) => bar.classList.toggle('done', index < number));
   label.textContent = `Шаг ${number} из ${steps.length}`;
   back.hidden = number === 1;
+  back.textContent = number === 2 ? (answers.segment === 'home' ? 'Считаем для дома. Изменить' : 'Считаем для бизнеса. Изменить') : 'Назад';
   const target = steps[number - 1].querySelector('input, .option');
   if (target && focus) target.focus({ preventScroll: true });
 }
@@ -342,19 +343,20 @@ document.getElementById('quiz-card').addEventListener('click', event => {
   if (Number(option.closest('.quiz-step')?.dataset.step) !== current) return;
   option.closest('.options').querySelectorAll('.option').forEach(item => item.setAttribute('aria-pressed', String(item === option)));
   const { name, value } = option.dataset;
+  const next = Math.min(current + 1, steps.length);
+  if (current <= 2) reachGoal('quiz_start');
   if (name === 'segment') {
     if (answers.segment !== value) answers.extra = answers.kwh = answers.billb = null;
     answers.segment = value;
     renderQuiz();
     if (value !== mode) setMode(value, { user: true });
-    reachGoal('quiz_start');
   }
   if (name === 'usage') {
     answers.kwh = answers.segment === 'home' ? Number(value) : null;
     answers.billb = answers.segment === 'business' ? Number(value) : null;
   }
   if (name === 'extra') answers.extra = value;
-  stepping = setTimeout(() => { stepping = undefined; showStep(Math.min(current + 1, steps.length)); }, motion ? 220 : 0);
+  stepping = setTimeout(() => { stepping = undefined; showStep(next); }, motion ? 220 : 0);
 });
 back.addEventListener('click', () => {
   cancelStep();
@@ -483,7 +485,7 @@ function drawTariff() {
   const percent = `${PRICES.tariffGrowth}%`;
   document.querySelectorAll('[data-rate-text]').forEach(node => { node.textContent = percent; });
   const later = at(10);
-  document.getElementById('rate-note').textContent = `При таком росте через 10 лет киловатт-час из сети будет стоить около ${price(later)} ₽. Средняя стоимость выработки станции за ${PRICES.lifeYears} лет — ${price(OWN)} ₽ за кВт·ч.`;
+  document.getElementById('rate-note').textContent = `При таком росте через 10 лет киловатт-час из сети будет стоить около ${price(later)}\u00a0₽. Средняя стоимость выработки станции за ${PRICES.lifeYears} лет — ${price(OWN)}\u00a0₽ за кВт·ч.`;
 }
 drawTariff();
 
@@ -559,5 +561,6 @@ setMode([linkMode, store.get()].find(v => ['home', 'business'].includes(v)) || '
 loadClimate({lat: 47.2357, lon: 39.7015}).then(data => { irradiation = data.irradiation; showDayExample(); }).catch(() => { /* Keep the regional estimate. */ });
 answers.segment = mode;
 renderQuiz();
-showStep(1, false);
+// The visitor has already chosen a home or a business, so the quiz opens on the next question.
+showStep(2, false);
 onScroll();

@@ -159,7 +159,7 @@ body :is(main,.bottom-bar,.menu,dialog) .btn-gold:hover{background:#ffd666}
   :is(#savings,#prices,#reserve,#monitor,.invest,.how) :is(small,th,.meter-scale,.meter-scale span,.rate-source,.legend,.bars em,.carry,.array-note span,.quick-time button,.sensor span,.storage-options legend,.power-reading+*){font-size:17px}
   #reserve .lead{margin-bottom:8px}
   .invest .footnote,.offer-note,.monitor .monitor-disclaimer{font-size:17px}
-  .invest .chart-card .bars{--track:120px;margin-top:14px}
+  .invest .chart-card .bars{--track:210px;margin-top:14px}
   .invest :is(.chart-card,figcaption,.rate-note,.rate-source,.footnote,.footnote span,p){font-size:17px}
   .invest .lead{font-size:20px}
   :is(#savings,#reserve,.invest) :is(summary,legend,.usage-units button,.load-modes span,.reserve-target,#device-total){font-size:17px}
@@ -258,7 +258,7 @@ body main .biz-entry .btn-gold:hover{background:#ffffff1a}
   .invest .chart-card{padding-block:20px}
   .invest .rate-cta{margin-top:12px}
   .invest .footnote{margin-top:8px}
-  .invest .bars{--track:100px!important}
+  .invest .bars{--track:200px!important}
 }
 
 .part-pin.pin-load{background:#14261be0}
@@ -270,3 +270,32 @@ body main .biz-entry .btn-gold:hover{background:#ffffff1a}
   #prices .included li{margin:0;font-size:15px}
   #savings .explain[data-show=home]{display:none}
 }
+
+/* The gain stands next to the price, so the sum is never read alone. */
+.price-cards .price-gain{font-size:17px;line-height:1.4;margin-top:12px}
+.price-gain b{display:block;font-weight:650}
+.price-cards .price-sum{margin-top:30px}
+.offer-note a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.faq{border-top:1px solid var(--line)}
+.delta .delta-foot a[href="#quiz"]{background:#ffc93c;color:#14261b;border-radius:14px;padding:13px 22px;font-weight:600}
+@media(max-width:767px){
+  .price-cards .price-sum{margin:0}
+  .price-cards .price-gain{grid-row:auto;font-size:14px;margin:4px 0 0}
+}
+.invest .explain{margin-top:18px;border-color:#ffffff33}
+.invest .explain p{color:var(--on-dark-2);margin:10px 0 0;font-size:16px;line-height:1.45}
+/* Phone: the promise, the button and one figure are visible before the first scroll. */
+@media(max-width:767px){
+  .cover .house-model{width:80vw!important;margin:0 0 4px!important}
+  body[data-mode=business] .cover .hero-media{height:36vw!important;margin:10px 0}
+  .cover-alt{margin:8px 0 10px!important}
+  .cover-facts{padding:10px 16px 14px!important}
+}
+/* Gaze map: the view switch drew the eye away from the roof and the button. */
+#roof-study .roof-heading .roof-view{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+#roof-study .roof-heading .roof-view button[aria-pressed=true]{background:#ebe4d3;color:#14261b}
+/* The price in ten years is the point of the chart. */
+.invest .bar.grid b,.invest .sw.grid{background:#c9cfc6}
+.invest .chart-card .bar i{font-family:var(--font);white-space:nowrap}
+.invest .chart-card .bar.grid i{font-size:24px;font-weight:700;color:#fff}
+.invest .chart-card .bar.own i{font-size:24px;font-weight:700;color:#ffc93c}

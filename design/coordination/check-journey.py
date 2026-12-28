@@ -66,8 +66,7 @@ def compact(page):
       document.querySelector('[data-mode-set=business]').click();
     }""")
     page.wait_for_timeout(300)
-    assert page.locator('.quiz-step[data-step="1"]').is_visible()
-    page.locator('[data-name=segment][data-value=business]').click()
+    assert page.locator('.quiz-step[data-step="2"]').is_visible()
     page.locator('#usage-options').wait_for()
     page.evaluate("""() => {
       document.querySelector('#usage-options button').click();
@@ -107,7 +106,6 @@ def journey(page,mode):
     assert 'mode='+mode in page.url
     page.goto(url+'?mode='+mode)
     center(page.locator('#quiz-card'))
-    page.locator(f'[data-name=segment][data-value={mode}]').click()
     page.locator('#usage-options button').nth(1).click()
     page.locator('#step3-options').wait_for()
     page.locator('#quiz-back').click()

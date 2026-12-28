@@ -373,6 +373,9 @@ class Calculator(unittest.TestCase):
     def test_survey_round_trip(self):
         p = self.page
         p.goto(self.base + '?mode=business')
+        # The mode of the page answers the first question. Back still lets the visitor change it.
+        self.assertTrue(p.is_visible('.quiz-step[data-step="2"]'))
+        p.click('#quiz-back')
         for value in ['business', '40000', 'round']:
             p.click(f'#quiz-card [data-value="{value}"]')
         p.fill('#quiz-form input', 'Ростов-на-Дону')

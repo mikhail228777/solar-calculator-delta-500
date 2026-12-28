@@ -20,7 +20,7 @@
   <link rel="preload" href="./media/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=29">
-  <script src="./landing.js?v=46" type="module"></script>
+  <script src="./landing.js?v=47" type="module"></script>
   <script src="./scenery.js?v=4" type="module"></script>
   <script src="./panel3d.js?v=14" type="module"></script>
   <script type="application/ld+json">
@@ -127,7 +127,7 @@
   <link rel="stylesheet" href="./upgrade.css?v=6">
   <link rel="stylesheet" href="./hero-model.css?v=2">
   <link rel="stylesheet" href="./cover.css?v=1">
-  <link rel="stylesheet" href="./fit.css?v=5">
+  <link rel="stylesheet" href="./fit.css?v=6">
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -243,19 +243,19 @@
           <button type="button" data-audience="business" aria-pressed="false">Для бизнеса</button>
         </div>
         <h1 id="h-hero"><span data-show="home">Дома есть свет, даже когда посёлок погас</span><span data-show="business">Своя энергия по&nbsp;≈&nbsp;2&nbsp;₽ вместо 12,5&nbsp;₽ за&nbsp;кВт·ч</span></h1>
-        <p class="cover-sub" id="map-purpose"><span data-show="home">Солнечная станция снижает счёт, а аккумулятор держит дом при отключении. <span class="wide-only">Укажите адрес: покажем панели на крыше и вашу экономию.</span></span><span data-show="business">Солнечная станция для кафе, склада, цеха или офиса. Поставим на крышу, парковку или участок.</span></p>
+        <p class="cover-sub" id="map-purpose"><span data-show="home">Солнечная станция снижает счёт, а аккумулятор держит дом при отключении. <span class="wide-only">Укажите адрес: покажем панели на крыше и вашу экономию.</span></span><span data-show="business">Солнечная станция для кафе, склада, цеха или офиса.<span class="wide-only"> Поставим на крышу, парковку или участок.</span></span></p>
         <form class="address cover-form" id="hero-form" data-goal="address_hero">
           <label><span class="visually-hidden">Адрес объекта</span>
             <input name="q" aria-describedby="map-purpose" type="text" placeholder="Город, улица, дом" autocomplete="street-address" maxlength="160">
           </label>
           <button class="btn btn-gold" type="submit">Рассчитать выгоду <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </form>
-        <p class="cover-alt"><a href="#savings" data-goal="quick_bill">Посчитать без адреса</a> · без телефона и регистрации</p>
+        <p class="cover-alt"><a href="#savings" data-goal="quick_bill">Посчитать без адреса</a> · без телефона<span class="wide-only"> и регистрации</span></p>
       </div>
       <div class="cover-facts">
         <p><strong id="fact-saving">…</strong><small id="fact-bill"></small></p>
         <p><strong id="fact-size"></strong><small id="fact-size-note"></small></p>
-        <p><strong id="fact-cost"></strong><small>под ключ, без аккумулятора</small></p>
+        <p><strong id="fact-cost"></strong><small id="fact-cost-note"></small></p>
         <div class="estate-controls" data-show="home">
           <div class="scene-switch" role="group" aria-label="Освещение дома">
             <button type="button" data-light="day" aria-pressed="true" aria-label="День" title="День"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
@@ -395,8 +395,8 @@
     <section class="quiz-section" id="quiz" aria-labelledby="h-quiz">
       <div class="wrap quiz-grid">
         <div class="quiz-intro">
-          <h2 id="h-quiz">Подберите солнечную станцию за 4 вопроса</h2>
-          <p class="lead">Узнайте мощность, цену и экономию. Телефон для расчёта не нужен.</p>
+          <h2 id="h-quiz">Какая станция нужна вам</h2>
+          <p class="lead">Ответьте на три вопроса, и калькулятор покажет:</p>
           <ul class="ticks">
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Мощность станции и выработка по месяцам</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Экономия за месяц и за год</li>
@@ -406,7 +406,7 @@
         </div>
         <div class="quiz" id="quiz-card">
           <div class="quiz-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-          <p class="quiz-step-label" id="quiz-label">Шаг 1 из 4</p>
+          <p class="quiz-step-label" id="quiz-label">Шаг 2 из 4</p>
           <fieldset class="quiz-step" data-step="1">
             <legend>Для чего солнечная станция?</legend>
             <div class="options options-pictures">
@@ -621,8 +621,8 @@
           </div>
           <div class="delta-info">
             <div class="delta-copy">
-              <h3>Солнечный <em>модуль</em></h3>
-              <p>Солнечные модули бывают разного размера и мощности. Подбираем их под ваш скат, чтобы ряды шли ровно по карнизу.</p>
+              <h3>Панели <em>под ваш скат</em></h3>
+              <p>Подбираем размер и мощность, чтобы ряды шли ровно по карнизу.</p>
             </div>
             <div class="delta-copy" hidden>
               <h3>Что под <em>стеклом</em></h3>
@@ -797,6 +797,7 @@
         <div>
           <h2 id="h-invest">Тариф растёт, цена своей энергии нет</h2>
           <p class="lead">При дневной смене станки и вентиляция сразу используют энергию станции. При ночной смене экономия может быть ниже. Для точной оценки сравните почасовой расход с выработкой.</p>
+          <details class="explain"><summary>Как считаем</summary><p>Рост тарифа на <span data-rate-text>8%</span> в год взят для примера. Реальный тариф зависит от договора с поставщиком. Расходы на финансирование, ремонт и обслуживание не учтены.</p><p class="rate-source">Для сравнения делим цену станции на всю выработку за 20 лет с учётом износа панелей. Себестоимость использованного киловатт-часа будет выше, если часть энергии останется невостребованной.</p></details>
         </div>
         <figure class="chart-card" aria-labelledby="chart-caption">
           <figcaption id="chart-caption">Цена кВт·ч в рублях при росте тарифа на <span data-rate-text>8%</span> в год</figcaption>
@@ -808,10 +809,8 @@
           <p class="legend"><span class="sw grid"></span>из сети<span class="sw own"></span>своя энергия</p>
 
           <p class="rate-note" id="rate-note" aria-live="polite"></p>
-          <p class="rate-source">Для сравнения делим цену станции на всю выработку за 20 лет с учётом износа панелей. Себестоимость использованного киловатт-часа будет выше, если часть энергии останется невостребованной.</p>
           <a class="btn btn-gold rate-cta" href="#quiz" data-goal="cta_invest">Рассчитать для предприятия</a>
         </figure>
-        <p class="footnote">Рост тарифа на <span data-rate-text>8%</span> в год взят для примера. Реальный тариф зависит от договора с поставщиком. Расходы на финансирование, ремонт и обслуживание не учтены.</p>
       </div>
     </section>
 
@@ -910,21 +909,21 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="h-prices">Сколько стоит станция под ключ</h2>
-          <p class="lead">В цену входят проект, оборудование, монтаж и запуск. На итоговую сумму влияют кровля и условия подключения. Ориентиры для расчёта на <span id="price-date">декабрь 2026</span>. Итоговую смету согласуем после осмотра.</p>
+          <p class="lead">В цену входят проект, оборудование, монтаж и запуск. Точную сумму назовём после осмотра крыши. Цены на <span id="price-date">декабрь 2026</span>.</p>
         </div>
         <div data-price="home" data-show="home">
           <ul class="price-cards">
-            <li data-kw="3"><h3>3 кВт</h3><p>Небольшой дом или дача</p><strong class="price-sum">270&nbsp;000 ₽</strong><small>6 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small><a class="btn" href="./raschet.html#mode=home&amp;kw=3" data-goal="price_3">Рассчитать 3 кВт</a></li>
-            <li class="popular" data-kw="5"><h3>5 кВт</h3><p>Дом для семьи</p><strong class="price-sum">450&nbsp;000 ₽</strong><small>10 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small><a class="btn" href="./raschet.html#mode=home&amp;kw=5" data-goal="price_5">Рассчитать 5 кВт</a></li>
-            <li data-kw="10"><h3>10 кВт</h3><p>Большой дом</p><strong class="price-sum">900&nbsp;000 ₽</strong><small>20 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small><a class="btn" href="./raschet.html#mode=home&amp;kw=10" data-goal="price_10">Рассчитать 10 кВт</a></li>
+            <li data-kw="3"><h3>3 кВт</h3><p>Небольшой дом или дача</p><strong class="price-sum">270&nbsp;000 ₽</strong><small>6 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small><p class="price-gain"></p><a class="btn" href="./raschet.html#mode=home&amp;kw=3" data-goal="price_3">Рассчитать 3 кВт</a></li>
+            <li class="popular" data-kw="5"><h3>5 кВт</h3><p>Дом для семьи</p><strong class="price-sum">450&nbsp;000 ₽</strong><small>10 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small><p class="price-gain"></p><a class="btn" href="./raschet.html#mode=home&amp;kw=5" data-goal="price_5">Рассчитать 5 кВт</a></li>
+            <li data-kw="10"><h3>10 кВт</h3><p>Большой дом</p><strong class="price-sum">900&nbsp;000 ₽</strong><small>20 панелей · <span class="price-rate">90&nbsp;000</span> ₽ за 1 кВт</small><p class="price-gain"></p><a class="btn" href="./raschet.html#mode=home&amp;kw=10" data-goal="price_10">Рассчитать 10 кВт</a></li>
           </ul>
-          <p class="offer-note">Резерв для котла, света и других приборов считаем отдельно.</p>
+          <p class="offer-note">Это цены без аккумулятора. Чтобы дома был свет при отключении, добавьте батарею: <a href="#reserve">посмотрите, какая нужна</a>.</p>
         </div>
         <div data-price="business" data-show="business">
           <ul class="price-cards">
-            <li data-kw="30"><h3>30 кВт</h3><p>Кафе или магазин</p><strong class="price-sum">1&nbsp;500&nbsp;000 ₽</strong><small>60 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small><a class="btn" href="./raschet.html#mode=business&amp;kw=30" data-goal="price_30">Рассчитать 30 кВт</a></li>
-            <li class="popular" data-kw="50"><h3>50 кВт</h3><p>Мастерская или офис</p><strong class="price-sum">2&nbsp;500&nbsp;000 ₽</strong><small>100 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small><a class="btn" href="./raschet.html#mode=business&amp;kw=50" data-goal="price_50">Рассчитать 50 кВт</a></li>
-            <li data-kw="100"><h3>100 кВт</h3><p>Цех или склад</p><strong class="price-sum">5&nbsp;000&nbsp;000 ₽</strong><small>200 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small><a class="btn" href="./raschet.html#mode=business&amp;kw=100" data-goal="price_100">Рассчитать 100 кВт</a></li>
+            <li data-kw="30"><h3>30 кВт</h3><p>Кафе или магазин</p><strong class="price-sum">1&nbsp;500&nbsp;000 ₽</strong><small>60 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small><p class="price-gain"></p><a class="btn" href="./raschet.html#mode=business&amp;kw=30" data-goal="price_30">Рассчитать 30 кВт</a></li>
+            <li class="popular" data-kw="50"><h3>50 кВт</h3><p>Мастерская или офис</p><strong class="price-sum">2&nbsp;500&nbsp;000 ₽</strong><small>100 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small><p class="price-gain"></p><a class="btn" href="./raschet.html#mode=business&amp;kw=50" data-goal="price_50">Рассчитать 50 кВт</a></li>
+            <li data-kw="100"><h3>100 кВт</h3><p>Цех или склад</p><strong class="price-sum">5&nbsp;000&nbsp;000 ₽</strong><small>200 панелей · <span class="price-rate">50&nbsp;000</span> ₽ за 1 кВт</small><p class="price-gain"></p><a class="btn" href="./raschet.html#mode=business&amp;kw=100" data-goal="price_100">Рассчитать 100 кВт</a></li>
           </ul>
           <p class="offer-note">Без аккумуляторов. Условия лизинга уточняйте отдельно.</p>
         </div>
@@ -977,7 +976,7 @@
     <section class="faq" id="faq" aria-labelledby="h-faq">
       <div class="wrap faq-grid">
         <div>
-          <h2 id="h-faq">Вопросы</h2>
+          <h2 id="h-faq">Что спрашивают до покупки</h2>
           <a class="btn btn-ghost" data-contact="whatsapp" data-goal="wa_faq">Спросить в WhatsApp</a>
         </div>
         <div class="faq-list">
@@ -1018,7 +1017,7 @@
         </div>
         <div class="estimate-exit" hidden>
           <h3>Ваш расчёт в PDF</h3>
-          <p>Обведите скат на карте или введите размеры. В результате можно скачать отчёт с раскладкой, стоимостью и прогнозом экономии.</p>
+          <p>Обведите скат на карте или введите размеры. В результате можно скачать отчёт с раскладкой, стоимостью и экономией.</p>
           <a class="btn btn-gold" id="end-estimate" href="./raschet.html">Рассчитать выгоду</a>
         </div>
         <form class="lead-form" id="lead" novalidate data-goal="lead_final">
