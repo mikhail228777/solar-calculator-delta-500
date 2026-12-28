@@ -1,5 +1,5 @@
 /* One plate for the two exposures, the sky mask and the projected glass. */
-.hero {--cycle:1s;--paper-sky:#fff8eb}
+.hero {--cycle:1s;--paper-sky:#f8faf8}
 [data-mode=home] .hero {height:clamp(708px,max(56vw,97svh),68vw)}
 [data-mode=home] .hero-media{background:var(--paper-sky);transition:background-color var(--cycle)}
 [data-mode=home].night-view .hero-media{background:#061430}
@@ -47,7 +47,7 @@ body:has(.hero.changing) .header:not(.solid){--cycle:1s}
 .estate-controls{display:flex;align-items:center;gap:8px}
 .estate-controls .scene-switch{position:relative;inset:auto;transform:none;--knob:90px}
 .estate-controls .scene-switch button{
-  display:flex;align-items:center;justify-content:center;gap:6px;border-radius:36px;
+  display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;
   width:var(--knob);padding:0;font:580 14px/1 var(--font);
 }
 .estate-controls .scene-switch .icon{width:20px;height:20px}
@@ -55,7 +55,7 @@ body:has(.hero.changing) .header:not(.solid){--cycle:1s}
   .scene-switch button[aria-pressed=false]:hover{background:#ffffff24}
   .hero .roof-point:hover .point-label{background:#0b3026}
 }
-.estate-controls .scene-switch,.compare-roof{background:#101812cc;border:1px solid #ffffff5e;backdrop-filter:blur(16px);border-radius:50px}
+.estate-controls .scene-switch,.compare-roof{background:#101812cc;border:1px solid #ffffff5e;backdrop-filter:blur(16px);border-radius:8px}
 .compare-roof{cursor:pointer;min-height:55px;display:flex;align-items:center;gap:8px;white-space:nowrap;justify-content:center;padding:0 17px;font:550 14px/1 var(--font);color:white;min-width:177px}
 .compare-roof:hover{background:#1b332a}
 .compare-roof .icon{width:20px;height:20px}
@@ -188,7 +188,7 @@ body:has(.hero.changing) .header:not(.solid){--cycle:1s}
  .menu nav a{font-size:23px}
 }
 html:has(#chat-notice[open]){overflow:hidden}
-#chat-notice{margin:auto;border:0;border-radius:22px;padding:28px;width:min(410px,92vw);color:var(--ink);background:var(--ivory);box-shadow:0 20px 70px #0005}
+#chat-notice{margin:auto;border:0;border-radius:10px;padding:28px;width:min(410px,92vw);color:var(--ink);background:var(--ivory);box-shadow:0 20px 70px #0005}
 #chat-notice::backdrop{background:#07120cc9;backdrop-filter:blur(6px)}
 #chat-notice button{position:absolute;right:12px;top:12px;width:44px;height:44px;font:400 30px/1 var(--font);color:inherit;border-radius:50%}
 #chat-notice button:hover{background:#0001}

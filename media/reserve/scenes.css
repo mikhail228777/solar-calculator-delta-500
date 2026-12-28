@@ -1,23 +1,23 @@
 /* One coordinate space for the equipment, labels and path of the current. */
 .system-media {grid-area:1/1/3/2;align-self:start;min-width:0;width:100%}
 .view-bar {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.view-switch {display:flex;background:#ebe6d9;border-radius:32px;padding:4px;width:fit-content}
+.view-switch {display:flex;background:#e5e7e5;border-radius:8px;padding:4px;width:fit-content}
 .view-switch button,.plant-room button,.grid-toggle {
-  border:none;cursor:pointer;border-radius:32px;min-height:44px;padding:0 18px;
+  border:none;cursor:pointer;border-radius:8px;min-height:44px;padding:0 18px;
   font:570 15px/1.1 var(--font);color:inherit;background:transparent
 }
 .view-switch button[aria-pressed=true],.plant-room button[aria-pressed=true],.grid-toggle {background:var(--sun);color:#142118}
 .view-switch button:not([aria-pressed=true]):hover {background:#fff3}
 .system-media .replay {position:static;align-self:center}
 .system-media .system-plan {display:block;margin:0 auto}
-.plant-room {aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:24px;margin:0 0 4.0625%;background:#3a372f}
+.plant-room {aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:10px;margin:0 0 4.0625%;background:#3a372f}
 .plant-room img,.plant-room svg {position:absolute;width:100%;height:auto;inset:0;margin:auto}
 .plant-room img {height:100%;object-fit:contain;background:#847769}
 .plant-room svg {filter:drop-shadow(0 1px 3px #31230680)}
 .plant-room button {position:absolute;transform:translate(-50%,-50%);color:white;background:#1a211ef2}
 .plant-room [data-part="1"] {left:20%;top:25.625%}
 .plant-room [data-part="2"] {left:80%;top:63.125%}
-.plant-room figcaption {position:absolute;bottom:12px;left:16px;background:#17241dd6;color:white;font-size:12px;padding:5px 10px;border-radius:16px}
+.plant-room figcaption {position:absolute;bottom:12px;left:16px;background:#17241dd6;color:white;font-size:12px;padding:5px 10px;border-radius:10px}
 .power-link,.power-head {stroke:var(--sun)}
 .power-link {stroke-dasharray:4 13}
 #system:not([data-flow=day]) .plant-room img {filter:brightness(.58) saturate(.72)}
@@ -41,7 +41,7 @@
   .system-media {order:1;align-self:center;max-width:450px;margin:20px auto 14px}
   .view-switch button,.plant-room button {font-size:14px;padding:0 13px}
   .plant-room figcaption {bottom:7px;left:9px;font-size:10px}
-  .plant-room {border-radius:16px}
+  .plant-room {border-radius:10px}
 }
 
 /* Keep the roof anchor exactly on the same spot in a cover crop. */
@@ -52,7 +52,7 @@
 .blackout.disconnected .island,.blackout.playing video {opacity:1}
 .power-state {
   position:absolute;left:50%;bottom:64%;transform:translateX(-50%);display:flex;align-items:center;
-  gap:9px;padding:11px 17px;border-radius:32px;color:#fff;background:#081713ed;
+  gap:9px;padding:11px 17px;border-radius:8px;color:#fff;background:#081713ed;
   border:1px solid #ffffff50;white-space:nowrap;font:540 15px/1.1 var(--font)
 }
 .power-state::before {content:"";width:9px;height:9px;border-radius:50%;background:#83e398;box-shadow:0 0 12px #61e590}
@@ -81,7 +81,7 @@
 #devices input {grid-area:1/2}
 #devices svg {grid-area:1/1}
 #devices :checked + svg {color:var(--sun)}
-.cutaway {padding:8px 0 0;background:radial-gradient(ellipse at 42% 34%,#ecebe6,#a2a49e 76%);color:#142118}
+.cutaway {padding:8px 0 0;background:radial-gradient(ellipse at 42% 34%,#eaecea,#a2a49e 76%);color:#142118}
 .cell-stage,.cell-stage canvas,.reserve-preview .cell-stage img {display:block;width:100%;aspect-ratio:1.48;height:auto;object-fit:contain}
 .cell-stage {position:relative;overflow:hidden}
 .cell-stage canvas {touch-action:pan-y;cursor:grab}

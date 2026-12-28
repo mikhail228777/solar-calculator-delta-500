@@ -40,8 +40,8 @@
 .delta-copy dl div{display:flex;flex-direction:column-reverse;gap:6px}
 .delta-copy dd{font:550 clamp(21px,2.1vw,34px)/1.08 var(--font);letter-spacing:-.04em;margin:0}
 .delta-copy dt{font-size:14px;color:#b9c3bc}
-.delta-controls{display:flex;align-items:center;justify-self:start;grid-row:3;grid-column:1;gap:4px;border-radius:40px;padding:4px;background:#ffffff0b;border:1px solid #ffffff26;z-index:1}
-.delta-controls button{border:0;background:transparent;color:inherit;font:540 15px var(--font);min-height:44px;padding:0 clamp(16px,1.6vw,30px);border-radius:34px;cursor:pointer}
+.delta-controls{display:flex;align-items:center;justify-self:start;grid-row:3;grid-column:1;gap:4px;border-radius:8px;padding:4px;background:#ffffff0b;border:1px solid #ffffff26;z-index:1}
+.delta-controls button{border:0;background:transparent;color:inherit;font:540 15px var(--font);min-height:44px;padding:0 clamp(16px,1.6vw,30px);border-radius:8px;cursor:pointer}
 .delta-controls [aria-pressed=true]{background:var(--gold-light);color:#171b11}
 .delta-controls [aria-pressed=false]:hover{background:#ffffff1a}
 .delta :focus-visible{outline-color:#fff}

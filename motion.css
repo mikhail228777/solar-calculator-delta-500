@@ -4,7 +4,7 @@
   grid-column:1;grid-row:1/3;align-self:end;justify-self:end;z-index:1;
   cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
   min-height:44px;background:var(--card);border:1px solid #16221033;color:var(--ink);
-  font:550 14px/1.1 var(--font);border-radius:24px;padding:0 16px;
+  font:550 14px/1.1 var(--font);border-radius:10px;padding:0 16px;
 }
 .replay:hover,.replay.playing{background:var(--sun)}
 .system-plan .wire,.system-plan .charge,.system-plan .inverter-signal{stroke-dasharray:1 1}
@@ -42,7 +42,7 @@
  .btn:active,.chips button:active,.scene-switch button:active{scale:.97}
  .btn,.chips button{transition-property:background-color,border-color,color,scale,box-shadow;transition-duration:.2s}
  .field input,.lead-form input,.unit input{transition:box-shadow .24s,border-color .24s,background-color .24s}
- .hero-cta input:focus,.lead-form input:focus,.unit input:focus{box-shadow:0 0 0 4px #ffbf2936;border-color:#976500}
+ .hero-cta input:focus,.lead-form input:focus,.unit input:focus{box-shadow:0 0 0 4px #0d5c3d36;border-color:#976500}
  .field-error:not([hidden]),.error:not([hidden]),.lead-done:not([hidden]){animation:rise-in .26s var(--ease)}
  .channel input:checked + span,.progress a.done .dot svg{animation:dial-in .35s var(--ease)}
  .system-parts details[open] p,.mark-example[open] .mark-body,.assume[open] .grid3,
@@ -62,7 +62,7 @@
  .menu nav a:nth-child(5){animation-delay:.18s}
  .bottom-bar:not([hidden]) .btn{animation:rise-in .32s var(--ease)}
  @supports (animation-timeline:scroll()) {
-   .header.solid:after,.top:after{content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;background:#efb320;transform-origin:left;animation:trace linear both;animation-timeline:scroll(root)}
+   .header.solid:after,.top:after{content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;background:#0d5c3d;transform-origin:left;animation:trace linear both;animation-timeline:scroll(root)}
  }
  .nav a{position:relative}
  .nav a:after{content:"";position:absolute;inset:auto 0 -4px;height:2px;scale:0 1;transform-origin:left;background:var(--sun);transition:scale .3s var(--ease)}
@@ -79,7 +79,7 @@
  .roof-point:after{transform-origin:left;animation:trace .45s var(--ease) .4s backwards}
  .point-label{animation:glide .47s var(--ease) .53s backwards}
  .scene-switch{--pad:4px;isolation:isolate;animation:rise-in .55s var(--ease) .22s backwards}
- .scene-switch:before{content:"";position:absolute;width:var(--knob);height:calc(100% - var(--pad) * 2);top:var(--pad);left:var(--pad);background:var(--sun);border-radius:40px;z-index:-1;transition:translate .42s var(--ease)}
+ .scene-switch:before{content:"";position:absolute;width:var(--knob);height:calc(100% - var(--pad) * 2);top:var(--pad);left:var(--pad);background:var(--sun);border-radius:8px;z-index:-1;transition:translate .42s var(--ease)}
  .night-view .scene-switch:before{translate:calc(var(--knob) + 2px) 0}
  .scene-switch button{transition:color .26s,scale .2s}
  .scene-switch [aria-pressed=true]{background:none}
@@ -119,7 +119,7 @@
   .doc-link:hover svg{translate:0 -3px}
   .option:hover,.tile:hover{translate:0 -2px}
   .tile,.option{transition-property:translate,transform,background-color,border-color}
-  .hero-cta .btn:hover,.lead-form .btn:hover{box-shadow:0 6px 18px #eea52340}
+  .hero-cta .btn:hover,.lead-form .btn:hover{box-shadow:0 6px 18px #0d5c3d40}
  }
 }
 @media(prefers-reduced-motion:reduce),print{

@@ -81,7 +81,7 @@
 .sensor {display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);background:transparent;pointer-events:auto;border:0;padding:0;width:44px;height:44px;color:white;cursor:pointer;font:550 13px var(--font)}
 .sensor:before {content:"";width:12px;height:12px;background:#fff;border-radius:50%;box-shadow:0 0 0 5px #fff3,0 0 0 6px #fff,0 2px 6px #0008}
 .sensor[aria-pressed=true]:before {background:#ffc631;box-shadow:0 0 0 6px #ffc6314a,0 0 0 7px #ffda7c,0 0 16px #f7b300}
-.sensor span {position:absolute;white-space:nowrap;bottom:calc(50% + 50px);padding:7px 12px;border-radius:20px;border:1px solid #fff5;background:#16251ff2}
+.sensor span {position:absolute;white-space:nowrap;bottom:calc(50% + 50px);padding:7px 12px;border-radius:10px;border:1px solid #fff5;background:#16251ff2}
 .sensor span:after {content:"";position:absolute;width:1px;height:39px;top:100%;left:50%;background:#fffa}
 .sensor[aria-pressed=true] span,.sensor:hover span {color:#101914;background:#ffcd49;border-color:transparent}
 [data-sensor=pv] {left:49.75%;top:39.83%}
@@ -100,7 +100,7 @@
 .quick-time button:is(:hover,[aria-pressed=true]) {color:#ffdc83;text-decoration:underline;text-underline-offset:6px}
 .monitor-controls .cut-power {margin-top:20px;position:relative;cursor:pointer;justify-content:start;gap:12px;min-height:44px}
 .cut-power input {position:absolute;opacity:0}
-.cut-power span {width:48px;border:1px solid #bec7bf;background:#0f1f1b;border-radius:26px;padding:4px}
+.cut-power span {width:48px;border:1px solid #bec7bf;background:#0f1f1b;border-radius:10px;padding:4px}
 .cut-power span:after {content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fffaf0}
 .cut-power input:checked+span {background:var(--sun);border-color:transparent}
 .cut-power input:checked+span:after {translate:20px;background:#132119}
