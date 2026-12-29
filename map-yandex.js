@@ -27,7 +27,7 @@ const AREA = {
 };
 const PASS = { interactivityModel: 'default#transparent' };
 
-export async function createYandexView(container, { center, zoom }, key) {
+export async function createYandexView(container, { center, zoom, plain }, key) {
   const params = new URLSearchParams({ lang: 'ru_RU' });
   if (key) params.set('apikey', key);
   if (!window.ymaps) await loadScript(`${API}?${params}`, 10000);
@@ -39,9 +39,11 @@ export async function createYandexView(container, { center, zoom }, key) {
   const { ymaps } = window;
 
   const map = new ymaps.Map(container, {
-    center: pair(center), zoom, type: 'yandex#hybrid', controls: ['zoomControl']
+    center: pair(center), zoom, type: 'yandex#hybrid', controls: plain ? [] : ['zoomControl']
   }, { suppressMapOpenBlock: true, yandexMapDisablePoiInteractivity: true });
-  map.controls.add(new ymaps.control.TypeSelector({
+  // A small map keeps only the zoom, in the corner the search field does not cover.
+  if (plain) map.controls.add(new ymaps.control.ZoomControl({ options: { size: 'small', position: { right: 10, bottom: 40 } } }));
+  else map.controls.add(new ymaps.control.TypeSelector({
     mapTypes: ['yandex#hybrid', 'yandex#satellite', 'yandex#map'],
     options: { panoramasItemMode: 'off', float: 'right' }
   }));
@@ -119,6 +121,22 @@ export async function createYandexView(container, { center, zoom }, key) {
       panelLayer.removeAll();
       if (spare.length) panelLayer.add(new ymaps.Polygon(spare.map(panel => panel.map(pair)), {}, { ...AREA.spare, ...PASS }));
       if (used.length) panelLayer.add(new ymaps.Polygon(used.map(panel => panel.map(pair)), {}, { ...AREA.used, ...PASS }));
+    },
+
+    // Works when the key also has the geocoder. Otherwise the caller falls back to another search.
+    async geocode(query) {
+      try {
+        const found = await Promise.race([
+          Promise.resolve(ymaps.geocode(query, { results: 5 })),
+          new Promise((resolve, reject) => setTimeout(() => reject(new Error('Yandex geocoder: timeout')), 5000))
+        ]);
+        const places = found.geoObjects.toArray().map(object => {
+          const [lat, lon] = object.geometry.getCoordinates();
+          const precision = object.properties.get('metaDataProperty.GeocoderMetaData.precision');
+          return { label: object.getAddressLine(), lat, lon, kind: precision === 'exact' ? 'building' : 'area', description: precision === 'exact' ? 'Дом' : 'Улица или район' };
+        });
+        return places.length ? places : null;
+      } catch { return null; }
     },
 
     here(target) {

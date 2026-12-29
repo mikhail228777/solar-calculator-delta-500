@@ -138,7 +138,7 @@ function syncIntro() {
   $('h-type').textContent = home ? 'Крыша дома' : 'Крыша здания';
   $('address').placeholder = manual ? 'Адрес для PDF (необязательно)' : home ? 'Город, улица, дом' : 'Адрес предприятия';
   $('search-help').textContent = manual ? 'Адрес попадёт в PDF. Для расчёта без карты используем солнечные данные юга России или ранее выбранную точку.'
-    : 'Для поиска улицы передадим адрес в Photon.';
+    : 'Для поиска передадим адрес Яндексу или сервису Photon.';
   $('find').disabled = manual;
   $('address').enterKeyHint = manual ? 'done' : 'search';
   updateHint();
@@ -612,7 +612,7 @@ $('search-form').addEventListener('submit', async event => {
   list.hidden = true;
   try {
     const city = localCity(query);
-    const places = city ? [city] : await searchAddresses(query, signal);
+    const places = city ? [city] : await view?.geocode?.(query) ?? await searchAddresses(query, signal);
     if (signal.aborted) return;
     if (!places.length) {
       status('Адрес не найден. Попробуйте написать иначе или найдите дом на карте.', true);
@@ -1426,6 +1426,10 @@ function writeHash() {
   }
   forecast.save(params);
   history.replaceState(null, '', location.pathname + '#' + params);
+  if (state.shown && state.chosen) {
+    // The landing offers to open the same estimate again. It stays in this browser.
+    try { localStorage.setItem('zt-last', JSON.stringify({ hash: String(params), kw: Math.round(state.chosen * state.panel.kilowatts * 10) / 10, at: Date.now() })); } catch { /* storage is optional */ }
+  }
   return params;
 }
 
@@ -1520,7 +1524,7 @@ async function ensureMap() {
   if (loadingMap || view) return;
   loadingMap = true;
   try {
-    const { createMapView } = await import('./map-view.js?v=5');
+    const { createMapView } = await import('./map-view.js?v=6');
     view = await createMapView($('map'), {
       center: state.here ?? START, zoom: hereZoom,
       onTiles(available) {
@@ -1565,8 +1569,17 @@ function start() {
     try {
       query = sessionStorage.getItem('zt-address')?.slice(0, 160);
       sessionStorage.removeItem('zt-address');
+      const point = JSON.parse(sessionStorage.getItem('zt-point'));
+      sessionStorage.removeItem('zt-point');
+      if (Number.isFinite(point?.lat) && Number.isFinite(point?.lng)) {
+        // The roof was already found on the landing map.
+        state.here = { lat: point.lat, lng: point.lng };
+        hereZoom = closeZoom();
+        $('address').value = String(point.label || query || '').slice(0, 160);
+        query = null;
+      }
     } catch { /* Manual search still works without storage. */ }
-    if (!query) status('Введите адрес ещё раз или найдите здание на карте.');
+    if (!query && !state.here) status('Введите адрес ещё раз или найдите здание на карте.');
   }
   if (location.search || pickup) history.replaceState(null, '', location.pathname + '#' + params);
   const manualEntry = params.get('input') === 'dims';

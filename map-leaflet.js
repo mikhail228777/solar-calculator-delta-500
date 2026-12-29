@@ -24,11 +24,11 @@ function loadLeaflet() {
   });
 }
 
-export async function createLeafletView(container, { center, zoom, onTiles }) {
+export async function createLeafletView(container, { center, zoom, onTiles, plain }) {
   await loadLeaflet();
   const { L } = window;
   const map = L.map(container, {
-    center: [center.lat, center.lng], zoom, maxZoom: 21, touchZoom: true, doubleClickZoom: false, scrollWheelZoom: false, worldCopyJump: true
+    center: [center.lat, center.lng], zoom, maxZoom: 21, touchZoom: true, doubleClickZoom: false, scrollWheelZoom: false, worldCopyJump: true, zoomControl: !plain
   });
   map.attributionControl.setPrefix(false);
   const imagery = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -53,7 +53,8 @@ export async function createLeafletView(container, { center, zoom, onTiles }) {
     });
   }
   const satellite = L.layerGroup([imagery, places]).addTo(map);
-  L.control.layers({ 'Спутник': satellite, 'Схема': scheme }, null, { position: 'topright' }).addTo(map);
+  if (plain) L.control.zoom({ position: 'bottomleft' }).addTo(map);
+  else L.control.layers({ 'Спутник': satellite, 'Схема': scheme }, null, { position: 'topright' }).addTo(map);
   map.on('click', () => map.scrollWheelZoom.enable());
   map.on('mouseout', () => map.scrollWheelZoom.disable());
 

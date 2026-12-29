@@ -379,7 +379,7 @@ class Calculator(unittest.TestCase):
         for value in ['business', '40000', 'round']:
             p.click(f'#quiz-card [data-value="{value}"]')
         p.fill('#quiz-form input', 'Ростов-на-Дону')
-        p.click('#quiz-form button')
+        p.click('#quiz-go')
         p.wait_for_function('document.querySelector("#address")?.value.length > 0')
         self.dimensions(p)
         p.click('.module-settings summary')

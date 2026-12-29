@@ -1,5 +1,5 @@
 import { heroScroll } from './hero-scroll.js?v=1';
-import { showSavings } from './cinema.js?v=15';
+import { showSavings } from './cinema.js?v=16';
 import { loadClimate } from './providers.js';
 import { PRICES } from './prices.js?v=2';
 // Landing page v2: contacts, home/business mode, hero media, quiz, lead form, slow reveals.
@@ -230,16 +230,19 @@ tallQuery.addEventListener('change', loadHeroMedia);
 
 // Keep a street address out of request URLs. The calculator consumes it once in the same tab.
 const answers = { segment: 'home', kwh: null, billb: null, extra: null };
-function openCalculator(address, emptyInput = 'dims') {
+function openCalculator(address, emptyInput = 'dims', point = null) {
   const params = new URLSearchParams();
   params.set('mode', answers.segment);
   if (answers.segment === 'home' && answers.kwh) params.set('kwh', String(answers.kwh));
   if (answers.segment === 'business' && answers.billb) params.set('billb', String(answers.billb));
   if (answers.extra) params.set('context', answers.extra);
   try { sessionStorage.setItem('zt-quiz', JSON.stringify(answers)); } catch { /* storage is optional */ }
-  if (address.trim()) {
+  if (address.trim() || point) {
     params.set('pickup', '1');
-    try { sessionStorage.setItem('zt-address', address.trim()); } catch { /* Ask again on the map. */ }
+    try {
+      if (point) sessionStorage.setItem('zt-point', JSON.stringify(point));
+      if (address.trim()) sessionStorage.setItem('zt-address', address.trim());
+    } catch { /* Ask again on the map. */ }
   } else if (emptyInput === 'dims') params.set('input', 'dims');
   window.location.href = `./raschet.html#${params}`;
 }
@@ -325,6 +328,9 @@ function showStep(number, focus = true) {
   label.textContent = `Шаг ${number} из ${steps.length}`;
   back.hidden = number === 1;
   back.textContent = number === 2 ? (answers.segment === 'home' ? 'Считаем для дома. Изменить' : 'Считаем для бизнеса. Изменить') : 'Назад';
+  if (number === steps.length) placeMap().then(map => map.openPlaceMap()).catch(() => {
+    document.getElementById('quiz-map-note').textContent = 'Укажите адрес, найдём дом на следующем шаге.';
+  });
   const target = steps[number - 1].querySelector('input, .option');
   if (target && focus) target.focus({ preventScroll: true });
 }
@@ -359,10 +365,20 @@ back.addEventListener('click', () => {
   cancelStep();
   showStep(Math.max(1, current - 1));
 });
-document.getElementById('quiz-form').addEventListener('submit', event => {
+// The map script is heavy, so it loads when the visitor gets to the last question.
+const placeMap = () => import('./place-map.js?v=1');
+document.getElementById('quiz-form').addEventListener('submit', async event => {
   event.preventDefault();
-  openCalculator(event.currentTarget.elements.q.value);
+  const address = event.currentTarget.elements.q.value;
+  const { picked } = await placeMap().catch(() => ({}));
+  openCalculator(address, 'map', picked);
 });
+document.getElementById('quiz-dims').addEventListener('click', () => openCalculator(''));
+document.querySelectorAll('.end-form').forEach(form => form.addEventListener('submit', event => {
+  event.preventDefault();
+  answers.segment = mode;
+  openCalculator(form.elements.q.value, 'map');
+}));
 
 // Lead form: each field is checked when the visitor leaves it, the error sits under the field and clears as soon as it is fixed.
 // Sending is connected once the client names where leads go (LEAD_ENDPOINT); until then the page says plainly that this is a demo.

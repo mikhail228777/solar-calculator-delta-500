@@ -7,10 +7,10 @@ output = root.parent / 'zelenyi-tarif-reg-ru.zip'
 pages = """
 index.html raschet.html home.html industry.html methodology.html
 checklist.pdf methodology.pdf LICENSE-Leaflet.txt
-upgrade.css cover.css fit.css light.css day.css serious.css room.css fx.css hero-model.css estate.css type.css roof-study.css journey.css cinema.css delta.css sunlight.css
+upgrade.css cover.css fit.css light.css day.css serious.css room.css popups.css fx.css hero-model.css estate.css type.css roof-study.css journey.css cinema.css delta.css sunlight.css
 motion.css landing.css editorial.css roof.css raschet-theme.css leaflet.css style.css
 pv-array.js hero-array.js hero-scroll.js roof-study.js journey.js house-profile.js scenarios.js cinema.js
-day.js room.js fx.js ab.js station.js landing.js scenery.js panel3d.js prices.js roof.js energy-balance.js forecast.js forecast-view.js solar.js
+day.js room.js fx.js ab.js popups.js place-map.js station.js landing.js scenery.js panel3d.js prices.js roof.js energy-balance.js forecast.js forecast-view.js solar.js
 geometry.js providers.js map-view.js map-yandex.js map-leaflet.js config.js
 raschet-motion.js leaflet.js app.js calculator-template.js
 """.split()

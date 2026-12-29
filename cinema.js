@@ -59,6 +59,16 @@ function showEnterprise({ kw, cost, saving }) {
   rate.oninput();
 }
 
+const yields = {};
+// The station for a bill, by the same proportion as the price cards: about 700 ₽ a month for each kW at home.
+export function suggestStation(mode, bill) {
+  const p = PRICES[mode];
+  const offers = billOptions(mode === 'home' ? [3, 5, 10] : [30, 50, 100], yields[mode] ?? Array(12).fill(PRICES.specificYield / 12),
+    {...p, consumption:bill / p.tariff, selfUse:p.selfUse / 100, maxShare:PRICES.maxCoverage / 100});
+  const distance = offer => Math.abs(offer.kw - bill / examples[mode].card);
+  return offers.reduce((best, offer) => distance(offer) < distance(best) ? offer : best);
+}
+
 export function showSavings(mode, kw, site, irradiation) {
   const profile = examples[mode];
   const p = PRICES[mode];
@@ -99,6 +109,7 @@ export function showSavings(mode, kw, site, irradiation) {
   const perKw = irradiation
     ? calculateSolar(irradiation, {...site, panels:1 / PANEL.kilowatts}).monthly
     : Array(12).fill(PRICES.specificYield / 12);
+  yields[mode] = perKw;
   function update() {
     const kw = profile.selected;
     const count = kw / PANEL.kilowatts;

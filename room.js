@@ -9,6 +9,9 @@ const lights = [...room.querySelectorAll('img[data-lit]')];
 const outage = $('outage');
 const play = room.querySelector('.room-play');
 const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+const offer = room.querySelector('.room-dead');
+// A duration that never breaks between a number and its unit.
+const solid = hours => durationLabel(hours).replaceAll(' ', '\u00a0');
 const watts = list => list.reduce((sum, device) => sum + Number(device.value), 0);
 const name = device => device.closest('label').querySelector('b').textContent;
 
@@ -42,6 +45,19 @@ function show(changed) {
     const without = reserveEstimate(kwh, load + (changed.checked ? -1 : 1) * changed.value, 1)?.hours;
     if (without) note = name(changed) + (changed.checked ? ': минус ' : ' выключен: плюс ') + durationLabel(Math.abs(hours - without)) + ' работы.';
   }
+  // The kitchen went dark: say how long a larger battery would last and offer it at once.
+  const larger = dead && [...room.querySelectorAll('[name=storage]')].find(item => Number(item.value) > kwh);
+  if (!dead) offer.closed = false;
+  if (dead && offer.hidden) {
+    const text = document.createElement('b');
+    text.textContent = 'Свет погас через ' + solid(hours);
+    offer.querySelector('p').replaceChildren(text, larger
+      ? 'С батареей ' + larger.value + ' кВт·ч хватит на\u00a0' + solid(reserveEstimate(Number(larger.value), load, 1).hours) + '.'
+      : 'Выключите самый мощный прибор, и заряда хватит дольше.');
+    offer.querySelector('button').textContent = larger ? 'Поставить ' + larger.value + ' кВт·ч' : 'Начать заново';
+    offer.larger = larger;
+  }
+  offer.hidden = !dead || offer.closed;
   if ($('reserve-note').textContent !== note) $('reserve-note').textContent = note;
   return { hours, dead };
 }
@@ -76,6 +92,17 @@ play.addEventListener('click', () => {
     else frame = requestAnimationFrame(tick);
   };
   frame = requestAnimationFrame(tick);
+});
+offer.querySelector('.pop-close').addEventListener('click', () => {
+  offer.closed = offer.hidden = true;
+  play.focus({ preventScroll: true });
+});
+offer.querySelector('button').addEventListener('click', () => {
+  if (offer.larger) offer.larger.checked = true;
+  outage.value = 0;
+  show();
+  play.focus({ preventScroll: true });
+  window.ztGoal?.('room_battery');
 });
 room.addEventListener('input', event => {
   if (frame) stop();
