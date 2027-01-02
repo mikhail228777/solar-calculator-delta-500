@@ -6,9 +6,9 @@ import { PRICES } from './prices.js?v=2';
 
 // Company contacts. Only use confirmed destinations. Each chat can be enabled independently.
 const CONTACTS = {
-  phone: '',      // e.g. '+79289881964'
-  phoneText: '',  // e.g. '+7 (928) 988-19-64'
-  whatsapp: '',   // e.g. '79289881964'
+  phone: '',
+  phoneText: '',
+  whatsapp: '',
   telegram: '',   // e.g. 'zeleniy_tarif'
   max: ''         // full link to the company chat in MAX
 };
