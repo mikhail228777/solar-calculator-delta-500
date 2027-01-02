@@ -1,0 +1,241 @@
+/* Calculator theme v2: the landing's dark green, ivory and gold («дорого-богато»). Loaded after roof.css. */
+
+:root,
+:root:not([data-theme="light"]) {
+  --bg: #EEF0EA;
+  --surface: #FAFBF8;
+  --surface-2: #E3E7DF;
+  --ink: #121A15;
+  --ink-2: #4A544D;
+  --ink-3: #5C665F;
+  --line: #D3D9CF;
+  --brand: #14532D;
+  --brand-hover: #0E3B20;
+  --brand-ink: #14532D;
+  --brand-soft: #FFF8E6;
+  --brand-glow: #D8A93B;
+  --sun: #D8A93B;
+  --sun-soft: #FFF8E6;
+  --gold: #D8A93B;
+  --gold-hover: #C4952A;
+  --navy: #0B1A12;
+  --navy-2: #10241A;
+  --on-dark: #F4F0E6;
+  --on-dark-2: rgba(244, 240, 230, .68);
+  --good: #14532D;
+  --good-soft: #EEF5EF;
+  --bar: #14532D;
+  --ref: #4A544D;
+  --error: #A3261E;
+  --error-soft: #FBEAE8;
+  --shadow: 0 18px 44px rgba(18, 26, 21, .10), 0 2px 6px rgba(18, 26, 21, .05);
+  --display: "Unbounded", "Golos Text", system-ui, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --motion-150: 150ms;
+  --motion-200: 200ms;
+  --motion-data: 600ms;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #EEF0EA; --surface: #FAFBF8; --surface-2: #E3E7DF; --ink: #121A15; --ink-2: #4A544D; --ink-3: #5C665F; --line: #D3D9CF;
+    --brand-hover: #0E3B20; --brand-ink: #14532D; --brand-soft: #FFF8E6; --sun-soft: #FFF8E6; --navy: #0B1A12; --navy-2: #10241A;
+    --good: #14532D; --good-soft: #EEF5EF; --bar: #14532D; --ref: #4A544D; --error: #A3261E; --error-soft: #FBEAE8;
+    --shadow: 0 18px 44px rgba(18, 26, 21, .10), 0 2px 6px rgba(18, 26, 21, .05);
+    color-scheme: light;
+  }
+}
+body { background: var(--bg); }
+::selection { background: var(--gold); color: #161106; }
+
+/* Header and hero: deep night green with a quiet gold glow */
+.top { position: sticky; top: 0; z-index: 50; background: var(--navy); box-shadow: 0 1px 0 rgba(244, 240, 230, .1); }
+.logo { font-family: var(--display); font-weight: 500; letter-spacing: -0.01em; }
+.logo-mark { background: #16301F; box-shadow: inset 0 0 0 1px rgba(244, 240, 230, .14); }
+.logo-mark svg { stroke: var(--gold); }
+.top-link { font-weight: 600; }
+.hero {
+  background:
+    radial-gradient(620px 340px at 88% -10%, rgba(216, 169, 59, .20), transparent 70%),
+    linear-gradient(180deg, var(--navy), var(--navy-2));
+}
+.hero h1 { font-family: var(--display); font-weight: 500; letter-spacing: -0.025em; }
+.step-head h2 { font-family: var(--display); font-weight: 500; letter-spacing: -0.02em; }
+.result h2, .result-label, .saving, .kpi b, .count-head output { font-family: var(--display); font-weight: 500; letter-spacing: -0.01em; }
+
+/* Progress */
+.progress { background: rgba(238, 240, 234, .96); }
+.progress .dot { transition: background-color var(--motion-200) var(--ease), border-color var(--motion-200) var(--ease), color var(--motion-200) var(--ease), transform var(--motion-200) var(--ease); }
+.progress a.active .dot { border-color: var(--gold); background: var(--gold); color: #161106; transform: scale(1.06); }
+.progress a.done .dot { border-color: var(--navy); background: var(--navy); color: var(--gold); }
+
+/* Step numbers */
+.num { background: var(--navy); color: var(--gold); font-family: var(--display); font-weight: 500; box-shadow: none; }
+
+/* Cards and choices */
+.step, .card { border-radius: 22px; }
+.card-body, .options span { transition: border-color var(--motion-150) var(--ease), background-color var(--motion-150) var(--ease), transform var(--motion-200) var(--ease), box-shadow var(--motion-200) var(--ease); }
+.roof-card:hover .card-body, .options label:hover span { transform: translateY(-2px); box-shadow: var(--shadow); }
+.roof-card input:checked + .card-body, .options input:checked + span, .seg input:checked + span { border-color: var(--gold); background: var(--brand-soft); box-shadow: inset 0 0 0 1px var(--gold); }
+.options input:checked + span .shape path { fill: #14532D; stroke: var(--brand); }
+.chips button { border-radius: 10px; transition: border-color var(--motion-150) var(--ease), background-color var(--motion-150) var(--ease); }
+.chips button:hover { border-color: var(--gold); background: var(--brand-soft); }
+
+/* Buttons: the landing's gold, 14 px corners */
+.btn { border-radius: 14px; font-weight: 700; position: relative; overflow: hidden; isolation: isolate; }
+.btn.primary { background: var(--gold); color: #161106; }
+.btn.primary:hover { background: var(--gold-hover); }
+.btn.primary .ic { color: #161106; }
+.btn.ghost:hover { border-color: var(--gold); }
+.btn[disabled] { opacity: .6; cursor: progress; }
+input[type="text"], input[type="search"], input[type="number"], input:not([type]) { border-radius: 14px; }
+input:focus { border-color: var(--gold) !important; box-shadow: 0 0 0 3px rgba(216, 169, 59, .3) !important; outline: none; }
+input[type="range"] { accent-color: var(--gold); }
+
+/* Result */
+.result-hero { background: var(--navy) !important; border-radius: 22px; position: relative; overflow: hidden; isolation: isolate; box-shadow: inset 0 0 0 1px rgba(216, 169, 59, .35); }
+.result-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(460px 260px at 92% 0%, rgba(216, 169, 59, .22), transparent 70%); }
+.saving { color: var(--gold); }
+.coverage i { background: var(--gold); }
+.kpi-icon { color: var(--brand); }
+.bar { fill: var(--brand); }
+.cta { background: var(--navy); color: var(--on-dark); border-radius: 22px; }
+.cta p { color: var(--on-dark-2); }
+
+/* PDF sheet: rendered off screen, white A4 */
+.pdf-stage { position: absolute; left: -12000px; top: 0; }
+.pdf-sheet { box-sizing: border-box; width: 716px; padding: 0; background: #fff; color: #121A15; }
+.pdf-sheet summary { list-style: none; }
+.pdf-sheet summary::-webkit-details-marker { display: none; }
+.pdf-sheet .result { display: grid; gap: 14px; margin: 0; padding: 0; }
+.pdf-sheet .card, .pdf-sheet .result-hero { box-shadow: none !important; border: 1px solid #DCD4C3; break-inside: avoid; }
+.pdf-sheet, .pdf-sheet * { animation: none !important; transition: none !important; }
+.pdf-sheet .rv, .pdf-sheet .reveal, .pdf-sheet .card, .pdf-sheet .kpi { opacity: 1 !important; transform: none !important; }
+.pdf-sheet .result, .pdf-sheet .result > * { width: 100%; max-width: 100%; min-width: 0; }
+.pdf-sheet .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pdf-sheet .chart svg { width: 100%; height: auto; }
+.pdf-head { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0 12px; margin-bottom: 12px; border-bottom: 2px solid #D8A93B; }
+.pdf-head b { font: 500 20px var(--display); }
+.pdf-head span { color: #4A544D; font-size: 13px; }
+.pdf-address { margin: 0 0 12px; font-weight: 700; }
+.pdf-foot { margin-top: 14px; color: #4A544D; font-size: 12px; }
+
+/* Motion: slow and calm (only when scripts run and motion is allowed) */
+html.motion .hero h1 { animation: fadeUp var(--motion-data) var(--ease) both; }
+html.motion .hero .lead-in { animation: fadeUp var(--motion-data) var(--ease) 80ms both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } }
+.result-hero.animate .coverage i { animation: growX var(--motion-data) var(--ease) both; transform-origin: left; }
+@keyframes growX { from { transform: scaleX(0); } }
+.result.animate .bar { transform-box: fill-box; transform-origin: bottom; animation: growY var(--motion-data) var(--ease) both; }
+.result.animate .bar:nth-of-type(2) { animation-delay: 20ms; } .result.animate .bar:nth-of-type(3) { animation-delay: 40ms; }
+.result.animate .bar:nth-of-type(4) { animation-delay: 60ms; } .result.animate .bar:nth-of-type(5) { animation-delay: 80ms; }
+.result.animate .bar:nth-of-type(6) { animation-delay: 100ms; } .result.animate .bar:nth-of-type(7) { animation-delay: 120ms; }
+.result.animate .bar:nth-of-type(8) { animation-delay: 140ms; } .result.animate .bar:nth-of-type(9) { animation-delay: 160ms; }
+.result.animate .bar:nth-of-type(10) { animation-delay: 180ms; } .result.animate .bar:nth-of-type(11) { animation-delay: 200ms; }
+.result.animate .bar:nth-of-type(12) { animation-delay: 220ms; }
+@keyframes growY { from { transform: scaleY(0); } }
+.result.animate .kpi { animation: fadeUp var(--motion-200) var(--ease) both; }
+.result.animate .kpi:nth-child(2) { animation-delay: 45ms; } .result.animate .kpi:nth-child(3) { animation-delay: 90ms; } .result.animate .kpi:nth-child(4) { animation-delay: 135ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion .hero h1, html.motion .hero .lead-in,
+  .result-hero.animate .coverage i, .result.animate .bar, .result.animate .kpi { animation: none !important; }
+  .card-body, .options span, .progress .dot { transition: none; }
+}
+@media print { html.motion .step.rv, html.motion .result .card.rv { opacity: 1 !important; transform: none !important; } .btn::after { display: none; } }
+.saving { font-size: clamp(34px, 9.5vw, 56px); }
+.saving small { white-space: nowrap; }
+
+/* UI pass: one main result card, secondary figures on one plane with thin dividers; focus in dark gold. */
+.kpis { gap: 0 24px; border-top: 1px solid var(--line); }
+.kpi { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; padding: 16px 0; }
+.kpi-icon { background: transparent; }
+.result.animate .kpi { animation: none; }
+:where(a, button, input, summary, label, select):focus-visible { outline: 3px solid #7E5C10; outline-offset: 3px; }
+:where(.top, .hero, .result-hero, .cta) :focus-visible { outline-color: #FAFBF8; }
+.roof-card input:checked + .card-body, .options input:checked + span { box-shadow: inset 0 0 0 2px #14532D; border-color: #14532D; background: #FAFBF8; }
+.map { min-height: 360px; }
+@media (min-width: 768px) { .map { min-height: 460px; } }
+@media (min-width: 1200px) { .map { min-height: 560px; } }
+
+/* Marking example above the map: one small drawing, folds away after the first tap. */
+.mark-example { margin: 0 0 12px; border-radius: 14px; background: #FAFBF8; box-shadow: inset 0 0 0 1px var(--line); }
+.mark-example summary { min-height: 44px; display: flex; align-items: center; padding: 0 16px; font-weight: 600; cursor: pointer; }
+.mark-body { display: grid; gap: 12px; padding: 0 16px 16px; align-items: center; }
+@media (min-width: 600px) { .mark-body { grid-template-columns: 220px minmax(0, 1fr); } }
+.mark-body svg { width: 100%; max-width: 260px; height: auto; }
+.mark-body p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 22px; }
+.mk-roof { fill: #E3E7DF; stroke: #121A15; stroke-width: 1.5; }
+.mk-a { stroke: #D8A93B; stroke-width: 4; stroke-linecap: round; }
+.mk-b { fill: none; stroke: #121A15; stroke-width: 2; stroke-dasharray: 5 5; }
+.mk-dot circle { fill: #0B1A12; stroke: #FAFBF8; stroke-width: 2; }
+.mk-dot text { fill: #D8A93B; font: 600 12px "Golos Text", sans-serif; }
+.mk-label { fill: #4A544D; font: 500 11px "Golos Text", sans-serif; }
+
+/* The visitor's roof in the result: the main visual of the calculator. */
+.result-top { display: grid; gap: 16px; }
+@media (min-width: 900px) { .result-top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: stretch; } }
+.roof-preview { margin: 0; display: grid; gap: 10px; align-content: start; padding: 16px; border-radius: 22px; background: #0B1A12; color: #F4F0E6; }
+.roof-preview svg { width: 100%; height: auto; max-height: 340px; }
+.roof-preview figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; font-size: 14px; color: rgba(244, 240, 230, .72); }
+.roof-preview .link-btn { margin: 0; padding: 10px 0; min-height: 44px; color: #F4F0E6; }
+.rp-roof { fill: #16301F; stroke: rgba(244, 240, 230, .5); stroke-width: var(--stroke); }
+.rp-eave { stroke: #D8A93B; stroke-width: calc(var(--stroke) * 3); stroke-linecap: round; }
+.rp-panel { fill: transparent; stroke: rgba(244, 240, 230, .22); stroke-width: var(--stroke); transition: fill 150ms cubic-bezier(.16, 1, .3, 1), stroke 150ms cubic-bezier(.16, 1, .3, 1); }
+.rp-panel.on { fill: #1E2A3A; stroke: #D8A93B; }
+@media (prefers-reduced-motion: reduce) { .rp-panel { transition: none; } }
+.pdf-sheet .roof-preview { break-inside: avoid; }
+.roof-preview .link-btn { appearance: none; border: 0; background: none; box-shadow: none; padding: 10px 0; font: 600 14px "Golos Text", sans-serif; color: #F4F0E6; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (min-width: 900px) { .roof-preview { align-content: center; } }
+.mk-roof { stroke-width: 1; }
+.mk-b { stroke: #7E5C10; stroke-width: 3; }
+
+/* Line illustrations in the calculator (from the design set). */
+.roof-img { width: 88px; height: 88px; object-fit: contain; margin: 0 auto 6px; display: block; }
+.calc-steps { display: block; width: 100%; max-width: 520px; margin-top: 20px; border-radius: 14px; }
+.calc-dims { display: block; width: 160px; margin: 12px 0 4px; }
+.calc-steps, .calc-dims { height: auto; }
+
+/* Roof step: «На снимке / По размерам». In size mode the map steps aside and the fields come first. */
+.roof-input { margin: 0 0 14px; max-width: 420px; }
+.roof-input span { min-height: 44px; }
+.step.manual .mark-example, .step.manual #draw-hint, .step.manual .map-box, .step.manual #map-note { display: none; }
+.manual-lead { margin: 0 0 12px; }
+.step.manual .calc-dims { width: 200px; }
+
+/* Step navigation on small phones: short names stay, 44 px targets. */
+.progress a { min-height: 44px; }
+@media (max-width: 380px) { .progress .name { display: inline; font-size: 12px; } .progress a { flex-direction: column; gap: 2px; } }
+.step.manual > header p { display: none; }
+
+/* Header drawing: the sun's arcs over Rostov on 22 June, March and December (shared with the landing page). */
+.hero.compact { position: relative; overflow: hidden; isolation: isolate; }
+.hero.compact > .wrap { position: relative; z-index: 1; }
+.hero .sun-path { position: absolute; z-index: 0; right: max(16px, calc((100vw - 1100px) / 2 - 60px)); bottom: 0; width: min(440px, 36vw); height: auto; pointer-events: none; overflow: visible; }
+.sp-horizon { stroke: #D8A93B; stroke-opacity: .25; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sp-arc { fill: none; stroke: #D8A93B; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.sp-arc-0 { stroke-opacity: .45; } .sp-arc-1 { stroke-opacity: .3; } .sp-arc-2 { stroke-opacity: .2; }
+.sp-label { font: 500 15px var(--font, system-ui); fill: #D8A93B; fill-opacity: .6; text-anchor: middle; }
+.sp-tick { fill: #D8A93B; fill-opacity: .35; }
+.sp-trail { fill: none; stroke: #D8A93B; stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sp-halo { fill: #D8A93B; fill-opacity: .18; }
+.sp-core { fill: #D8A93B; }
+@media (max-width: 760px) {
+  .hero .sun-path { width: 120vw; right: -50vw; bottom: auto; top: 10px; opacity: .45; }
+  .sp-label { display: none; }
+}
+html.motion .hero .sp-arc { stroke-dasharray: 1; animation: spDraw 1.8s var(--ease, ease-out) both; }
+html.motion .hero .sp-arc-1 { animation-delay: .15s; } html.motion .hero .sp-arc-2 { animation-delay: .3s; }
+@keyframes spDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Roof type cards: bigger drawings on a clean card, a gold tick on the chosen one. */
+.roof-img { width: 112px; height: 112px; margin-bottom: 4px; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.roof-card:hover .roof-img { transform: translateY(-3px) scale(1.04); }
+.roof-card .card-body { position: relative; padding-top: 18px; }
+.roof-card input:checked + .card-body::after {
+  content: ""; position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border-radius: 50%;
+  background: #D8A93B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23161106' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+.roof-card input:checked + .card-body { box-shadow: inset 0 0 0 2px #14532D, 0 12px 28px -16px rgba(11, 26, 18, .45); }
+@media (max-width: 520px) { .roof-img { width: 76px; height: 76px; } .roof-card input:checked + .card-body::after { width: 20px; height: 20px; top: 6px; right: 6px; background-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .roof-card:hover .roof-img { transform: none; } }

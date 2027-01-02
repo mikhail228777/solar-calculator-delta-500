@@ -1,0 +1,107 @@
+/* One continuous scene. Natural scrolling, with the same three camera stops
+   available as ordinary controls on small screens and with reduced motion. */
+.explore-delta{font-weight:600;display:inline-block;text-underline-offset:4px;color:#24543b}
+.delta{--head:84px;--scene:max(570px,100svh - var(--head));--gold-light:#ffd260;background:#101512;padding:0;color:#f9f8ef;position:relative;scroll-margin-top:0}
+.delta-sticky{overflow:hidden;height:var(--scene);background:radial-gradient(ellipse at 75% 55%,#41443a 0,#232a25 34%,#131917 56%,#101514 82%)}
+.delta-layout{position:relative;height:100%;margin:auto;width:min(92%,1540px);display:grid;grid-template-columns:41% 59%;grid-template-rows:12% 75% 13%;align-items:center}
+.delta-top,.delta-foot,.delta-top span,.delta-top a,.delta-foot a{display:flex;align-items:center;gap:10px}
+.delta-top,.delta-foot{justify-content:space-between;font-size:14px;z-index:1}
+.delta-top{grid-column:1/3;grid-row:1;align-self:stretch;border-bottom:1px solid #fff2}
+.delta-top span{font-weight:600;text-transform:uppercase;letter-spacing:.13em}
+.delta-top span .icon{color:var(--gold-light);width:22px;height:22px;stroke-width:2}
+.delta :is(.delta-top,.delta-foot) a{text-decoration:none;min-height:44px}
+.delta :is(.delta-top,.delta-foot) a:hover{text-decoration:underline;text-underline-offset:4px}
+.delta-top a .icon{rotate:-45deg}
+.delta-foot{grid-column:2;grid-row:3;justify-content:space-between;align-self:stretch}
+.delta-foot span{font-size:12px;color:#c3c4ba}
+.delta-foot a{color:var(--gold-light);font-weight:550}
+.delta-stage,.delta-canvas,.orbit{display:grid;place-items:center}
+.delta-stage{height:100%;width:100%;grid-row:2;grid-column:2;position:relative;min-width:0;min-height:0}
+.delta-stage:before{content:"";position:absolute;width:72%;height:14%;bottom:-1%;background:radial-gradient(ellipse,#020803bb,transparent 68%);opacity:.7}
+.orbit{height:min(91%,48vw);aspect-ratio:1;position:absolute;border-radius:50%;border:1px solid #fff3;rotate:var(--spin,0deg)}
+.orbit:before,.orbit:after{content:"";position:absolute;border-radius:inherit}
+.orbit:before{inset:-9px;background:repeating-conic-gradient(#fdf6cf69 0 .11deg,transparent .14deg 3deg);mask:radial-gradient(closest-side,transparent calc(100% - 5px),black calc(100% - 4px))}
+.orbit:after{inset:-1px;background:conic-gradient(transparent 6%,#ffda7890 20%,#ffc632 26%,transparent 26%,transparent 54%,#edcb7380 68%,transparent 68%);mask:radial-gradient(closest-side,transparent calc(100% - 2px),black calc(100% - 1px))}
+.orbit i{position:absolute;height:5px;width:5px;border-radius:50%;background:#c9c4a9}
+.orbit i:nth-child(1){top:-3px}
+.orbit i:nth-child(2){right:-5px;width:10px;height:10px;background:var(--gold-light);box-shadow:0 0 24px #ffbd2c}
+.orbit i:nth-child(3){bottom:-3px}
+.orbit i:nth-child(4){left:-3px}
+.delta-canvas{position:absolute;inset:-4% -4%;pointer-events:none}
+.delta-canvas :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.delta-canvas.has-3d .delta-still{visibility:hidden}
+.delta-info{grid-row:2;grid-column:1;position:relative;z-index:1}
+.delta-copy h3{font:620 clamp(54px,min(6vw,11vh),108px)/.95 var(--font);letter-spacing:-.06em;margin:22px 0}
+.delta-copy em{display:block;color:var(--gold-light);font-style:normal}
+.delta-copy:last-child h3{font-size:clamp(44px,min(5.1vw,8.7vh),86px)}
+.delta-copy p{font-size:clamp(16px,1.35vw,22px);line-height:1.43;color:#d1d6d1;max-width:37ch;text-wrap:pretty}
+.delta-eyebrow{font-size:13px;font-weight:550;letter-spacing:.105em;text-transform:uppercase;color:#b9c3bc}
+.delta-copy dl{display:flex;gap:clamp(20px,4vw,86px);margin:clamp(22px,4vh,58px) 0 0}
+.delta-copy dl div{display:flex;flex-direction:column-reverse;gap:6px}
+.delta-copy dd{font:550 clamp(21px,2.1vw,34px)/1.08 var(--font);letter-spacing:-.04em;margin:0}
+.delta-copy dt{font-size:14px;color:#b9c3bc}
+.delta-controls{display:flex;align-items:center;justify-self:start;grid-row:3;grid-column:1;gap:4px;border-radius:40px;padding:4px;background:#ffffff0b;border:1px solid #ffffff26;z-index:1}
+.delta-controls button{border:0;background:transparent;color:inherit;font:540 15px var(--font);min-height:44px;padding:0 clamp(16px,1.6vw,30px);border-radius:34px;cursor:pointer}
+.delta-controls [aria-pressed=true]{background:var(--gold-light);color:#171b11}
+.delta-controls [aria-pressed=false]:hover{background:#ffffff1a}
+.delta :focus-visible{outline-color:#fff}
+@media(max-width:1099px){.delta{--head:68px;--scene:max(560px,100svh - var(--head) - var(--dock));scroll-margin-top:-16px}}
+@media(max-width:767px){
+ .delta{--head:58px;--scene:max(626px,100svh - var(--head) - var(--dock));scroll-margin-top:-26px}
+ .delta-layout{width:90%;grid-template-columns:100%;grid-template-rows:8% 42% 34% 9% 7%}
+ .delta-top{grid-column:1;font-size:12px}
+ .delta-stage{grid-column:1}
+ .delta-canvas{inset:0 -4%}
+ .orbit{height:min(84%,72vw)}
+ .delta-info{grid-row:3;align-self:start;margin-top:3px}
+ .delta-eyebrow{font-size:11px;line-height:1.3}
+ .delta-copy h3,.delta-copy:last-child h3{font-size:clamp(30px,min(10vw,5.4svh),48px);margin:7px 0 12px}
+ .delta-copy:last-child h3{font-size:clamp(25px,min(8.7vw,5.2svh),42px)}
+ .delta-copy em{display:inline}
+ .delta-copy p{font-size:clamp(14px,3.8vw,16px);line-height:1.32;max-width:44ch}
+ .delta-copy dl{gap:12vw;margin:clamp(12px,2svh,22px) 0 0}
+ .delta-copy dl div{gap:3px}
+ .delta-copy dd{font-size:22px}
+ .delta-copy dt{font-size:12px;line-height:1.4}
+ .delta-controls{grid-row:4;width:100%;justify-content:space-between}
+ .delta-controls button{flex:1;padding:0 7px;font-size:14px}
+ .delta-foot{grid-column:1;grid-row:5;font-size:13px}
+}
+@media(max-width:360px){.delta{--scene:max(660px,100svh - var(--head) - var(--dock))}.delta-copy p{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){
+ .delta-copy:not([hidden]){animation:appear-product .45s cubic-bezier(.16,.76,.26,1) backwards}
+ @keyframes appear-product{from{opacity:0;transform:translateY(12px)}}
+ .delta-controls button{transition:background .22s,color .22s}
+ .delta.scroll-show{height:calc(var(--scene) + 145svh)}
+ .scroll-show .delta-sticky{position:sticky;top:var(--head)}
+}
+@media print{.delta.scroll-show{height:auto}.delta-sticky{position:relative;top:0}}
+@media(max-width:767px) and (max-height:750px){
+ .delta{--scene:max(490px,100svh - var(--head) - var(--dock))}
+ .delta-layout{grid-template-rows:9% 40% 40% 11%}
+ .delta-stage{grid-row:2}
+ .delta-copy h3,.delta-copy:last-child h3{margin:4px 0 7px;font-size:clamp(23px,7.6vw,32px)}
+ .delta-copy dl{margin:9px 0 0}
+ .delta-copy p{font-size:14px;line-height:1.28}
+ .delta-copy dd{font-size:19px}
+ .delta-foot{display:none}
+ .delta-controls{padding:2px}
+}
+.panel-show .panel-art{margin:0;overflow:visible}
+.panel-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.panel-art.has-3d img{visibility:hidden}
+.panel-art:before{content:"";position:absolute;inset:auto 25% 1% 25%;height:10%;background:radial-gradient(ellipse,#151d1552,transparent 69%)}
+.panel-art .panel-3d{opacity:1;animation:none}
+@media(max-width:899px){.panel-show .panel-art{min-height:380px}}
+.delta-copy h3,.delta-copy:last-child h3 {font-size:clamp(42px,min(5.3vw,10vh),88px)}
+.delta-top a .icon {rotate:90deg}
+@media(max-width:767px) {
+  .delta-layout {grid-template-rows:8% 45% 28% 10% 9%}
+  .delta-copy h3,.delta-copy:last-child h3 {font-size:clamp(29px,8vw,39px)}
+  .delta-top span {letter-spacing:.05em}
+}
+@media(max-width:767px) and (max-height:750px){
+  .delta-layout {grid-template-rows:9% 39% 31% 12% 9%}
+  .delta-copy h3,.delta-copy:last-child h3 {font-size:clamp(25px,7vw,32px)}
+  .delta-foot {display:flex}
+}

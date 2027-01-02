@@ -1,0 +1,77 @@
+/* The company voice: real photographs, a neutral ground, one deep green. Loaded last. */
+:root{--gold:#0d5c3d;--gold-hover:#0a4a31;--gold-soft:#0d5c3d1f;--gold-ink:#0d5c3d;--on-gold:#fff;--gold-light:#0d5c3d;
+  --canvas:#f6f7f6;--stage:#e8ebe8;--soft:#4a554e;--accent:#0d5c3d;--paper:#f6f7f6}
+main :is(h1,h2,h3){font-weight:600!important;letter-spacing:-.03em!important}
+.btn,.header.solid .header-cta{font-weight:600!important;color:#fff;border-radius:8px}
+:is(.btn-gold,.receipt .btn,.header.solid .header-cta),body .cover .cover-form .btn{background:var(--accent);color:#fff}
+:is(.btn-gold,.receipt .btn,.header.solid .header-cta):hover,body .cover .cover-form .btn:hover{background:#0a4a31;box-shadow:none}
+.receipt{box-shadow:inset 0 0 0 1px var(--line)}
+
+/* Header */
+.header .logo{font-weight:600;letter-spacing:-.03em;gap:10px}
+.header .solar-logo{width:1.7em}
+#header .logo,.night-view #header:not(.solid) .logo{color:inherit}
+#header.solid .solar-logo,.footer .solar-logo{color:var(--accent)}
+.header:not(.solid),.night-view .header:not(.solid){color:#fff}
+.header:not(.solid) :focus-visible{outline-color:#fff!important}
+.header .header-actions .tile:is(.wa,.tg) svg,.menu .tile:is(.wa,.tg) svg,.header .tile.mx img{filter:none}
+.header .header-actions .tile:is(.wa,.tg) svg{background:#ffffff24;color:#fff}
+.header.solid .header-actions .tile:is(.wa,.tg) svg{background:#14261b;color:#fff}
+.header .tile.mx img{filter:grayscale(1) contrast(1.25)}
+
+/* Cover: one photograph over the whole screen */
+body .hero.cover{color:#fff;background:#0a1210}
+body .cover .hero-media{background:#0a1210}
+body .cover .hero-media :is(.cover-photo,.hero-poster){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:none;opacity:1;animation:none}
+body .cover .hero-media:after,body[data-mode=business] .cover .hero-media:after{content:"";position:absolute;inset:0;opacity:1;
+  background:linear-gradient(90deg,#08110ed9 0,#08110eb3 32%,#08110e00 64%),linear-gradient(#08110e8c 0,#08110e00 22%)}
+body[data-mode=business] .cover .hero-poster{filter:saturate(.72)}
+.cover-audience{background:#ffffff1f}
+.cover-audience button[aria-pressed=true]{background:#fff;color:#14261b}
+.cover-sub,.cover-alt{color:#e4eae6}
+.cover-copy :focus-visible{outline-color:#fff!important}
+body .cover .cover-form{box-shadow:none}
+body .hero.cover #h-hero{letter-spacing:-.032em}
+.cover-facts p:first-child strong{color:var(--accent)}
+.cover-facts strong{font-weight:600}
+
+/* Photographs of canopies, garages and shops replace the scale models */
+.quiz-section .quiz-grid{border:0}
+#for-business img{-webkit-mask:none;mask:none}
+
+@media(max-width:1099px){
+  body .hero.cover{padding-top:76px}
+  body .cover .hero-media,body[data-mode=business] .cover .hero-media{position:absolute;inset:0 0 auto;height:min(74svh,560px)!important;max-height:none!important;margin:0;border-radius:0;order:0}
+
+  body .cover .hero-media:after,body[data-mode=business] .cover .hero-media:after{content:"";background:linear-gradient(#08110ed9 0,#08110e99 34%,#08110e1a 58%,#0a1210 97%)}
+  .cover-sub{max-width:21em}
+  body .cover .cover-form{margin-top:clamp(120px,27svh,230px);background:#fff;gap:6px}
+  .cover-facts{border-radius:0}
+}
+
+/* The recommended card is white too: a green edge marks it, not a block of colour. */
+.deposit-station{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+.deposit-station .deposit-value{color:var(--accent)}
+#reserve .reserve-preview output{color:#fff}
+.faq .btn:not(.btn-gold){color:#14261b;box-shadow:inset 0 0 0 1.5px #14261b59;background:none}
+.size-options,.roof-view{background:var(--stage)!important}
+.roof-view button[aria-pressed=true]{background:#14261b;color:#fff}
+.quiz-section .quiz{background:#fff;border-radius:10px;box-shadow:none}
+.header.solid .header-actions .tile.mx img,.header.solid .tile.mx img{filter:grayscale(1) brightness(.6) contrast(1.6) brightness(1.5)}
+
+/* Places: full photographs with the name on them */
+@media(min-width:768px){.places .macro-study img{height:100%;aspect-ratio:auto;margin:0}}
+.places .macro-study button{background:none}
+.places .macro-study button:before{content:"";background:linear-gradient(transparent 58%,#08110ed0)}
+.places .macro-study button span{color:#fff;font-weight:600;letter-spacing:-.02em}
+@media(max-width:767px){.places .macro-study button{position:relative;padding-bottom:0;overflow:hidden;border-radius:10px}.places .macro-study span{position:absolute;left:16px;bottom:14px;padding:0}}
+@media(min-width:1100px){body .cover .hero-media .cover-photo{object-position:50% 16%}}
+
+/* Phone: the whole house with its roof under the title */
+@media(max-width:767px){
+  body .cover .hero-media .cover-photo{inset:auto;top:150px;right:0;width:100%;height:92vw;object-position:100% 50%}
+  body .cover .hero-media:after{background:linear-gradient(#0a1210 148px,#0a121080 210px,#0a121000 275px,#0a121000 370px,#0a1210 calc(150px + 91vw))!important}
+  body[data-mode=business] .cover .hero-media:after{background:linear-gradient(#08110ed9 0,#08110e99 34%,#08110e1a 58%,#0a1210 97%)!important}
+  .header:not(.solid) .mode-switch{background:#ffffff1f!important}
+  .header:not(.solid) .mode-switch [aria-checked=true]{background:#fff!important;color:#14261b!important}
+}
