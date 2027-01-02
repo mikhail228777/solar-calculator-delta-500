@@ -12,7 +12,7 @@ const add = (parent, className) => {
 };
 
 if (version === 'b') {
-  add(document.querySelector('.cover-form'), 'fx-beam').append(document.createElement('i'));
+  all('.fly-form, .cover-form').forEach(form => add(form, 'fx-beam').append(document.createElement('i')));
   all('#example-link, .price-cards .popular .btn, .bottom-bar .btn').forEach(button => {
     button.classList.add('fx-shimmer');
     add(button, 'fx-spark');

@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="./type.css?v=1">
   <link rel="stylesheet" href="./landing.css?v=30">
   <script src="./ab.js?v=1"></script>
-  <script src="./landing.js?v=52" type="module"></script>
+  <script src="./landing.js?v=53" type="module"></script>
   <script src="./scenery.js?v=4" type="module"></script>
   <script src="./panel3d.js?v=14" type="module"></script>
   <script type="application/ld+json">
@@ -131,16 +131,16 @@
   <link rel="stylesheet" href="./cover.css?v=2">
   <link rel="stylesheet" href="./fit.css?v=8">
   <link rel="stylesheet" href="./light.css?v=3">
-  <link rel="stylesheet" href="./day.css?v=2">
   <link rel="stylesheet" href="./serious.css?v=1">
   <link rel="stylesheet" href="./room.css?v=1">
+  <link rel="stylesheet" href="./film.css?v=1">
   <link rel="stylesheet" href="./popups.css?v=1">
   <link rel="stylesheet" href="./fx.css?v=1">
-  <script type="module" src="./fx.js?v=1"></script>
+  <script type="module" src="./fx.js?v=2"></script>
   <script type="module" src="./popups.js?v=1"></script>
   <script defer src="./vendor/gsap/gsap.min.js"></script>
   <script defer src="./vendor/gsap/ScrollTrigger.min.js"></script>
-  <script type="module" src="./day.js?v=2"></script>
+  <script type="module" src="./film.js?v=1"></script>
 </head>
 <body data-mode="home">
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -201,7 +201,7 @@
     <button class="menu-close" type="button" aria-label="Закрыть меню"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     <nav aria-label="Меню">
       <a href="#objects">Наши станции</a>
-        <a data-guide href="#day">Сутки дома</a>
+        <a data-guide href="#reserve">Свет без сети</a>
       <a href="#savings">Экономия</a>
       <a data-show="home" href="#roof-study">Панели на вашей крыше</a>
       <a href="#prices">Цены</a>
@@ -219,10 +219,60 @@
   </dialog>
 
   <main id="main">
+    <!-- Первый экран для дома: один пролёт камеры над посёлком, его двигает прокрутка. Кадры показывают пример. -->
+    <section class="fly" id="flight" data-show="home" aria-labelledby="h-flight">
+      <div class="fly-stage start">
+        <div class="fly-view" aria-hidden="true">
+          <picture><source media="(max-width:767px)" srcset="./media/village/still-0-m.webp"><img class="fly-still on" src="./media/village/still-0.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+          <video muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+        </div>
+        <div class="fly-beat first on">
+          <div class="cover-audience" role="group" aria-label="Для кого станция">
+            <button type="button" data-audience="home" aria-pressed="true">Для дома</button>
+            <button type="button" data-audience="business" aria-pressed="false">Для бизнеса</button>
+          </div>
+          <h1 id="h-flight">Дома есть свет, даже когда посёлок погас</h1>
+          <p>Солнечная станция снижает счёт, а батарея держит дом при отключении.</p>
+          <form class="fly-form" data-goal="address_hero">
+            <label><span class="visually-hidden">Адрес объекта</span><input name="q" type="text" placeholder="Город, улица, дом" autocomplete="street-address" maxlength="160"></label>
+            <button class="btn btn-gold" type="submit">Рассчитать выгоду <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </form>
+          <p class="fly-alt"><a href="#savings" data-goal="quick_bill">Посчитать без адреса</a> · без телефона<span class="wide-only"> и регистрации</span></p>
+        </div>
+        <button type="button" class="fly-grid" role="switch" aria-checked="true"><i aria-hidden="true"></i><span>Свет в посёлке <b>есть</b></span></button>
+        <p class="fly-hint">Листайте, подлетим к дому <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p>
+        <div class="fly-beat">
+          <h2>Сети нет. У вас всё работает</h2>
+          <p>Котёл, холодильник и свет держит батарея. Их подключают к резервному выходу инвертора.</p>
+          <a href="#reserve">На сколько хватит заряда</a>
+        </div>
+        <div class="fly-beat">
+          <h2>Утром станция заряжает батарею</h2>
+          <p>Дом берёт энергию с крыши, избыток уходит в батарею. Из сети вы покупаете меньше.</p>
+        </div>
+        <div class="fly-beat">
+          <h2>Чёрные панели ровно по скату</h2>
+          <dl class="fly-facts">
+            <div><dt data-copy="fact-bill"></dt><dd data-copy="fact-saving"></dd></div>
+            <div><dt data-copy="fact-size-note"></dt><dd data-copy="fact-size"></dd></div>
+            <div><dt data-copy="fact-cost-note"></dt><dd data-copy="fact-cost"></dd></div>
+          </dl>
+          <a class="btn btn-gold" href="./raschet.html#mode=home" data-goal="cta_day">Рассчитать выгоду</a>
+        </div>
+        <div class="fly-beat">
+          <h2>А где ваш дом?</h2>
+          <p>Найдите его на карте и обведите крышу. Сразу увидите, сколько панелей поместится.</p>
+          <form class="fly-form" data-goal="address_film">
+            <label><span class="visually-hidden">Адрес объекта</span><input name="q" type="text" placeholder="Город, улица, дом" autocomplete="street-address" maxlength="160"></label>
+            <button class="btn btn-gold" type="submit">Показать на карте <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- Первый экран. Изображения служат иллюстрациями, цифры берутся из блока «Счёт за свет». -->
-    <section class="hero cover" aria-labelledby="h-hero">
+    <section class="hero cover" data-show="business" aria-labelledby="h-hero">
       <div class="hero-media" aria-hidden="true">
-        <img class="cover-photo" data-show="home" fetchpriority="high" src="./media/real/home.webp" srcset="./media/real/home-1200.webp 1200w, ./media/real/home.webp 2160w" sizes="(max-width:767px) 178vw, 100vw" alt="" width="2160" height="1215">
         <img class="hero-poster" data-show="business" loading="lazy" src="./media/biz-wide.webp" alt="" width="1920" height="1086">
       </div>
       <!-- Ten modules are renders of media/3d/delta500.glb through the camera of the model (design/hero/). -->
@@ -255,8 +305,8 @@
           <button type="button" data-audience="home" aria-pressed="true">Для дома</button>
           <button type="button" data-audience="business" aria-pressed="false">Для бизнеса</button>
         </div>
-        <h1 id="h-hero"><span data-show="home">Дома есть свет, даже когда посёлок погас</span><span data-show="business">Своя энергия по&nbsp;≈&nbsp;2&nbsp;₽ вместо 12,5&nbsp;₽ за&nbsp;кВт·ч</span></h1>
-        <p class="cover-sub" id="map-purpose"><span data-show="home">Солнечная станция снижает счёт, а аккумулятор держит дом при отключении. <span class="wide-only">Укажите адрес: покажем панели на крыше и вашу экономию.</span></span><span data-show="business">Солнечная станция для кафе, склада, цеха или офиса.<span class="wide-only"> Поставим на крышу, парковку или участок.</span></span></p>
+        <h1 id="h-hero"><span data-show="business">Своя энергия по&nbsp;≈&nbsp;2&nbsp;₽ вместо 12,5&nbsp;₽ за&nbsp;кВт·ч</span></h1>
+        <p class="cover-sub" id="map-purpose"><span data-show="business">Солнечная станция для кафе, склада, цеха или офиса.<span class="wide-only"> Поставим на крышу, парковку или участок.</span></span></p>
         <form class="address cover-form" id="hero-form" data-goal="address_hero">
           <label><span class="visually-hidden">Адрес объекта</span>
             <input name="q" aria-describedby="map-purpose" type="text" placeholder="Город, улица, дом" autocomplete="street-address" maxlength="160">
@@ -276,44 +326,6 @@
           </div>
           <button type="button" class="compare-roof"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2v20M8 5H3v14h5m8-14h5v14h-5"/></svg><span>Без панелей</span></button>
         </div>
-      </div>
-    </section>
-
-    <!-- One day of the house: the page scroll runs the clock. Without motion the five buttons switch the same moments. -->
-    <section class="life" id="day" data-show="home" aria-labelledby="h-day">
-      <div class="life-stage">
-        <div class="life-plot" aria-hidden="true">
-          <img class="plot-bare" src="./media/real/plot-bare-1200.webp" srcset="./media/real/plot-bare-1200.webp 1200w, ./media/real/plot-bare.webp 2160w" sizes="(max-width:767px) 760px, 100vw" alt="" width="2160" height="1215" loading="lazy">
-          <div class="life-array"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <img class="plot-day" src="./media/real/plot-day-1200.webp" srcset="./media/real/plot-day-1200.webp 1200w, ./media/real/plot-day.webp 2160w" sizes="(max-width:767px) 760px, 100vw" alt="" width="2160" height="1215" loading="lazy">
-          <img class="plot-night" src="./media/real/plot-night-1200.webp" srcset="./media/real/plot-night-1200.webp 1200w, ./media/real/plot-night.webp 2160w" sizes="(max-width:767px) 760px, 100vw" alt="" width="2160" height="1215" loading="lazy">
-        </div>
-        <div class="life-town" aria-hidden="true">
-          <img src="./media/reserve/grid.webp" width="1920" height="1080" alt="" loading="lazy">
-          <img class="town-dark" src="./media/reserve/island.webp" width="1920" height="1080" alt="" loading="lazy">
-          <i class="town-dim"></i>
-        </div>
-        <h2 class="visually-hidden" id="h-day">Сутки дома с солнечной станцией</h2>
-        <div class="life-copy">
-          <div class="beat"><h3>Панели ложатся на крышу</h3><p>Ровно по скату, один тон, без белых линий.</p></div>
-          <div class="beat"><h3>Днём дом питает солнце</h3><p>Свет и техника берут энергию с крыши. Избыток уходит в батарею.</p></div>
-          <div class="beat"><h3>Вечером работает батарея</h3><p>Солнце село. Дом тратит то, что накопил днём, и берёт из сети меньше.</p></div>
-          <div class="beat beat-town"><h3>Посёлок погас. У вас горит свет</h3><p>Котёл, холодильник и лампы держит батарея. Их подключают к резервному выходу инвертора.</p><a class="btn" href="#reserve">На сколько хватит заряда</a></div>
-          <div class="beat"><h3>Утром солнце снова на крыше</h3><p>За первый год это <b id="life-sum"></b> экономии при платеже <span id="life-bill"></span> в месяц.</p><a class="btn btn-gold" href="./raschet.html#mode=home" data-goal="cta_day">Рассчитать выгоду</a></div>
-        </div>
-        <div class="life-board">
-          <div class="life-steps" role="group" aria-label="Время суток">
-            <button type="button">Монтаж</button><button type="button">День</button><button type="button">Вечер</button><button type="button">Нет сети</button><button type="button">Утро</button>
-          </div>
-          <dl class="life-meters">
-            <div class="life-clock"><dt>Время</dt><dd id="life-time">07:00</dd></div>
-            <div><dt>Панели</dt><dd id="life-pv"></dd></div>
-            <div><dt>Дом</dt><dd id="life-load"></dd></div>
-            <div><dt id="life-bat-name">Батарея</dt><dd id="life-bat"></dd></div>
-            <div><dt>Из сети</dt><dd id="life-grid"></dd></div>
-          </dl>
-        </div>
-        <p class="life-note">Пример для станции 5 кВт с батареей</p>
       </div>
     </section>
 

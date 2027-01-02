@@ -61,7 +61,8 @@ document.querySelectorAll('[data-contact]').forEach(link => {
 
 // Header: transparent over the hero, solid as soon as the title moves under it.
 const header = document.getElementById('header');
-const setHeader = () => header.classList.toggle('solid', window.scrollY > 6);
+const filmScreen = document.getElementById('flight');
+const setHeader = () => header.classList.toggle('solid', mode === 'home' ? filmScreen.getBoundingClientRect().bottom < innerHeight * .72 : window.scrollY > 6);
 
 // Mobile menu.
 const menu = document.getElementById('menu');
@@ -161,10 +162,10 @@ function loadHeroMedia() {
 
 // The cover makes a promise and the next block proves it: light without the grid for a family, money for a business.
 const ORDER = {
-  home: ['day','objects','savings','reserve','prices','roof-study','places','quiz','how','faq','contact','monitor','blackout','equipment','system','for-business'],
+  home: ['objects','savings','reserve','prices','roof-study','places','quiz','how','faq','contact','monitor','blackout','equipment','system','for-business'],
   business: ['objects','savings','deposit','invest','prices','enterprise','how','quiz','faq','contact','checks']
 };
-const audience = document.querySelectorAll('.cover [data-audience]');
+const audience = document.querySelectorAll(':is(.fly,.cover) [data-audience]');
 function setMode(next, { user = false } = {}) {
   if (next !== 'home' && next !== 'business') return;
   const changed = next !== mode;
@@ -179,8 +180,8 @@ function setMode(next, { user = false } = {}) {
   }
   audience.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.audience === next)));
   document.querySelectorAll('a[data-guide]').forEach(a => {
-    a.href = next === 'home' ? '#day' : '#deposit';
-    a.textContent = next === 'home' ? 'Сутки дома' : 'Станция или вклад';
+    a.href = next === 'home' ? '#reserve' : '#deposit';
+    a.textContent = next === 'home' ? 'Свет без сети' : 'Станция или вклад';
   });
   if (changed) {
     setPanels(true);
@@ -213,10 +214,8 @@ function setMode(next, { user = false } = {}) {
 }
 document.querySelectorAll('[data-audience]').forEach(button => button.addEventListener('click', () => {
   setMode(button.dataset.audience, { user: true });
-  if (!button.closest('.cover')) {
-    scrollTo({ top: 0, behavior: 'instant' });
-    stage.querySelector('[data-audience=business]').focus({ preventScroll: true });
-  }
+  scrollTo({ top: 0, behavior: 'instant' });
+  document.querySelector(`${mode === 'home' ? '.fly' : '.cover'} [data-audience=${mode}]`).focus({ preventScroll: true });
 }));
 document.querySelectorAll('[data-mode-set]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.modeSet, { user: true })));
 document.querySelector('.mode-switch').addEventListener('keydown', event => {
@@ -374,7 +373,7 @@ document.getElementById('quiz-form').addEventListener('submit', async event => {
   openCalculator(address, 'map', picked);
 });
 document.getElementById('quiz-dims').addEventListener('click', () => openCalculator(''));
-document.querySelectorAll('.end-form').forEach(form => form.addEventListener('submit', event => {
+document.querySelectorAll('.end-form, .fly-form').forEach(form => form.addEventListener('submit', event => {
   event.preventDefault();
   answers.segment = mode;
   openCalculator(form.elements.q.value, 'map');
@@ -448,7 +447,7 @@ const hero = document.querySelector('.hero');
 const final = document.getElementById('contact');
 const quizCard = document.getElementById('quiz-card');
 function updateBar() {
-  const heroGone = hero.getBoundingClientRect().bottom < 80;
+  const heroGone = (mode === 'home' ? filmScreen : hero).getBoundingClientRect().bottom < 80;
   const finalHere = final.getBoundingClientRect().top < innerHeight;
   const quizBox = quizCard.getBoundingClientRect();
   const quizHere = quizBox.top < innerHeight && quizBox.bottom > 0;

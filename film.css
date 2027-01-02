@@ -1,0 +1,73 @@
+/* One shot over the whole screen. The stage is held while the page scrolls, film.js moves the video. */
+main>section#flight.fly{display:block!important;align-content:normal!important;position:relative;height:580svh;min-height:0;margin:0;padding:0!important;background:#0a1210;color:#fff}
+body[data-mode=business] main>section#flight.fly{display:none!important}
+.fly-stage{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;isolation:isolate;background:#0a1210}
+.fly-view{--x:0%;--y:42%;position:absolute;inset:0;transform:translate3d(var(--x),0,0);will-change:transform}
+.fly-view :is(video,.fly-still){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--y)}
+.fly-still{opacity:0;transition:opacity .9s}
+.fly-still.on{opacity:1}
+.fly-view video{opacity:0}
+.fly-view.live video{opacity:1}
+/* the left side is dark for the text, it follows the edge of the shifted frame */
+.fly-view:after{content:"";position:absolute;inset:0 0 0 -14%;background:
+  linear-gradient(90deg,#0a1210 0,#0a1210 12.3%,#0a1210e0 24%,#0a1210a6 40%,#0a121000 63%),linear-gradient(#08110e99 0,#08110e00 24%),linear-gradient(#08110e00 82%,#08110e8c 100%)}
+
+.fly-beat{position:absolute;z-index:2;left:max(48px,calc(50vw - 712px));top:84px;bottom:0;width:min(37vw,560px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;
+  opacity:0;visibility:hidden;translate:0 18px;transition:opacity .25s,translate .25s,visibility 0s .25s}
+.fly-beat.on{opacity:1;visibility:visible;translate:none;transition:opacity .5s,translate .6s cubic-bezier(.2,.8,.3,1)}
+.fly-beat :is(h1,h2){margin:0;font:600 clamp(36px,3.75vw,60px)/1.04 var(--font);letter-spacing:-.034em;text-wrap:balance;color:#fff}
+.fly .fly-beat h2{margin:0!important;font-size:clamp(34px,3.3vw,52px)!important;line-height:1.06!important;letter-spacing:-.034em!important;font-weight:600!important}
+.fly-beat p{margin:0;font-size:19px;line-height:1.45;color:#e9efeb;max-width:30em}
+.fly-beat .fly-alt{font-size:16px}
+.fly-beat a:not(.btn){color:#fff;font-weight:600;font-size:17px;text-decoration:underline;text-underline-offset:5px}
+.fly-beat .btn{min-height:56px;padding:0 26px}
+.fly-beat .cover-audience{margin:0}
+.fly-form{position:relative;display:flex;gap:6px;width:100%;padding:7px;border-radius:10px;background:#fff}
+.fly-form label{flex:1;min-width:0;display:flex}
+.fly-form input{width:100%;min-width:0;padding:0 16px;border:0;border-radius:8px;background:none;color:#14261b;font:400 17px var(--font)}
+.fly-form input::placeholder{color:#56625a;opacity:1}
+.fly-form .btn{white-space:nowrap}
+.fly-facts{display:grid;gap:14px;margin:0}
+.fly-facts dt{font-size:16px;color:#d5ded8}
+.fly-facts dd{margin:0;font-weight:600;font-size:31px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fly-facts div{display:flex;flex-direction:column-reverse;gap:2px}
+.fly :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.fly-form :focus-visible{outline-color:#14261b;outline-offset:-2px}
+
+/* the switch of the whole village */
+.fly-grid{position:absolute;z-index:3;right:max(48px,calc(50vw - 712px));bottom:36px;display:flex;align-items:center;gap:14px;min-height:56px;padding:0 20px 0 14px;border:0;border-radius:10px;background:#fff;color:#14261b;font:500 17px var(--font);cursor:pointer;transition:opacity .3s,visibility .3s}
+.fly-grid b{display:inline-block;min-width:2.5em;font-weight:600;text-align:left}
+.fly-grid i{position:relative;width:52px;height:30px;border-radius:15px;background:#9aa59e;transition:background .2s}
+.fly-grid i:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:translate .2s}
+.fly-grid[aria-checked=true] i{background:var(--accent)}
+.fly-grid[aria-checked=true] i:after{translate:22px 0}
+.fly-hint{position:absolute;z-index:2;left:50%;bottom:22px;translate:-50% 0;display:flex;align-items:center;gap:8px;margin:0;font-size:16px;color:#fff;transition:opacity .3s}
+.fly-hint svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fly-stage:not(.start) .fly-grid{opacity:0;visibility:hidden}
+.fly-stage.moved .fly-hint{opacity:0}
+@media(max-height:760px) and (min-width:768px){.fly-beat{gap:15px}.fly-beat p{font-size:18px}.fly-facts{gap:10px}.fly-facts dd{font-size:27px}}
+
+@media(max-width:1099px){.fly-beat{width:min(48vw,520px);left:32px}.fly-beat .cover-audience,.fly-beat .wide-only{display:none}.fly-grid{right:32px}}
+@media(max-width:767px){
+  .fly-stage{min-height:580px}
+  .fly-view{--x:0%!important;inset:0 0 auto;height:min(125vw,76svh)}
+  .fly-view :is(video,.fly-still){object-position:50% 50%}
+  .fly-view:after{inset:0;background:linear-gradient(#08110ecc 0,#08110e66 24%,#08110e00 40%),linear-gradient(#0a121000 52%,#0a1210b3 76%,#0a1210 98%)}
+  .fly-beat{left:16px;right:16px;width:auto;top:auto;bottom:calc(84px + env(safe-area-inset-bottom));gap:12px;justify-content:flex-end}
+  .fly .fly-beat :is(h1,h2){font-size:clamp(27px,7.9vw,36px)!important}
+  .fly-beat p{font-size:17px;line-height:1.4}
+  .fly-beat.first{top:72px;justify-content:flex-start}
+  .fly-beat.first h1{margin-bottom:auto}
+  .fly-form{flex-direction:column;padding:6px}
+  .fly-form input{min-height:46px}
+  .fly-form .btn,.fly-beat>.btn{width:100%;min-height:52px}
+  .fly-beat .fly-alt{text-align:center;align-self:center}
+  .fly-facts{grid-template-columns:auto auto;gap:8px 28px}
+  .fly-facts div:nth-child(2){display:none}
+  .fly-facts dd{font-size:25px}.fly-facts dt{font-size:15px;line-height:1.25}
+  .fly-grid{right:16px;bottom:auto;top:calc(72px + 5.6em);min-height:48px;padding:0 14px 0 10px;gap:10px;font-size:16px}
+  .fly-grid i{width:46px;height:28px}.fly-grid i:after{width:22px;height:22px}.fly-grid[aria-checked=true] i:after{translate:18px 0}
+  .fly-hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){.fly-still,.fly-beat,.fly-beat.on,.fly-grid i,.fly-grid i:after{transition:none}.fly-beat{translate:none}}
+@media(scripting:none){main>section#flight.fly{height:auto}.fly-stage{position:relative}.fly-grid,.fly-hint{display:none}}
