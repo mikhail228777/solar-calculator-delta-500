@@ -1,0 +1,89 @@
+/* A map on the last question of the quiz, the search lies over it */
+.quiz-place{position:relative;border-radius:8px;overflow:hidden}
+.quiz-map{position:relative;height:330px;background:#dfe5e1 url(./media/quiz-roof.webp) center/cover;margin:0;isolation:isolate}
+.quiz-map:before{content:"";position:absolute;inset:0;background:#e8ebe8d9;transition:opacity .3s;z-index:1;pointer-events:none}
+.quiz-map.ready:before{opacity:0}
+.quiz-map.ready:not(.blank){background-image:none}
+.quiz-map>*{height:100%}
+.quiz-search{pointer-events:none;position:absolute;z-index:2;left:10px;right:10px;top:10px}
+.quiz-search>:not(p){pointer-events:auto}
+.quiz-address{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:none}
+.quiz-section .quiz-address input{height:52px;min-height:0;border:0;border-radius:8px;background:#fff;box-shadow:0 2px 14px #08110e52}
+#quiz-find{min-height:52px;padding:0 22px;border:0;border-radius:8px;background:#14261b;color:#fff;font:600 17px var(--font);cursor:pointer;box-shadow:0 2px 14px #08110e52}
+#quiz-find:hover{background:var(--accent)}
+.quiz-found{list-style:none;margin:8px 0 0;padding:0;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 8px 26px #08110e66}
+.quiz-found button{width:100%;min-height:44px;padding:8px 16px;border:0;background:#fff;color:#14261b;font:400 16px/1.3 var(--font);text-align:left;cursor:pointer}
+.quiz-found button:hover{background:var(--stage)}
+.quiz-found li+li{border-top:1px solid var(--line)}
+.quiz-section .quiz #quiz-map-note{width:fit-content;margin:8px 0 0;padding:7px 12px;border-radius:6px;background:#14261be8;color:#fff;font-size:16px;line-height:1.3;pointer-events:none}
+.quiz-section .quiz #quiz-map-note.bad{background:#7d2f0df0}
+.quiz-next{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;margin-top:12px}
+.quiz-next .btn{min-height:52px}
+.quiz-next #quiz-dims{margin:0}
+.quiz-section .quiz .quiz-privacy{margin:8px 0 0;font-size:14px;line-height:18px;color:#4d5d53}
+@media(min-width:1100px){
+  .quiz-map{height:clamp(235px,100svh - 431px,440px)}
+  #quiz .quiz-grid:has([data-step="4"]:not([hidden])){padding-block:24px!important}
+  #quiz-card:has([data-step="4"]:not([hidden])){position:relative}
+  #quiz-card:has([data-step="4"]:not([hidden])) #quiz-label{position:absolute;right:32px;top:58px;margin:0}
+  #quiz-card:has([data-step="4"]:not([hidden])) #quiz-back{position:absolute;right:32px;bottom:62px;margin:0;min-height:44px}
+  .quiz-next{padding-right:90px}
+}
+@media(max-width:767px){.quiz-map{height:360px}#quiz-find{padding:0 14px}.quiz-next .btn{width:100%}}
+
+/* The last block: an address instead of a paragraph about a file */
+.end-form{display:grid;gap:10px;margin:0 0 14px}
+.end-form input{width:100%;height:56px;padding:0 16px;border:1px solid #14261b40;border-radius:8px;background:#fff;color:#14261b;font:400 17px var(--font)}
+.end-form .btn{width:100%}
+#contact .estimate-exit #end-estimate{color:#14261b;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+
+/* Pop-ups */
+.pop{position:fixed;z-index:120;right:24px;bottom:24px;width:min(400px,calc(100vw - 24px));padding:24px;border-radius:10px;background:#fff;color:#14261b;box-shadow:0 0 0 1px #14261b14,0 24px 70px #08110e59;opacity:0;translate:0 22px;transition:opacity .22s,translate .3s cubic-bezier(.2,.8,.3,1)}
+.pop.in{opacity:1;translate:none}
+.pop[hidden]{display:none}
+.pop h2,.pop-leave h2{margin:0;font:600 25px/1.15 var(--font);letter-spacing:-.03em;text-wrap:balance}
+.pop h2{padding-right:40px}
+.pop-close{position:absolute;right:8px;top:8px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:#14261b;cursor:pointer}
+.pop-close:hover{background:var(--stage)}
+.pop-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 14px}
+.pop-choices button{min-height:52px;padding:0 4px;border:0;border-radius:8px;background:var(--stage);color:#14261b;font:600 17px var(--font);white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.pop-choices button:hover{background:#d5dcd7}
+.pop-choices button[aria-pressed=true]{background:#14261b;color:#fff}
+.pop-note{margin:0;font-size:16px;line-height:1.45;min-height:3em}
+.pop[data-pop=last] .pop-note{margin-top:10px;min-height:0}
+.pop-note b{font-weight:700;font-size:25px;letter-spacing:-.03em;color:var(--accent)}
+.pop-note span{display:block;color:#33443a}
+.pop .btn{display:flex;width:100%;margin-top:16px;min-height:52px}
+.pop :focus-visible,.pop-leave :focus-visible{outline:2px solid #14261b;outline-offset:2px}
+
+.pop-leave{width:min(860px,calc(100vw - 48px));max-width:none;padding:0;margin:auto;border:0;border-radius:12px;overflow:hidden;background:#fff;color:#14261b;box-shadow:0 30px 90px #0009}
+.pop-leave[open]{animation:pop-rise .32s cubic-bezier(.2,.8,.3,1)}
+.pop-leave::backdrop{background:#07120cb8}
+@keyframes pop-rise{from{opacity:0;translate:0 26px}}
+.pop-leave>div{display:grid;grid-template-columns:1fr 1.05fr}
+.pop-leave img{width:100%;height:100%;min-height:400px;object-fit:cover;object-position:70% 40%;display:block}
+.pop-leave .pop-text{padding:52px 36px 32px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.pop-leave h2{font-size:34px}
+.pop-leave p{margin:0;font-size:17px;line-height:1.45;color:#33443a}
+.pop-leave .end-form{margin:4px 0 0}
+.pop-leave .link-btn{align-self:flex-start;color:#14261b}
+
+/* In the dark kitchen: what to do next */
+.room-dead{position:absolute;z-index:4;left:62%;top:44%;translate:-50% -50%;width:min(360px,calc(100vw - 32px));padding:22px;border-radius:10px;background:#fff;color:#14261b;box-shadow:0 24px 70px #000b;animation:pop-rise .3s .35s cubic-bezier(.2,.8,.3,1) both}
+.room-dead[hidden]{display:none}
+.room.room .room-dead p{margin:0;font-size:17px;line-height:1.4}
+.room.room .room-dead b{display:block;margin-bottom:6px;font-weight:600;font-size:23px;line-height:1.15;letter-spacing:-.03em}
+.room.room .room-dead p{padding-right:34px}
+.room-dead button:not(.pop-close){width:100%;margin-top:16px;min-height:50px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:600 17px var(--font);cursor:pointer}
+.room-dead button:not(.pop-close):hover{background:#0a4a31}
+.room-dead button:focus-visible{outline:2px solid #14261b!important;outline-offset:2px}
+
+@media(max-width:767px){
+  .pop{right:8px;left:8px;bottom:calc(72px + env(safe-area-inset-bottom));width:auto;padding:18px}
+  .pop h2{font-size:22px}
+  .pop-choices{margin:14px 0 10px}
+  .pop-choices button{font-size:16px;letter-spacing:-.02em}
+  .pop .btn{margin-top:12px}
+  .room-dead{left:50%;top:320px;width:min(330px,calc(100vw - 48px));padding:18px}
+}
+@media(prefers-reduced-motion:reduce){.pop{transition:none}.pop-leave[open],.room-dead{animation:none}}

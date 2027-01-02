@@ -1,0 +1,49 @@
+/* Effects of the A/B versions, see fx.js. Rewritten from Magic UI (MIT, vendor/magicui/LICENSE). */
+.fx-beam,.fx-beam i,.fx-spark,.fx-lens,.fx-glow,.fx-hint{pointer-events:none}
+
+/* b: a light runs around the address form */
+[data-ab=b] .cover .cover-form{position:relative}
+.fx-beam{display:none}
+@supports(offset-path:rect(0 auto auto 0 round 1px)){
+  .fx-beam{display:block;position:absolute;inset:-4px;border:3px solid transparent;border-radius:13px;-webkit-mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;-webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-clip:padding-box,border-box;mask-clip:padding-box,border-box}
+  .fx-beam:before{content:"";position:absolute;inset:-3px;border-radius:13px;background:#ffffff3d}
+  .fx-beam i{position:absolute;width:130px;height:22px;background:linear-gradient(to left,#fff,#6fe3ae 40%,transparent);offset-path:rect(0 auto auto 0 round 13px);offset-anchor:70% 50%;animation:fx-lap 5.5s linear infinite}
+}
+@keyframes fx-lap{to{offset-distance:100%}}
+[data-ab=b] .cover-form:focus-within .fx-beam i{animation-play-state:paused;opacity:0}
+
+.fx-shimmer{position:relative;overflow:hidden;isolation:isolate}
+.fx-spark{position:absolute;z-index:-1;inset:0;background:linear-gradient(105deg,transparent 38%,#ffffff57 50%,transparent 62%) no-repeat;transform:translateX(-100%);animation:fx-pass 4.2s ease-in-out infinite}
+@keyframes fx-pass{0%,45%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+[data-ab=b] :is(#fact-saving,#fact-cost,#bill-after,#saved-month,#array-cost,#saved-year){font-variant-numeric:tabular-nums}
+
+/* c: a lens over real photographs */
+.fx-look{touch-action:pan-y}
+@media(hover:hover){.fx-look{cursor:none}}
+.fx-lens{position:absolute;z-index:6;left:0;top:0;width:210px;height:210px;border-radius:50%;background-repeat:no-repeat;box-shadow:0 0 0 3px #fff,0 10px 30px #0008;opacity:0;scale:.7;transition:opacity .16s,scale .2s cubic-bezier(.2,.8,.3,1)}
+.fx-look.looking .fx-lens{opacity:1;scale:1}
+.fx-hint{position:absolute;z-index:5;right:12px;top:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#14261b;transition:opacity .2s}
+.fx-look.looking .fx-hint{opacity:0}
+
+/* c: light under the pointer on the price cards */
+.price-cards .fx-card{position:relative}
+.fx-card>:not(.fx-glow){position:relative;z-index:1}
+.fx-glow{position:absolute;inset:-1px;border-radius:inherit;border:2px solid transparent;opacity:0;transition:opacity .3s;
+  background:linear-gradient(#fff,#fff) padding-box,radial-gradient(260px circle at var(--mx,50%) var(--my,0px),#0d5c3d,#55b98a 45%,var(--edge,#14261b1f) 100%) border-box}
+.popular .fx-glow{--edge:#0d5c3d}
+.fx-glow:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0px),#0d5c3d24,transparent)}
+.fx-card:is(:hover,:focus-within,.lit-up) .fx-glow{opacity:1}
+
+/* c: headings word by word */
+.fx-word{display:inline-block}
+.fx-say .fx-word{opacity:0;translate:0 .35em;filter:blur(8px);transition:opacity .45s,translate .5s cubic-bezier(.2,.8,.3,1),filter .45s;transition-delay:calc(var(--n)*70ms)}
+.fx-said .fx-word{opacity:1;translate:none;filter:none}
+
+/* c: energy along the wires */
+.plant-flow svg .fx-run{stroke-width:4;stroke-linecap:round;stroke-dasharray:14 100;stroke-dashoffset:14;animation:fx-run 1.9s linear infinite}
+.plant-flow svg path.fx-run-solar{stroke:#2fbf82!important}
+.plant-flow svg path.fx-run-grid{stroke:#5f8194!important}
+.plant-flow.no-solar .fx-run-solar,.plant-flow.no-grid .fx-run-grid{display:none}
+@keyframes fx-run{to{stroke-dashoffset:-100}}
+
+@media(prefers-reduced-motion:reduce){.fx-beam i,.fx-spark,.fx-run{animation:none!important;display:none}.fx-lens,.fx-glow{transition:none}}

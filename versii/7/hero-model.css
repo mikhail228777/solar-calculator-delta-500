@@ -1,0 +1,36 @@
+/* The cut-out scale model and its ten rendered modules. The cover layout is in cover.css. */
+.house-model{position:absolute;aspect-ratio:2180/992}
+.house-model>:is(img,svg,.installed),.installed>:is(.roof-array,svg){position:absolute;inset:0;width:100%;height:100%}
+.house-model .evening{opacity:0;transition:opacity var(--cycle) ease-in-out}
+.night-view .house-model .evening{opacity:1}
+.model-shade{overflow:visible;fill:#3b2c14;opacity:.42;transition:opacity var(--cycle)}
+.night-view .model-shade{fill:#01040c;opacity:.8}
+.installed .array-shadow{position:absolute;left:27.569%;top:9.98%;width:39.817%;height:26.21%;transition:opacity .4s .3s}
+.pv-module{position:absolute;background:url(./media/model/modules.webp) 0 0/500% 200% no-repeat;transition:transform .6s cubic-bezier(.2,.8,.25,1),opacity .35s;transition-delay:calc(var(--i)*32ms)}
+.roof-array{transition:filter var(--cycle)}
+.night-view .roof-array{filter:brightness(.72) sepia(.5) hue-rotate(180deg) saturate(2.2)}
+.roof-light{overflow:visible}
+.cover .installed .specular{opacity:.16;transform:translateX(var(--glint))}
+.night-view .cover .installed .specular{opacity:.05}
+
+/* «Без панелей» lifts the modules off along the normal of the slope. */
+.hero.cover .installed{visibility:visible;opacity:1;transition:none}
+.hero.bare .pv-module{transform:translate(-26%,-170%);opacity:0}
+.hero.bare :is(.array-shadow,.power-line,.roof-light){opacity:0;transition:opacity .3s}
+
+.power-line path{fill:none;stroke:#ffca3b;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:17 13;transition:opacity calc(var(--cycle)*.4)}
+.flow-draw{fill:none;stroke:#fff;stroke-width:24;stroke-dasharray:1;stroke-dashoffset:0}
+.flow-night,.night-view .flow-day{opacity:0}
+.night-view .flow-night{opacity:1}
+
+@media(prefers-reduced-motion:no-preference){
+  .pv-module{animation:module-seat .62s cubic-bezier(.2,.75,.25,1) calc(.42s + var(--i)*70ms) backwards}
+  .array-shadow{animation:shade-in .5s ease-out .95s backwards}
+  .model-day{animation:model-in .7s cubic-bezier(.16,.76,.26,1) backwards}
+  .flow-draw{animation:flow-in .9s ease-in-out 1.65s backwards}
+  @keyframes module-seat{from{transform:translate(-26%,-190%);opacity:0}45%{opacity:1}}
+  @keyframes shade-in{from{opacity:0}}
+  @keyframes model-in{from{opacity:0;transform:translateY(18px)}}
+  @keyframes flow-in{from{stroke-dashoffset:1}}
+}
+@media(prefers-reduced-motion:reduce){.pv-module{transition:none}}
